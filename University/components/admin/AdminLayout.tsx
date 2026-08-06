@@ -186,6 +186,24 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                     color: '#e61a8d'
                 },
                 {
+                    name: 'Topic-Wise Tests',
+                    icon: 'fas fa-bullseye',
+                    path: '/admin/gre/topic-wise',
+                    color: '#e61a8d'
+                },
+                {
+                    name: 'Sectional Tests',
+                    icon: 'fas fa-layer-group',
+                    path: '/admin/gre/sectional',
+                    color: '#e61a8d'
+                },
+                {
+                    name: 'Full-Length GRE Exams',
+                    icon: 'fas fa-graduation-cap',
+                    path: '/admin/gre/full-length',
+                    color: '#e61a8d'
+                },
+                {
                     name: 'Test Tickets',
                     icon: 'fas fa-ticket-alt',
                     path: '/admin/gre-tickets',

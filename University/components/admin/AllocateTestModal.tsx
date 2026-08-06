@@ -473,7 +473,7 @@ export const AllocateTestModal: React.FC<AllocateTestModalProps> = ({
                 }`}
               >
                 <span className="block font-bold text-xs">Topic-Wise Test</span>
-                <span className="text-[10px] text-slate-500 font-normal">10-15 Qs (3 Difficulty Levels)</span>
+                <span className="text-[10px] text-slate-500 font-normal">10-15 Qs (Easy / Medium / Hard)</span>
               </button>
 
               <button
@@ -484,18 +484,21 @@ export const AllocateTestModal: React.FC<AllocateTestModalProps> = ({
                 }`}
               >
                 <span className="block font-bold text-xs">Sectional Test</span>
-                <span className="text-[10px] text-slate-500 font-normal">20 Qs (Multi-Topic Mix)</span>
+                <span className="text-[10px] text-slate-500 font-normal">20 Qs (Quant or Verbal Multi-Topic)</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => handleTestTypeChange('FULL_LENGTH')}
+                onClick={() => {
+                  handleTestTypeChange('FULL_LENGTH');
+                  if (!testTitle) setTestTitle('Full-Length GRE Exam 1');
+                }}
                 className={`p-3.5 rounded-xl border text-left transition-all ${
                   testType === 'FULL_LENGTH' ? 'bg-blue-50 border-blue-600 text-blue-900 font-bold shadow-xs' : 'border-slate-200 hover:bg-slate-50 text-slate-700'
                 }`}
               >
                 <span className="block font-bold text-xs">Full-Length GRE Exam</span>
-                <span className="text-[10px] text-slate-500 font-normal">54 Qs (27 Q + 27 V) + 1 AWA (118 Mins)</span>
+                <span className="text-[10px] text-slate-500 font-normal">8 Presets (27 Q + 27 V + 1 AWA, 118 Mins)</span>
               </button>
             </div>
           </div>
@@ -540,14 +543,30 @@ export const AllocateTestModal: React.FC<AllocateTestModalProps> = ({
           {/* 3. TEST TITLE & ALLOCATION MODE */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Test Custom Title</label>
-              <input
-                type="text"
-                placeholder="e.g. Full-Length GRE Exam 1"
-                value={testTitle}
-                onChange={e => setTestTitle(e.target.value)}
-                className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500 font-medium"
-              />
+              <label className="block font-bold text-slate-800 mb-1">
+                {testType === 'FULL_LENGTH' ? 'Full-Length Exam Preset (1 to 8)' : 'Test Title'}
+              </label>
+              {testType === 'FULL_LENGTH' ? (
+                <select
+                  value={testTitle || 'Full-Length GRE Exam 1'}
+                  onChange={e => setTestTitle(e.target.value)}
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500 font-bold bg-white text-slate-900"
+                >
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map(num => (
+                    <option key={num} value={`Full-Length GRE Exam ${num}`}>
+                      Full-Length GRE Exam {num} (27 Q + 27 V + 1 AWA | 118 Mins)
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="text"
+                  placeholder="e.g. Quant Section Test 1"
+                  value={testTitle}
+                  onChange={e => setTestTitle(e.target.value)}
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500 font-medium"
+                />
+              )}
             </div>
 
             <div>

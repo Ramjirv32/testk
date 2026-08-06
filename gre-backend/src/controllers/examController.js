@@ -300,7 +300,7 @@ exports.saveAnswer = async (req, res) => {
 
     // Get question to check if answer is correct
     const questionResult = await pool.query(
-      `SELECT answer FROM questions WHERE id = $1`,
+      `SELECT answer, options, subject, category FROM questions WHERE id = $1`,
       [questionId]
     );
 
@@ -310,9 +310,60 @@ exports.saveAnswer = async (req, res) => {
 
     const qRow = questionResult.rows[0];
     const isAWA = (qRow.subject || '').toUpperCase() === 'AWA' || (qRow.category || '').toUpperCase().includes('AWA');
-    const isCorrect = isAWA
-      ? !!(selectedAnswer && String(selectedAnswer).trim().length > 0)
-      : normalizeAnswer(qRow.answer) === normalizeAnswer(selectedAnswer);
+
+    let isCorrect = false;
+    if (isAWA) {
+      isCorrect = !!(selectedAnswer && String(selectedAnswer).trim().length > 0);
+    } else {
+      const dbAns = String(qRow.answer || '').trim();
+      const selAns = String(selectedAnswer || '').trim();
+      const opts = safeParseQuestionIds(qRow.options);
+
+      // 1. Direct normalized match
+      if (normalizeAnswer(dbAns).toLowerCase() === normalizeAnswer(selAns).toLowerCase()) {
+        isCorrect = true;
+      }
+      // 2. Single Letter code resolution (e.g. dbAns = 'D' or 'B')
+      else if (/^[A-H]$/i.test(dbAns) && opts.length > 0) {
+        const idx = dbAns.toUpperCase().charCodeAt(0) - 65;
+        if (idx >= 0 && idx < opts.length) {
+          const targetOptText = String(opts[idx]).replace(/^(Option\s+[A-E]\s*:\s*|\([a-eA-E]\)\s*|[a-eA-E]\.\s*)/i, '').trim();
+          const cleanSel = selAns.replace(/^(Option\s+[A-E]\s*:\s*|\([a-eA-E]\)\s*|[a-eA-E]\.\s*)/i, '').trim();
+          if (targetOptText.toLowerCase() === cleanSel.toLowerCase() || selAns.toUpperCase() === dbAns.toUpperCase()) {
+            isCorrect = true;
+          }
+        }
+      }
+
+      // 3. Multi-answer resolution (e.g. 'B and C', 'A, D and G', 'B, C')
+      if (!isCorrect) {
+        const splitPattern = /,|\band\b|&/i;
+        const dbParts = dbAns.split(splitPattern).map(s => s.trim()).filter(Boolean);
+        const selParts = selAns.split(splitPattern).map(s => s.trim()).filter(Boolean);
+
+        if (dbParts.length > 1 && dbParts.length === selParts.length) {
+          const dbResolved = dbParts.map(part => {
+            if (/^[A-H]$/i.test(part) && opts.length > 0) {
+              const idx = part.toUpperCase().charCodeAt(0) - 65;
+              return (idx >= 0 && idx < opts.length) ? String(opts[idx]).toLowerCase() : part.toLowerCase();
+            }
+            return part.toLowerCase();
+          }).sort();
+
+          const selResolved = selParts.map(part => {
+            if (/^[A-H]$/i.test(part) && opts.length > 0) {
+              const idx = part.toUpperCase().charCodeAt(0) - 65;
+              return (idx >= 0 && idx < opts.length) ? String(opts[idx]).toLowerCase() : part.toLowerCase();
+            }
+            return part.toLowerCase();
+          }).sort();
+
+          if (dbResolved.join('|') === selResolved.join('|')) {
+            isCorrect = true;
+          }
+        }
+      }
+    }
 
     // Check if answer already exists
     const existingAnswer = await pool.query(
