@@ -1,0 +1,416 @@
+{activeTab === "overview" && (
+          <div className="tab-content">
+            {/* About */}
+            <section className="content-section">
+              <h2 className="section-title">
+                About {collegeData.college_name}
+              </h2>
+              <p className="about-text">
+                {collegeData.about ||
+                  collegeData.summary ||
+                  "Founded by Prof. Dr. Mehmet Haberal in 1993, Başkent University is a non-profit foundation university in Ankara, Turkey, with strong roots in medicine, offering a wide range of academic programs across 11 faculties, a state conservatory, 7 institutes, 7 vocational schools, and 27 research centers."}
+              </p>
+            </section>
+
+            {/* Quick Facts */}
+            {(collegeData.established ||
+              collegeData.institution_type ||
+              collegeData.campus_area ||
+              collegeData.website ||
+              (collegeData.accreditations &&
+                collegeData.accreditations.length > 0) ||
+              (collegeData.affiliations &&
+                collegeData.affiliations.length > 0) ||
+              collegeData.recognition) && (
+              <section className="content-section">
+                <h2 className="section-title"> Quick Facts</h2>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Detail</th>
+                      <th>Value</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {collegeData.established ? (
+                      <tr>
+                        <td>Established</td>
+                        <td>{collegeData.established}</td>
+                      </tr>
+                    ) : null}
+                    {collegeData.institution_type ? (
+                      <tr>
+                        <td>Institution Type</td>
+                        <td>{collegeData.institution_type}</td>
+                      </tr>
+                    ) : null}
+                    {collegeData.campus_area ? (
+                      <tr>
+                        <td>Campus Area</td>
+                        <td>{collegeData.campus_area}</td>
+                      </tr>
+                    ) : null}
+                    {collegeData.recognition ? (
+                      <tr>
+                        <td>Recognition</td>
+                        <td>{collegeData.recognition}</td>
+                      </tr>
+                    ) : null}
+                    {collegeData.accreditations &&
+                    collegeData.accreditations.length > 0 ? (
+                      <tr>
+                        <td>Accreditations</td>
+                        <td>
+                          {collegeData.accreditations
+                            .map(
+                              (a) =>
+                                `${a.body}${a.grade ? ` (${a.grade})` : ""}${a.year ? ` - ${a.year}` : ""}`,
+                            )
+                            .join(", ")}
+                        </td>
+                      </tr>
+                    ) : null}
+                    {collegeData.affiliations &&
+                    collegeData.affiliations.length > 0 ? (
+                      <tr>
+                        <td>Affiliations</td>
+                        <td>
+                          {Array.isArray(collegeData.affiliations)
+                            ? collegeData.affiliations.join(", ")
+                            : collegeData.affiliations}
+                        </td>
+                      </tr>
+                    ) : null}
+                    {collegeData.website ? (
+                      <tr>
+                        <td>Website</td>
+                        <td>
+                          <a
+                            href={
+                              collegeData.website.startsWith("http")
+                                ? collegeData.website
+                                : `https://${collegeData.website}`
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="source-link"
+                          >
+                            {collegeData.website}
+                          </a>
+                        </td>
+                      </tr>
+                    ) : null}
+                  </tbody>
+                </table>
+              </section>
+            )}
+
+            {/* Statistics of College (legacy charts component) */}
+            <StatisticsOfCollege
+              studentStatistics={collegeData.student_statistics_detail}
+              facultyStaff={collegeData.faculty_staff_detail}
+              collegeName={collegeData.college_name}
+            />
+
+            {/* Student Demographics (rich 3-year table from student_statistics.json) */}
+            {studentDemographics.length > 0 && (
+              <section className="content-section">
+                <h2 className="section-title">
+                   Student Demographics (3-Year Trend)
+                </h2>
+                {genderRatio3Yr && (
+                  <p style={{ marginBottom: 12, color: "#555", fontSize: 14 }}>
+                    <strong>Gender Ratio (3-yr avg):</strong>{" "}
+                    {genderRatio3Yr.male_percentage.toFixed(1)}% Male /{" "}
+                    {genderRatio3Yr.female_percentage.toFixed(1)}% Female
+                  </p>
+                )}
+                <div style={{ overflowX: "auto" }}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Year</th>
+                        <th>Total</th>
+                        <th>UG Total</th>
+                        <th>UG Male</th>
+                        <th>UG Female</th>
+                        <th>PG Total</th>
+                        <th>PG Male</th>
+                        <th>PG Female</th>
+                        <th>PhD Total</th>
+                        <th>PhD Male</th>
+                        <th>PhD Female</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {studentDemographics.map((d, idx) => (
+                        <tr key={idx}>
+                          <td>{d.year}</td>
+                          <td>{d.total_students?.toLocaleString() || "-"}</td>
+                          <td>
+                            {d.undergraduate_students?.total?.toLocaleString() ||
+                              "-"}
+                          </td>
+                          <td>
+                            {d.undergraduate_students?.male?.toLocaleString() ||
+                              "-"}
+                          </td>
+                          <td>
+                            {d.undergraduate_students?.female?.toLocaleString() ||
+                              "-"}
+                          </td>
+                          <td>
+                            {d.postgraduate_students?.total?.toLocaleString() ||
+                              "-"}
+                          </td>
+                          <td>
+                            {d.postgraduate_students?.male?.toLocaleString() ||
+                              "-"}
+                          </td>
+                          <td>
+                            {d.postgraduate_students?.female?.toLocaleString() ||
+                              "-"}
+                          </td>
+                          <td>
+                            {d.phd_students?.total?.toLocaleString() || "-"}
+                          </td>
+                          <td>
+                            {d.phd_students?.male?.toLocaleString() || "-"}
+                          </td>
+                          <td>
+                            {d.phd_students?.female?.toLocaleString() || "-"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {/* Student History fallback (from normalized.json) */}
+            {studentDemographics.length === 0 &&
+              collegeData.student_history
+                ?.student_count_comparison_last_3_years &&
+              collegeData.student_history.student_count_comparison_last_3_years
+                .length > 0 && (
+                <section className="content-section">
+                  <h2 className="section-title">
+                     Student Enrollment Trends
+                  </h2>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Year</th>
+                        <th>Total Enrolled</th>
+                        <th>UG</th>
+                        <th>PG</th>
+                        <th>PhD</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {collegeData.student_history.student_count_comparison_last_3_years.map(
+                        (entry, idx) => (
+                          <tr key={idx}>
+                            <td>{entry.year}</td>
+                            <td>
+                              {entry.total_enrolled
+                                ? entry.total_enrolled.toLocaleString()
+                                : "-"}
+                            </td>
+                            <td>
+                              {entry.ug ? entry.ug.toLocaleString() : "-"}
+                            </td>
+                            <td>
+                              {entry.pg ? entry.pg.toLocaleString() : "-"}
+                            </td>
+                            <td>
+                              {entry.phd ? entry.phd.toLocaleString() : "-"}
+                            </td>
+                          </tr>
+                        ),
+                      )}
+                    </tbody>
+                  </table>
+                </section>
+              )}
+
+            {/* Legacy StudentStatistics */}
+            <StudentStatistics
+              studentHistory={collegeData.student_history}
+              collegeName={collegeData.college_name}
+            />
+
+            {/* Gender Distribution Chart */}
+            <section className="content-section">
+              <h2 className="section-title"> Gender Distribution</h2>
+              <div className="charts-grid">
+                <div className="chart-card">
+                  <h3>
+                    Gender Distribution{genderRatio3Yr ? " (3-yr avg)" : ""}
+                  </h3>
+                  <div className="chart-wrapper">
+                    <canvas id="genderChart"></canvas>
+                    <div className="chart-center-text">
+                      <span className="center-value">
+                        {(
+                          genderRatio3Yr?.female_percentage ||
+                          collegeData.student_history?.student_gender_ratio
+                            ?.female_percent ||
+                          collegeData.student_gender_ratio?.female_percentage ||
+                          0
+                        ).toFixed(1)}
+                        %
+                      </span>
+                      <span className="center-label">Female</span>
+                    </div>
+                  </div>
+                  <div className="chart-legend">
+                    <span className="legend-item">
+                      <span className="dot male"></span> Male (
+                      {(
+                        genderRatio3Yr?.male_percentage ||
+                        collegeData.student_history?.student_gender_ratio
+                          ?.male_percent ||
+                        collegeData.student_gender_ratio?.male_percentage ||
+                        0
+                      ).toFixed(1)}
+                      %)
+                    </span>
+                    <span className="legend-item">
+                      <span className="dot female"></span> Female (
+                      {(
+                        genderRatio3Yr?.female_percentage ||
+                        collegeData.student_history?.student_gender_ratio
+                          ?.female_percent ||
+                        collegeData.student_gender_ratio?.female_percentage ||
+                        0
+                      ).toFixed(1)}
+                      %)
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Faculty & Staff */}
+            {collegeData.faculty_staff_detail &&
+              (collegeData.faculty_staff_detail.total_faculty > 0 ||
+                collegeData.faculty_staff_detail.student_faculty_ratio > 0) && (
+                <section className="content-section">
+                  <h2 className="section-title">‍ Faculty & Staff</h2>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Detail</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {collegeData.faculty_staff_detail.total_faculty ? (
+                        <tr>
+                          <td>Total Faculty</td>
+                          <td>
+                            {collegeData.faculty_staff_detail.total_faculty.toLocaleString()}
+                          </td>
+                        </tr>
+                      ) : null}
+                      {collegeData.faculty_staff_detail
+                        .student_faculty_ratio ? (
+                        <tr>
+                          <td>Student : Faculty Ratio</td>
+                          <td>
+                            {
+                              collegeData.faculty_staff_detail
+                                .student_faculty_ratio
+                            }
+                            :1
+                          </td>
+                        </tr>
+                      ) : null}
+                      {collegeData.faculty_staff_detail.phd_faculty_percent ? (
+                        <tr>
+                          <td>PhD Faculty</td>
+                          <td>
+                            {
+                              collegeData.faculty_staff_detail
+                                .phd_faculty_percent
+                            }
+                            %
+                          </td>
+                        </tr>
+                      ) : null}
+                    </tbody>
+                  </table>
+                </section>
+              )}
+
+            {/* Contact Info */}
+            {collegeData.contact_info &&
+              (isRealValue(collegeData.contact_info.phone) ||
+                isRealValue(collegeData.contact_info.email) ||
+                isRealValue(collegeData.contact_info.address)) && (
+                <section className="content-section">
+                  <h2 className="section-title"> Contact Information</h2>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Type</th>
+                        <th>Details</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {isRealValue(collegeData.contact_info.phone) ? (
+                        <tr>
+                          <td>Phone</td>
+                          <td>{collegeData.contact_info.phone}</td>
+                        </tr>
+                      ) : null}
+                      {isRealValue(collegeData.contact_info.email) ? (
+                        <tr>
+                          <td>Email</td>
+                          <td>
+                            <a
+                              href={`mailto:${collegeData.contact_info.email}`}
+                            >
+                              {collegeData.contact_info.email}
+                            </a>
+                          </td>
+                        </tr>
+                      ) : null}
+                      {isRealValue(collegeData.contact_info.address) ? (
+                        <tr>
+                          <td>Address</td>
+                          <td>{collegeData.contact_info.address}</td>
+                        </tr>
+                      ) : null}
+                    </tbody>
+                  </table>
+                </section>
+              )}
+
+            {/* Legacy additional_details fallback */}
+            {(!collegeData.rankings ||
+              !Object.values(collegeData.rankings).some((v) => v)) &&
+              collegeData.additional_details?.length > 0 && (
+                <section className="content-section">
+                  <h2 className="section-title"> Additional Details</h2>
+                  <div className="details-grid">
+                    {collegeData.additional_details.map((detail, idx) => (
+                      <div className="detail-card" key={idx}>
+                        <span className="detail-label">{detail.category}</span>
+                        <span className="detail-value">
+                          {formatValue(detail.value)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+          </div>
+        )}
+
+        {/* 
+                    RANKINGS TAB
+                 */}
+        

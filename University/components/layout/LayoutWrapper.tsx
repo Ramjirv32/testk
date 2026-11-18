@@ -8,8 +8,9 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   const pathname = usePathname()
   const isAuthPage = pathname === '/login' || pathname === '/signup'
   const isDashboardPage = pathname?.startsWith('/user-dashboard')
+  const isAdminPage = pathname?.startsWith('/admin')
 
-  if (isAuthPage || isDashboardPage) {
+  if (isAuthPage || isDashboardPage || isAdminPage) {
     return <>{children}</>
   }
 

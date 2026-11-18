@@ -2,7 +2,10 @@ package messaging
 
 import (
 	"fmt"
+	"html"
+	"net/url"
 	"os"
+	"strings"
 
 	"gopkg.in/gomail.v2"
 )
@@ -101,8 +104,30 @@ func (e *EmailService) SendLoginVerificationEmail(toEmail, code string) error {
 	return e.sendEmail(toEmail, subject, body)
 }
 
+func (e *EmailService) SendAdminActivationEmail(toEmail, token string) error {
+	activationLink := frontendBaseURL() + "/reset-password?token=" + url.QueryEscape(token)
+	escapedLink := html.EscapeString(activationLink)
+	subject := "Your Administrator Account Invitation"
+	body := fmt.Sprintf(`
+		<html>
+		<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+			<div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
+				<h2 style="color: #070642;">Administrator account invitation</h2>
+				<p>Your administrator account is ready. Use the secure link below to set your password and activate your account.</p>
+				<div style="text-align: center; margin: 30px 0;">
+					<a href="%s" style="background-color: #070642; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block;">Set password</a>
+				</div>
+				<p>This one-time link expires in 24 hours.</p>
+				<p style="word-break: break-all; color: #666;">%s</p>
+			</div>
+		</body>
+		</html>
+	`, escapedLink, escapedLink)
+	return e.sendEmail(toEmail, subject, body)
+}
+
 func (e *EmailService) SendPasswordResetEmail(toEmail, token string) error {
-	resetLink := fmt.Sprintf("http://localhost:3000/reset-password?token=%s", token)
+	resetLink := html.EscapeString(frontendBaseURL() + "/reset-password?token=" + url.QueryEscape(token))
 
 	subject := "Reset Your Password - Top Ranking University"
 	body := fmt.Sprintf(`
@@ -129,6 +154,14 @@ func (e *EmailService) SendPasswordResetEmail(toEmail, token string) error {
 	`, resetLink, resetLink)
 
 	return e.sendEmail(toEmail, subject, body)
+}
+
+func frontendBaseURL() string {
+	frontendURL := strings.TrimRight(os.Getenv("FRONTEND_URL"), "/")
+	if frontendURL == "" {
+		return "http://localhost:3000"
+	}
+	return frontendURL
 }
 
 func (e *EmailService) sendEmail(to, subject, htmlBody string) error {

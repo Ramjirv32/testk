@@ -58,7 +58,7 @@ func ImportDirectoryFile(ctx context.Context, path string) (int, error) {
 		}
 		nameKey := strings.ToLower(strings.Join(strings.Fields(name), " "))
 		isRanked := ranked[key] || ranked[nameKey]
-		document := bson.M{"key": key, "name": name, "inner_url": strings.TrimSpace(university.InnerURL), "location": strings.TrimSpace(university.Location), "country": countryFromLocation(university.Location), "logo_url": strings.TrimSpace(university.LogoURL), "logo_path": strings.TrimSpace(university.LogoPath), "links": university.Links, "raw_text": university.RawText, "source_pages": university.SourcePages, "source": "QS University Directory", "is_qs_ranked": isRanked, "non_qs": !isRanked, "updated_at": now}
+		document := bson.M{"key": key, "name": name, "inner_url": strings.TrimSpace(university.InnerURL), "location": strings.TrimSpace(university.Location), "country": countryFromLocation(university.Location), "logo_url": strings.TrimSpace(university.LogoURL), "logo_path": normalizeLogoPath(university.LogoPath), "links": university.Links, "raw_text": university.RawText, "source_pages": university.SourcePages, "source": "QS University Directory", "is_qs_ranked": isRanked, "non_qs": !isRanked, "updated_at": now}
 		writes = append(writes, mongo.NewUpdateOneModel().SetFilter(bson.M{"key": key}).SetUpdate(bson.M{"$set": document, "$setOnInsert": bson.M{"created_at": now}}).SetUpsert(true))
 	}
 	if len(writes) == 0 {

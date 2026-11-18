@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL, GRE_API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 import { Users, FileText, CheckCircle2, HelpCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface DashboardStats {
@@ -24,6 +25,7 @@ export default function AdminDashboardPage() {
     total_questions: 0,
   });
   const [loading, setLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
     if (token && isAdmin()) {
@@ -32,6 +34,8 @@ export default function AdminDashboardPage() {
   }, [token, isAdmin]);
 
   const fetchStats = async () => {
+    setLoading(true);
+    setLoadError('');
     try {
       let res = await fetch(`${GRE_API_URL}/api/admin/dashboard-stats`, {
         headers: { 'Authorization': `Bearer ${token}` },
@@ -45,12 +49,14 @@ export default function AdminDashboardPage() {
         } catch {}
       }
 
-      if (res && res.ok) {
+      if (res?.ok) {
         const data = await res.json();
         setStats(data.data || data);
+      } else {
+        setLoadError(safeApiErrorMessage(res?.status ?? 0));
       }
-    } catch (err) {
-      console.error('Failed to fetch admin stats', err);
+    } catch {
+      setLoadError('Could not load dashboard statistics. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -60,6 +66,7 @@ export default function AdminDashboardPage() {
     <AdminLayout>
       <div className="space-y-8">
         {/* Header Card */}
+        {loadError && <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center justify-between gap-3"><span>{loadError}</span><button type="button" className="rounded border border-red-300 px-3 py-1 font-semibold" onClick={() => void fetchStats()}>Retry</button></div>}
         <div className="bg-gradient-to-r from-[#070642] to-[#1a0f5c] rounded-lg p-6 text-white shadow-lg">
           <h1 className="text-3xl font-bold mb-2">Dashboard Overview</h1>
           <p className="text-slate-300 text-sm">Welcome to the University Admin Dashboard - Manage tests, allocations, and student progress</p>

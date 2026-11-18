@@ -48,7 +48,7 @@ func RegisterForMBTITest(w http.ResponseWriter, r *http.Request) {
 	err = mbtiService.RegisterForTest(userID, user.Email, req)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -138,7 +138,7 @@ func SubmitMBTITest(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Printf(" MBTI test submission error: %v", err)
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -203,7 +203,7 @@ func ApproveMBTIRegistration(w http.ResponseWriter, r *http.Request) {
 	err := mbtiService.ApproveRegistration(registrationID, email)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -236,7 +236,7 @@ func RejectMBTIRegistration(w http.ResponseWriter, r *http.Request) {
 	err := mbtiService.RejectRegistration(registrationID, req.Reason)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -251,7 +251,7 @@ func GetAllMBTIResults(w http.ResponseWriter, r *http.Request) {
 	results, err := mbtiService.GetAllResults()
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -270,7 +270,7 @@ func GetMBTIResultByID(w http.ResponseWriter, r *http.Request) {
 	result, err := mbtiService.GetResultByID(resultID)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusNotFound, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}

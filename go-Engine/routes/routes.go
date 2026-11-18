@@ -19,8 +19,14 @@ func SetupRoutes() *mux.Router {
 	setupAssessmentRoutes(r)
 	setupBaseRoutes(r)
 	setupAuthRoutes(r)
+	// QS rankings, the university directory and the on-demand profile endpoints
+	// are consumed by the University app; without this call every route 404s.
+	setupQSRankingRoutes(r)
+	// Live progress sockets returned by search_controller (/ws/college-details/...).
+	setupWebSocketRoutes(r)
 	collegeroutes.RegisterCollegeRoutes(r)
 	adminroutes.RegisterAdminRoutes(r)
+	registerAdminManagementRoutes(r)
 	setupGreProxy(r)
 	setupScraperProxy(r)
 

@@ -27,15 +27,17 @@ import {
 Chart.register(DoughnutController, ArcElement, ChartTooltip, ChartLegend);
 
 interface ScholarshipEntry {
-    scholarship_id: string;
+    scholarship_id?: string;
     college_id?: string;
     collection_name?: string;
-    name: string;
-    amount: string | number | null;
-    currency: string;
-    type: string;
-    coverage: string;
-    eligibility: string;
+    name?: string;
+    scholarship_name?: string;
+    title?: string;
+    amount?: string | number | null;
+    currency?: string;
+    type?: string;
+    coverage?: string;
+    eligibility?: string;
     keywords?: string[];
 }
 
@@ -212,8 +214,9 @@ export default function Scholarships({ scholarshipItems = [], collegeName, websi
 
     // Filter Items by Search + Category Pill
     const filteredList = list.filter(item => {
-        const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.eligibility?.toLowerCase().includes(searchQuery.toLowerCase());
+        const itemName = item.name || item.scholarship_name || item.title || 'Scholarship';
+        const matchesSearch = itemName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            (item.eligibility || '').toLowerCase().includes(searchQuery.toLowerCase());
 
         if (!matchesSearch) return false;
 
@@ -591,10 +594,10 @@ export default function Scholarships({ scholarshipItems = [], collegeName, websi
                                     border: '1px solid #eedad0',
                                     boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
                                 }}>
-                                    {renderLucideIcon(s.name)}
+                                    {renderLucideIcon(s.name || s.scholarship_name || s.title || '')}
                                 </div>
                                 <h3 style={{ fontSize: '18px', fontWeight: '800', color: '#0f1c5c', margin: 0, lineHeight: 1.4 }}>
-                                    {s.name}
+                                    {s.name || s.scholarship_name || s.title || 'Scholarship'}
                                 </h3>
                             </div>
 
@@ -607,7 +610,7 @@ export default function Scholarships({ scholarshipItems = [], collegeName, websi
                             }}>
                                 <div style={{ display: 'flex', borderBottom: '1px solid #f3e6e0' }}>
                                     <div style={{ width: '100px', padding: '10px 14px', fontWeight: '800', fontSize: '12px', color: '#0f1c5c', background: '#fffbfa', borderRight: '1px solid #f3e6e0' }}>Name</div>
-                                    <div style={{ flex: 1, padding: '10px 14px', fontSize: '12px', color: '#334155' }}>{s.name}</div>
+                                    <div style={{ flex: 1, padding: '10px 14px', fontSize: '12px', color: '#334155' }}>{s.name || s.scholarship_name || s.title || 'Scholarship'}</div>
                                 </div>
                                 <div style={{ display: 'flex', borderBottom: '1px solid #f3e6e0' }}>
                                     <div style={{ width: '100px', padding: '10px 14px', fontWeight: '800', fontSize: '12px', color: '#0f1c5c', background: '#fffbfa', borderRight: '1px solid #f3e6e0' }}>Amount</div>
@@ -663,7 +666,7 @@ export default function Scholarships({ scholarshipItems = [], collegeName, websi
                                     Endowment
                                 </span>
                                 <h4 style={{ fontSize: '14px', fontWeight: '800', color: '#0f1c5c', margin: '8px 0', lineHeight: 1.4 }}>
-                                    {e.name}
+                                    {e.name || e.scholarship_name || e.title || 'Endowment Scholarship'}
                                 </h4>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                                     <strong style={{ fontSize: '14px', color: '#0f1c5c' }}>

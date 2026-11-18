@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 import { useTestRegistrationWebSocket } from '@/hooks/useTestRegistrationWebSocket';
 
 interface RegistrationStatus {
@@ -103,12 +104,10 @@ export default function CognitiveRegisterPage() {
                 });
                 alert('Registration submitted! Waiting for admin approval...');
             } else {
-                const error = await response.json();
-                alert(`Registration failed: ${error.error}`);
+                alert(safeApiErrorMessage(response.status));
             }
-        } catch (error) {
-            console.error('Error registering:', error);
-            alert('Error registering for test');
+        } catch {
+            alert('Could not submit your registration. Please check your connection and try again.');
         } finally {
             setSubmitting(false);
         }

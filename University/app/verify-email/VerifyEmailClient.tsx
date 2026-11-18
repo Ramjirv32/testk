@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 export default function VerifyEmailClient() {
     const searchParams = useSearchParams();
@@ -24,8 +25,7 @@ export default function VerifyEmailClient() {
 
     const verifyEmail = async (token: string) => {
         try {
-            const response = await fetch(`${API_URL}/api/auth/verify-email?token=${token}`);
-            const data = await response.json();
+            const response = await fetch(`${API_URL}/api/auth/verify-email?token=${encodeURIComponent(token)}`);
 
             if (response.ok) {
                 setStatus('success');
@@ -35,11 +35,13 @@ export default function VerifyEmailClient() {
                 }, 2000);
             } else {
                 setStatus('error');
-                setMessage(data.error || 'Verification failed');
+                setMessage(response.status === 400 || response.status === 401
+                    ? 'This verification link is invalid or expired. Please request a new one.'
+                    : safeApiErrorMessage(response.status));
             }
-        } catch (error) {
+        } catch {
             setStatus('error');
-            setMessage('Failed to verify email. Please try again.');
+            setMessage('Could not reach the service. Please check your connection and try again.');
         }
     };
 

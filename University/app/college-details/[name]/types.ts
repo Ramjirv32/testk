@@ -250,9 +250,25 @@ export const getCurrencySymbol = (currency: string): string => {
 };
 
 export const formatValue = (val: any): string => {
-  if (val === null || val === undefined || val === '' || val === 0) return '-';
+  if (val === null || val === undefined || val === '' || val === 0 || val === -1) return '-';
+  const s = String(val).trim();
+  const lower = s.toLowerCase();
+  if (
+    lower === 'not available in supplied information' ||
+    lower === 'not stated in provided information' ||
+    lower === 'not available' ||
+    lower === 'not_available' ||
+    lower === 'not ranked' ||
+    lower === 'not_ranked' ||
+    lower === 'n/a' ||
+    lower === 'na' ||
+    lower === 'null' ||
+    lower === 'undefined'
+  ) {
+    return '-';
+  }
   if (typeof val === 'object') return JSON.stringify(val);
-  return String(val);
+  return s;
 };
 
 export const convertToINR = (val: number, currency: string = 'INR', country: string = ''): number => {
@@ -385,5 +401,16 @@ export const isRealValue = (v: any): boolean => {
   if (v === null || v === undefined) return false;
   const clean = String(v).trim().toLowerCase();
   return clean !== '' && !['n/a', 'na', 'null', 'none', 'undefined', '-', '-1', '-1.0'].includes(clean);
+};
+
+export const pathToSourceLabel = (path: string): string => {
+  if (!path) return '';
+  const parts = path.split('.');
+  const last = parts[parts.length - 1];
+  return last.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+};
+
+export const formatMoneyValue = (val: any, currency: string = 'INR', country: string = ''): string => {
+  return formatCurrency(val, currency, country);
 };
 

@@ -438,6 +438,81 @@ body {
   outline: none;
 }
 
+/* Force black text for all form controls in admin config pages */
+.form-control,
+.form-control input,
+.form-control[type="number"],
+.form-control[type="text"],
+input.form-control[type="number"],
+input.form-control[type="text"],
+.form-control-sm,
+.form-control-sm[type="number"],
+.form-control-sm[type="text"] {
+  color: #000000 !important;
+}
+
+.form-control::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Specific override for number inputs - highest specificity */
+input[type="number"].form-control,
+input[type="number"].form-control-sm,
+.form-control input[type="number"],
+.form-control-sm input[type="number"] {
+  color: #000000 !important;
+}
+
+input[type="text"].form-control,
+input[type="text"].form-control-sm,
+.form-control input[type="text"],
+.form-control-sm input[type="text"] {
+  color: #000000 !important;
+}
+
+/* Force color on all inputs globally */
+input {
+  color: #000000 !important;
+}
+
+/* Override any webkit autofill styles */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: #000000 !important;
+  color: #000000 !important;
+}
+
+/* Bootstrap override - force black text on form controls */
+.form-control {
+  color: #000 !important;
+}
+
+.form-control:focus {
+  color: #000 !important;
+}
+
+/* Override Bootstrap's default form control color */
+body input.form-control,
+body .form-control input,
+body input[type="number"],
+body input[type="text"] {
+  color: #000000 !important;
+}
+
+/* Specific override for worker number inputs - maximum specificity */
+.worker-number-input,
+.worker-number-input:focus,
+.worker-number-input::placeholder,
+.worker-number-input:-webkit-autofill,
+.worker-number-input:-webkit-autofill:hover,
+.worker-number-input:-webkit-autofill:focus {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
 .form-select1,
 .form-select2,
 .form-select3 {

@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Error fetching universities:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch universities', message: error instanceof Error ? error.message : 'Unknown error' },
+      { error: 'University directory is temporarily unavailable. Please try again.' },
       { status: 500 }
     );
   }
@@ -82,7 +82,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('Error fetching universities:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch universities', message: error instanceof Error ? error.message : 'Unknown error' },
+      { error: 'University directory is temporarily unavailable. Please try again.' },
       { status: 500 }
     );
   }

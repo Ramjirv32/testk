@@ -41,7 +41,7 @@ func RegisterForPsychometricTest(w http.ResponseWriter, r *http.Request) {
 	err = psychoService.RegisterForTest(userID, user.Email, req)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -131,7 +131,7 @@ func SubmitPsychometricTest(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Printf(" Psychometric test submission error: %v", err)
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -196,7 +196,7 @@ func ApprovePsychometricRegistration(w http.ResponseWriter, r *http.Request) {
 	err := psychoService.ApproveRegistration(registrationID, email)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -229,7 +229,7 @@ func RejectPsychometricRegistration(w http.ResponseWriter, r *http.Request) {
 	err := psychoService.RejectRegistration(registrationID, req.Reason)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -244,7 +244,7 @@ func GetAllPsychometricResults(w http.ResponseWriter, r *http.Request) {
 	results, err := psychoService.GetAllResults()
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}

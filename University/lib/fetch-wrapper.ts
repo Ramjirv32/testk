@@ -15,8 +15,28 @@ export interface FetchResponse<T = any> {
   raw?: Response;
 }
 
-const DEFAULT_TIMEOUT = 30000; // 30 seconds
+const DEFAULT_TIMEOUT = 30000;
 const DEFAULT_RETRIES = 0;
+
+export function safeApiErrorMessage(status: number): string {
+  if (status === 401) return 'Your session has expired. Please sign in again.';
+  if (status === 403) return 'You do not have permission to complete this request.';
+  if (status === 404) return 'The requested information could not be found.';
+  if (status === 409) return 'This request conflicts with the current data. Refresh and try again.';
+  if (status === 400 || status === 422) return 'Please review the information and try again.';
+  if (status === 429) return 'Too many requests. Please wait a moment and try again.';
+  return 'The service is temporarily unavailable. Please try again.';
+}
+
+export function handleAuthenticatedUnauthorized(response: Response, options?: RequestInit): void {
+  if (response.status !== 401 || typeof window === 'undefined') return;
+  const headers = new Headers(options?.headers);
+  if (!headers.has('Authorization')) return;
+
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  window.location.assign('/login');
+}
 
 /**
  * Make an API call with timeout, retry, and better error handling
@@ -31,7 +51,6 @@ export async function apiFetch<T = any>(
     ...fetchOptions
   } = options;
 
-  let lastError: any;
   let attempt = 0;
 
   while (attempt <= retries) {
@@ -45,6 +64,7 @@ export async function apiFetch<T = any>(
       });
 
       clearTimeout(timeoutId);
+      handleAuthenticatedUnauthorized(response, fetchOptions);
 
       // Handle response
       if (response.ok) {
@@ -56,25 +76,14 @@ export async function apiFetch<T = any>(
           return { ok: true, status: response.status, raw: response };
         }
       } else {
-        try {
-          const error = await response.json();
-          return {
-            ok: false,
-            status: response.status,
-            error: error.message || `HTTP ${response.status}`,
-            raw: response,
-          };
-        } catch {
-          return {
-            ok: false,
-            status: response.status,
-            error: `HTTP ${response.status}: ${response.statusText}`,
-            raw: response,
-          };
-        }
+        return {
+          ok: false,
+          status: response.status,
+          error: safeApiErrorMessage(response.status),
+          raw: response,
+        };
       }
     } catch (err: any) {
-      lastError = err;
       attempt++;
 
       // Don't retry on abort or other client errors
@@ -82,7 +91,7 @@ export async function apiFetch<T = any>(
         return {
           ok: false,
           status: 0,
-          error: `Request timeout after ${timeout}ms`,
+          error: 'The request timed out. Please try again.',
         };
       }
 
@@ -96,7 +105,7 @@ export async function apiFetch<T = any>(
   return {
     ok: false,
     status: 0,
-    error: lastError?.message || 'Failed to fetch',
+    error: 'Could not reach the service. Please check your connection and try again.',
   };
 }
 

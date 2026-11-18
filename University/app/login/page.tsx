@@ -184,7 +184,7 @@ export default function LoginPage() {
 
                     {}
                     <div className="text-center mb-4">
-                      <Link href="#forgot" className="text-white text-decoration-none" style={{ fontSize: '0.9rem' }}>
+                      <Link href="/forgot-password" className="text-white text-decoration-none" style={{ fontSize: '0.9rem' }}>
                         Forgot password?
                       </Link>
                     </div>

@@ -18,6 +18,8 @@ func RegisterCollegeRoutes(r *mux.Router) {
 	// College Validation (Groq-based)
 	r.HandleFunc("/api/college/validate", college.ValidateCollegeName).Methods("POST", "OPTIONS")
 	r.HandleFunc("/api/college/check-or-start", college.CheckOrStart).Methods("POST", "OPTIONS")
+	r.HandleFunc("/api/college/search-flow", college.CollegeSearchFlowHandler).Methods("GET", "POST", "OPTIONS")
+	r.HandleFunc("/api/college/section-status", college.GetCollegeSectionStatusHandler).Methods("GET", "OPTIONS")
 
 	// Search
 	r.HandleFunc("/api/search", college.SearchUniversity).Methods("GET", "OPTIONS")
@@ -31,4 +33,10 @@ func RegisterCollegeRoutes(r *mux.Router) {
 
 	// System health
 	r.HandleFunc("/api/health", college.HealthCheck).Methods("GET", "OPTIONS")
+
+	// Universal Colleges Registry CRUD & Scraper Trigger
+	r.HandleFunc("/api/colleges-registry", college.ListCollegesRegistry).Methods("GET", "OPTIONS")
+	r.HandleFunc("/api/colleges-registry", college.CreateCollegeRegistry).Methods("POST", "OPTIONS")
+	r.HandleFunc("/api/colleges-registry/run", college.RunCollegeScraper).Methods("POST", "OPTIONS")
+	r.HandleFunc("/api/colleges-registry/{slug}", college.DeleteCollegeRegistry).Methods("DELETE", "OPTIONS")
 }

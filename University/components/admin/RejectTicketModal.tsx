@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { GRE_API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 import { X, AlertCircle } from 'lucide-react';
 
 interface RejectTicketModalProps {
@@ -43,15 +44,15 @@ export const RejectTicketModal: React.FC<RejectTicketModalProps> = ({
       });
 
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || errData.message || 'Failed to reject ticket');
+        setError(safeApiErrorMessage(res.status));
+        return;
       }
 
       onSuccess();
       onClose();
       setReason('');
-    } catch (err: any) {
-      setError(err.message || 'Failed to reject ticket');
+    } catch {
+      setError('Could not reject this ticket. Please check your connection and try again.');
     } finally {
       setSubmitting(false);
     }

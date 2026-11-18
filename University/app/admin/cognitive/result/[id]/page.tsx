@@ -5,6 +5,8 @@ import { useRouter, useParams } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL } from '@/lib/config';
+import { notifyAdminToast } from '@/lib/admin-toast';
+import { adminFetch, AdminApiError } from '@/lib/admin-api';
 import Link from 'next/link';
 
 interface Answer {
@@ -52,7 +54,7 @@ export default function CognitiveResultDetailPage() {
         setLoading(true);
         try {
 
-            const response = await fetch(`${API_URL}/api/admin/cognitive/result/${params.id}`, {
+            const response = await adminFetch(`${API_URL}/api/admin/cognitive/result/${params.id}`, {
                 headers: {
                     'Authorization': `Bearer ${token}`,
                 },
@@ -62,13 +64,12 @@ export default function CognitiveResultDetailPage() {
                 const data = await response.json();
                 setResult(data.result);
             } else {
-                alert('Failed to fetch result details');
-                router.push('/admin/cognitive');
+                notifyAdminToast('Could not load this Cognitive result. Please try again.');
+                router.replace('/admin/cognitive');
             }
         } catch (error) {
-            console.error('Error fetching result:', error);
-            alert('An error occurred');
-            router.push('/admin/cognitive');
+            notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load this Cognitive result. Please try again.');
+            router.replace('/admin/cognitive');
         } finally {
             setLoading(false);
         }

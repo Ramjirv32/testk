@@ -1,4 +1,3 @@
-```
 # Dependencies
 node_modules/
 
@@ -63,4 +62,14 @@ Thumbs.db
 *.tar.bz2
 *.tar.xz
 *.tar.zst
-```
+
+# Go Binaries
+go-Engine/server
+go-Engine/engine_check_bin
+go-Engine/gobackend
+go-Engine/main
+go-Engine/bin/
+
+# Next.js
+.next/
+University/.next/

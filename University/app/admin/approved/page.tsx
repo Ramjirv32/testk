@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import Link from 'next/link';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface College {
     college_name: string;
@@ -23,6 +24,7 @@ export default function ApprovedCollegesPage() {
     const [colleges, setColleges] = useState<College[]>([]);
     const [filteredColleges, setFilteredColleges] = useState<College[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
     const [filterCountry, setFilterCountry] = useState('All');
     const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -60,6 +62,8 @@ export default function ApprovedCollegesPage() {
     }, [searchQuery, filterCountry, colleges]);
 
     const fetchApprovedColleges = async () => {
+        setLoading(true);
+        setLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/approved-colleges`, {
                 headers: {
@@ -67,13 +71,15 @@ export default function ApprovedCollegesPage() {
                 },
             });
 
-            if (response.ok) {
+            if (!response.ok) {
+                setLoadError(safeApiErrorMessage(response.status));
+            } else {
                 const data = await response.json();
                 setColleges(data.colleges || []);
                 setFilteredColleges(data.colleges || []);
             }
-        } catch (error) {
-            console.error('Failed to fetch approved colleges:', error);
+        } catch {
+            setLoadError('Could not load approved colleges. Please check your connection and try again.');
         } finally {
             setLoading(false);
         }
@@ -164,6 +170,8 @@ export default function ApprovedCollegesPage() {
                         </button>
                     </div>
                 </div>
+
+                {loadError && <div role="alert" className="alert alert-danger d-flex align-items-center justify-content-between"><span>{loadError}</span><button type="button" className="btn btn-sm btn-outline-danger" onClick={() => void fetchApprovedColleges()}>Retry</button></div>}
 
                 {}
                 <div className="card border-0 shadow-sm" style={{ backgroundColor: '#ffffff', borderRadius: '8px' }}>

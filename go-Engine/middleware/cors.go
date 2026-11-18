@@ -20,9 +20,17 @@ var AllowedOrigins = map[string]bool{
 	"http://127.0.0.1:9000": true,
 	"http://127.0.0.1:8501": true,
 	// Production domains
-	"https://ai.cloudlab.works":  true,
-	"https://tru.cloudlab.works": true,
-	"https://api.cloudlab.works": true,
+	"https://ai.cloudlab.works":                 true,
+	"https://tru.cloudlab.works":                true,
+	"https://api.cloudlab.works":                true,
+	"https://gre-f.cloudlab.works":              true,
+	"https://gre-b.cloudlab.works":              true,
+	"https://toprankinguniversity.com":          true,
+	"http://toprankinguniversity.com":           true,
+	"https://www.toprankinguniversity.com":      true,
+	"http://www.toprankinguniversity.com":       true,
+	"https://learning.toprankinguniversity.com": true,
+	"http://learning.toprankinguniversity.com":  true,
 }
 
 func CorsMiddleware(next http.Handler) http.Handler {
@@ -39,7 +47,8 @@ func CorsMiddleware(next http.Handler) http.Handler {
 
 		isAllowed := AllowedOrigins[origin]
 		if !isAllowed && origin != "" {
-			if strings.HasSuffix(origin, ".cloudlab.works") || origin == "https://cloudlab.works" {
+			if strings.HasSuffix(origin, ".cloudlab.works") || origin == "https://cloudlab.works" ||
+				strings.HasSuffix(origin, ".toprankinguniversity.com") || origin == "https://toprankinguniversity.com" || origin == "http://toprankinguniversity.com" {
 				isAllowed = true
 			}
 		}

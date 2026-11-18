@@ -30,6 +30,7 @@ var (
 	QSUniversityDirectoryCollection *mongo.Collection
 	PipelineRunsCollection          *mongo.Collection
 	PipelineTasksCollection         *mongo.Collection
+	CollegesRegistryCollection      *mongo.Collection
 )
 
 func ConnectDatabase() error {
@@ -78,6 +79,7 @@ func ConnectDatabase() error {
 	QSUniversityDirectoryCollection = TruDB.Collection("qs_university_directory")
 	PipelineRunsCollection = TruDB.Collection("pipeline_runs")
 	PipelineTasksCollection = TruDB.Collection("pipeline_tasks")
+	CollegesRegistryCollection = TruDB.Collection("colleges_registry")
 
 	pipelineIndexes := []struct {
 		collection *mongo.Collection
@@ -92,6 +94,49 @@ func ConnectDatabase() error {
 	for _, index := range pipelineIndexes {
 		if _, err := index.collection.Indexes().CreateOne(ctx, index.model); err != nil {
 			return fmt.Errorf("create pipeline index: %w", err)
+		}
+	}
+
+	// QS ranking and directory indexes. Without these the list endpoints sort
+	// the whole collection in memory and the name lookups scan every document.
+	qsIndexes := []struct {
+		name       string
+		collection *mongo.Collection
+		keys       bson.D
+	}{
+		{"qs_rankings_year_name", QSRankingsCollection, bson.D{{Key: "ranking_year", Value: 1}, {Key: "name", Value: 1}}},
+		{"qs_rankings_year_rank", QSRankingsCollection, bson.D{{Key: "ranking_year", Value: 1}, {Key: "rank_order", Value: 1}, {Key: "name", Value: 1}}},
+		{"qs_rankings_year_country", QSRankingsCollection, bson.D{{Key: "ranking_year", Value: 1}, {Key: "country", Value: 1}}},
+		{"qs_directory_name", QSUniversityDirectoryCollection, bson.D{{Key: "name", Value: 1}}},
+		{"qs_directory_country_name", QSUniversityDirectoryCollection, bson.D{{Key: "country", Value: 1}, {Key: "name", Value: 1}}},
+	}
+	for _, index := range qsIndexes {
+		model := mongo.IndexModel{Keys: index.keys, Options: options.Index().SetName(index.name)}
+		if _, err := index.collection.Indexes().CreateOne(ctx, model); err != nil {
+			log.Printf(" Warning: failed to create QS index %s: %v", index.name, err)
+		}
+	}
+
+	// Colleges Registry indexes: Unique constraint on college_slug prevents duplicate colleges
+	registryIndexes := []struct {
+		name   string
+		keys   bson.D
+		unique bool
+	}{
+		{"colleges_registry_slug_unique", bson.D{{Key: "college_slug", Value: 1}}, true},
+		{"colleges_registry_name", bson.D{{Key: "name", Value: 1}}, false},
+		{"colleges_registry_country", bson.D{{Key: "country", Value: 1}}, false},
+		{"colleges_registry_target_year", bson.D{{Key: "target_year", Value: 1}}, false},
+		{"colleges_registry_sources", bson.D{{Key: "sources", Value: 1}}, false},
+	}
+	for _, idx := range registryIndexes {
+		opt := options.Index().SetName(idx.name)
+		if idx.unique {
+			opt.SetUnique(true)
+		}
+		model := mongo.IndexModel{Keys: idx.keys, Options: opt}
+		if _, err := CollegesRegistryCollection.Indexes().CreateOne(ctx, model); err != nil {
+			log.Printf(" Warning: failed to create registry index %s: %v", idx.name, err)
 		}
 	}
 	log.Printf(" Connected to MongoDB - Database: %s, Collections: college_details, users, search_analytics, minor_students, major_students, mvti_test_results, cognitive_test_results, test_sessions, student_profiles, qs_scraper_settings, qs_rankings", TruDB.Name())

@@ -77,6 +77,7 @@ func pipelineTaskSpecs(collegeName, slug, country, pipelineID string, year, gene
 		"country": country, "year": year, "generation": generation, "attempt": 0,
 	}
 	officialQueue := rabbitQueue("RABBITMQ_QUEUE_OFFICIAL", "academic_official_tasks")
+	_ = officialQueue
 	studyQueue := rabbitQueue("RABBITMQ_QUEUE_STUDYPORTALS", "academic_studyportals_tasks")
 	generalQueue := rabbitQueue("RABBITMQ_QUEUE_GENERAL", "academic_general_tasks")
 
@@ -91,9 +92,10 @@ func pipelineTaskSpecs(collegeName, slug, country, pipelineID string, year, gene
 		return result
 	}
 	var specs []pipelineTaskSpec
-	for _, mode := range []string{"ug", "pg", "phd", "departments", "scholarships", "events", "facilities", "admissions", "alumni", "onlinecourses"} {
-		specs = append(specs, pipelineTaskSpec{"official", mode, officialQueue, copyPayload(bson.M{"type": "official", "mode": mode, "mode_or_portal": mode})})
-	}
+	// Official crawlers temporarily disabled for non-official parallel benchmarking
+	// for _, mode := range []string{"ug", "pg", "phd", "departments", "scholarships", "events", "facilities", "admissions"} {
+	// 	specs = append(specs, pipelineTaskSpec{"official", mode, officialQueue, copyPayload(bson.M{"type": "official", "mode": mode, "mode_or_portal": mode})})
+	// }
 	specs = append(specs, pipelineTaskSpec{"studyportals", "all", studyQueue, copyPayload(bson.M{
 		"type": "studyportals", "mode_or_portal": "all",
 		"levels": []string{"ug", "pg", "phd", "ug_scholarship", "pg_scholarship", "phd_scholarship"},
@@ -101,7 +103,12 @@ func pipelineTaskSpecs(collegeName, slug, country, pipelineID string, year, gene
 	for _, taskType := range []string{"placement", "student_stats", "about"} {
 		specs = append(specs, pipelineTaskSpec{taskType, taskType, generalQueue, copyPayload(bson.M{"type": taskType, "mode_or_portal": taskType})})
 	}
-	for _, portal := range []string{"qs", "shiksha", "the", "collegedunia"} {
+	isIndia := strings.ToLower(strings.TrimSpace(country)) == "india" || strings.ToLower(strings.TrimSpace(country)) == "in"
+	portals := []string{"qs", "the", "arwu"}
+	if isIndia {
+		portals = append(portals, "shiksha", "collegedunia")
+	}
+	for _, portal := range portals {
 		specs = append(specs, pipelineTaskSpec{"portal", portal, generalQueue, copyPayload(bson.M{"type": "portal", "portal": portal, "mode_or_portal": portal})})
 	}
 	return specs

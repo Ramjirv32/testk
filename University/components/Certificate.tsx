@@ -1,8 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
 
 interface CertificateProps {
     userName: string;
@@ -98,6 +96,10 @@ export default function Certificate({
 
         try {
             const element = certificateRef.current;
+            const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
+                import('html2canvas'),
+                import('jspdf'),
+            ]);
 
             const canvas = await html2canvas(element, {
                 scale: 3,

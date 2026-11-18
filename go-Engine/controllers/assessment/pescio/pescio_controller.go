@@ -33,7 +33,7 @@ func RegisterForPESCIOTest(w http.ResponseWriter, r *http.Request) {
 	err = pescioService.RegisterForTest(userID, user.Email)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -123,7 +123,7 @@ func SubmitPESCIOTest(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Printf(" PESCIO test submission error: %v", err)
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -188,7 +188,7 @@ func ApprovePESCIORegistration(w http.ResponseWriter, r *http.Request) {
 	err := pescioService.ApproveRegistration(registrationID, email)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -221,7 +221,7 @@ func RejectPESCIORegistration(w http.ResponseWriter, r *http.Request) {
 	err := pescioService.RejectRegistration(registrationID, req.Reason)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -236,7 +236,7 @@ func GetAllPESCIOResults(w http.ResponseWriter, r *http.Request) {
 	results, err := pescioService.GetAllResults()
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}

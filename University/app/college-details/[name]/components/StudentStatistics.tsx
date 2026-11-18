@@ -59,10 +59,10 @@ export default function StudentStatistics({
         const selectedData = historyData.find((d: any) => String(d.year) === String(selectedYear));
         if (selectedData) {
             const targetValues = {
-                ug: selectedData.ug || 0,
-                pg: selectedData.pg || 0,
-                phd: selectedData.phd || 0,
-                total: selectedData.total_enrolled || 0,
+                ug: selectedData.ug || selectedData.undergraduate_students || 0,
+                pg: selectedData.pg || selectedData.postgraduate_students || 0,
+                phd: selectedData.phd || selectedData.phd_researchers || 0,
+                total: selectedData.total_enrolled || selectedData.total_students || 0,
             };
 
             // Reset to 0 first
@@ -120,7 +120,7 @@ export default function StudentStatistics({
         // Use dynamic years from the data, sorted
         const sortedYears = [...historyData].sort((a: any, b: any) => a.year - b.year);
         const years = sortedYears.map((d: any) => d.year.toString());
-        const data = sortedYears.map((d: any) => d.total_enrolled || 0);
+        const data = sortedYears.map((d: any) => d.total_enrolled || d.total_students || 0);
 
         // Check if there's any data to display
         const hasData = data.some(val => val > 0);
@@ -233,19 +233,19 @@ export default function StudentStatistics({
                 datasets = [
                     {
                         label: 'UG',
-                        data: sortedYears.map((d: any) => d.ug || 0),
+                        data: sortedYears.map((d: any) => d.ug || d.undergraduate_students || 0),
                         backgroundColor: '#070642',
                         borderRadius: 8,
                     },
                     {
                         label: 'PG',
-                        data: sortedYears.map((d: any) => d.pg || 0),
+                        data: sortedYears.map((d: any) => d.pg || d.postgraduate_students || 0),
                         backgroundColor: '#9a3197',
                         borderRadius: 8,
                     },
                     {
                         label: 'PhD',
-                        data: sortedYears.map((d: any) => d.phd || 0),
+                        data: sortedYears.map((d: any) => d.phd || d.phd_researchers || 0),
                         backgroundColor: '#e084cd',
                         borderRadius: 8,
                     },
@@ -254,7 +254,7 @@ export default function StudentStatistics({
                 datasets = [
                     {
                         label: 'UG Students',
-                        data: sortedYears.map((d: any) => d.ug || 0),
+                        data: sortedYears.map((d: any) => d.ug || d.undergraduate_students || 0),
                         backgroundColor: '#070642',
                         borderRadius: 8,
                     },
@@ -263,7 +263,7 @@ export default function StudentStatistics({
                 datasets = [
                     {
                         label: 'PG Students',
-                        data: sortedYears.map((d: any) => d.pg || 0),
+                        data: sortedYears.map((d: any) => d.pg || d.postgraduate_students || 0),
                         backgroundColor: '#9a3197',
                         borderRadius: 8,
                     },
@@ -272,7 +272,7 @@ export default function StudentStatistics({
                 datasets = [
                     {
                         label: 'PhD Students',
-                        data: sortedYears.map((d: any) => d.phd || 0),
+                        data: sortedYears.map((d: any) => d.phd || d.phd_researchers || 0),
                         backgroundColor: '#e084cd',
                         borderRadius: 8,
                     },
@@ -290,9 +290,9 @@ export default function StudentStatistics({
                     {
                         label: 'Students',
                         data: [
-                            selectedData.ug || 0,
-                            selectedData.pg || 0,
-                            selectedData.phd || 0,
+                            selectedData.ug || selectedData.undergraduate_students || 0,
+                            selectedData.pg || selectedData.postgraduate_students || 0,
+                            selectedData.phd || selectedData.phd_researchers || 0,
                         ],
                         backgroundColor: ['#070642', '#9a3197', '#e084cd'],
                         borderRadius: 8,
@@ -303,7 +303,7 @@ export default function StudentStatistics({
                 datasets = [
                     {
                         label: 'UG Students',
-                        data: [selectedData.ug || 0],
+                        data: [selectedData.ug || selectedData.undergraduate_students || 0],
                         backgroundColor: ['#070642'],
                         borderRadius: 8,
                     },
@@ -313,7 +313,7 @@ export default function StudentStatistics({
                 datasets = [
                     {
                         label: 'PG Students',
-                        data: [selectedData.pg || 0],
+                        data: [selectedData.pg || selectedData.postgraduate_students || 0],
                         backgroundColor: ['#9a3197'],
                         borderRadius: 8,
                     },
@@ -323,7 +323,7 @@ export default function StudentStatistics({
                 datasets = [
                     {
                         label: 'PhD Students',
-                        data: [selectedData.phd || 0],
+                        data: [selectedData.phd || selectedData.phd_researchers || 0],
                         backgroundColor: ['#e084cd'],
                         borderRadius: 8,
                     },
@@ -417,7 +417,23 @@ export default function StudentStatistics({
     }, [studentHistory, selectedYear, selectedCategory, chartIdPrefix]);
 
     const formatValue = (val: any, currency?: string): string => {
-        if (val === null || val === undefined || val === '' || val === 0) return '-';
+        if (val === null || val === undefined || val === '' || val === 0 || val === -1) return '-';
+        const s = String(val).trim();
+        const lower = s.toLowerCase();
+        if (
+            lower === 'not available in supplied information' ||
+            lower === 'not stated in provided information' ||
+            lower === 'not available' ||
+            lower === 'not_available' ||
+            lower === 'not ranked' ||
+            lower === 'not_ranked' ||
+            lower === 'n/a' ||
+            lower === 'na' ||
+            lower === 'null' ||
+            lower === 'undefined'
+        ) {
+            return '-';
+        }
         if (typeof val === 'object') return JSON.stringify(val);
         if (typeof val === 'number') {
             if (currency) {
@@ -426,7 +442,7 @@ export default function StudentStatistics({
             }
             return val.toLocaleString();
         }
-        return String(val);
+        return s;
     };
 
     return (

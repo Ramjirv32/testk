@@ -224,10 +224,11 @@ func OrchestrateCollege(w http.ResponseWriter, r *http.Request) {
 	}
 	runURL := fmt.Sprintf("%s/api/run", strings.TrimSuffix(orchestratorURL, "/"))
 
+	targetYear := fmt.Sprintf("%d", time.Now().Year()+1)
 	requestBody, _ := json.Marshal(map[string]interface{}{
 		"college_name": collegeName,
 		"modes":        "",
-		"year":         "2026",
+		"year":         targetYear,
 	})
 
 	resp, err := http.Post(runURL, "application/json", bytes.NewBuffer(requestBody))

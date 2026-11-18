@@ -193,10 +193,26 @@ export default function StatisticsOfCollege({
     }, [studentStatistics, chartIdPrefix]);
 
     const formatValue = (val: any): string => {
-        if (val === null || val === undefined || val === '' || val === 0) return '-';
+        if (val === null || val === undefined || val === '' || val === 0 || val === -1) return '-';
+        const s = String(val).trim();
+        const lower = s.toLowerCase();
+        if (
+            lower === 'not available in supplied information' ||
+            lower === 'not stated in provided information' ||
+            lower === 'not available' ||
+            lower === 'not_available' ||
+            lower === 'not ranked' ||
+            lower === 'not_ranked' ||
+            lower === 'n/a' ||
+            lower === 'na' ||
+            lower === 'null' ||
+            lower === 'undefined'
+        ) {
+            return '-';
+        }
         if (typeof val === 'object') return JSON.stringify(val);
         if (typeof val === 'number') return val.toLocaleString();
-        return String(val);
+        return s;
     };
 
     return (

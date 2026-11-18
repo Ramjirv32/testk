@@ -17,7 +17,7 @@ const academicPrograms = [
     
     title: 'Institutional Benchmarking & TRU Consulting',
     image: '/images/academic-2.png',
-    link: '/learning_hub',
+    link: 'https://learning.toprankinguniversity.com',
     bullets: ['Global Frameworks', 'SDG & Accreditation', 'Gap Analysis', 'Ranking Roadmap'],
     gradient: 'linear-gradient(to right, #9a3197, #e084cd)'
   },

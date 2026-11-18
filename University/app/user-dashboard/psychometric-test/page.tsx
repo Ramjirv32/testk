@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface Question {
     question_id: number;
@@ -55,8 +56,7 @@ export default function PsychometricTestExam() {
                 setQuestions(data.questions);
                 enterFullscreen();
             } else {
-                const error = await response.json();
-                alert(error.error || 'Failed to load questions');
+                alert(safeApiErrorMessage(response.status));
                 router.push('/user-dashboard/psychometric');
             }
         } catch (error) {
@@ -122,8 +122,7 @@ export default function PsychometricTestExam() {
                 alert('Test submitted successfully!');
                 router.push('/user-dashboard/psychometric-result');
             } else {
-                const error = await response.json();
-                alert(error.error || 'Failed to submit test');
+                alert(safeApiErrorMessage(response.status));
             }
         } catch (error) {
             console.error('Error submitting test:', error);

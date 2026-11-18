@@ -7,10 +7,10 @@ import (
 )
 
 func RegisterRedisRoutes(adminRouter *mux.Router) {
-	adminRouter.HandleFunc("/redis/populate", admin.PopulateRedis).Methods("POST", "OPTIONS")
-	adminRouter.HandleFunc("/redis/clear", admin.ClearRedis).Methods("POST", "OPTIONS")
-	adminRouter.HandleFunc("/redis/stats", admin.GetRedisStats).Methods("GET", "OPTIONS")
-	adminRouter.HandleFunc("/redis/sync/{name}", admin.SyncCollegeWithRedis).Methods("POST", "OPTIONS")
-	adminRouter.HandleFunc("/redis/colleges", admin.GetAllCachedColleges).Methods("GET", "OPTIONS")
-	adminRouter.HandleFunc("/redis/delete/{name}", admin.DeleteCachedCollege).Methods("DELETE", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/redis/populate", admin.PopulateRedis, "POST", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/redis/clear", admin.ClearRedis, "POST", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/redis/stats", admin.GetRedisStats, "GET", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/redis/sync/{name}", admin.SyncCollegeWithRedis, "POST", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/redis/colleges", admin.GetAllCachedColleges, "GET", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/redis/delete/{name}", admin.DeleteCachedCollege, "DELETE", "OPTIONS")
 }

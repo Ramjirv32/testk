@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 import { useWebSocket } from '@/hooks/useWebSocket';
 
 const ClockIcon = () => (
@@ -37,32 +38,31 @@ export default function PescioTestPage() {
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
+    const [readError, setReadError] = useState('');
 
     const checkRegistrationStatus = useCallback(async () => {
+        setReadError('');
         try {
-            console.log(' Token:', token);
-            console.log(' User:', user);
-            console.log(' API URL:', API_URL);
+
             const response = await fetch(`${API_URL}/api/pescio/registration`, {
                 headers: {
                     'Authorization': `Bearer ${token}`,
                 },
             });
 
-            console.log(' Registration Status Response:', response.status);
+
             if (response.ok) {
                 const data = await response.json();
                 setRegistration(data.registration);
             } else {
-                const errorData = await response.json();
-                console.error(' Registration Error:', errorData);
+                setReadError(safeApiErrorMessage(response.status));
             }
-        } catch (error) {
-            console.error('Error checking registration:', error);
+        } catch {
+            setReadError('Could not load your registration. Please check your connection and try again.');
         } finally {
             setLoading(false);
         }
-    }, [token, user]);
+    }, [token]);
 
     const wsUrl = user?.id ? `${API_URL.replace(/^https?/, 'ws')}/ws/student?user_id=${user.id}` : '';
     const { isConnected } = useWebSocket(wsUrl, {
@@ -83,17 +83,17 @@ export default function PescioTestPage() {
     });
 
     useEffect(() => {
-        console.log('useEffect called:', { isLoading, user, token });
+
         if (!isLoading && !user) {
             router.push('/login');
             return;
         }
 
         if (user && token) {
-            console.log(' User and token available, checking registration...');
+
             checkRegistrationStatus();
         } else {
-            console.log(' Missing user or token:', { user: !!user, token: !!token });
+
         }
     }, [user, token, isLoading, checkRegistrationStatus]);
 
@@ -110,12 +110,10 @@ export default function PescioTestPage() {
                 },
             });
 
-            const data = await response.json();
-
             if (response.ok) {
                 await checkRegistrationStatus();
             } else {
-                setError(data.error || 'Failed to submit registration');
+                setError(safeApiErrorMessage(response.status));
             }
         } catch (error) {
             setError('An error occurred. Please try again.');
@@ -285,6 +283,13 @@ export default function PescioTestPage() {
                         <p style={{ fontSize: '16px', color: '#6b7280', marginBottom: '24px' }}>
                             Click the button below to register. Your details will be automatically fetched from your profile.
                         </p>
+
+                        {readError && (
+                            <div role="alert" style={{ backgroundColor: '#fee2e2', color: '#991b1b', padding: '12px', borderRadius: '8px', marginBottom: '20px', fontSize: '14px' }}>
+                                {readError}
+                                <button type="button" onClick={() => { setLoading(true); void checkRegistrationStatus(); }} style={{ display: 'block', margin: '8px auto 0', background: 'transparent', border: 0, color: '#991b1b', textDecoration: 'underline', cursor: 'pointer' }}>Retry loading status</button>
+                            </div>
+                        )}
 
                         {error && (
                             <div style={{

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { API_URL, WS_URL } from '@/lib/config';
 
 interface SearchModalProps {
@@ -41,6 +41,34 @@ export default function SearchModal({
   const [selectedCity, setSelectedCity] = useState('');
   const [loadingLocations, setLoadingLocations] = useState(false);
   const [streamingCollege, setStreamingCollege] = useState('');
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && showModal) {
+        if (abortControllerRef.current) {
+          abortControllerRef.current.abort();
+          abortControllerRef.current = null;
+        }
+        setLoading(false);
+        setStreamingCollege('');
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showModal, onClose]);
+
+  const handleCancelSearch = () => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    setLoading(false);
+    setStreamingCollege('');
+    setError('Search cancelled.');
+  };
 
   const getBasicInfoFromFiles = (files: Record<string, any> = {}) => {
     const normalized = files['normalized.json'] || files['serper.json'] || {};
@@ -114,114 +142,112 @@ export default function SearchModal({
   const handleSearch = async (e?: React.FormEvent | React.KeyboardEvent) => {
     if (e && e.type === 'keypress' && (e as React.KeyboardEvent).key !== 'Enter') return;
     if (e) e.preventDefault();
+    if (loading) return; // Prevent double-submit race
     if (!localQuery.trim()) return;
+
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    // 90s safety timeout
+    const timeoutId = setTimeout(() => {
+      controller.abort();
+    }, 90000);
 
     setLoading(true);
     setError('');
     setStreamingCollege(localQuery.trim());
 
     try {
-      // 1. Validate via Go Engine (optional — fallback to raw query if it fails)
-      let vName = localQuery.trim();
-      let vCountry = selectedCountry || 'India';
-      let vLocation = selectedCity || '';
-
+      // 1. Check Redis / DB cache and trigger parallel extraction via Go Engine / SearXNG / OmniRoute
       try {
-        const valResp = await fetch(`${API_URL}/api/college/validate`, {
+        const flowResp = await fetch(`${API_URL}/api/college/search-flow?sync=true`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ college_name: localQuery, country: selectedCountry || 'Unknown', city: selectedCity || 'Unknown' }),
-          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify({ college_name: localQuery.trim(), country: selectedCountry || 'India' }),
+          signal: controller.signal,
         });
-        if (valResp.ok) {
-          const valData = await valResp.json();
-          if (valData.is_valid) {
-            vName = valData.name || vName;
-            vCountry = valData.country || vCountry;
-            vLocation = valData.location || vLocation;
+
+        clearTimeout(timeoutId);
+
+        if (flowResp.ok) {
+          const flowData = await flowResp.json();
+          const collegeDoc = flowData.data || {};
+          const resolvedName = flowData.college_name || collegeDoc.college_name || localQuery.trim();
+          const resolvedCountry = flowData.country || collegeDoc.country || selectedCountry || 'India';
+
+          const websiteStr = collegeDoc.website || collegeDoc.overview?.website || '';
+          const hasOfficialWebsite = Boolean(websiteStr && String(websiteStr).trim().startsWith('http'));
+          
+          const aboutStr = collegeDoc.about || collegeDoc.summary || collegeDoc.overview?.about || collegeDoc.overview?.summary || '';
+          const isExplicitlyUnverified = aboutStr.toLowerCase().includes('unverified') || 
+                                         aboutStr.toLowerCase().includes('non-existent') ||
+                                         aboutStr.toLowerCase().includes('fake') ||
+                                         aboutStr.toLowerCase().includes('not documented');
+
+          const isInFlight = Boolean(flowData.in_flight || flowData.status === 'processing');
+          const hasStudentStats = Boolean(flowData.student_stats_done);
+
+          const hasRealAcademicProfile = (hasOfficialWebsite || isInFlight || hasStudentStats) && !isExplicitlyUnverified && Boolean(
+            isInFlight ||
+            hasStudentStats ||
+            (collegeDoc.established && collegeDoc.established > 0) ||
+            (collegeDoc.student_statistics_detail && (collegeDoc.student_statistics_detail.total_enrollment || collegeDoc.student_statistics_detail.ug_students)) ||
+            (collegeDoc.overview && collegeDoc.overview.established > 0) ||
+            (aboutStr.length > 50)
+          );
+
+          if ((flowData.found || isInFlight || hasStudentStats) && hasRealAcademicProfile) {
+            if (onCountrySelected && resolvedCountry) onCountrySelected(resolvedCountry);
+            if (onCollegeSelected) {
+              onCollegeSelected(resolvedName, resolvedCountry, {
+                ...collegeDoc,
+                country: resolvedCountry,
+                _in_flight: isInFlight,
+                _missing_sections: flowData.missing_sections || [],
+                _sections_status: flowData.sections_status || {},
+              });
+            }
+            setTimeout(() => {
+              setLoading(false);
+              setStreamingCollege('');
+              setLocalQuery('');
+              setError('');
+              onClose();
+              scrollToPie();
+            }, 300);
+            return;
           } else {
-            console.warn('Go Engine says invalid, proceeding with raw query:', valData.error);
+            // College or official website not found - DO NOT navigate, stay on previous page
+            setLoading(false);
+            setStreamingCollege('');
+            setError('No official website found for this college.');
+            return;
           }
+        } else {
+          setLoading(false);
+          setStreamingCollege('');
+          setError('No official website found for this college.');
+          return;
         }
-      } catch (validateErr) {
-        console.warn('Go Engine validate failed, using raw query:', validateErr);
-      }
-
-      setStreamingCollege(vName);
-
-      // 2. Check-or-start scraper pipeline via Go Engine -> Python Server
-      const checkResp = await fetch(`${API_URL}/api/college/check-or-start`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ college_name: vName, country: vCountry, location: vLocation }),
-      });
-      const checkData = await checkResp.json();
-
-	  // The backend may resolve an acronym/alias (for example KPRIET) to the
-	  // institution's official name. Always navigate and render with that
-	  // verified identity instead of the raw text typed by the user.
-	  const resolvedName = checkData.college_name || checkData.basic_info?.college_name || vName;
-	  const resolvedCountry = checkData.country || checkData.basic_info?.country || vCountry;
-
-      if (checkData.stream_url || checkData.pipeline_started) {
-        const files = checkData.files || {};
-        const basicInfo = getBasicInfoFromFiles(files);
-        try {
-          sessionStorage.setItem('_streaming_college', resolvedName);
-          if (checkData.pipeline_id) sessionStorage.setItem('_streaming_pipeline_id', checkData.pipeline_id);
-        } catch (_) {}
-        if (onCountrySelected && resolvedCountry) onCountrySelected(resolvedCountry);
-        if (onCollegeSelected) {
-          onCollegeSelected(resolvedName, resolvedCountry, {
-            ...basicInfo,
-            ...checkData.basic_info,
-            files,
-            _streaming: true,
-            country: resolvedCountry,
-          });
+      } catch (flowErr: any) {
+        clearTimeout(timeoutId);
+        if (flowErr.name === 'AbortError') {
+          setError('Search timed out or was cancelled. Please try again.');
+        } else {
+          console.warn('search-flow check error:', flowErr);
+          setError('No official website found for this college.');
         }
-        if (onPipelineStarted) {
-          onPipelineStarted(`${WS_URL}/ws/college-details/${encodeURIComponent(resolvedName)}`, resolvedName, resolvedCountry);
-        }
-        // Close modal immediately and show pie chart with streaming status
-        setTimeout(() => { setLoading(false); setLocalQuery(''); setError(''); onClose(); scrollToPie(); }, 300);
-        return;
-      }
-
-      if (checkData.found && checkData.cached) {
-        // Immediate: all data cached — serve it right away
-        const files = checkData.files || {};
-        const basicInfo = getBasicInfoFromFiles(files);
-        if (onCountrySelected && resolvedCountry) onCountrySelected(resolvedCountry);
-        if (onCollegeSelected) {
-          onCollegeSelected(resolvedName, resolvedCountry, {
-            ...basicInfo,
-            ...checkData.basic_info,
-            files,
-            country: resolvedCountry,
-          });
-        }
-        setTimeout(() => { setLoading(false); setLocalQuery(''); setError(''); onClose(); scrollToPie(); }, 300);
-        return;
-      }
-
-      if (checkData.basic_info && Object.keys(checkData.basic_info).length > 0 && !(checkData.pipeline_started || checkData.stream_url)) {
-        // We received the basic_info quickly and no pipeline is actively running (already cached)! Close the modal and show pie chart.
-        if (onCountrySelected && resolvedCountry) onCountrySelected(resolvedCountry);
-        if (onCollegeSelected) {
-          onCollegeSelected(resolvedName, resolvedCountry, { ...checkData.basic_info, country: resolvedCountry });
-        }
-        setTimeout(() => { setLoading(false); setLocalQuery(''); setError(''); onClose(); scrollToPie(); }, 300);
-        return;
-      }
-
-      if (!(checkData.basic_info && Object.keys(checkData.basic_info).length > 0)) {
+        setStreamingCollege('');
         setLoading(false);
-        setError('Failed to start search. Please try again.');
+        return;
       }
     } catch (err) {
       console.error('Search error:', err);
       setError('Failed to search college. Please try again.');
+      setStreamingCollege('');
       setLoading(false);
     }
   };
@@ -231,7 +257,7 @@ export default function SearchModal({
   };
 
   return (
-    <div id="searchModal" className={`modal ${showModal ? 'show' : ''}`}>
+    <div id="searchModal" className={`modal ${showModal ? 'show' : ''}`} role="dialog" aria-modal="true" aria-label="Search Universities">
       <div className="modal-content">
         <span className="close" onClick={onClose}>&times;</span>
         <div className="search-container">
@@ -351,14 +377,58 @@ export default function SearchModal({
                     Starting scraping pipeline. Please wait...
                   </div>
                 )}
+                <button
+                  type="button"
+                  onClick={handleCancelSearch}
+                  style={{
+                    marginTop: '12px',
+                    padding: '6px 16px',
+                    background: '#f1f5f9',
+                    border: '1px solid #cbd5e1',
+                    borderRadius: '6px',
+                    fontSize: '12px',
+                    color: '#475569',
+                    cursor: 'pointer',
+                    fontWeight: 600
+                  }}
+                >
+                  Cancel Analysis
+                </button>
               </div>
             </div>
           )}
 
           {/* Error */}
           {error && (
-            <div style={{ padding: '12px', backgroundColor: '#ffebee', color: '#c62828', borderRadius: '4px', marginTop: '10px', fontSize: '12px' }}>
-               {error}
+            <div style={{
+              padding: '12px 16px',
+              backgroundColor: '#fee2e2',
+              color: '#991b1b',
+              borderRadius: '8px',
+              marginTop: '12px',
+              fontSize: '13px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              border: '1px solid #fecaca'
+            }}>
+              <span>⚠️ {error}</span>
+              <button
+                type="button"
+                onClick={() => { setError(''); handleSearch(); }}
+                style={{
+                  background: '#dc2626',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '6px',
+                  padding: '6px 12px',
+                  fontSize: '12px',
+                  cursor: 'pointer',
+                  fontWeight: 600
+                }}
+              >
+                Try Again
+              </button>
             </div>
           )}
 

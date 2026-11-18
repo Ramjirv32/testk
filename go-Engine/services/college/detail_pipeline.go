@@ -59,7 +59,7 @@ func detailPipelineYear() int {
 			return year
 		}
 	}
-	return time.Now().Year()
+	return time.Now().Year() + 1
 }
 
 // EnsureCollegeDetailPipeline returns immediately. It never waits for the six
@@ -123,7 +123,7 @@ func monitorDurableRuns(ctx context.Context) {
 	}
 	bundles := indexFullCollegeBundles(detailPipelineYear())
 	now := time.Now().UTC()
-	var maxAge time.Duration
+	maxAge := 2 * time.Hour
 	if raw := strings.TrimSpace(os.Getenv("PIPELINE_RUN_TIMEOUT_HOURS")); raw != "" {
 		if hours, err := strconv.Atoi(raw); err == nil && hours > 0 {
 			maxAge = time.Duration(hours) * time.Hour
@@ -178,33 +178,38 @@ func forgetPipelineMonitor(pipelineID string) {
 }
 
 // Build the directory lookup once per monitoring pass. This keeps monitoring
-// O(number of active pipelines + number of result directories), instead of
-// running a filesystem glob once for every queued college.
+// O(number of active pipelines + number of result directories), scanning across
+// all year directories so year discrepancies never block bundle ingestion.
 func indexFullCollegeBundles(year int) map[string]string {
 	indexed := make(map[string]string)
 	root := filepath.Join(utils.GetProjectRoot(), "Fullcollgeslist")
-	candidates, err := filepath.Glob(filepath.Join(root, "*", strconv.Itoa(year), "*"))
+	candidates, err := filepath.Glob(filepath.Join(root, "*", "*", "*"))
 	if err != nil {
 		return indexed
 	}
+	targetYearStr := strconv.Itoa(year)
 	for _, candidate := range candidates {
 		if info, statErr := os.Stat(candidate); statErr == nil && info.IsDir() {
-			indexed[detailPipelineKey(filepath.Base(candidate))] = candidate
+			key := detailPipelineKey(filepath.Base(candidate))
+			if _, exists := indexed[key]; !exists || strings.Contains(candidate, "/"+targetYearStr+"/") {
+				indexed[key] = candidate
+			}
 		}
 	}
 	return indexed
 }
 
-// findFullCollegeBundle intentionally scans every country folder because the
-// legacy merger may place non-US colleges under Fullcollgeslist/US.
+// findFullCollegeBundle scans across all country and year folders.
 func findFullCollegeBundle(collegeName string, year int) (string, error) {
 	root := filepath.Join(utils.GetProjectRoot(), "Fullcollgeslist")
-	pattern := filepath.Join(root, "*", strconv.Itoa(year), "*")
+	pattern := filepath.Join(root, "*", "*", "*")
 	candidates, err := filepath.Glob(pattern)
 	if err != nil {
 		return "", err
 	}
 	wanted := detailPipelineKey(collegeName)
+	targetYearStr := strconv.Itoa(year)
+	var exactMatch string
 	var partial string
 	for _, candidate := range candidates {
 		info, statErr := os.Stat(candidate)
@@ -213,24 +218,43 @@ func findFullCollegeBundle(collegeName string, year int) (string, error) {
 		}
 		candidateKey := detailPipelineKey(filepath.Base(candidate))
 		if candidateKey == wanted {
-			return candidate, nil
+			if exactMatch == "" || strings.Contains(candidate, "/"+targetYearStr+"/") {
+				exactMatch = candidate
+			}
 		}
 		if partial == "" && len(wanted) >= 5 && (strings.Contains(candidateKey, wanted) || strings.Contains(wanted, candidateKey)) {
 			partial = candidate
 		}
 	}
+	if exactMatch != "" {
+		return exactMatch, nil
+	}
 	return partial, nil
 }
 
 func fullCollegeBundleComplete(dir string) bool {
+	checkFile := func(name string) bool {
+		info, err := os.Stat(filepath.Join(dir, name))
+		return err == nil && info.Size() > 2
+	}
+
+	// Must have courses (either courses.json or ug.json)
+	if !checkFile("courses.json") && !checkFile("ug.json") {
+		return false
+	}
+
+	// Must have student stats (either student_stats.json or studentstats.json)
+	if !checkFile("student_stats.json") && !checkFile("studentstats.json") {
+		return false
+	}
+
 	required := []string{
-		"ug.json", "pg.json", "phd.json", "scholarships.json",
-		"placements.json", "studentstats.json",
+		"scholarships.json", "placements.json",
 		"admissions.json", "departments.json", "infrastructure_accommodations.json",
-		"online.json", "alumni.json", "portals.json", "about.json",
+		"about.json",
 	}
 	for _, name := range required {
-		if info, err := os.Stat(filepath.Join(dir, name)); err != nil || info.Size() <= 2 {
+		if !checkFile(name) {
 			return false
 		}
 	}
@@ -239,11 +263,11 @@ func fullCollegeBundleComplete(dir string) bool {
 
 func isFullCollegeDataFile(filename string) bool {
 	switch filename {
-	case "ug.json", "pg.json", "phd.json", "scholarships.json",
-		"placements.json", "studentstats.json", "admissions.json",
+	case "courses.json", "ug.json", "pg.json", "phd.json", "scholarships.json",
+		"placements.json", "student_stats.json", "studentstats.json", "admissions.json",
 		"departments.json", "infrastructure_accommodations.json",
-		"online.json", "alumni.json", "events.json", "rankings.json",
-		"portals.json", "about.json":
+		"events.json", "rankings.json", "portals.json", "about.json", "studyportals.json",
+		"shiksha_profile.json", "collegedunia.json", "the.json", "qs.json", "full_merged.json":
 		return true
 	default:
 		return false
@@ -252,8 +276,16 @@ func isFullCollegeDataFile(filename string) bool {
 
 func sectionForFullCollegeFile(filename string) string {
 	switch filename {
-	case "ug.json", "pg.json", "phd.json", "departments.json", "online.json":
-		return "programs"
+	case "courses.json":
+		return "courses"
+	case "ug.json":
+		return "ug"
+	case "pg.json":
+		return "pg"
+	case "phd.json":
+		return "phd"
+	case "departments.json":
+		return "departments"
 	case "scholarships.json":
 		return "scholarships"
 	case "placements.json":
@@ -262,16 +294,18 @@ func sectionForFullCollegeFile(filename string) string {
 		return "infrastructure"
 	case "rankings.json":
 		return "ranking"
-	case "about.json", "studentstats.json":
-		return "basic_info"
+	case "about.json":
+		return "about"
+	case "student_stats.json", "studentstats.json":
+		return "student_stats"
 	case "admissions.json":
 		return "admissions"
-	case "alumni.json":
-		return "alumni"
 	case "events.json":
 		return "events"
 	case "portals.json":
 		return "portals"
+	case "studyportals.json":
+		return "studyportals"
 	default:
 		return strings.TrimSuffix(filename, filepath.Ext(filename))
 	}

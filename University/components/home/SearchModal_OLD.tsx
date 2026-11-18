@@ -135,7 +135,6 @@ export default function SearchModal({
 
     try {
       // STEP 1: Validate college name via Go API
-      console.log(' Validating college name...');
       setProgress('analyzing');
 
       const validationPayload = {
@@ -145,7 +144,6 @@ export default function SearchModal({
       };
 
       const validationUrl = `${API_URL}/api/college/validate`;
-      console.log('Sending validation request to:', validationUrl);
 
       const validationResponse = await fetch(validationUrl, {
         method: 'POST',
@@ -156,10 +154,9 @@ export default function SearchModal({
       });
 
       const validationData = await validationResponse.json();
-      console.log('Validation response:', validationData);
 
       if (!validationData.is_valid) {
-        setError(`College not found: ${validationData.error || 'Please check the spelling and try again'}`);
+        setError('College not found. Please check the spelling and try again.');
         setLoading(false);
         setProgress('idle');
         return;
@@ -169,8 +166,6 @@ export default function SearchModal({
       const validatedCollegeName = validationData.name;
       const validatedCountry = validationData.country;
       const validatedLocation = validationData.location;
-
-      console.log(' College validated:', { validatedCollegeName, validatedCountry, validatedLocation });
 
       // STEP 2: Search using validated name
       setProgress('fetching');
@@ -214,8 +209,7 @@ export default function SearchModal({
         }
       }, 300);
 
-    } catch (err) {
-      console.error('Search error:', err);
+    } catch {
       setError('Failed to search college. Please try again.');
       setLoading(false);
       setProgress('idle');

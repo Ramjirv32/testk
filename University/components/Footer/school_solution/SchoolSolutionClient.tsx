@@ -100,13 +100,13 @@ export default function SchoolSolutionClient() {
                 </div>
                 <div className={`${styles.feature} ${styles.feature2} ${styles.vertMove}`}>
                   <Image src="/images/language.png" alt="Language Training" width={60} height={60} />
-                  <a href="/learning_hub">
+                  <a href="https://learning.toprankinguniversity.com">
                     <h6>Language, <br />Training</h6>
                   </a>
                 </div>
                 <div className={`${styles.feature} ${styles.feature3} ${styles.vertMove}`}>
                   <Image src="/images/sat.png" alt="SAT Training" width={60} height={60} />
-                  <a href="/learning_hub">
+                  <a href="https://learning.toprankinguniversity.com">
                     <h6>SAT Training</h6>
                   </a>
                 </div>
@@ -186,7 +186,7 @@ export default function SchoolSolutionClient() {
                 </div>
                 <div className={`${styles.feature} ${styles.feature10} ${styles.vertMove}`}>
                   <Image src="/images/connecting-people.png" alt="Connecting with International" width={60} height={60} />
-                  <a href="/learning_hub">
+                  <a href="https://learning.toprankinguniversity.com">
                     <h6>Connecting with <br /> International <br /> Professor / Teacher</h6>
                   </a>
                 </div>

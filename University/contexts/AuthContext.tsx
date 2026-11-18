@@ -3,12 +3,22 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface User {
     id: string;
     name: string;
     email: string;
     role: string;
+    adminType?: 'super_admin' | 'gre_training_admin' | 'test_training_admin' | string;
+    platformAccess?: {
+        gre?: boolean;
+        testTraining?: boolean;
+    };
+    permissions?: {
+        storageManagement?: boolean;
+    };
+    isActive?: boolean;
     is_verified: boolean;
     age?: number;
     student_type?: string;
@@ -18,7 +28,7 @@ interface AuthContextType {
     user: User | null;
     token: string | null;
     login: (email: string, password: string) => Promise<void>;
-    signup: (name: string, email: string, password: string, dateOfBirth: string) => Promise<void>;
+    signup: (name: string, email: string, password: string, dateOfBirth: string, country?: string, phone?: string, greAccess?: boolean, ieltsAccess?: boolean) => Promise<void>;
     logout: () => void;
     isAdmin: () => boolean;
     isLoading: boolean;
@@ -50,64 +60,71 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     const login = async (email: string, password: string) => {
+        let response: Response;
         try {
-            const response = await fetch(`${API_URL}/api/auth/login`, {
+            response = await fetch(`${API_URL}/api/auth/login`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password }),
             });
+        } catch {
+            throw new Error('Could not reach the service. Please check your connection and try again.');
+        }
 
-            const data = await response.json();
+        const body = await response.json().catch(() => ({}));
+        const data = body && typeof body === 'object' ? body as Record<string, unknown> : {};
+        if (!response.ok) {
+            throw new Error(response.status === 401
+                ? 'Invalid email or password. Please try again.'
+                : safeApiErrorMessage(response.status));
+        }
 
-            if (!response.ok) {
-                console.warn('Login failed (throw bypassed):', data.error || 'Login failed');
+        if (typeof data.token !== 'string' || !data.user || typeof data.user !== 'object') {
+            throw new Error('Login could not be completed. Please try again.');
+        }
 
-                return;
-            }
+        const token = data.token;
+        const user = data.user as User;
+        if (user.role === 'admin' && user.adminType === 'gre_training_admin') {
+            throw new Error('This account uses the GRE Training panel. Please sign in through the GRE Learning Hub.');
+        }
 
-            if (data.token && data.user) {
-                const { token, user } = data;
-                localStorage.setItem('token', token);
-                localStorage.setItem('user', JSON.stringify(user));
-                setToken(token);
-                setUser(user);
+        localStorage.setItem('token', token);
+        localStorage.setItem('user', JSON.stringify(user));
+        document.cookie = `bos_jwt=${token}; path=/; max-age=86400; SameSite=Lax`;
+        setToken(token);
+        setUser(user);
 
-                if (user.role === 'admin') {
-                    router.push('/admin');
-                } else {
-                    router.push('/user-dashboard');
-                }
-            } else {
-                throw new Error('Invalid response format');
-            }
-        } catch (error: any) {
-            console.error('Login error:', error);
-            throw new Error(error.message || 'Login failed');
+        if (user.role === 'admin') {
+            router.push('/admin');
+        } else {
+            router.push('/user-dashboard');
         }
     };
 
-    const signup = async (name: string, email: string, password: string, dateOfBirth: string) => {
+    const signup = async (name: string, email: string, password: string, dateOfBirth: string, country?: string, phone?: string, greAccess?: boolean, ieltsAccess?: boolean) => {
+        let response: Response;
         try {
-            const response = await fetch(`${API_URL}/api/auth/signup`, {
+            response = await fetch(`${API_URL}/api/auth/signup`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ name, email, password, date_of_birth: dateOfBirth }),
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    password,
+                    date_of_birth: dateOfBirth,
+                    country: country || '',
+                    phone: phone || '',
+                    gre_access: greAccess ?? true,
+                    ielts_access: ieltsAccess ?? true,
+                }),
             });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.error || 'Signup failed');
-            }
-
-            return data;
-        } catch (error: any) {
-            throw new Error(error.message || 'Signup failed');
+        } catch {
+            throw new Error('Could not reach the service. Please check your connection and try again.');
         }
+
+        if (!response.ok) throw new Error(safeApiErrorMessage(response.status));
+        return response.json().catch(() => ({}));
     };
 
     const logout = () => {

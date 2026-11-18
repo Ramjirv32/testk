@@ -501,6 +501,9 @@ export default forwardRef(function PieChartSection({
         scholarshipFile.scholarships?.length ||
         scholarshipFile.data?.length ||
         (Array.isArray(data.scholarships_detail) ? data.scholarships_detail.length : 0) ||
+        data.scholarships?.total_count ||
+        data.scholarships?.items?.length ||
+        data.scholarships?.data?.length ||
         0;
 
       //  5. International Students 
@@ -530,18 +533,25 @@ export default forwardRef(function PieChartSection({
       const labels: string[] = [];
       const values: number[] = [];
 
-      if (total > 0) { labels.push('Total Students'); values.push(total); }
-      if (staff > 0) { labels.push('Staff'); values.push(staff); }
-      if (scholarshipCount > 0) { labels.push('Scholarships'); values.push(scholarshipCount); }
-      if (ug > 0) { labels.push('UG Students'); values.push(ug); }
-      if (pg > 0) { labels.push('Masters Degree'); values.push(pg); }
-      if (phd > 0) { labels.push('PhD Students'); values.push(phd); }
-      if (international > 0) { labels.push('International Students'); values.push(international); }
-      if (female > 0) { labels.push('Female Students'); values.push(female); }
+      // Avoid double-counting: if detailed student breakdown exists (UG/PG/PhD),
+      // render the parts without summing Total Students into the same pie!
+      if (ug > 0 || pg > 0 || phd > 0) {
+        if (ug > 0) { labels.push('UG Students'); values.push(ug); }
+        if (pg > 0) { labels.push('Masters Degree'); values.push(pg); }
+        if (phd > 0) { labels.push('PhD Students'); values.push(phd); }
+        if (international > 0) { labels.push('International'); values.push(international); }
+        if (female > 0) { labels.push('Female Students'); values.push(female); }
+        if (staff > 0) { labels.push('Faculty/Staff'); values.push(staff); }
+      } else {
+        if (total > 0) { labels.push('Total Students'); values.push(total); }
+        if (female > 0) { labels.push('Female Students'); values.push(female); }
+        if (international > 0) { labels.push('International'); values.push(international); }
+        if (staff > 0) { labels.push('Faculty/Staff'); values.push(staff); }
+      }
 
       if (labels.length > 0) {
         console.log(' Extracted statistics:', { labels, values });
-        return { labels: labels.slice(0, 6), values: values.slice(0, 6) };
+        return { labels, values };
       }
 
       console.warn(' No statistics found in structured format. Trying basic_info fallback...');
@@ -555,10 +565,14 @@ export default forwardRef(function PieChartSection({
         const fbUG = data.ug_students || basicInfo.ug_students || basicInfo.ug_programs || 0;
         const fbPG = data.pg_students || basicInfo.pg_students || basicInfo.pg_programs || 0;
 
-        if (fbTotal > 0) { fallbackLabels.push('Total Students'); fallbackValues.push(fbTotal); }
-        if (fbFaculty > 0) { fallbackLabels.push('Staff'); fallbackValues.push(fbFaculty); }
-        if (fbUG > 0) { fallbackLabels.push('UG Students'); fallbackValues.push(fbUG); }
-        if (fbPG > 0) { fallbackLabels.push('Masters Degree'); fallbackValues.push(fbPG); }
+        if (fbUG > 0 || fbPG > 0) {
+          if (fbUG > 0) { fallbackLabels.push('UG Students'); fallbackValues.push(fbUG); }
+          if (fbPG > 0) { fallbackLabels.push('Masters Degree'); fallbackValues.push(fbPG); }
+          if (fbFaculty > 0) { fallbackLabels.push('Staff'); fallbackValues.push(fbFaculty); }
+        } else {
+          if (fbTotal > 0) { fallbackLabels.push('Total Students'); fallbackValues.push(fbTotal); }
+          if (fbFaculty > 0) { fallbackLabels.push('Staff'); fallbackValues.push(fbFaculty); }
+        }
 
         if (fallbackLabels.length > 0) {
           console.log(' Using direct field fallback:', { fallbackLabels, fallbackValues });
@@ -573,14 +587,14 @@ export default forwardRef(function PieChartSection({
     const dataArray = Array.isArray(data) ? data : [];
     
     const preferredFields = [
-      { label: 'Total Students', matcher: (cat: string) => cat.toLowerCase().includes('total students') && !cat.toLowerCase().includes('placed') },
-      { label: 'Staff', matcher: (cat: string) => cat.toLowerCase().includes('faculty') || cat.toLowerCase().includes('staff') },
-      { label: 'Scholarships', matcher: (cat: string) => cat.toLowerCase().includes('scholarship') },
-      { label: 'Masters Degree', matcher: (cat: string) => cat.toLowerCase().includes('postgraduate') || cat.toLowerCase().includes('pg students') || cat.toLowerCase().includes('masters') },
-      { label: 'International Students', matcher: (cat: string) => cat.toLowerCase().includes('international students') && !cat.toLowerCase().includes('percentage') },
-      { label: 'Female Students', matcher: (cat: string) => cat.toLowerCase().includes('female students') },
-      { label: 'Students Placed', matcher: (cat: string) => cat.toLowerCase().includes('total students placed') },
-      { label: 'Placement Rate %', matcher: (cat: string) => cat.toLowerCase().includes('placement rate') }
+      { label: 'Total Students', matcher: (cat: string) => String(cat || '').toLowerCase().includes('total students') && !String(cat || '').toLowerCase().includes('placed') },
+      { label: 'Staff', matcher: (cat: string) => String(cat || '').toLowerCase().includes('faculty') || String(cat || '').toLowerCase().includes('staff') },
+      { label: 'Scholarships', matcher: (cat: string) => String(cat || '').toLowerCase().includes('scholarship') },
+      { label: 'Masters Degree', matcher: (cat: string) => String(cat || '').toLowerCase().includes('postgraduate') || String(cat || '').toLowerCase().includes('pg students') || String(cat || '').toLowerCase().includes('masters') },
+      { label: 'International Students', matcher: (cat: string) => String(cat || '').toLowerCase().includes('international students') && !String(cat || '').toLowerCase().includes('percentage') },
+      { label: 'Female Students', matcher: (cat: string) => String(cat || '').toLowerCase().includes('female students') },
+      { label: 'Students Placed', matcher: (cat: string) => String(cat || '').toLowerCase().includes('total students placed') },
+      { label: 'Placement Rate %', matcher: (cat: string) => String(cat || '').toLowerCase().includes('placement rate') }
     ];
 
     const result: { labels: string[], values: number[] } = { labels: [], values: [] };
@@ -845,7 +859,7 @@ export default forwardRef(function PieChartSection({
   };
   const hasStats = getHasStats();
   const searchError = searchedCollege?.error || searchedCollege?.basic_info?.error || error;
-  const showChartLoader = false;
+  const showChartLoader = Boolean(loading || isStreaming);
 
   return (
     <section className="section2" id="pieChartSection" ref={sectionRef}>
@@ -1165,7 +1179,8 @@ export default forwardRef(function PieChartSection({
                       const collegeName = isSearchMode && searchedCollege
                         ? (searchedCollege.college_name || searchedCollege.name || selectedUniversity)
                         : universities.find(u => (u.id || u.name) === selectedUniversity)?.name || selectedUniversity;
-                      const slug = collegeName.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+                      if (!collegeName || !String(collegeName).trim()) return;
+                      const slug = String(collegeName).trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
                       router.push(`/college-details/${encodeURIComponent(slug)}`);
                     }}
                     style={{

@@ -32,6 +32,9 @@ func setupAuthRoutes(r *mux.Router) {
 	r.HandleFunc("/api/auth/login", auth.Login).Methods("POST", "OPTIONS")
 	r.HandleFunc("/api/auth/verify-email", auth.VerifyEmail).Methods("GET", "OPTIONS")
 	r.HandleFunc("/api/auth/resend-verification", auth.ResendVerification).Methods("POST", "OPTIONS")
+	r.HandleFunc("/api/auth/forgot-password", auth.ForgotPassword).Methods("POST", "OPTIONS")
+	r.HandleFunc("/api/auth/reset-password", auth.ResetPassword).Methods("POST", "OPTIONS")
+	r.HandleFunc("/api/auth/activate", auth.ResetPassword).Methods("POST", "OPTIONS")
 
 	authRouter := r.PathPrefix("/api/auth").Subrouter()
 	authRouter.Use(middleware.AuthMiddleware)

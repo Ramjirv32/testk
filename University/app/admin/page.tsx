@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface DashboardStats {
     pending_count: number;
@@ -18,6 +19,7 @@ export default function AdminDashboard() {
     const { token } = useAuth();
     const [stats, setStats] = useState<DashboardStats | null>(null);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState('');
 
     useEffect(() => {
         if (token) {
@@ -26,6 +28,8 @@ export default function AdminDashboard() {
     }, [token]);
 
     const fetchStats = async () => {
+        setLoading(true);
+        setLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/stats`, {
                 headers: {
@@ -33,12 +37,14 @@ export default function AdminDashboard() {
                 },
             });
 
-            if (response.ok) {
+            if (!response.ok) {
+                setLoadError(safeApiErrorMessage(response.status));
+            } else {
                 const data = await response.json();
                 setStats(data);
             }
-        } catch (error) {
-            console.error('Failed to fetch stats:', error);
+        } catch {
+            setLoadError('Could not load dashboard statistics. Please check your connection and try again.');
         } finally {
             setLoading(false);
         }
@@ -47,6 +53,7 @@ export default function AdminDashboard() {
     return (
         <AdminLayout>
             {}
+            {loadError && <div role="alert" className="alert alert-danger d-flex align-items-center justify-content-between"><span>{loadError}</span><button type="button" className="btn btn-sm btn-outline-danger" onClick={() => void fetchStats()}>Retry</button></div>}
             <div className="card border-0 shadow-sm mb-4" style={{
                 background: 'linear-gradient(135deg, #070642 0%, #1a0f5c 100%)',
                 color: 'white',

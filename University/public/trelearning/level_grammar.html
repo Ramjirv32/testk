@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galaxy Achievables</title>
+    <!-- favicons Icons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="images/Achieve_fav_icon.png" />
+    <link rel="manifest" href="images/Achieve_fav_icon.png" />
+    <meta name="description" content="" />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Water+Brush&amp;display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="css/vendors/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/vendors/bootstrap-select/bootstrap-select.min.css">
+    <link rel="stylesheet" href="css/vendors/jquery-ui/jquery-ui.css"> 
+    <link rel="stylesheet" href="css/vendors/animate/animate.min.css">
+    <link rel="stylesheet" href="css/vendors/fontawesome/all.min.css">
+    <link rel="stylesheet" href="css/vendors/eduact-icons/style.css">
+    <link rel="stylesheet" href="css/vendors/jarallax/jarallax.css"> 
+    <link rel="stylesheet" href="css/vendors/jquery-magnific-popup/jquery.magnific-popup.css">
+    <link rel="stylesheet" href="css/vendors/nouislider/nouislider.min.css">
+    <link rel="stylesheet" href="css/vendors/nouislider/nouislider.pips.css">
+    <link rel="stylesheet" href="css/vendors/odometer/odometer.min.css"> 
+    <link rel="stylesheet" href="css/vendors/tiny-slider/tiny-slider.min.css">
+    <link rel="stylesheet" href="css/vendors/owl-carousel/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/vendors/owl-carousel/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/eduact.css">
+   
+   <style>
+       .search-popup-1
+       {
+           background-color: #fff;
+       }
+   </style>
+   
+</head>
+
+<body class="custom-cursor">
+
+    <div class="custom-cursor__cursor"></div>
+    <div class="custom-cursor__cursor-two"></div>
+
+    <div class="preloader">
+        <div class="preloader__image" style=" background-image: url('images/loader.png');"></div>
+    </div>
+    <!-- /.preloader -->
+    
+    
+    <!--    <div class="search-popup">-->
+    <!--    <div class="search-popup__overlay search-toggler"></div>-->
+        <!-- /.search-popup__overlay -->
+    <!--    <div class="search-popup__content">-->
+    <!--        <form role="search" method="get" class="search-popup__form" action="#">-->
+    <!--            <input type="text" id="search" placeholder="Search Here..." />-->
+    <!--            <button type="submit" class="eduact-btn"><span class="eduact-btn__curve"></span><i class="icon-Search"></i></button>-->
+    <!--        </form>-->
+    <!--    </div>-->
+        <!-- /.search-popup__content -->
+    <!--</div>-->
+    
+    <div class="search-popup">
+    <div class="search-popup__overlay search-toggler"></div>
+    <div class="search-popup__content">
+        <iframe id="loginIframe" src="signin.html" style="width: 100%; height: 520px; border: none;"></iframe>
+    </div>
+</div>
+
+<div class="search-popup-1">
+    <div class="search-popup__overlay-1 search-toggler-1"></div>
+    <div class="search-popup__content-1">
+          <div class="contact-one__form-box  text-center">
+                    <form method="post" action="https://360hos.360degweb.com/achievables/Signin1/submit" enctype="multipart/form-data">
+                                                <div class="row">
+                                                        <div class="col-md-6">
+                                                                <div class="contact-one__input-box">
+                                                                        <input type="text" placeholder="Your Name" name="name" required>
+                                                                </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                                <div class="contact-one__input-box">
+                                                                        <input type="email" placeholder="Email Address" name="email" required>
+                                                                </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                                <div class="contact-one__input-box">
+                                                                        <input type="text" placeholder="Phone" name="mobile" required>
+                                                                </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                                <div class="contact-one__input-box">
+                                                                <select name="course" required>
+                                                                        <option value="" selected hidden>Select Course</option>
+                                                                        <option value='7'>GRE</option><option value='17'>IELTS</option><option value='43'>TOFEL</option><option value='44'>CELPIP</option><option value='45'>PTE</option>                                                                </select>
+                                                                <!-- <input type="text" placeholder="Phone" name="course"> -->
+                                                                </div>
+                                                        </div>
+                                                        <div class="col-md-12">
+                                                                <div class="contact-one__input-box text-message-box">
+                                                                        <textarea name="address" placeholder="Write a Address" required></textarea>
+                                                                </div>
+                                                                <div class="contact-one__btn-box">
+                                                                <button type="submit" class="eduact-btn eduact-btn-second" id="submitBtn">
+                                                                        <span class="eduact-btn__curve"></span>Send a Message<i class="icon-arrow"></i>
+                                                                </button>
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                        </form>
+                    <div class="result"></div>
+                </div>
+    </div>
+</div>
+    <!-- /.search-popup -->
+    
+    <div class="page-wrapper">
+        <header class="main-header">
+            <nav class="main-menu">
+                <div class="container">
+                    <div class="main-menu__logo">
+                        <a href="index.html">
+                             <img src="images/white.png"  width="183" height="">
+                        </a>
+                    </div><!-- /.main-menu__logo -->
+                    <div class="main-menu__nav">
+                        <ul class="main-menu__list">
+                            <li><a href="about.html">About Achievables</a></li> 
+                            <!--<li><a href="#">Manage Test</a></li> -->
+                            <li><a href="level.html">Level Test</a></li> 
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="https://toprankinguniversity.com/">TRU</a></li>
+                        </ul>
+                    </div><!-- /.main-menu__nav -->
+                    <div class="main-menu__right">
+                        <a href="#" class="main-menu__toggler mobile-nav__toggler">
+                            <i class="fa fa-bars"></i>
+                        </a><!-- /.mobile menu btn -->
+                        
+                        <a href="#" class="eduact-btn search-toggler"><span class="eduact-btn__curve"></span>Login / Signin</a><!-- /.contact btn -->
+                    </div><!-- /.main-menu__right -->
+                </div><!-- /.container -->
+            </nav>
+            <!-- /.main-menu -->
+        </header><!-- /.main-header -->
+        
+<script>
+    const iframe = document.getElementById('loginIframe');
+    const successUrl = "https://360hos.360degweb.com/achievables/dashboard";
+
+    // Polling function to check the iframe's URL
+    const checkIframeUrl = setInterval(() => {
+        try {
+            const currentUrl = iframe.contentWindow.location.href;
+
+            // Check if the current URL contains the success indication
+            if (currentUrl.includes("dashboard")) {
+                clearInterval(checkIframeUrl); // Stop checking
+                window.location.href = successUrl; // Redirect to the dashboard in the parent window
+            }
+        } catch (e) {
+            // Handle cross-origin issues silently
+        }
+    }, 500); // Check every second
+</script><style>
+.mb-10 { margin-bottom: 10px; }
+.question { margin-bottom: 15px; }
+.question p { font-size: 18px; color: #000; font-weight: 500; }
+.col-6, .col-md-4 { margin-bottom: 10px; }
+.tab { display: none; }
+.tab.active-tab { display: block; }
+#overview { display: none; }
+</style>
+
+<section class="page-header page-header--bg-two" data-jarallax data-speed="0.3" data-imgPosition="50% -100%">
+    <div class="page-header__bg jarallax-img"></div>
+    <div class="page-header__overlay"></div>
+    <div class="container text-center">
+        <h2 class="page-header__title">Level Test</h2>
+        <ul class="page-header__breadcrumb list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><span>Level Test</span></li>
+        </ul>
+    </div>
+</section>
+
+<section class="contact_section">
+    <div class="container wow fadeInUp" data-wow-delay="300ms">
+        <div class="row">
+            <div class="section-title"></div>
+
+            <form id="grammarForm" method="post" action="index.html/submit1" onsubmit="return validateForm('grammarForm')">
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <p>
+                            "Dear Candidate, this is a test on English Grammar covering every part of the language.
+                            This test has 25 questions that must be completed in 20 minutes. After 20 minutes, the test will automatically stop.
+                            So, try completing it within the given time. All the best"
+                        </p>
+                        <h4>Grammar Test 
+                            <div id="timer1" style="font-size: 18px; font-weight: bold; color: red;">Time left: 20:00</div>
+                        </h4>
+                    </div>
+
+                                                                <div class="col-12 mb-4 question">
+                            <p><strong>1)</strong> <p>He enjoys the <u>tranquility</u> in the countryside.      </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_1_a" name="questions[1]" value="Common noun " required>
+                                    <label for="option_1_a">Common noun </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_1_b" name="questions[1]" value="Collective noun " required>
+                                    <label for="option_1_b">Collective noun </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_1_c" name="questions[1]" value="Abstract noun " required>
+                                    <label for="option_1_c">Abstract noun </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>2)</strong> <p>My mother _____ scold me, if I don’t go back on time </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_2_a" name="questions[2]" value="Will" required>
+                                    <label for="option_2_a">Will</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_2_b" name="questions[2]" value="May" required>
+                                    <label for="option_2_b">May</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_2_c" name="questions[2]" value="Shall" required>
+                                    <label for="option_2_c">Shall</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>3)</strong> <p>Natasha was all by _____</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_3_a" name="questions[3]" value="Yourself" required>
+                                    <label for="option_3_a">Yourself</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_3_b" name="questions[3]" value="Herself" required>
+                                    <label for="option_3_b">Herself</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_3_c" name="questions[3]" value="Herselves " required>
+                                    <label for="option_3_c">Herselves </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>4)</strong> <p>“The <u>homeless beggar</u> hasn’t eaten in days” Identify the underlines text.</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_4_a" name="questions[4]" value="Adverb " required>
+                                    <label for="option_4_a">Adverb </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_4_b" name="questions[4]" value="Adjective" required>
+                                    <label for="option_4_b">Adjective</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_4_c" name="questions[4]" value="Noun " required>
+                                    <label for="option_4_c">Noun </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>5)</strong> <p>“The soldiers fought the war <u>valiantly</u>.”  Identify the underlined text</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_5_a" name="questions[5]" value="Adverb" required>
+                                    <label for="option_5_a">Adverb</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_5_b" name="questions[5]" value="Adjective" required>
+                                    <label for="option_5_b">Adjective</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_5_c" name="questions[5]" value="Noun " required>
+                                    <label for="option_5_c">Noun </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>6)</strong> <p>She reached home late, ____ she looks energetic.</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_6_a" name="questions[6]" value="But" required>
+                                    <label for="option_6_a">But</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_6_b" name="questions[6]" value="Yet" required>
+                                    <label for="option_6_b">Yet</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_6_c" name="questions[6]" value="So" required>
+                                    <label for="option_6_c">So</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>7)</strong> <p>Sheela walked ________ John making them a couple. </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_7_a" name="questions[7]" value="Behind" required>
+                                    <label for="option_7_a">Behind</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_7_b" name="questions[7]" value="In front of " required>
+                                    <label for="option_7_b">In front of </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_7_c" name="questions[7]" value="Beside " required>
+                                    <label for="option_7_c">Beside </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>8)</strong> <p>I ________ anything from her in a long time.</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_8_a" name="questions[8]" value="Didn't hear " required>
+                                    <label for="option_8_a">Didn't hear </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_8_b" name="questions[8]" value="Haven't heard " required>
+                                    <label for="option_8_b">Haven't heard </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_8_c" name="questions[8]" value="Am not hearing " required>
+                                    <label for="option_8_c">Am not hearing </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>9)</strong> <p>I ______ English for twelve years </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_9_a" name="questions[9]" value="Am teaching " required>
+                                    <label for="option_9_a">Am teaching </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_9_b" name="questions[9]" value="Will be teaching " required>
+                                    <label for="option_9_b">Will be teaching </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_9_c" name="questions[9]" value="Have been teaching " required>
+                                    <label for="option_9_c">Have been teaching </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>10)</strong> <p>Raju _______ another window yesterday.</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_10_a" name="questions[10]" value="Made" required>
+                                    <label for="option_10_a">Made</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_10_b" name="questions[10]" value="Broke" required>
+                                    <label for="option_10_b">Broke</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_10_c" name="questions[10]" value="Baked" required>
+                                    <label for="option_10_c">Baked</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>11)</strong> <p>Ron _______ his room when he heard the noise </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_11_a" name="questions[11]" value="Is cleaning " required>
+                                    <label for="option_11_a">Is cleaning </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_11_b" name="questions[11]" value="Were cleaning" required>
+                                    <label for="option_11_b">Were cleaning</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_11_c" name="questions[11]" value="Was cleaning" required>
+                                    <label for="option_11_c">Was cleaning</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>12)</strong> <p>The teacher ______ shortly </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_12_a" name="questions[12]" value="Will arrives" required>
+                                    <label for="option_12_a">Will arrives</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_12_b" name="questions[12]" value="Will arrive " required>
+                                    <label for="option_12_b">Will arrive </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_12_c" name="questions[12]" value="Will arrived " required>
+                                    <label for="option_12_c">Will arrived </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>13)</strong> <p>Tia _________ _______the assignment. </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_13_a" name="questions[13]" value="Have completed " required>
+                                    <label for="option_13_a">Have completed </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_13_b" name="questions[13]" value="Has completed " required>
+                                    <label for="option_13_b">Has completed </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_13_c" name="questions[13]" value="Had completed " required>
+                                    <label for="option_13_c">Had completed </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>14)</strong> <p>The judges _________ the winners of the competition this evening. </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_14_a" name="questions[14]" value="Announcing" required>
+                                    <label for="option_14_a">Announcing</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_14_b" name="questions[14]" value="Announce" required>
+                                    <label for="option_14_b">Announce</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_14_c" name="questions[14]" value="Will be announcing " required>
+                                    <label for="option_14_c">Will be announcing </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>15)</strong> <p>The dog _____________ constantly at the stranger. </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_15_a" name="questions[15]" value="Had been barking " required>
+                                    <label for="option_15_a">Had been barking </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_15_b" name="questions[15]" value="Will have barked " required>
+                                    <label for="option_15_b">Will have barked </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_15_c" name="questions[15]" value="Barking" required>
+                                    <label for="option_15_c">Barking</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>16)</strong> <p>She ________ coffee every morning </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_16_a" name="questions[16]" value="Drank" required>
+                                    <label for="option_16_a">Drank</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_16_b" name="questions[16]" value="Drunk" required>
+                                    <label for="option_16_b">Drunk</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_16_c" name="questions[16]" value="Drinks " required>
+                                    <label for="option_16_c">Drinks </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>17)</strong> <p>I love ____ children. </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_17_a" name="questions[17]" value="A" required>
+                                    <label for="option_17_a">A</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_17_b" name="questions[17]" value="The" required>
+                                    <label for="option_17_b">The</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_17_c" name="questions[17]" value="None of the above" required>
+                                    <label for="option_17_c">None of the above</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>18)</strong> <p>I broke _____ vase my brother brought. </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_18_a" name="questions[18]" value="A" required>
+                                    <label for="option_18_a">A</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_18_b" name="questions[18]" value="An" required>
+                                    <label for="option_18_b">An</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_18_c" name="questions[18]" value="The" required>
+                                    <label for="option_18_c">The</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>19)</strong> <p>I had _______ rice today </p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_19_a" name="questions[19]" value="Enough" required>
+                                    <label for="option_19_a">Enough</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_19_b" name="questions[19]" value="All" required>
+                                    <label for="option_19_b">All</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_19_c" name="questions[19]" value="Many" required>
+                                    <label for="option_19_c">Many</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>20)</strong> <p>Do you know ________ scarf this is?</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_20_a" name="questions[20]" value="Whom" required>
+                                    <label for="option_20_a">Whom</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_20_b" name="questions[20]" value="Who" required>
+                                    <label for="option_20_b">Who</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_20_c" name="questions[20]" value="Whose" required>
+                                    <label for="option_20_c">Whose</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>21)</strong> <p>When you _______, your lungs ______</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_21_a" name="questions[21]" value="Smoke, are affected" required>
+                                    <label for="option_21_a">Smoke, are affected</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_21_b" name="questions[21]" value="Smokes, is affected " required>
+                                    <label for="option_21_b">Smokes, is affected </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_21_c" name="questions[21]" value="Smoked, was affected " required>
+                                    <label for="option_21_c">Smoked, was affected </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>22)</strong> <p>If I were a bird, I would happily fly around the world.</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_22_a" name="questions[22]" value="Zero conditional " required>
+                                    <label for="option_22_a">Zero conditional </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_22_b" name="questions[22]" value="First conditional " required>
+                                    <label for="option_22_b">First conditional </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_22_c" name="questions[22]" value="Second conditional" required>
+                                    <label for="option_22_c">Second conditional</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>23)</strong> <p>Most of my friends ______ government employees</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_23_a" name="questions[23]" value="Is" required>
+                                    <label for="option_23_a">Is</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_23_b" name="questions[23]" value="Are" required>
+                                    <label for="option_23_b">Are</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_23_c" name="questions[23]" value="Am" required>
+                                    <label for="option_23_c">Am</label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>24)</strong> <p>Ruchi said, “I may go there.” Choose the correct answer.</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_24_a" name="questions[24]" value="Ruchi exclaimed that she may go there " required>
+                                    <label for="option_24_a">Ruchi exclaimed that she may go there </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_24_b" name="questions[24]" value="Ruchi said that she might go there. " required>
+                                    <label for="option_24_b">Ruchi said that she might go there. </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_24_c" name="questions[24]" value="Ruchi claimed that she might go there. " required>
+                                    <label for="option_24_c">Ruchi claimed that she might go there. </label>
+                                </div>
+                            </div>
+                        </div>
+                                                                    <div class="col-12 mb-4 question">
+                            <p><strong>25)</strong> <p>"Despite the team's best efforts to adapt to the new technology, they still struggled   with _______ due to a lack of sufficient training."</p></p>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_25_a" name="questions[25]" value="the integration process" required>
+                                    <label for="option_25_a">the integration process</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_25_b" name="questions[25]" value="an integration process" required>
+                                    <label for="option_25_b">an integration process</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="radio" id="option_25_c" name="questions[25]" value="integrating processes" required>
+                                    <label for="option_25_c">integrating processes</label>
+                                </div>
+                            </div>
+                        </div>
+                                            
+                    <div class="col-md-4">
+                        <div class="contact-one__input-box">
+                            <input type="text" placeholder="Your Name" name="name" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="contact-one__input-box">
+                            <input type="email" placeholder="Email Address" name="email" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="contact-one__input-box">
+                            <input type="text" placeholder="Phone" name="mobile" required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mt-4">
+                        <button type="submit" class="eduact-btn eduact-btn-second">
+                            <span class="eduact-btn__curve"></span>Submit Answers <i class="icon-arrow"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const HOME_URL = "index.html";
+
+    // const testCompletionTime = localStorage.getItem("testCompletionTime");
+    // if (testCompletionTime) {
+    //     const completionTimestamp = new Date(testCompletionTime).getTime();
+    //     const currentTimestamp = new Date().getTime();
+    //     const elapsedTime = currentTimestamp - completionTimestamp;
+
+    //     if (elapsedTime < 1 * 60 * 1000) {
+    //         Swal.fire({
+    //             title: "Exam Completed",
+    //             text: "You've completed the exam within the last 1 minute. Redirecting to the home page.",
+    //             icon: "info",
+    //             confirmButtonText: "OK"
+    //         }).then(() => {
+    //             window.location.href = HOME_URL;
+    //         });
+    //         return;
+    //     }
+    // }
+
+    let timeLeftGrammar = 20 * 60;
+    function updateGrammarTimer() {
+        const minutes = Math.floor(timeLeftGrammar / 60);
+        const seconds = timeLeftGrammar % 60;
+        document.getElementById("timer1").textContent = `Time left: ${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        timeLeftGrammar--;
+
+        if (timeLeftGrammar < 0) {
+            clearInterval(grammarInterval);
+            Swal.fire({
+                title: "Time is Up!",
+                text: "Submitting your grammar test.",
+                icon: "warning",
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                timer: 2000
+            }).then(() => {
+                submitGrammarForm();
+            });
+        }
+    }
+
+    function submitGrammarForm() {
+        const form = document.getElementById("grammarForm");
+        const completionTime = new Date().toISOString();
+        localStorage.setItem("testCompletionTime", completionTime);
+        form.submit();
+    }
+
+    document.getElementById("grammarForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        submitGrammarForm();
+    });
+
+    updateGrammarTimer();
+    const grammarInterval = setInterval(updateGrammarTimer, 1000);
+});
+</script>
+
+<style>
+.floating-icons
+{
+position: fixed;
+    bottom: 120px;
+    right: 30px;
+    z-index: 99;
+}
+.floating-icons ul
+{
+  list-style-type: none;
+}
+.call-img img
+{
+  width: 30px;
+  /* animation: call-img 2s linear infinite; */
+}
+.call-img
+{
+  background-color: #f27223;
+  padding: 10px;
+  margin-bottom: 30px;
+  border-radius: 100px;
+}
+.whatsapp-img img
+{
+  width: 50px;
+  /* animation: whatsapp-img 2s linear infinite; */
+}
+    .enquiry_fixed
+    {
+      position: fixed;
+    left: -35px;
+    top: 300px;
+    transform: rotate(90deg);
+    background: #F57005;
+    color: #fff;
+    z-index: 99;
+    padding: 15px 30px;
+}
+    }
+     .enquiry_fixed a
+     {
+         font-size: 18px !important;
+         color: #fff !important;
+         font-weight: 600;
+     }
+</style>
+        <footer class="main-footer">
+            <div class="main-footer__bg " style="background-image: url('images/shapes/footer-bg-1.png');"></div>
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-3 col-md-3 col-sm-12 wow fadeInUp" data-wow-delay="100ms">
+                        <div class="main-footer__about">
+                            <a href="index.html" class="main-footer__logo">
+                                <img src="images/white.png"  width="213" height="">
+                            </a><!-- /.footer-logo -->
+                            <p class="main-footer__about__text">The Learning Tools and Courseware are designed to adapt to your unique learning requirements and hence a complete personalized experience.</p>
+                            <div class="main-footer__social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div><!-- /.footer-social -->
+                        </div><!-- footer-top -->
+                    </div>
+                    <div class="col-xl-3 col-md-2 col-sm-12 wow fadeInUp" data-wow-delay="200ms">
+                        <div class="main-footer__navmenu main-footer__widget01">
+                            <h3 class="main-footer__title">Quick Links</h3>
+                            <ul>
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="terms.html">Terms & conditions</a></li>
+                                <li><a href="contact.html">Contact us</a></li>
+                                <li><a href="faq.html">FAQ</a></li>
+                                <li><a href="privacy.html">Privacy Policy</a></li>
+                                
+                            </ul><!-- /.list-unstyled -->
+                        </div><!-- /.footer-menu -->
+                    </div>
+                    <div class="col-xl-3 col-md-4 col-sm-12 wow fadeInUp" data-wow-delay="400ms">
+                        <div class="main-footer__newsletter footer_margin">
+                            <h3 class="main-footer__title">Contact Us</h3>
+                            <ul class="main-footer__info-list">
+                                <li><span class="icon-Location"></span>No 82,Anna Valagam,2nd Floor, Arcot Road, Kodambakkam, Chennai -600024, Tamil Nadu, India</li>
+                                <li><span class="icon-Telephone"></span><a href="tel:99622 44333">Tele: +91 44 4282 9406 <br> Mobile: 99622 44333<br> Mobile: 93442 99300</a></li>
+                                <li><span class="icon-Email"></span><a href="mailto:info@achievable.org">info@achievable.org</a></li>
+                            </ul>
+                            
+                            <div class="mc-form__response"></div>
+                        </div><!-- /.footer-mailchimp -->
+                    </div>
+
+                    <div class="col-xl-3 col-md-3 col-sm-12 wow fadeInUp" data-wow-delay="300ms">
+                        <div class="main-footer__navmenu main-footer__widget02">
+                            <h3 class="main-footer__title">Location</h3>
+                            <div class="footer_map">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.715404445412!2d80.22073266888188!3d13.053778584961973!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5266f177aeb1e3%3A0xd3b32f9f75617f56!2sGalaxy%20Educational%20Consultants!5e0!3m2!1sen!2sin!4v1727418197969!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </footer><!-- /.main-footer -->
+
+        <section class="copyright text-center">
+            <div class="container wow fadeInUp" data-wow-delay="400ms">
+                <p class="copyright__text">Copyright <span class="dynamic-year"></span><!-- /.dynamic-year --> | Galaxy Achievables . All Rights Reserved</p>
+            </div><!-- /.container -->
+             <div class="container wow fadeInUp" data-wow-delay="400ms">
+                <p class="copyright__text">website Development company: <a href="'https://360degreeinfo.com/" target="_blank">360degreeinfo.com</a></p>
+            </div><!-- /.container -->
+        </section><!-- /.copyright -->
+
+    </div><!-- /.page-wrapper -->
+
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <!-- /.mobile-nav__overlay -->
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+            <div class="logo-box">
+                <a href="#" aria-label="logo image"><img src="images/white.png" width="183" height="48" alt="" /></a>
+            </div>
+            <!-- /.logo-box -->
+            <div class="mobile-nav__container"></div>
+            <!-- /.mobile-nav__container -->
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:needhelp@company.com">needhelp@company.com</a>
+                </li>
+                <li>
+                    <i class="fa fa-phone-alt"></i>
+                    <a href="tel:+9236809850">+92 (3680) - 9850</a>
+                </li>
+            </ul><!-- /.mobile-nav__contact -->
+            <div class="mobile-nav__social">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div><!-- /.mobile-nav__social -->
+        </div>
+        <!-- /.mobile-nav__content -->
+    </div>
+    <!-- /.mobile-nav__wrapper -->
+
+    <!--<div class="search-popup">-->
+    <!--    <div class="search-popup__overlay search-toggler"></div>-->
+        <!-- /.search-popup__overlay -->
+    <!--    <div class="search-popup__content">-->
+    <!--        <form role="search" method="get" class="search-popup__form" action="#">-->
+    <!--            <input type="text" id="search" placeholder="Search Here..." />-->
+    <!--            <button type="submit" class="eduact-btn"><span class="eduact-btn__curve"></span><i class="icon-Search"></i></button>-->
+    <!--        </form>-->
+    <!--    </div>-->
+        <!-- /.search-popup__content -->
+    <!--</div>-->
+    <!-- /.search-popup -->
+
+    <!-- back-to-top-start -->
+    <a href="#" class="scroll-top">
+        <svg class="scroll-top__circle" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </a>
+    <!-- back-to-top-end -->
+
+
+<div class="floating-icons">
+    <ul>
+        <li class="call-img">
+            <a href="tel:+9199622 44333"><img src="images/phone-call.png
+"></a>
+        </li>
+        <li class="whatsapp-img">
+            <a href="https://wa.me/+9199622 44333"><img src="images/whatsapp.png"></a>
+        </li>
+    </ul>
+
+</div>
+
+
+
+    <div class="enquiry_fixed search-toggler-1">
+        <a>Sign Up</a>
+    </div>
+    
+    
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Sign Up</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="contact-one__form contact-form-validated" novalidate="novalidate">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-one__input-box">
+                        <input type="text" placeholder="Your Name" name="name">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-one__input-box">
+                        <input type="email" placeholder="Email Address" name="email">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-one__input-box">
+                        <input type="text" placeholder="Phone" name="phone">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-one__input-box">
+                        <select>
+                            <option>Select Course</option>
+                            <option></option>
+                            <option></option>
+                            <option></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="contact-one__btn-box">
+                        <button type="submit" class="eduact-btn eduact-btn-second"><span class="eduact-btn__curve"></span>Submit<i class="icon-arrow"></i></button>
+                    </div>
+                </div>
+            </div>
+        </form>
+      </div>
+      <!--<div class="modal-footer">-->
+        <!--<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>-->
+      <!--  <button type="button" class="btn btn-primary">Submit</button>-->
+      <!--</div>-->
+    </div>
+  </div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.18/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.18/dist/sweetalert2.all.min.js"></script>
+
+
+<script>
+function myFunction() {
+  document.getElementById("demo").innerHTML = "Hello World";
+}
+</script>
+
+    <script src="css/vendors/jquery/jquery-3.5.1.min.js"></script>
+    <script src="css/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/vendors/bootstrap-select/bootstrap-select.min.js"></script>
+    <script src="js/vendors/jquery-ui/jquery-ui.js"></script>
+    <script src="js/vendors/jarallax/jarallax.min.js"></script>
+    <script src="js/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
+    <script src="js/vendors/jquery-appear/jquery.appear.min.js"></script>
+    <script src="js/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
+    <script src="js/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
+    <script src="js/vendors/jquery-validate/jquery.validate.min.js"></script>
+    <script src="js/vendors/nouislider/nouislider.min.js"></script>
+    <script src="js/vendors/odometer/odometer.min.js"></script>
+    <script src="js/vendors/tiny-slider/tiny-slider.min.js"></script>
+    <script src="js/vendors/owl-carousel/owl.carousel.min.js"></script>
+    <script src="js/vendors/wnumb/wNumb.min.js"></script>
+    <script src="js/vendors/jquery-circleType/jquery.circleType.js"></script>
+    <script src="js/vendors/jquery-lettering/jquery.lettering.min.js"></script>
+    <script src="js/vendors/tilt/tilt.jquery.js"></script>
+    <script src="js/vendors/wow/wow.js"></script>
+    <script src="js/vendors/isotope/isotope.js"></script>
+    <script src="js/vendors/countdown/countdown.min.js"></script>
+    <script src="js/eduact.js"></script>
+</body>
+
+
+</html>

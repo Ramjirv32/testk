@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"strings"
 
+	"gobackend/models"
 	collegesvc "gobackend/services/college"
 	"gobackend/utils"
 )
@@ -24,7 +25,7 @@ func SearchUniversity(w http.ResponseWriter, r *http.Request) {
 
 	result, err := collegesvc.GetCollegeFromCache(name)
 	if err == nil && result != nil {
-		utils.RespondJSON(w, http.StatusOK, result)
+		utils.RespondJSON(w, http.StatusOK, withoutReviewsAndFAQ(result))
 		return
 	}
 
@@ -32,7 +33,7 @@ func SearchUniversity(w http.ResponseWriter, r *http.Request) {
 	if nameWithSpaces != name {
 		result, err = collegesvc.GetCollegeFromCache(nameWithSpaces)
 		if err == nil && result != nil {
-			utils.RespondJSON(w, http.StatusOK, result)
+			utils.RespondJSON(w, http.StatusOK, withoutReviewsAndFAQ(result))
 			return
 		}
 	}
@@ -43,7 +44,7 @@ func SearchUniversity(w http.ResponseWriter, r *http.Request) {
 		name = validated.Name
 		result, err = collegesvc.GetCollegeFromCache(name)
 		if err == nil && result != nil {
-			utils.RespondJSON(w, http.StatusOK, result)
+			utils.RespondJSON(w, http.StatusOK, withoutReviewsAndFAQ(result))
 			return
 		}
 	}
@@ -59,7 +60,7 @@ func SearchUniversity(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	utils.RespondJSON(w, http.StatusOK, serperResult)
+	utils.RespondJSON(w, http.StatusOK, withoutReviewsAndFAQ(serperResult))
 }
 
 func GetAllColleges(w http.ResponseWriter, r *http.Request) {
@@ -68,7 +69,37 @@ func GetAllColleges(w http.ResponseWriter, r *http.Request) {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
 		return
 	}
+	for i := range colleges {
+		colleges[i] = *withoutReviewsAndFAQ(&colleges[i])
+	}
 	utils.RespondJSON(w, http.StatusOK, colleges)
+}
+
+func withoutReviewsAndFAQ(stats *models.CollegeStats) *models.CollegeStats {
+	if stats == nil {
+		return nil
+	}
+	clean := *stats
+	clean.Files = withoutReviewFAQKeys(clean.Files)
+	clean.SerperSections = withoutReviewFAQKeys(clean.SerperSections)
+	clean.RawData = withoutReviewFAQKeys(clean.RawData)
+	return &clean
+}
+
+func withoutReviewFAQKeys(source map[string]interface{}) map[string]interface{} {
+	if source == nil {
+		return nil
+	}
+	clean := make(map[string]interface{}, len(source))
+	for key, value := range source {
+		name := strings.TrimSuffix(strings.ToLower(strings.TrimSpace(key)), ".json")
+		switch name {
+		case "review", "reviews", "faq", "faqs":
+			continue
+		}
+		clean[key] = value
+	}
+	return clean
 }
 
 type CheckOrStartRequest struct {
@@ -127,6 +158,7 @@ func CheckOrStart(w http.ResponseWriter, r *http.Request) {
 	if !req.Immediate {
 		cachedStats, err := collegesvc.GetCollegeFromCache(req.CollegeName)
 		if err == nil && cachedStats != nil {
+			cachedStats = withoutReviewsAndFAQ(cachedStats)
 			pipeline, pipelineErr := ensureDetails(cachedStats.CollegeName, cachedStats.Country, originalQuery)
 			response := detailPipelineResponse(cachedStats, cachedStats.CollegeName, cachedStats.Country, true, pipeline, pipelineErr)
 			response["files"] = cachedStats.Files
@@ -151,6 +183,7 @@ func CheckOrStart(w http.ResponseWriter, r *http.Request) {
 		if !req.Immediate {
 			cachedStats2, err2 := collegesvc.GetCollegeFromCache(req.CollegeName)
 			if err2 == nil && cachedStats2 != nil {
+				cachedStats2 = withoutReviewsAndFAQ(cachedStats2)
 				pipeline, pipelineErr := ensureDetails(cachedStats2.CollegeName, cachedStats2.Country, originalQuery)
 				response := detailPipelineResponse(cachedStats2, cachedStats2.CollegeName, cachedStats2.Country, true, pipeline, pipelineErr)
 				response["files"] = cachedStats2.Files
@@ -171,6 +204,7 @@ func CheckOrStart(w http.ResponseWriter, r *http.Request) {
 	}
 	if pipeline.AlreadyRunning {
 		if cached, cacheErr := collegesvc.GetCollegeFromCache(req.CollegeName); cacheErr == nil && cached != nil {
+			cached = withoutReviewsAndFAQ(cached)
 			response := detailPipelineResponse(cached, cached.CollegeName, cached.Country, true, pipeline, nil)
 			response["files"] = cached.Files
 			utils.RespondJSON(w, http.StatusOK, response)
@@ -192,7 +226,8 @@ func CheckOrStart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	serperResult = withoutReviewsAndFAQ(serperResult)
 	response := detailPipelineResponse(serperResult, serperResult.CollegeName, serperResult.Country, false, pipeline, nil)
-	response["files"] = serperResult.Files
+	response["files"] = withoutReviewFAQKeys(serperResult.Files)
 	utils.RespondJSON(w, http.StatusOK, response)
 }

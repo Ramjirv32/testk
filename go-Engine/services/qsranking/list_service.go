@@ -15,6 +15,7 @@ import (
 	"gobackend/config"
 
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
@@ -30,6 +31,9 @@ type RankingListItem struct {
 	LogoURL     string `bson:"logo_url" json:"logo_url"`
 	LogoPath    string `bson:"logo_path" json:"logo_path"`
 	IsQSRanked  bool   `bson:"is_qs_ranked" json:"is_qs_ranked"`
+	// Tied records QS's "=" marker, which is stripped from Rank so the UI can
+	// print a plain number next to a short "tied" hint.
+	Tied bool `bson:"tied" json:"tied"`
 }
 
 func ListDirectory(ctx context.Context, page, perPage int, filters RankingFilters) (*RankingListResponse, error) {
@@ -54,8 +58,15 @@ func ListDirectory(ctx context.Context, page, perPage int, filters RankingFilter
 	if err != nil {
 		return nil, fmt.Errorf("count university directory: %w", err)
 	}
-	options := options.Find().SetSort(bson.D{{Key: "name", Value: 1}}).SetSkip(int64((page - 1) * perPage)).SetLimit(int64(perPage)).SetProjection(bson.M{"_id": 0})
-	cursor, err := config.QSUniversityDirectoryCollection.Find(ctx, filter, options)
+	findOptions := options.Find().
+		SetSort(bson.D{{Key: "name", Value: 1}}).
+		SetSkip(int64((page - 1) * perPage)).
+		SetLimit(int64(perPage)).
+		SetProjection(bson.M{
+			"_id": 0, "name": 1, "inner_url": 1, "location": 1,
+			"country": 1, "logo_url": 1, "logo_path": 1, "is_qs_ranked": 1,
+		})
+	cursor, err := config.QSUniversityDirectoryCollection.Find(ctx, filter, findOptions)
 	if err != nil {
 		return nil, fmt.Errorf("find university directory: %w", err)
 	}
@@ -64,6 +75,8 @@ func ListDirectory(ctx context.Context, page, perPage int, filters RankingFilter
 	if err := cursor.All(ctx, &items); err != nil {
 		return nil, fmt.Errorf("decode university directory: %w", err)
 	}
+	year := latestRankingYear(ctx)
+	attachDirectoryRanks(ctx, items, year)
 	values, err := config.QSUniversityDirectoryCollection.Distinct(ctx, "country", bson.M{"country": bson.M{"$ne": ""}})
 	if err != nil {
 		return nil, fmt.Errorf("list directory countries: %w", err)
@@ -75,7 +88,78 @@ func ListDirectory(ctx context.Context, page, perPage int, filters RankingFilter
 		}
 	}
 	sort.Strings(countries)
-	return &RankingListResponse{Items: items, Countries: countries, Page: page, PerPage: perPage, TotalItems: total, TotalPages: int(math.Ceil(float64(total) / float64(perPage))), Year: latestRankingYear(ctx), Cache: "mongodb"}, nil
+	return &RankingListResponse{Items: items, Countries: countries, Page: page, PerPage: perPage, TotalItems: total, TotalPages: int(math.Ceil(float64(total) / float64(perPage))), Year: year, Cache: "mongodb"}, nil
+}
+
+// attachDirectoryRanks copies the published QS rank onto directory rows. The
+// directory collection has no rank columns of its own, so without this the
+// "All universities" tab can only print a ranked/not-ranked label.
+func attachDirectoryRanks(ctx context.Context, items []RankingListItem, year int) {
+	if year < 1 || len(items) == 0 {
+		return
+	}
+	names := make([]string, 0, len(items))
+	seen := make(map[string]struct{}, len(items))
+	for _, item := range items {
+		name := strings.TrimSpace(item.Name)
+		if name == "" {
+			continue
+		}
+		key := directoryNameKey(name)
+		if _, exists := seen[key]; exists {
+			continue
+		}
+		seen[key] = struct{}{}
+		names = append(names, name)
+	}
+	if len(names) == 0 {
+		return
+	}
+	projection := options.Find().SetProjection(bson.M{"_id": 0, "name": 1, "rank": 1, "rank_order": 1, "score": 1, "tied": 1})
+	ranks := make(map[string]RankingListItem, len(names))
+	collect := func(cursor *mongo.Cursor) {
+		defer cursor.Close(ctx)
+		for cursor.Next(ctx) {
+			var row RankingListItem
+			if cursor.Decode(&row) != nil {
+				continue
+			}
+			ranks[directoryNameKey(row.Name)] = row
+		}
+	}
+	// Exact names hit the {ranking_year, name} index directly.
+	cursor, err := config.QSRankingsCollection.Find(ctx, bson.M{"ranking_year": year, "name": bson.M{"$in": names}}, projection)
+	if err == nil {
+		collect(cursor)
+	}
+	// The two scrapers disagree on capitalisation for a handful of rows, so the
+	// leftovers get one anchored, case-insensitive lookup.
+	missing := make([]interface{}, 0, len(names))
+	for _, name := range names {
+		if _, found := ranks[directoryNameKey(name)]; !found {
+			missing = append(missing, bson.M{"name": bson.M{"$regex": "^" + regexp.QuoteMeta(name) + "$", "$options": "i"}})
+		}
+	}
+	if len(missing) > 0 {
+		if cursor, err := config.QSRankingsCollection.Find(ctx, bson.M{"ranking_year": year, "$or": missing}, projection); err == nil {
+			collect(cursor)
+		}
+	}
+	for index := range items {
+		row, found := ranks[directoryNameKey(items[index].Name)]
+		if !found {
+			continue
+		}
+		items[index].Rank = row.Rank
+		items[index].RankOrder = row.RankOrder
+		items[index].Score = row.Score
+		items[index].RankingYear = year
+		items[index].Tied = row.Tied
+	}
+}
+
+func directoryNameKey(name string) string {
+	return strings.ToLower(strings.Join(strings.Fields(name), " "))
 }
 
 type RankingListResponse struct {
@@ -183,7 +267,7 @@ func ListRankings(ctx context.Context, page, perPage, year int, filters RankingF
 		SetLimit(int64(perPage)).
 		SetProjection(bson.M{
 			"_id": 0, "ranking_year": 1, "rank": 1, "rank_order": 1,
-			"score": 1, "name": 1, "inner_url": 1, "location": 1,
+			"score": 1, "tied": 1, "name": 1, "inner_url": 1, "location": 1,
 			"country": 1, "logo_url": 1, "logo_path": 1,
 		})
 	cursor, err := config.QSRankingsCollection.Find(ctx, filter, findOptions)
@@ -216,6 +300,13 @@ func ListRankings(ctx context.Context, page, perPage, year int, filters RankingF
 		}
 	}
 	return response, nil
+}
+
+// LatestRankingYear exposes the newest QS edition stored in MongoDB so
+// callers outside this package resolve lookups against the same edition the
+// list endpoint serves.
+func LatestRankingYear(ctx context.Context) int {
+	return latestRankingYear(ctx)
 }
 
 func latestRankingYear(ctx context.Context) int {

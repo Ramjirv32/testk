@@ -17,6 +17,7 @@ import (
 
 	"github.com/gorilla/websocket"
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 var profileUpgrader = websocket.Upgrader{CheckOrigin: func(_ *http.Request) bool { return true }}
@@ -34,13 +35,26 @@ func profileByName(ctx context.Context, name string) (bson.M, bool) {
 
 func rankingByName(ctx context.Context, name string) (bson.M, bool) {
 	var ranking bson.M
-	filter := bson.M{"name": bson.M{"$regex": "^" + regexp.QuoteMeta(strings.TrimSpace(name)) + "$", "$options": "i"}}
-	if config.QSRankingsCollection.FindOne(ctx, filter).Decode(&ranking) == nil {
+	pattern := bson.M{"$regex": "^" + regexp.QuoteMeta(strings.TrimSpace(name)) + "$", "$options": "i"}
+	// Every university is stored once per edition, so an unfiltered FindOne
+	// returns an arbitrary year. Resolve against the edition being displayed.
+	latestFilter := bson.M{"name": pattern}
+	if year := qsrankingsvc.LatestRankingYear(ctx); year > 0 {
+		latestFilter["ranking_year"] = year
+	}
+	if config.QSRankingsCollection.FindOne(ctx, latestFilter).Decode(&ranking) == nil {
 		ranking["dataset"] = "qs_rankings"
 		delete(ranking, "_id")
 		return ranking, true
 	}
-	if config.QSUniversityDirectoryCollection.FindOne(ctx, filter).Decode(&ranking) == nil {
+	// Older editions remain reachable for universities that left the newest one.
+	newestFirst := options.FindOne().SetSort(bson.D{{Key: "ranking_year", Value: -1}})
+	if config.QSRankingsCollection.FindOne(ctx, bson.M{"name": pattern}, newestFirst).Decode(&ranking) == nil {
+		ranking["dataset"] = "qs_rankings"
+		delete(ranking, "_id")
+		return ranking, true
+	}
+	if config.QSUniversityDirectoryCollection.FindOne(ctx, bson.M{"name": pattern}).Decode(&ranking) == nil {
 		ranking["dataset"] = "all_universities"
 		if _, exists := ranking["ranking_year"]; !exists {
 			ranking["ranking_year"] = currentDirectoryYear()
@@ -75,6 +89,8 @@ func intValue(value interface{}) int {
 	}
 }
 
+const profileFreshnessWindow = 365 * 24 * time.Hour
+
 func profileIsCurrent(profile, ranking bson.M) bool {
 	status := strings.ToLower(strings.TrimSpace(fmt.Sprint(profile["scrape_status"])))
 	if status != "" && status != "<nil>" && status != "complete" {
@@ -85,11 +101,15 @@ func profileIsCurrent(profile, ranking bson.M) bool {
 	if profileYear > 0 && expectedYear > 0 {
 		return profileYear == expectedYear
 	}
-	// Compatibility for profiles created before ranking_year was stored.
-	if scrapedAt, ok := profile["scraped_at"].(string); ok {
+	// Profiles written before ranking_year was persisted stay valid for one
+	// edition cycle instead of expiring on every calendar-year boundary.
+	switch scrapedAt := profile["scraped_at"].(type) {
+	case string:
 		if parsed, err := time.Parse(time.RFC3339, scrapedAt); err == nil {
-			return parsed.Year() == time.Now().UTC().Year()
+			return time.Since(parsed) < profileFreshnessWindow
 		}
+	case time.Time:
+		return time.Since(scrapedAt) < profileFreshnessWindow
 	}
 	return false
 }
@@ -112,7 +132,17 @@ func Profile(w http.ResponseWriter, r *http.Request) {
 			utils.RespondJSON(w, http.StatusOK, bson.M{"status": "ready", "profile": profile, "ranking": ranking})
 			return
 		}
+		// A failed scrape used to leave the page polling forever because the
+		// worker drops the RabbitMQ delivery. Report it so the UI offers a retry.
+		if message, failed := qsrankingsvc.IsProfileFailed(name); failed && !qsrankingsvc.IsProfileRunning(name) {
+			utils.RespondJSON(w, http.StatusOK, bson.M{"status": "failed", "error": message, "running": false, "ranking": ranking, "profile": profile})
+			return
+		}
 		utils.RespondJSON(w, http.StatusOK, bson.M{"status": "scraping", "running": qsrankingsvc.IsProfileRunning(name), "ranking": ranking, "profile": profile})
+		return
+	}
+	if message, failed := qsrankingsvc.IsProfileFailed(name); failed {
+		utils.RespondJSON(w, http.StatusOK, bson.M{"status": "failed", "error": message, "running": qsrankingsvc.IsProfileRunning(name), "ranking": ranking})
 		return
 	}
 	utils.RespondJSON(w, http.StatusOK, bson.M{"status": "pending", "running": qsrankingsvc.IsProfileRunning(name), "ranking": ranking})

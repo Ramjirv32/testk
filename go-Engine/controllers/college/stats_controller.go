@@ -8,7 +8,6 @@ import (
 	"log"
 	"net/http"
 	"os"
-	"regexp"
 	"strings"
 	"time"
 
@@ -38,18 +37,32 @@ func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
 	qsCtx, qsCancel := context.WithTimeout(r.Context(), 5*time.Second)
 	defer qsCancel()
 	var qsProfile bson.M
-	qsName := bson.M{"$regex": "^" + regexp.QuoteMeta(collegeName) + "$", "$options": "i"}
+	qsPattern := collegesvc.GetFlexibleNameRegex(collegeName)
+	qsName := bson.M{"$regex": qsPattern, "$options": "i"}
 	if err := config.QSUniversityProfilesCollection.FindOne(qsCtx, bson.M{"college_name": qsName}).Decode(&qsProfile); err == nil {
 		delete(qsProfile, "_id")
 		delete(qsProfile, "key")
-		go collegesvc.TrackCollegeSearch(collegeName, fmt.Sprint(qsProfile["country"]))
+		profName := fmt.Sprint(qsProfile["college_name"])
+		if profName == "" {
+			profName = collegeName
+		}
+		go collegesvc.TrackCollegeSearch(profName, fmt.Sprint(qsProfile["country"]))
 		utils.RespondJSON(w, http.StatusOK, qsProfile)
 		return
 	}
 	var qsRanking bson.M
 	if err := config.QSRankingsCollection.FindOne(qsCtx, bson.M{"name": qsName}).Decode(&qsRanking); err == nil {
+		cName := fmt.Sprint(qsRanking["name"])
+		if cName == "" {
+			cName = collegeName
+		}
+		cCountry := fmt.Sprint(qsRanking["country"])
+		go collegesvc.TrackCollegeSearch(cName, cCountry)
+		go func() {
+			_, _ = collegesvc.EnsureCollegeDetailPipeline(cName, cCountry, cName)
+		}()
 		utils.RespondJSON(w, http.StatusOK, bson.M{
-			"college_name": qsRanking["name"], "country": qsRanking["country"],
+			"college_name": cName, "country": cCountry,
 			"location": qsRanking["location"], "logo_path": qsRanking["logo_path"],
 			"source": "QS", "source_url": qsRanking["inner_url"], "website": qsRanking["inner_url"],
 			"summary":         "This QS university profile is in the managed scraping queue. Detailed sections will appear automatically when processing completes.",
@@ -61,34 +74,22 @@ func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// 1. VALIDATE AND NORMALIZE USING GROQ
-	validationReq := collegesvc.CollegeValidationRequest{
-		CollegeName: collegeName,
-		Country:     country,
-		City:        location,
+	// 1. Check Redis and MongoDB cache first before remote validation
+	if redisCollege, redisErr := redisService.GetCollegeFromRedis(collegeName); redisErr == nil {
+		log.Printf(" Redis HIT for: %s (status: %s)", collegeName, redisCollege.ApprovalStatus)
+		go collegesvc.TrackCollegeSearch(redisCollege.CollegeName, redisCollege.Country)
+		utils.RespondJSON(w, http.StatusOK, redisCollege)
+		return
 	}
-	validated := collegesvc.ValidateCollegeName(validationReq)
-
-	if validated.IsValid {
-		log.Printf(" Groq Normalized: '%s' -> '%s' (%s, %s)", collegeName, validated.Name, validated.Location, validated.Country)
-		// Switch to official names for all subsequent operations
-		collegeName = validated.Name
-		country = validated.Country
-		location = validated.Location
-	} else {
-		log.Printf(" Groq Validation Failed for: %s. Error: %s", collegeName, validated.Error)
-		// If Groq explicitly couldn't find it, we might want to stop here to avoid junk searches
-		if strings.Contains(validated.Name, "N/A") || validated.Error != "" {
-			utils.RespondJSON(w, http.StatusNotFound, map[string]interface{}{
-				"error":        "College not found",
-				"details":      validated.Error,
-				"college_name": collegeName,
-				"is_na":        true,
-			})
-			return
-		}
+	if mongoCollege, mongoErr := collegesvc.GetCollegeFromCache(collegeName); mongoErr == nil && mongoCollege != nil {
+		log.Printf(" MongoDB HIT for: %s (status: %s)", collegeName, mongoCollege.ApprovalStatus)
+		go redisService.SaveCollegeToRedis(mongoCollege)
+		go collegesvc.TrackCollegeSearch(mongoCollege.CollegeName, mongoCollege.Country)
+		utils.RespondJSON(w, http.StatusOK, mongoCollege)
+		return
 	}
 
+	// Search MongoDB / Redis exclusively by the requested college name without artificial normalization
 	log.Printf(" Fetching stats for: %s", collegeName)
 
 	var mongoCollege *models.CollegeStats
@@ -110,8 +111,12 @@ func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
 	}).Decode(&mongoCollege)
 
 	if err != nil {
+		log.Printf(" Exact FindOne failed for '%s': %v, trying GetCollegeFromCache...", collegeName, err)
 		// FALLBACK: CASE INSENSITIVE REGEX (for natural language search)
 		mongoCollege, mongoErr = collegesvc.GetCollegeFromCache(collegeName)
+		if mongoErr != nil {
+			log.Printf(" GetCollegeFromCache failed for '%s': %v", collegeName, mongoErr)
+		}
 	} else {
 		mongoErr = nil
 	}
@@ -134,22 +139,47 @@ func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
 		if orchestratorURL == "" {
 			orchestratorURL = "http://localhost:4300"
 		}
-		runURL := fmt.Sprintf("%s/api/run", strings.TrimSuffix(orchestratorURL, "/"))
+		targetCountry := cCountry
+		if strings.TrimSpace(targetCountry) == "" {
+			targetCountry = "India"
+		}
 
-		requestBody, _ := json.Marshal(map[string]interface{}{
+		// Also start durable pipeline monitoring in go-engine
+		_, _ = collegesvc.EnsureCollegeDetailPipeline(cName, targetCountry, cName)
+
+		// Primary: trigger full 17-section parallel scraping via check-or-start
+		checkURL := fmt.Sprintf("%s/api/college/check-or-start", strings.TrimSuffix(orchestratorURL, "/"))
+		checkBody, _ := json.Marshal(map[string]interface{}{
 			"college_name": cName,
-			"modes":        "",
-			"year":         "2026",
+			"country":      targetCountry,
+			"immediate":    false,
 		})
 
-		log.Printf(" Auto-triggering Go Orchestrator for: %s at %s", cName, runURL)
-		resp, err := http.Post(runURL, "application/json", bytes.NewBuffer(requestBody))
-		if err != nil {
-			log.Printf(" Auto-trigger failed for %s: %v", cName, err)
-			return
+		log.Printf(" Auto-triggering Parallel Scraper for: %s (%s) at %s", cName, targetCountry, checkURL)
+		client := &http.Client{Timeout: 10 * time.Second}
+		resp, err := client.Post(checkURL, "application/json", bytes.NewBuffer(checkBody))
+		if err == nil {
+			defer resp.Body.Close()
+			log.Printf(" Auto-triggered Parallel Scraper for %s. Response status: %d", cName, resp.StatusCode)
+			if resp.StatusCode == http.StatusOK {
+				return
+			}
+		} else {
+			log.Printf(" Warning: Parallel Scraper call failed for %s: %v, trying legacy /api/run...", cName, err)
 		}
-		defer resp.Body.Close()
-		log.Printf(" Auto-triggered Go Orchestrator for %s. Response status: %d", cName, resp.StatusCode)
+
+		// Fallback: legacy /api/run with all modes
+		runURL := fmt.Sprintf("%s/api/run", strings.TrimSuffix(orchestratorURL, "/"))
+		runBody, _ := json.Marshal(map[string]interface{}{
+			"college_name": cName,
+			"modes":        "all",
+			"country":      targetCountry,
+			"year":         "2026",
+		})
+		if rResp, rErr := client.Post(runURL, "application/json", bytes.NewBuffer(runBody)); rErr == nil {
+			defer rResp.Body.Close()
+			log.Printf(" Legacy /api/run triggered for %s. Response status: %d", cName, rResp.StatusCode)
+		}
 	}(collegeName, country, location)
 
 	utils.RespondJSON(w, http.StatusAccepted, map[string]string{

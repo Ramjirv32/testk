@@ -21,15 +21,20 @@ export default function CheckPage() {
         });
 
         if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
+          throw new Error('Could not check system status. Please try again.');
         }
 
         const data = await response.json();
-        setStatus(data.status);
-        setMessage(data.message);
+        const reportedStatus = typeof data.status === 'string' ? data.status.toLowerCase() : '';
+        const isHealthy = ['running', 'active', 'success', 'healthy'].includes(reportedStatus);
+        const isUnavailable = ['error', 'failed', 'unavailable', 'inactive'].includes(reportedStatus);
+        setStatus(isHealthy ? 'Operational' : isUnavailable ? 'Unavailable' : 'Checked');
+        setMessage(isUnavailable
+          ? 'The automation service may be unavailable. Please try again later.'
+          : 'System status was checked successfully.');
         setError('');
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
+      } catch {
+        setError('Could not check system status. Please check your connection and try again.');
         setStatus('error');
       } finally {
         setLoading(false);

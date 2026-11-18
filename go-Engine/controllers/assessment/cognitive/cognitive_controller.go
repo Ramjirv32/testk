@@ -48,7 +48,7 @@ func RegisterForCognitiveTest(w http.ResponseWriter, r *http.Request) {
 	err = cognitiveService.RegisterForTest(userID, user.Email, req)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -138,7 +138,7 @@ func SubmitCognitiveTest(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Printf(" Cognitive test submission error: %v", err)
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -203,7 +203,7 @@ func ApproveCognitiveRegistration(w http.ResponseWriter, r *http.Request) {
 	err := cognitiveService.ApproveRegistration(registrationID, email)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -236,7 +236,7 @@ func RejectCognitiveRegistration(w http.ResponseWriter, r *http.Request) {
 	err := cognitiveService.RejectRegistration(registrationID, req.Reason)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -251,7 +251,7 @@ func GetAllCognitiveResults(w http.ResponseWriter, r *http.Request) {
 	results, err := cognitiveService.GetAllResults()
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -270,7 +270,7 @@ func GetCognitiveResultDetail(w http.ResponseWriter, r *http.Request) {
 	result, err := cognitiveService.GetResultByID(resultID)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusNotFound, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}

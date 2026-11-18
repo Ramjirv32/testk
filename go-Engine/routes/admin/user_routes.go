@@ -7,6 +7,6 @@ import (
 )
 
 func RegisterUserRoutes(adminRouter *mux.Router) {
-	adminRouter.HandleFunc("/users", admin.GetAllUsers).Methods("GET", "OPTIONS")
-	adminRouter.HandleFunc("/users/{email}", admin.DeleteUser).Methods("DELETE", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/users", admin.GetAllUsers, "GET", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/users/{email}", admin.DeleteUser, "DELETE", "OPTIONS")
 }

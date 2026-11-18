@@ -52,6 +52,11 @@ func ImportDefaultProfiles(ctx context.Context) (int, error) {
 		key := strings.ToLower(strings.Join(strings.Fields(name), " "))
 		profile["key"] = key
 		profile["updated_at"] = now
+		// Persist the edition the profile belongs to so freshness checks stop
+		// depending on the calendar year of scraped_at.
+		if _, exists := profile["ranking_year"]; !exists {
+			profile["ranking_year"] = latestRankingYear(ctx)
+		}
 		profileWrites = append(profileWrites, mongo.NewUpdateOneModel().
 			SetFilter(bson.M{"key": key}).
 			SetUpdate(bson.M{"$set": profile, "$setOnInsert": bson.M{"created_at": now}}).

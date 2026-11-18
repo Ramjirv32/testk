@@ -6,6 +6,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL } from '@/lib/config';
 import Link from 'next/link';
+import { notifyAdminToast } from '@/lib/admin-toast';
+import { adminFetch, AdminApiError } from '@/lib/admin-api';
 
 interface Registration {
     id: string;
@@ -53,7 +55,7 @@ export default function PescioAdminPage() {
 
     useEffect(() => {
         if (!isLoading && !user) {
-            router.push('/login');
+            router.replace('/login');
             return;
         }
 
@@ -66,7 +68,7 @@ export default function PescioAdminPage() {
         setLoading(true);
         try {
             if (activeTab !== 'results') {
-                const response = await fetch(`${API_URL}/api/admin/pescio/registrations?status=${activeTab}`, {
+                const response = await adminFetch(`${API_URL}/api/admin/pescio/registrations?status=${activeTab}`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
@@ -77,7 +79,7 @@ export default function PescioAdminPage() {
                     setRegistrations(data.registrations || []);
                 }
             } else {
-                const response = await fetch(`${API_URL}/api/admin/pescio/results`, {
+                const response = await adminFetch(`${API_URL}/api/admin/pescio/results`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
@@ -91,7 +93,7 @@ export default function PescioAdminPage() {
 
             await fetchStats();
         } catch (error) {
-            console.error('Error fetching data:', error);
+            notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load PESCIO registrations. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -100,16 +102,16 @@ export default function PescioAdminPage() {
     const fetchStats = async () => {
         try {
             const [pendingRes, approvedRes, rejectedRes, resultsRes] = await Promise.all([
-                fetch(`${API_URL}/api/admin/pescio/registrations?status=pending`, {
+                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=pending`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/pescio/registrations?status=approved`, {
+                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=approved`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/pescio/registrations?status=rejected`, {
+                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=rejected`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/pescio/results`, {
+                adminFetch(`${API_URL}/api/admin/pescio/results`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 })
             ]);
@@ -128,7 +130,7 @@ export default function PescioAdminPage() {
                 completed: completed.count || 0
             });
         } catch (error) {
-            console.error('Error fetching stats:', error);
+            notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load PESCIO statistics. Please try again.');
         }
     };
 
@@ -138,7 +140,7 @@ export default function PescioAdminPage() {
         }
 
         try {
-            const response = await fetch(`${API_URL}/api/admin/pescio/approve/${id}`, {
+            const response = await adminFetch(`${API_URL}/api/admin/pescio/approve/${id}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -150,11 +152,10 @@ export default function PescioAdminPage() {
                 alert('Registration approved successfully');
                 window.location.reload();
             } else {
-                alert('Failed to approve registration');
+                notifyAdminToast('Could not approve this registration. Please try again.');
             }
-        } catch (error) {
-            console.error('Error approving registration:', error);
-            alert('An error occurred');
+        } catch {
+            notifyAdminToast('Could not approve this registration. Please check your connection and try again.');
         }
     };
 
@@ -165,7 +166,7 @@ export default function PescioAdminPage() {
         }
 
         try {
-            const response = await fetch(`${API_URL}/api/admin/pescio/reject/${id}`, {
+            const response = await adminFetch(`${API_URL}/api/admin/pescio/reject/${id}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -181,11 +182,10 @@ export default function PescioAdminPage() {
                 alert('Registration rejected successfully');
                 window.location.reload();
             } else {
-                alert('Failed to reject registration');
+                notifyAdminToast('Could not reject this registration. Please try again.');
             }
-        } catch (error) {
-            console.error('Error rejecting registration:', error);
-            alert('An error occurred');
+        } catch {
+            notifyAdminToast('Could not reject this registration. Please check your connection and try again.');
         }
     };
 

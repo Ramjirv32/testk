@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL, SERPER_API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface StatItem {
     category: string;
@@ -52,18 +53,17 @@ export default function AdminCollegeEditPage() {
             setLoading(true);
             setError('');
             const response = await fetch(
-                `${SERPER_API_URL}/api/college-statistics?college_name=${encodeURIComponent(collegeName)}`,
+                `${API_URL}/api/college-statistics?college_name=${encodeURIComponent(collegeName)}`,
                 {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
                 }
             );
-            const data = await response.json();
-
-            if (data.error) {
-                setError(data.error);
+            if (!response.ok) {
+                setError(safeApiErrorMessage(response.status));
             } else {
+                const data = await response.json();
                 setCollegeData(data);
             }
         } catch (err) {
@@ -91,8 +91,6 @@ export default function AdminCollegeEditPage() {
                 body: JSON.stringify(collegeData),
             });
 
-            const result = await response.json();
-
             if (response.ok) {
                 setSuccessMessage(' College updated successfully! Refreshing page...');
                 setIsEditMode(false);
@@ -102,7 +100,7 @@ export default function AdminCollegeEditPage() {
                     window.location.reload();
                 }, 1000);
             } else {
-                setError(result.error || 'Failed to update college');
+                setError(safeApiErrorMessage(response.status));
 
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }

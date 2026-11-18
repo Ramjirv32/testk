@@ -40,7 +40,7 @@ func RegisterForBehavioralTest(w http.ResponseWriter, r *http.Request) {
 	err = behavioralService.RegisterForTest(userID, user.Email)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -152,7 +152,7 @@ func SubmitBehavioralTest(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Printf(" Behavioral test submission error: %v", err)
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -217,7 +217,7 @@ func ApproveBehavioralRegistration(w http.ResponseWriter, r *http.Request) {
 	err := behavioralService.ApproveRegistration(registrationID, email)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -250,7 +250,7 @@ func RejectBehavioralRegistration(w http.ResponseWriter, r *http.Request) {
 	err := behavioralService.RejectRegistration(registrationID, req.Reason)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -265,7 +265,7 @@ func GetAllBehavioralResults(w http.ResponseWriter, r *http.Request) {
 	results, err := behavioralService.GetAllResults()
 	if err != nil {
 		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}
@@ -284,7 +284,7 @@ func GetBehavioralResultDetail(w http.ResponseWriter, r *http.Request) {
 	result, err := behavioralService.GetResultByID(resultID)
 	if err != nil {
 		utils.RespondJSON(w, http.StatusNotFound, map[string]string{
-			"error": err.Error(),
+			"error": "Unable to process this request. Please try again.",
 		})
 		return
 	}

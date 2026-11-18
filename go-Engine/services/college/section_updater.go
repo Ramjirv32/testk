@@ -42,44 +42,34 @@ func getKeys(m map[string]interface{}) []string {
 	return keys
 }
 
-func getFlexibleNameRegex(name string) string {
-	// Strip commas, parentheses, brackets, single quotes, double quotes from query
+func GetFlexibleNameRegex(name string) string {
+	// Strip punctuation
 	reg := regexp.MustCompile(`[,\(\)\[\]\'\"&]`)
 	cleaned := reg.ReplaceAllString(name, "")
 
-	// Treat spaces, hyphens, underscores, and dots as separators
+	// Treat spaces, hyphens, underscores, and dots as word separators
 	r := regexp.MustCompile(`[ \-_\.]+`)
 	normalized := r.ReplaceAllString(strings.TrimSpace(cleaned), " ")
 
 	var builder strings.Builder
-	builder.WriteString("^")
+	builder.WriteString("(?i)^")
 
 	words := strings.Split(normalized, " ")
 	for i, word := range words {
+		if strings.TrimSpace(word) == "" {
+			continue
+		}
 		if i > 0 {
-			builder.WriteString(`[- ,().]*`)
+			builder.WriteString(`[\s\-_.]+`)
 		}
-		if len(word) <= 7 {
-			// It's likely an abbreviation (e.g. RV, KPR, KPRIET, IIT, MIT)
-			// Allow any combination of dots, spaces, hyphens between characters
-			for j, char := range word {
-				if j > 0 {
-					builder.WriteString(`[- ,().]*`)
-				}
-				builder.WriteString(regexp.QuoteMeta(string(char)))
-			}
-		} else {
-			// For regular words, just match the word characters (allowing optional dots/hyphens inside)
-			for j, char := range word {
-				if j > 0 {
-					builder.WriteString(`[-.]?`)
-				}
-				builder.WriteString(regexp.QuoteMeta(string(char)))
-			}
-		}
+		builder.WriteString(regexp.QuoteMeta(word))
 	}
-	builder.WriteString(`[- ,().]*$`)
+	builder.WriteString("$")
 	return builder.String()
+}
+
+func getFlexibleNameRegex(name string) string {
+	return GetFlexibleNameRegex(name)
 }
 
 func UpdateSectionInCache(officialName string, searchQuery string, section string, sectionData map[string]interface{}) {

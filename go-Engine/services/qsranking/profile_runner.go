@@ -27,6 +27,54 @@ var profileJobs = struct {
 	state map[string]string
 }{state: make(map[string]string)}
 
+// profileFailureTTL bounds how long a scrape failure stays visible to the UI.
+const profileFailureTTL = 15 * time.Minute
+
+type profileFailure struct {
+	Message string
+	At      time.Time
+}
+
+// profileFailures records recent scrape failures. The RabbitMQ delivery is
+// dropped on error, so this map is the only way the HTTP layer can report it.
+var profileFailures = struct {
+	sync.Mutex
+	state map[string]profileFailure
+}{state: make(map[string]profileFailure)}
+
+func recordProfileFailure(name string, err error) {
+	message := "QS profile scrape failed"
+	if err != nil {
+		message = err.Error()
+	}
+	profileFailures.Lock()
+	profileFailures.state[profileJobKey(name)] = profileFailure{Message: message, At: time.Now()}
+	profileFailures.Unlock()
+}
+
+func clearProfileFailure(name string) {
+	profileFailures.Lock()
+	delete(profileFailures.state, profileJobKey(name))
+	profileFailures.Unlock()
+}
+
+// IsProfileFailed reports the most recent failure for a university while it is
+// still inside the failure TTL.
+func IsProfileFailed(name string) (string, bool) {
+	key := profileJobKey(name)
+	profileFailures.Lock()
+	defer profileFailures.Unlock()
+	failure, exists := profileFailures.state[key]
+	if !exists {
+		return "", false
+	}
+	if time.Since(failure.At) > profileFailureTTL {
+		delete(profileFailures.state, key)
+		return "", false
+	}
+	return failure.Message, true
+}
+
 var profileQueue = struct {
 	sync.Mutex
 	conn      *amqp.Connection
@@ -45,19 +93,22 @@ func IsProfileRunning(name string) bool {
 }
 
 func profileCDPPool() []string {
+	// sp9501-sp9513 is the live BrowserOS pool; the old cr195xx hosts now answer 530.
 	defaults := []string{
-		"https://cr19501.cloudlab.works", "https://cr19502.cloudlab.works",
-		"https://cr19503.cloudlab.works", "https://cr19504.cloudlab.works",
-		"https://cr19505.cloudlab.works", "https://cr19506.cloudlab.works",
-		"https://cr19508.cloudlab.works", "https://cr19509.cloudlab.works",
-		"https://cr19510.cloudlab.works", "https://cr19511.cloudlab.works",
+		"https://sp9501.cloudlab.works", "https://sp9502.cloudlab.works",
+		"https://sp9503.cloudlab.works", "https://sp9504.cloudlab.works",
+		"https://sp9505.cloudlab.works", "https://sp9506.cloudlab.works",
+		"https://sp9507.cloudlab.works", "https://sp9508.cloudlab.works",
+		"https://sp9509.cloudlab.works", "https://sp9510.cloudlab.works",
+		"https://sp9511.cloudlab.works", "https://sp9512.cloudlab.works",
+		"https://sp9513.cloudlab.works",
 	}
 	names := []string{
 		"OFFICIAL_CDP_URL_UG", "OFFICIAL_CDP_URL_PG", "OFFICIAL_CDP_URL_PHD",
 		"OFFICIAL_CDP_URL_ADMISSIONS", "OFFICIAL_CDP_URL_SCHOLARSHIPS",
 		"OFFICIAL_CDP_URL_FACILITIES", "OFFICIAL_CDP_URL_EVENTS",
 		"OFFICIAL_CDP_URL_DEPARTMENTS", "OFFICIAL_CDP_URL_ONLINECOURSES",
-		"OFFICIAL_CDP_URL_ALUMNI",
+		"OFFICIAL_CDP_URL_ALUMNI", "QS_CDP_URL_1", "QS_CDP_URL_2", "BROWSEROS_CDP",
 	}
 	pool := make([]string, 0, len(names))
 	seen := make(map[string]bool)
@@ -75,9 +126,9 @@ func profileCDPPool() []string {
 }
 
 // StartProfileQueue starts a durable RabbitMQ queue with a bounded consumer
-// pool. Twenty concurrent jobs are distributed evenly across the ten CDP
-// endpoints (two browser jobs per endpoint by default); excess requests wait
-// safely in RabbitMQ instead of spawning unbounded processes.
+// pool. Twenty concurrent jobs are distributed evenly across the CDP endpoint
+// pool; excess requests wait safely in RabbitMQ instead of spawning unbounded
+// processes.
 func StartProfileQueue() error {
 	profileQueue.Lock()
 	defer profileQueue.Unlock()
@@ -156,6 +207,9 @@ func profileQueueWorker(deliveries <-chan amqp.Delivery, cdpURL string) {
 		profileJobs.state[key] = "running"
 		profileJobs.Unlock()
 		err := runProfileScrape(message.Name, cdpURL)
+		if err != nil {
+			recordProfileFailure(message.Name, err)
+		}
 		finishProfileJob(key)
 		if err != nil {
 			_ = delivery.Nack(false, false)
@@ -178,6 +232,8 @@ func StartProfileScrape(name string) error {
 	}
 	profileJobs.state[key] = "queued"
 	profileJobs.Unlock()
+	// An explicit retry clears the previous failure so the UI can show progress.
+	clearProfileFailure(name)
 	body, _ := json.Marshal(profileQueueMessage{Name: name})
 	profileQueue.Lock()
 	defer profileQueue.Unlock()

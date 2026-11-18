@@ -28,7 +28,7 @@ type CollegeStats struct {
 	GenderPlacement     []GenderPlacement  `json:"gender_based_placement_last_3_years" bson:"gender_based_placement_last_3_years"`
 	SectorPlacement     []SectorPlacement  `json:"sector_wise_placement_last_3_years" bson:"sector_wise_placement_last_3_years"`
 	TopRecruiters       []string           `json:"top_recruiters" bson:"top_recruiters"`
-	PlacementHighlights string             `json:"placement_highlights" bson:"placement_highlights"`
+	PlacementHighlights interface{}        `json:"placement_highlights" bson:"placement_highlights"`
 
 	Fees               FeesInfo          `json:"fees" bson:"fees"`
 	FeesByYear         []FeesYearInfo    `json:"fees_by_year" bson:"fees_by_year"`
@@ -51,7 +51,8 @@ type CollegeStats struct {
 	// Legacy/Compat fields
 	GlobalRanking          string          `json:"global_ranking_legacy" bson:"global_ranking_legacy"`
 	Departments            []string        `json:"departments" bson:"departments"`
-	StudentStatistics      []StatisticItem `json:"student_statistics" bson:"student_statistics"`
+	StudentStatisticsItems []StatisticItem `json:"student_statistics_items,omitempty" bson:"student_statistics_items,omitempty"`
+	StudentStatistics      interface{}     `json:"student_statistics" bson:"student_statistics"`
 	AdditionalDetailsItems []StatisticItem `json:"additional_details" bson:"additional_details"`
 	Sources                []string        `json:"sources" bson:"sources"`
 	ValidationWarnings     []string        `json:"validation_warnings" bson:"validation_warnings"`
@@ -124,6 +125,7 @@ type FacultyStaffDetail struct {
 
 type PlacementInfo struct {
 	Year                  interface{} `json:"year" bson:"year"`
+	LatestYear            interface{} `json:"latest_year,omitempty" bson:"latest_year,omitempty"`
 	HighestPackage        interface{} `json:"highest_package" bson:"highest_package"`
 	AveragePackage        interface{} `json:"average_package" bson:"average_package"`
 	MedianPackage         interface{} `json:"median_package" bson:"median_package"`
@@ -131,6 +133,7 @@ type PlacementInfo struct {
 	PlacementRatePercent  interface{} `json:"placement_rate_percent" bson:"placement_rate_percent"`
 	TotalStudentsPlaced   interface{} `json:"total_students_placed" bson:"total_students_placed"`
 	TotalCompaniesVisited interface{} `json:"total_companies_visited" bson:"total_companies_visited"`
+	CompaniesVisited      interface{} `json:"companies_visited,omitempty" bson:"companies_visited,omitempty"`
 	GraduateOutcomesNote  string      `json:"graduate_outcomes_note" bson:"graduate_outcomes_note"`
 }
 
@@ -173,17 +176,22 @@ type FeesInfo struct {
 }
 
 type FeeGroup struct {
-	PerYear     interface{} `json:"per_year" bson:"per_year"`
-	TotalCourse interface{} `json:"total_course" bson:"total_course"`
-	Currency    string      `json:"currency" bson:"currency"`
+	PerYear              interface{} `json:"per_year" bson:"per_year"`
+	DomesticPerYear      interface{} `json:"domestic_per_year,omitempty" bson:"domestic_per_year,omitempty"`
+	InternationalPerYear interface{} `json:"international_per_year,omitempty" bson:"international_per_year,omitempty"`
+	TotalCourse          interface{} `json:"total_course" bson:"total_course"`
+	Currency             string      `json:"currency" bson:"currency"`
+	Breakdown            interface{} `json:"breakdown,omitempty" bson:"breakdown,omitempty"`
 }
 
 type FeesYearInfo struct {
-	Year          string   `json:"year" bson:"year"`
-	UG            FeeGroup `json:"UG" bson:"UG"`
-	PG            FeeGroup `json:"PG" bson:"PG"`
-	PhD           FeeGroup `json:"PhD" bson:"PhD"`
-	HostelPerYear float64  `json:"hostel_per_year" bson:"hostel_per_year"`
+	Year          string      `json:"year" bson:"year"`
+	Amount        interface{} `json:"amount,omitempty" bson:"amount,omitempty"`
+	Details       string      `json:"details,omitempty" bson:"details,omitempty"`
+	UG            interface{} `json:"UG,omitempty" bson:"UG,omitempty"`
+	PG            interface{} `json:"PG,omitempty" bson:"PG,omitempty"`
+	PhD           interface{} `json:"PhD,omitempty" bson:"PhD,omitempty"`
+	HostelPerYear interface{} `json:"hostel_per_year,omitempty" bson:"hostel_per_year,omitempty"`
 }
 
 type ScholarshipItem struct {

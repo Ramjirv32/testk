@@ -5,11 +5,11 @@ export const GRE_API_URL = (process.env.NEXT_PUBLIC_GRE_API_URL || 'http://local
 export const WS_URL = API_URL.replace(/^http/, 'ws');
 
 // Python Serper API URL for college search and statistics (AI Server)
-export const SERPER_API_URL = process.env.NEXT_PUBLIC_SERPER_API_URL || 'http://localhost:5000';
+export const SERPER_API_URL = process.env.NEXT_PUBLIC_SERPER_API_URL || 'http://localhost:7000';
 export const SERPER_WS_URL = SERPER_API_URL.replace(/^http/, 'ws');
 
-// Python Scraper pipeline API (server.py — port 5000) proxied through Go backend in production
-export const SCRAPER_API_URL = (process.env.NEXT_PUBLIC_SCRAPER_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+// Scraper pipeline API (Go orchestrator on port 4300)
+export const SCRAPER_API_URL = (process.env.NEXT_PUBLIC_SCRAPER_API_URL || 'http://localhost:4300').replace(/\/$/, '');
 export const SCRAPER_WS_URL = SCRAPER_API_URL.replace(/^http/, 'ws');
 
 export const NEXT_API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:7000').replace(/\/$/, '');

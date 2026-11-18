@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { GRE_API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 import { X, Check, Search, ShieldCheck, Layers, Calendar, Clock, AlertCircle } from 'lucide-react';
 
 interface Question {
@@ -286,10 +287,14 @@ export const AllocateTestModal: React.FC<AllocateTestModalProps> = ({
       const res = await fetch(url, {
         headers: { 'Authorization': `Bearer ${token}` },
       });
+      if (!res.ok) {
+        setError(safeApiErrorMessage(res.status));
+        return;
+      }
       const data = await res.json();
       setAvailableQuestions(data.data?.available_questions || data.available_questions || []);
-    } catch (err: any) {
-      setError(err.response?.data?.error || 'Failed to fetch unassigned questions');
+    } catch {
+      setError('Could not load unassigned questions. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -400,14 +405,14 @@ export const AllocateTestModal: React.FC<AllocateTestModalProps> = ({
       }
 
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || errData.message || 'Failed to allocate test');
+        setError(safeApiErrorMessage(res.status));
+        return;
       }
 
       onSuccess();
       onClose();
-    } catch (err: any) {
-      setError(err.message || 'Failed to allocate test');
+    } catch {
+      setError('Could not allocate this test. Please check your connection and try again.');
     } finally {
       setSubmitting(false);
     }

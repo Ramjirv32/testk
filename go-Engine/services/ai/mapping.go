@@ -48,8 +48,8 @@ func MapMapToCollegeStats(data map[string]interface{}) *models.CollegeStats {
 
 // SyncLegacyFields populates the legacy slices (student_statistics, additional_details) from structured data
 func SyncLegacyFields(stats *models.CollegeStats) {
-	// Sync StudentStatistics slice for frontend compatibility
-	stats.StudentStatistics = []models.StatisticItem{
+	// Sync StudentStatisticsItems slice for frontend compatibility
+	stats.StudentStatisticsItems = []models.StatisticItem{
 		{Category: "Total students", Value: stats.StudentStatsDetail.TotalEnrollment},
 		{Category: "Undergraduate students", Value: stats.StudentStatsDetail.UGStudents},
 		{Category: "Postgraduate students", Value: stats.StudentStatsDetail.PGStudents},
@@ -73,7 +73,7 @@ func SyncLegacyFields(stats *models.CollegeStats) {
 		if label == "" {
 			label = fmt.Sprintf("%v", entry.Year)
 		}
-		stats.StudentStatistics = append(stats.StudentStatistics, models.StatisticItem{
+		stats.StudentStatisticsItems = append(stats.StudentStatisticsItems, models.StatisticItem{
 			Category: fmt.Sprintf("Enrollment %s", label),
 			Value:    entry.TotalEnrolled,
 		})
@@ -84,7 +84,7 @@ func SyncLegacyFields(stats *models.CollegeStats) {
 		if label == "" {
 			label = fmt.Sprintf("%v", entry.Year)
 		}
-		stats.StudentStatistics = append(stats.StudentStatistics, models.StatisticItem{
+		stats.StudentStatisticsItems = append(stats.StudentStatisticsItems, models.StatisticItem{
 			Category: fmt.Sprintf("Placement %s (%%)", label),
 			Value:    entry.EmploymentRatePercent,
 		})
@@ -92,7 +92,7 @@ func SyncLegacyFields(stats *models.CollegeStats) {
 
 	// Add specific placement stats if available
 	if GetFloatFromAny(stats.Placements.HighestPackage) > 0 {
-		stats.StudentStatistics = append(stats.StudentStatistics, models.StatisticItem{
+		stats.StudentStatisticsItems = append(stats.StudentStatisticsItems, models.StatisticItem{
 			Category: "Highest Package", Value: stats.Placements.HighestPackage,
 		})
 	}

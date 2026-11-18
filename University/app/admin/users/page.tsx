@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { useAdminWebSocket } from '@/hooks/useAdminWebSocket';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface User {
     _id: string;
@@ -27,6 +28,7 @@ export default function UsersPage() {
     const [users, setUsers] = useState<User[]>([]);
     const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState('');
     const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
     const [filterRole, setFilterRole] = useState('All');
@@ -89,6 +91,8 @@ export default function UsersPage() {
     };
 
     const fetchUsers = async () => {
+        setLoading(true);
+        setLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/users`, {
                 headers: {
@@ -96,13 +100,15 @@ export default function UsersPage() {
                 },
             });
 
-            if (response.ok) {
+            if (!response.ok) {
+                setLoadError(safeApiErrorMessage(response.status));
+            } else {
                 const data = await response.json();
                 setUsers(data.users || []);
                 setFilteredUsers(data.users || []);
             }
-        } catch (error) {
-            console.error('Failed to fetch users:', error);
+        } catch {
+            setLoadError('Could not load users. Please check your connection and try again.');
         } finally {
             setLoading(false);
         }
@@ -132,8 +138,7 @@ export default function UsersPage() {
                 fetchUsers();
                 window.location.reload();
             } else {
-                const data = await response.json();
-                showToast(`Failed: ${data.error}`, 'error');
+                showToast(safeApiErrorMessage(response.status), 'error');
             }
         } catch (error) {
             showToast('Failed to delete user', 'error');
@@ -193,6 +198,8 @@ export default function UsersPage() {
                         Refresh
                     </button>
                 </div>
+
+                {loadError && <div role="alert" className="alert alert-danger d-flex align-items-center justify-content-between"><span>{loadError}</span><button type="button" className="btn btn-sm btn-outline-danger" onClick={() => void fetchUsers()}>Retry</button></div>}
 
                 {}
                 <div className="card border-0 shadow-sm" style={{ backgroundColor: '#ffffff', borderRadius: '8px' }}>

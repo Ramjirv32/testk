@@ -11,19 +11,23 @@ interface TuitionFee {
 }
 
 interface Course {
-  course_id: string;
-  college_id: string;
-  collection_name: string;
-  level: string;
-  level_keywords: string[];
-  title: string;
-  department: string;
-  mode: string;
-  duration_months: number;
-  intake: string[];
-  deadline: string;
-  tuition_fee: TuitionFee;
-  curriculum_link: string;
+  course_id?: string;
+  college_id?: string;
+  collection_name?: string;
+  level?: string;
+  level_keywords?: string[];
+  title?: string;
+  course_name?: string;
+  name?: string;
+  department?: string;
+  department_name?: string;
+  mode?: string;
+  duration_months?: number;
+  duration?: string | number;
+  intake?: string[];
+  deadline?: string;
+  tuition_fee?: TuitionFee | any;
+  curriculum_link?: string;
 }
 
 interface ProgramsTabProps {
@@ -399,13 +403,16 @@ export default function ProgramsTab({
                   
                   const isCurriculum = c.curriculum_link && c.curriculum_link !== 'not_available' && c.curriculum_link.startsWith('http');
                   
-                  const durationYears = c.duration_months > 0 ? `${(c.duration_months / 12).toFixed(0)} Years` : '3 Years';
-                  const annualFee = c.tuition_fee?.amount > 0 ? formatCurrency(c.tuition_fee.amount, c.tuition_fee.currency || 'INR') : 'N/A';
+                  const courseTitle = c.title || c.course_name || c.name || 'Course';
+                  const deptDisplay = c.department || c.department_name || '-';
+                  const durationYears = (c.duration_months && c.duration_months > 0) ? `${(c.duration_months / 12).toFixed(0)} Years` : (c.duration ? String(c.duration) : '-');
+                  const feeAmount = c.tuition_fee?.amount || (typeof c.tuition_fee === 'number' ? c.tuition_fee : 0);
+                  const annualFee = feeAmount > 0 ? formatCurrency(feeAmount, c.tuition_fee?.currency || 'INR') : 'N/A';
 
                   return (
                     <tr key={c.course_id || idx} style={{ background: rowBg, borderBottom: '1px solid #e2e8f0', transition: 'background-color 0.2s' }}>
-                      <td style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '600', color: '#1e293b' }}>{c.title}</td>
-                      <td style={{ padding: '16px 20px', fontSize: '14px', color: '#475569' }}>{c.department || 'English'}</td>
+                      <td style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '600', color: '#1e293b' }}>{courseTitle}</td>
+                      <td style={{ padding: '16px 20px', fontSize: '14px', color: '#475569' }}>{deptDisplay}</td>
                       <td style={{ padding: '16px 20px', fontSize: '14px', color: '#475569' }}>{durationYears}</td>
                       <td style={{ padding: '16px 20px', fontSize: '14px', color: '#1e293b', fontWeight: '600' }}>{annualFee}</td>
                       <td style={{ padding: '16px 20px', fontSize: '14px', color: '#475569' }}>{c.mode || 'Regular'}</td>

@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { useAdminWebSocket } from '@/hooks/useAdminWebSocket';
 import { API_URL } from '@/lib/config';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface College {
     college_name: string;
@@ -51,6 +52,7 @@ export default function PendingCollegesPage() {
     const [colleges, setColleges] = useState<College[]>([]);
     const [filteredColleges, setFilteredColleges] = useState<College[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState('');
     const [actionLoading, setActionLoading] = useState<string | null>(null);
     const [toast, setToast] = useState<Toast | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
@@ -125,6 +127,8 @@ export default function PendingCollegesPage() {
     };
 
     const fetchPendingColleges = async () => {
+        setLoading(true);
+        setLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/pending-colleges`, {
                 headers: {
@@ -132,26 +136,20 @@ export default function PendingCollegesPage() {
                 },
             });
 
-            if (response.ok) {
-                const data = await response.json();
-                console.log(' Raw data from backend:', data);
-                console.log(' Total colleges received:', data.colleges?.length || 0);
-
-                const pendingOnly = (data.colleges || []).filter(
-                    (college: College) => college.approval_status === 'pending'
-                );
-
-                console.log(' Pending colleges after filter:', pendingOnly.length);
-                console.log(' Pending colleges:', pendingOnly.map((c: College) => ({
-                    name: c.college_name,
-                    status: c.approval_status
-                })));
-
-                setColleges(pendingOnly);
-                setFilteredColleges(pendingOnly);
+            if (!response.ok) {
+                setLoadError(safeApiErrorMessage(response.status));
+                return;
             }
-        } catch (error) {
-            console.error('Failed to fetch pending colleges:', error);
+
+            const data = await response.json();
+            const pendingOnly = (data.colleges || []).filter(
+                    (college: College) => college.approval_status === 'pending'
+            );
+
+            setColleges(pendingOnly);
+            setFilteredColleges(pendingOnly);
+        } catch {
+            setLoadError('Could not load pending colleges. Please check your connection and try again.');
         } finally {
             setLoading(false);
         }
@@ -180,12 +178,10 @@ export default function PendingCollegesPage() {
                 setTimeout(() => fetchPendingColleges(), 500);
                 window.location.reload();
             } else {
-                const data = await response.json();
-                showToast(`Failed: ${data.error}`, 'error');
+                showToast(safeApiErrorMessage(response.status), 'error');
             }
-        } catch (error) {
-            console.error('Error:', error);
-            showToast('Failed to approve college', 'error');
+        } catch {
+            showToast('Could not approve this college. Please check your connection and try again.', 'error');
         } 
     };
 
@@ -214,11 +210,10 @@ export default function PendingCollegesPage() {
                 setTimeout(() => fetchPendingColleges(), 500);
                 window.location.reload();
             } else {
-                const data = await response.json();
-                showToast(`Failed: ${data.error}`, 'error');
+                showToast(safeApiErrorMessage(response.status), 'error');
             }
-        } catch (error) {
-            showToast('Failed to reject college', 'error');
+        } catch {
+            showToast('Could not reject this college. Please check your connection and try again.', 'error');
         } finally {
             setActionLoading(null);
         }
@@ -282,8 +277,7 @@ export default function PendingCollegesPage() {
                     window.location.reload();
                 }, 1000);
             } else {
-                const data = await response.json();
-                showToast(`Failed: ${data.error}`, 'error');
+                showToast(safeApiErrorMessage(response.status), 'error');
                 setSaveLoading(false);
             }
         } catch (error) {
@@ -417,6 +411,8 @@ export default function PendingCollegesPage() {
                     </button>
                 </div>
 
+                {loadError && <div role="alert" className="alert alert-danger d-flex align-items-center justify-content-between"><span>{loadError}</span><button type="button" className="btn btn-sm btn-outline-danger" disabled={loading} onClick={() => void fetchPendingColleges()}>Retry</button></div>}
+
                 {}
                 <div className="card border-0 shadow-sm" style={{ backgroundColor: '#ffffff', borderRadius: '8px' }}>
                     <div className="card-body p-3">
@@ -474,7 +470,7 @@ export default function PendingCollegesPage() {
             </div>
 
             {}
-            {filteredColleges.length === 0 ? (
+            {loadError ? null : filteredColleges.length === 0 ? (
                 <div className="card border-0 shadow-sm">
                     <div className="card-body text-center py-5">
                         <i className="fas fa-inbox fa-3x mb-3" style={{ color: '#d1d5db' }}></i>

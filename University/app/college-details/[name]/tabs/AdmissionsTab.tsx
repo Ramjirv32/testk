@@ -34,24 +34,44 @@ export default function AdmissionsTab({ admissions = [], college = {} }: Admissi
   const applicationPortal = officialLinks.application_portal || admissionsUrl || collegeUrl;
 
   // Application fee — check all possible currency keys
-  const getFeeDisplay = (level: 'UG' | 'PG'): string | null => {
-    // Check generic key pattern
-    const feeKey = Object.keys(adm).find(k => k.startsWith('application_fee_'));
-    if (feeKey) {
-      const currency = feeKey.split('application_fee_')[1].toUpperCase();
-      const symbol = getCurrencySymbol(currency);
-      const val = adm[feeKey];
-      if (val !== null && val !== undefined && val !== '') {
-        return `${symbol}${val.toLocaleString()}`;
+  const rawAppFee = adm.application_fee || adm.application_fee_inr || adm.application_fee_usd || adm.application_fee_gbp || null;
+
+  const parseFeeItems = (feeVal: any): { exam: string; amount: string; category?: string }[] => {
+    if (!feeVal) return [];
+    if (typeof feeVal === 'number') {
+      return [{ exam: 'General Application', amount: `₹${feeVal.toLocaleString()}`, category: 'One-time, non-refundable' }];
+    }
+    const str = String(feeVal).trim();
+    // Check if it's just a number string
+    if (/^\d+$/.test(str)) {
+      return [{ exam: 'General Application', amount: `₹${parseInt(str, 10).toLocaleString()}`, category: 'One-time, non-refundable' }];
+    }
+    // Parse semicolon or newline-separated exam fee clauses
+    const parts = str.split(/[;\n]+/).map(p => p.trim()).filter(Boolean);
+    const parsed: { exam: string; amount: string; category?: string }[] = [];
+    
+    for (const part of parts) {
+      if (part.includes(':')) {
+        const colonIdx = part.indexOf(':');
+        const examName = part.substring(0, colonIdx).trim();
+        const details = part.substring(colonIdx + 1).trim();
+        parsed.push({
+          exam: examName,
+          amount: details,
+          category: 'Standard Exam / Application Fee'
+        });
+      } else {
+        parsed.push({
+          exam: 'Application Fee',
+          amount: part,
+          category: 'One-time, non-refundable'
+        });
       }
     }
-    if (adm.application_fee_inr) return `₹${adm.application_fee_inr.toLocaleString()}`;
-    if (adm.application_fee_usd) return `$${adm.application_fee_usd}`;
-    if (adm.application_fee_gbp) return `£${adm.application_fee_gbp}`;
-    return null;
+    return parsed.length > 0 ? parsed : [{ exam: 'Application Fee', amount: str, category: 'One-time' }];
   };
 
-  const feeDisplay = getFeeDisplay('UG');
+  const parsedFees = parseFeeItems(rawAppFee);
 
   const proficiency = adm.english_proficiency || {};
 
@@ -195,16 +215,24 @@ export default function AdmissionsTab({ admissions = [], college = {} }: Admissi
             {Object.entries(ugMerit).length > 0 && (
               <div>
                 <h4 style={{ fontSize: '12px', fontWeight: '700', color: '#070642', textTransform: 'uppercase', borderBottom: '2px solid #e2e8f0', paddingBottom: '6px', marginBottom: '12px' }}>Undergraduate</h4>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '10px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {Object.entries(ugMerit).map(([stream, criteria]: [string, any], i) => (
-                    <div key={i} style={{ padding: '12px', border: '1px solid #e2e8f0', borderRadius: '8px', background: '#f8fafc' }}>
-                      <h5 style={{ fontSize: '12px', fontWeight: '700', color: '#070642', margin: '0 0 8px' }}>{stream}</h5>
-                      {Object.entries(criteria).map(([key, val]: [string, any]) => (
-                        <div key={key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#64748b', marginBottom: 4 }}>
-                          <span style={{ textTransform: 'capitalize' }}>{key.replace(/_/g, ' ').replace(' weight', '')}</span>
-                          <span style={{ fontWeight: '700', color: '#070642' }}>{val}%</span>
-                        </div>
-                      ))}
+                    <div key={i} style={{ padding: '16px', border: '1px solid #e2e8f0', borderRadius: '8px', background: '#f8fafc' }}>
+                      <h5 style={{ fontSize: '13px', fontWeight: '700', color: '#070642', margin: '0 0 8px', textTransform: 'capitalize' }}>
+                        {stream === 'criteria' ? 'Eligibility Criteria' : stream}
+                      </h5>
+                      {typeof criteria === 'string' ? (
+                        <p style={{ margin: 0, fontSize: '13px', lineHeight: '1.6', color: '#334155' }}>
+                          {criteria}
+                        </p>
+                      ) : criteria && typeof criteria === 'object' ? (
+                        Object.entries(criteria).map(([key, val]: [string, any]) => (
+                          <div key={key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#64748b', marginBottom: 4 }}>
+                            <span style={{ textTransform: 'capitalize' }}>{key.replace(/_/g, ' ').replace(' weight', '')}</span>
+                            <span style={{ fontWeight: '700', color: '#070642' }}>{val}%</span>
+                          </div>
+                        ))
+                      ) : null}
                     </div>
                   ))}
                 </div>
@@ -213,16 +241,24 @@ export default function AdmissionsTab({ admissions = [], college = {} }: Admissi
             {Object.entries(pgMerit).length > 0 && (
               <div>
                 <h4 style={{ fontSize: '12px', fontWeight: '700', color: '#9a3197', textTransform: 'uppercase', borderBottom: '2px solid #e9d5ff', paddingBottom: '6px', marginBottom: '12px' }}>Postgraduate</h4>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '10px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {Object.entries(pgMerit).map(([stream, criteria]: [string, any], i) => (
-                    <div key={i} style={{ padding: '12px', border: '1px solid #e9d5ff', borderRadius: '8px', background: '#fdf4ff' }}>
-                      <h5 style={{ fontSize: '12px', fontWeight: '700', color: '#9a3197', margin: '0 0 8px' }}>{stream}</h5>
-                      {Object.entries(criteria).map(([key, val]: [string, any]) => (
-                        <div key={key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#64748b', marginBottom: 4 }}>
-                          <span style={{ textTransform: 'capitalize' }}>{key.replace(/_/g, ' ').replace(' weight', '')}</span>
-                          <span style={{ fontWeight: '700', color: '#9a3197' }}>{val}%</span>
-                        </div>
-                      ))}
+                    <div key={i} style={{ padding: '16px', border: '1px solid #e9d5ff', borderRadius: '8px', background: '#fdf4ff' }}>
+                      <h5 style={{ fontSize: '13px', fontWeight: '700', color: '#9a3197', margin: '0 0 8px', textTransform: 'capitalize' }}>
+                        {stream === 'criteria' ? 'Eligibility Criteria' : stream}
+                      </h5>
+                      {typeof criteria === 'string' ? (
+                        <p style={{ margin: 0, fontSize: '13px', lineHeight: '1.6', color: '#334155' }}>
+                          {criteria}
+                        </p>
+                      ) : criteria && typeof criteria === 'object' ? (
+                        Object.entries(criteria).map(([key, val]: [string, any]) => (
+                          <div key={key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#64748b', marginBottom: 4 }}>
+                            <span style={{ textTransform: 'capitalize' }}>{key.replace(/_/g, ' ').replace(' weight', '')}</span>
+                            <span style={{ fontWeight: '700', color: '#9a3197' }}>{val}%</span>
+                          </div>
+                        ))
+                      ) : null}
                     </div>
                   ))}
                 </div>
@@ -232,46 +268,33 @@ export default function AdmissionsTab({ admissions = [], college = {} }: Admissi
         </div>
       )}
 
-      {/*  Row 5: Important Dates Timeline (from backend)  */}
+      {/*  Row 5: Important Dates Table (from backend)  */}
       {importantDates.length > 0 && (
-        <div style={{ background: '#fff', borderRadius: '16px', padding: '24px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#070642', marginBottom: '24px' }}> Important Dates</h3>
-          <div style={{ position: 'relative' }}>
-            {/* Vertical line */}
-            <div style={{ position: 'absolute', left: 20, top: 0, bottom: 0, width: 2, background: 'linear-gradient(to bottom, #070642, #9a3197, #3b82f6)', borderRadius: 4 }} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', paddingLeft: '52px' }}>
+        <section className="content-section">
+          <h2 className="section-title">Important Dates & Deadlines</h2>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th style={{ width: '40%' }}>Event / Admission Milestone</th>
+                <th style={{ width: '25%' }}>Date / Schedule</th>
+                <th>Description / Status</th>
+              </tr>
+            </thead>
+            <tbody>
               {importantDates.map((item: any, i: number) => (
-                <div key={i} style={{ position: 'relative' }}>
-                  {/* Dot */}
-                  <div style={{
-                    position: 'absolute', left: -42, top: 12,
-                    width: 16, height: 16, borderRadius: '50%',
-                    background: dotColors[i % dotColors.length],
-                    border: '3px solid #fff',
-                    boxShadow: `0 0 0 2px ${dotColors[i % dotColors.length]}`
-                  }} />
-                  <div style={{
-                    background: '#f8fafc', borderRadius: '12px', padding: '14px 18px',
-                    border: '1px solid #e2e8f0',
-                    borderLeft: `4px solid ${dotColors[i % dotColors.length]}`
-                  }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
-                      <h4 style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: '#0f172a' }}>{item.event}</h4>
-                      <span style={{
-                        fontSize: '12px', fontWeight: '700', padding: '3px 10px',
-                        borderRadius: '20px', background: dotColors[i % dotColors.length],
-                        color: '#fff', whiteSpace: 'nowrap'
-                      }}>{item.date}</span>
-                    </div>
-                    {item.description && (
-                      <p style={{ margin: '6px 0 0', fontSize: '13px', color: '#64748b', lineHeight: '1.5' }}>{item.description}</p>
-                    )}
-                  </div>
-                </div>
+                <tr key={i}>
+                  <td>{item.event || '-'}</td>
+                  <td>
+                    <span style={{ fontWeight: 600, color: item.date && item.date !== '-' ? 'var(--primary, #9a3197)' : 'inherit' }}>
+                      {item.date || '-'}
+                    </span>
+                  </td>
+                  <td>{item.description || '-'}</td>
+                </tr>
               ))}
-            </div>
-          </div>
-        </div>
+            </tbody>
+          </table>
+        </section>
       )}
 
       {/*  Row 6: Document Checklist (from backend)  */}
@@ -310,61 +333,275 @@ export default function AdmissionsTab({ admissions = [], college = {} }: Admissi
       )}
 
       {/*  Row 7: Fees & Payment (from backend)  */}
-      <div style={{ background: '#fff', borderRadius: '16px', padding: '24px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0' }}>
-        <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#070642', marginBottom: '20px' }}> Fees & Payment</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px' }}>
+      {(parsedFees.length > 0 || paymentMethods.length > 0 || applicationPortal || admissionsUrl || collegeUrl) && (
+        <div style={{ background: '#fff', borderRadius: '16px', padding: '24px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', border: '1px solid #e2e8f0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#070642', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <CreditCard size={20} color="#070642" />
+              Application Fees & Official Portals
+            </h3>
+            <span style={{ fontSize: '12px', background: '#f1f5f9', color: '#64748b', padding: '4px 12px', borderRadius: '20px', fontWeight: '600' }}>
+              One-Time &amp; Non-Refundable
+            </span>
+          </div>
 
-          {/* Application Fee */}
-          {feeDisplay && (
-            <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '20px', border: '1px solid #e2e8f0' }}>
-              <h4 style={{ fontSize: '14px', fontWeight: '700', color: '#070642', marginBottom: '12px' }}>Application Fee</h4>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '28px', fontWeight: '800', color: '#070642' }}>{feeDisplay}</span>
-                <span style={{ fontSize: '12px', color: '#64748b' }}>one-time, non-refundable</span>
-              </div>
-            </div>
-          )}
-
-          {/* Payment Methods */}
-          {paymentMethods.length > 0 && (
-            <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '20px', border: '1px solid #e2e8f0' }}>
-              <h4 style={{ fontSize: '14px', fontWeight: '700', color: '#070642', marginBottom: '12px' }}>Payment Methods</h4>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                {paymentMethods.map((method: string, i: number) => (
-                  <span key={i} style={{ fontSize: '11px', background: '#e0f2fe', color: '#0369a1', padding: '4px 10px', borderRadius: '20px', fontWeight: '700' }}>{method}</span>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
+            {/* Parsed Application Fee Badges */}
+            {parsedFees.length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {parsedFees.map((item, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+                      borderRadius: '12px',
+                      padding: '16px 20px',
+                      border: '1px solid #e2e8f0',
+                      borderLeft: `4px solid ${idx % 2 === 0 ? '#070642' : '#9a3197'}`,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '4px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: '13px', fontWeight: '700', color: '#070642' }}>
+                        {item.exam}
+                      </span>
+                      <span style={{ fontSize: '11px', color: '#64748b', fontWeight: '500' }}>
+                        {item.category}
+                      </span>
+                    </div>
+                    <span style={{ fontSize: '16px', fontWeight: '800', color: '#1e293b', marginTop: '2px', wordBreak: 'break-word', lineHeight: '1.4' }}>
+                      {item.amount}
+                    </span>
+                  </div>
                 ))}
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Quick Links */}
-          {(applicationPortal || admissionsUrl || collegeUrl) && (
-            <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '20px', border: '1px solid #e2e8f0' }}>
-              <h4 style={{ fontSize: '14px', fontWeight: '700', color: '#070642', marginBottom: '12px' }}>Quick Links</h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {applicationPortal && (
-                  <a href={applicationPortal} target="_blank" rel="noopener noreferrer"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#0284c7', textDecoration: 'none', fontWeight: '600' }}>
-                    <ExternalLink size={13} /> Apply Online
-                  </a>
-                )}
-                {admissionsUrl && admissionsUrl !== applicationPortal && (
-                  <a href={admissionsUrl} target="_blank" rel="noopener noreferrer"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#0284c7', textDecoration: 'none', fontWeight: '600' }}>
-                    <ExternalLink size={13} /> Admissions Page
-                  </a>
-                )}
-                {collegeUrl && (
-                  <a href={collegeUrl} target="_blank" rel="noopener noreferrer"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#0284c7', textDecoration: 'none', fontWeight: '600' }}>
-                    <ExternalLink size={13} /> Official Website
-                  </a>
-                )}
+            {/* Quick Links & Payment Methods */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {/* Official Action Cards */}
+              <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '20px', border: '1px solid #e2e8f0', flex: 1 }}>
+                <h4 style={{ fontSize: '13px', fontWeight: '700', color: '#475569', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '14px' }}>
+                  Direct Online Portals
+                </h4>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {applicationPortal && (
+                    <a
+                      href={applicationPortal.startsWith('http') ? applicationPortal : `https://${applicationPortal}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '10px 14px',
+                        background: '#070642',
+                        color: '#fff',
+                        borderRadius: '8px',
+                        fontSize: '13px',
+                        fontWeight: '600',
+                        textDecoration: 'none',
+                        transition: 'opacity 0.2s ease',
+                      }}
+                    >
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <ExternalLink size={14} /> Apply on Centralized Portal
+                      </span>
+                      <span style={{ fontSize: '11px', opacity: 0.8 }}>Online</span>
+                    </a>
+                  )}
+                  {admissionsUrl && admissionsUrl !== applicationPortal && (
+                    <a
+                      href={admissionsUrl.startsWith('http') ? admissionsUrl : `https://${admissionsUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '10px 14px',
+                        background: '#fff',
+                        border: '1px solid #cbd5e1',
+                        color: '#070642',
+                        borderRadius: '8px',
+                        fontSize: '13px',
+                        fontWeight: '600',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <FileText size={14} /> Official Admissions Guidelines
+                      </span>
+                    </a>
+                  )}
+                  {collegeUrl && (
+                    <a
+                      href={collegeUrl.startsWith('http') ? collegeUrl : `https://${collegeUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        fontSize: '12px',
+                        color: '#64748b',
+                        textDecoration: 'none',
+                        marginTop: '4px',
+                      }}
+                    >
+                      <ExternalLink size={12} /> Visit {college.college_name || 'Institution'} Website
+                    </a>
+                  )}
+                </div>
               </div>
+
+              {/* Payment Methods */}
+              {paymentMethods.length > 0 && (
+                <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '16px 20px', border: '1px solid #e2e8f0' }}>
+                  <h4 style={{ fontSize: '12px', fontWeight: '700', color: '#64748b', textTransform: 'uppercase', marginBottom: '10px' }}>
+                    Accepted Payment Channels
+                  </h4>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                    {paymentMethods.map((method: string, i: number) => (
+                      <span key={i} style={{ fontSize: '11px', background: '#e0f2fe', color: '#0369a1', padding: '4px 10px', borderRadius: '20px', fontWeight: '700' }}>
+                        {method}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Verified Admissions Data Sources */}
+      {(() => {
+        const sourcesList: Array<{ title: string; type: string; url: string }> = [];
+        const seenUrls = new Set<string>();
+
+        const addSource = (title?: string, type?: string, url?: string) => {
+          if (!url || typeof url !== "string" || !url.trim()) return;
+          const cleanUrl = url.trim();
+          if (seenUrls.has(cleanUrl)) return;
+          seenUrls.add(cleanUrl);
+          sourcesList.push({
+            title: title && title.trim() ? title.trim() : "Official Admissions Portal",
+            type: type && type.trim() ? type.trim() : "Admissions Disclosure",
+            url: cleanUrl.startsWith("http") ? cleanUrl : `https://${cleanUrl}`,
+          });
+        };
+
+        // 1. Direct admission data sources
+        const admSources = adm.data_sources || (college as any)?.admissions?.data_sources;
+        if (Array.isArray(admSources)) {
+          admSources.forEach((s: any) => {
+            if (typeof s === "string") addSource("Admissions Portal", "Official Document", s);
+            else if (s && typeof s === "object") addSource(s.title, s.type, s.url);
+          });
+        }
+
+        // 2. Application portal / guidelines links
+        if (adm.application_portal_url) {
+          addSource("Centralized Admissions & Application Portal", "Online Portal", adm.application_portal_url);
+        }
+        if (adm.guidelines_pdf_url) {
+          addSource("Official Admissions Brochure & Eligibility Guidelines", "Official Brochure", adm.guidelines_pdf_url);
+        }
+
+        // 3. College level sources
+        if (Array.isArray((college as any)?.sources)) {
+          (college as any).sources.forEach((s: any, idx: number) => {
+            if (typeof s === "string") addSource(`Admissions Reference Source #${idx + 1}`, "Institutional Record", s);
+            else if (s && typeof s === "object") addSource(s.title, s.type, s.url);
+          });
+        }
+
+        // 4. College website
+        const cSite = college?.website || (college as any)?.overview?.institutional_identity?.website;
+        if (cSite) {
+          addSource(`${college?.college_name || "Institution"} Official Website`, "Primary Portal", cSite);
+        }
+
+        if (sourcesList.length === 0) return null;
+
+        return (
+          <section className="content-section" style={{ marginTop: "24px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+              <FileText style={{ width: 18, height: 18, color: "var(--primary, #9a3197)" }} />
+              <h2 className="section-title" style={{ margin: 0 }}>
+                Verified Admissions Sources & Official Portals
+              </h2>
+            </div>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Document / Source Title</th>
+                  <th>Category / Type</th>
+                  <th>Official Verification Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sourcesList.map((src, idx) => (
+                  <tr key={idx}>
+                    <td>
+                      <strong>{src.title}</strong>
+                    </td>
+                    <td>
+                      <span
+                        style={{
+                          display: "inline-block",
+                          padding: "3px 10px",
+                          borderRadius: "12px",
+                          fontSize: "12px",
+                          fontWeight: 700,
+                          background: "var(--primary-light, #fef1fb)",
+                          color: "var(--primary, #9a3197)",
+                        }}
+                      >
+                        {src.type}
+                      </span>
+                    </td>
+                    <td>
+                      {(() => {
+                        const cleanUrl = src.url.startsWith("http") ? src.url : `https://${src.url}`;
+                        const isLong = cleanUrl.length >= 40;
+                        return (
+                          <a
+                            href={cleanUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={cleanUrl}
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "6px",
+                              padding: isLong ? "6px 14px" : "0",
+                              borderRadius: isLong ? "8px" : "0",
+                              background: isLong ? "var(--primary-light, #fef1fb)" : "transparent",
+                              border: isLong ? "1px solid rgba(154, 49, 151, 0.25)" : "none",
+                              color: "var(--primary, #9a3197)",
+                              fontWeight: 600,
+                              fontSize: "13px",
+                              textDecoration: "none",
+                              transition: "all 0.2s ease",
+                            }}
+                          >
+                            <span>{isLong ? "Go to link" : cleanUrl}</span>
+                            <ExternalLink style={{ width: 13, height: 13, flexShrink: 0 }} />
+                          </a>
+                        );
+                      })()}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        );
+      })()}
 
       {/* No data fallback */}
       {!adm.general_requirements && ugTests.length === 0 && importantDates.length === 0 && (

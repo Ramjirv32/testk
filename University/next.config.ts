@@ -1,8 +1,20 @@
+import path from "node:path";
 import type { NextConfig } from "next";
+
+const projectRoot = __dirname;
 
 const nextConfig: NextConfig = {
 
   reactCompiler: true,
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
+  outputFileTracingRoot: path.join(projectRoot),
+  turbopack: {
+    root: projectRoot,
+  },
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'chart.js', 'react-chartjs-2'],
+  },
   images: {
     remotePatterns: [
       {
@@ -18,6 +30,20 @@ const nextConfig: NextConfig = {
         pathname: '/storage/**',
       },
     ],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/learning_hub',
+        destination: 'https://learning.toprankinguniversity.com',
+        permanent: false,
+      },
+      {
+        source: '/footer/learning_hub',
+        destination: 'https://learning.toprankinguniversity.com',
+        permanent: false,
+      },
+    ];
   },
   async rewrites() {
     return [
@@ -94,10 +120,6 @@ const nextConfig: NextConfig = {
       {
         source: '/school_solution',
         destination: '/footer/school_solution',
-      },
-      {
-        source: '/learning_hub',
-        destination: '/footer/learning_hub',
       },
 
       {

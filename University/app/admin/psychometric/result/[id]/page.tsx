@@ -4,6 +4,8 @@ import { useRouter, useParams } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL } from '@/lib/config';
+import { notifyAdminToast } from '@/lib/admin-toast';
+import { adminFetch, AdminApiError } from '@/lib/admin-api';
 import Link from 'next/link';
 import { useEffect, useReducer, useCallback, useRef } from 'react';
 
@@ -77,13 +79,12 @@ export default function PsychometricResultDetailPage() {
                 const data = await response.json();
                 dispatch({ type: 'SET_RESULT', payload: data.result });
             } else {
-                alert('Failed to fetch result details');
-                router.push('/admin/psychometric');
+                notifyAdminToast('Could not load this Psychometric result. Please try again.');
+                router.replace('/admin/psychometric');
             }
         } catch (error) {
-            console.error('Error fetching result:', error);
-            alert('An error occurred');
-            router.push('/admin/psychometric');
+            notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load this Psychometric result. Please try again.');
+            router.replace('/admin/psychometric');
         } finally {
             dispatch({ type: 'SET_LOADING', payload: false });
         }

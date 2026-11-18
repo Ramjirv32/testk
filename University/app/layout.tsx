@@ -125,8 +125,7 @@ export default function RootLayout({
         {}
         <Script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js" strategy="afterInteractive" />
 
-        {}
-        <Script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/all.min.js" strategy="afterInteractive" />
+        {/* FontAwesome CSS is loaded in head; JS script removed to prevent DOM mutation removeChild errors */}
 
         {}
         <Script src="https://cdn.jsdelivr.net/npm/chart.js" strategy="afterInteractive" />

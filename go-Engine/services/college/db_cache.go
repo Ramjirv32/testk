@@ -184,7 +184,7 @@ func GetPendingColleges() ([]models.CollegeStats, error) {
 
 func GetApprovedColleges() ([]models.CollegeStats, error) {
 	cursor, err := config.CollegeCollection.Find(context.TODO(), bson.M{
-		"approval_status": bson.M{"$in": []interface{}{"approved", "pending"}},
+		"approval_status": "approved",
 	})
 	if err != nil {
 		return nil, err
@@ -285,13 +285,48 @@ func GetCollegesByCountry(country string) ([]models.CollegeStats, error) {
 }
 
 func UpdateCollege(college *models.CollegeStats) error {
-	college.UpdatedAt = time.Now()
+	updateDoc := bson.M{
+		"updated_at": time.Now(),
+	}
+	if college.CollegeName != "" {
+		updateDoc["college_name"] = college.CollegeName
+	}
+	if college.Country != "" {
+		updateDoc["country"] = college.Country
+	}
+	if college.Location != "" {
+		updateDoc["location"] = college.Location
+	}
+	if college.About != "" {
+		updateDoc["about"] = college.About
+	}
+	if college.ApprovalStatus != "" {
+		updateDoc["approval_status"] = college.ApprovalStatus
+	}
+	if college.Summary != "" {
+		updateDoc["summary"] = college.Summary
+	}
+	if college.InstitutionType != "" {
+		updateDoc["institution_type"] = college.InstitutionType
+	}
+	if len(college.Files) > 0 {
+		updateDoc["files"] = college.Files
+	}
+	if len(college.SerperSections) > 0 {
+		updateDoc["serper_sections"] = college.SerperSections
+	}
+	if college.StudentStatistics != nil {
+		updateDoc["student_statistics"] = college.StudentStatistics
+	}
+	if len(college.AdditionalDetails) > 0 {
+		updateDoc["additional_details"] = college.AdditionalDetails
+	}
 
 	regexPattern := getFlexibleNameRegex(college.CollegeName)
 	_, err := config.CollegeCollection.UpdateOne(
 		context.TODO(),
 		bson.M{"college_name": bson.M{"$regex": regexPattern, "$options": "i"}},
-		bson.M{"$set": college},
+		bson.M{"$set": updateDoc},
 	)
 
 	if err != nil {
@@ -299,7 +334,7 @@ func UpdateCollege(college *models.CollegeStats) error {
 		return err
 	}
 
-	log.Printf(" College updated: %s", college.CollegeName)
+	log.Printf(" College updated safely: %s", college.CollegeName)
 	return nil
 }
 

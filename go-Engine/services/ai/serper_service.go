@@ -256,6 +256,7 @@ func callSerperAPI(query, apiKey string) (interface{}, error) {
 	// 3. Clean common LLM formatting issues
 	jsonStr = strings.ReplaceAll(jsonStr, "\\_", "_")
 	jsonStr = strings.ReplaceAll(jsonStr, "\\-", "-")
+	jsonStr = strings.ReplaceAll(jsonStr, "\\+", "+")
 	jsonStr = strings.ReplaceAll(jsonStr, "\\[", "[")
 	jsonStr = strings.ReplaceAll(jsonStr, "\\]", "]")
 	jsonStr = strings.ReplaceAll(jsonStr, "\\(", "(")

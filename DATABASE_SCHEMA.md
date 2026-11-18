@@ -98,7 +98,7 @@
   "options": ["4π", "8π", "9π", "16π", "64π"],
   "answer": "D",
   "explanation": "All diameters in a circle are of equal length...",
-  "question_image_url": "https://kprcloud-storage.cloudlab.works/gretestimages/Circle Q21.jpg",
+  "question_image_url": "https://storage.cloudlab.works/gretestimages/Circle Q21.jpg",
   "answer_image_url": null
 }
 ```
@@ -441,7 +441,7 @@ ADMIN                          DATABASE                       STUDENT
 ### The Problem
 `question_image_url` in the DB contains Cloud Storage URLs like:
 ```
-https://kprcloud-storage.cloudlab.works/gretestimages/Circle Q21.jpg
+https://storage.cloudlab.works/gretestimages/Circle Q21.jpg
 ```
 These return **HTTP 403** (private bucket) and have **unencoded spaces** that break browsers.
 

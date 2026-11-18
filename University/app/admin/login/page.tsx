@@ -32,8 +32,8 @@ export default function AdminLoginPage() {
     try {
       await login(formData.email, formData.password)
 
-    } catch (err: any) {
-      setError(err.message || 'Login failed. Please try again.')
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Login failed. Please try again.')
       setIsLoading(false)
     }
   }
@@ -216,6 +216,12 @@ export default function AdminLoginPage() {
                         }}
                         onClick={() => setShowPassword(!showPassword)}
                       ></i>
+                    </div>
+
+                    <div className="mb-4 text-center">
+                      <Link href="/forgot-password" className="text-white text-decoration-none" style={{ fontSize: '0.9rem' }}>
+                        Forgot password?
+                      </Link>
                     </div>
 
                     {}

@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL } from '@/lib/config';
+import { notifyAdminToast } from '@/lib/admin-toast';
+import { adminFetch, AdminApiError } from '@/lib/admin-api';
 
 interface Registration {
     id: string;
@@ -62,7 +64,7 @@ export default function CognitiveAdminPage() {
         setLoading(true);
         try {
             if (activeTab !== 'results') {
-                const response = await fetch(`${API_URL}/api/admin/cognitive/registrations?status=${activeTab}`, {
+                const response = await adminFetch(`${API_URL}/api/admin/cognitive/registrations?status=${activeTab}`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
@@ -73,7 +75,7 @@ export default function CognitiveAdminPage() {
                     setRegistrations(data.registrations || []);
                 }
             } else {
-                const response = await fetch(`${API_URL}/api/admin/test-results?test_type=cognitive`, {
+                const response = await adminFetch(`${API_URL}/api/admin/test-results?test_type=cognitive`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
@@ -87,7 +89,7 @@ export default function CognitiveAdminPage() {
 
             await fetchStats();
         } catch (error) {
-            console.error('Error fetching data:', error);
+            notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load Cognitive registrations. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -96,16 +98,16 @@ export default function CognitiveAdminPage() {
     const fetchStats = async () => {
         try {
             const [pendingRes, approvedRes, rejectedRes, resultsRes] = await Promise.all([
-                fetch(`${API_URL}/api/admin/cognitive/registrations?status=pending`, {
+                adminFetch(`${API_URL}/api/admin/cognitive/registrations?status=pending`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/cognitive/registrations?status=approved`, {
+                adminFetch(`${API_URL}/api/admin/cognitive/registrations?status=approved`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/cognitive/registrations?status=rejected`, {
+                adminFetch(`${API_URL}/api/admin/cognitive/registrations?status=rejected`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/test-results?test_type=cognitive`, {
+                adminFetch(`${API_URL}/api/admin/test-results?test_type=cognitive`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 })
             ]);
@@ -124,7 +126,7 @@ export default function CognitiveAdminPage() {
                 completed: completed.count || 0
             });
         } catch (error) {
-            console.error('Error fetching stats:', error);
+            notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load Cognitive statistics. Please try again.');
         }
     };
 
@@ -134,7 +136,7 @@ export default function CognitiveAdminPage() {
         }
 
         try {
-            const response = await fetch(`${API_URL}/api/admin/cognitive/approve/${id}`, {
+            const response = await adminFetch(`${API_URL}/api/admin/cognitive/approve/${id}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -146,11 +148,10 @@ export default function CognitiveAdminPage() {
                 alert('Registration approved successfully');
                 window.location.reload();
             } else {
-                alert('Failed to approve registration');
+                notifyAdminToast('Could not approve this registration. Please try again.');
             }
-        } catch (error) {
-            console.error('Error approving registration:', error);
-            alert('An error occurred');
+        } catch {
+            notifyAdminToast('Could not approve this registration. Please check your connection and try again.');
         }
     };
 
@@ -161,7 +162,7 @@ export default function CognitiveAdminPage() {
         }
 
         try {
-            const response = await fetch(`${API_URL}/api/admin/cognitive/reject/${id}`, {
+            const response = await adminFetch(`${API_URL}/api/admin/cognitive/reject/${id}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -177,11 +178,10 @@ export default function CognitiveAdminPage() {
                 alert('Registration rejected successfully');
                 window.location.reload();
             } else {
-                alert('Failed to reject registration');
+                notifyAdminToast('Could not reject this registration. Please try again.');
             }
-        } catch (error) {
-            console.error('Error rejecting registration:', error);
-            alert('An error occurred');
+        } catch {
+            notifyAdminToast('Could not reject this registration. Please check your connection and try again.');
         }
     };
 

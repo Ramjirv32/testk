@@ -11,6 +11,7 @@ import {
     Legend,
 } from 'chart.js';
 import { getCurrencySymbol } from '../types';
+import { ExternalLink, FileText } from 'lucide-react';
 
 Chart.register(
     BarController,
@@ -52,6 +53,8 @@ interface FeeStructureProps {
     fees: FeeData;
     website?: string;
     fees_by_year?: FeeByYear[];
+    programsCount?: number;
+    departmentsCount?: number;
 }
 
 const formatFee = (val: number, currency: string = 'INR'): string => {
@@ -61,7 +64,7 @@ const formatFee = (val: number, currency: string = 'INR'): string => {
     return `${currSym}${val.toLocaleString()}`;
 };
 
-export default function FeeStructure({ fees = {}, website, fees_by_year: feesByYearProp }: FeeStructureProps) {
+export default function FeeStructure({ fees = {}, website, fees_by_year: feesByYearProp, programsCount, departmentsCount }: FeeStructureProps) {
     const columnChartRef = useRef<Chart | null>(null);
     const [columnChartAnimated, setColumnChartAnimated] = useState(false);
     const [selectedFeeCategory, setSelectedFeeCategory] = useState<string>('all');
@@ -74,38 +77,45 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
         fees_by_year: feesByYearProp || (fees as any)?.fees_by_year || fees?.fees_by_year || [],
     };
 
-    // Fallbacks matching HICAS/screenshot if no data present
+    // Check if real fee data exists - DO NOT use hardcoded dummy fallbacks
     const hasRealUG = feeGroup.UG && Number(feeGroup.UG.per_year) > 0;
     const hasRealPG = feeGroup.PG && Number(feeGroup.PG.per_year) > 0;
     const hasRealPhD = feeGroup.PhD && Number(feeGroup.PhD.per_year) > 0;
     const hasRealHostel = Number(feeGroup.hostel_per_year) > 0;
+    const hasAnyFeeData = hasRealUG || hasRealPG || hasRealPhD || hasRealHostel;
 
-    const ugData = hasRealUG ? feeGroup.UG : { per_year: 56000, total_course: 168000, currency: 'INR' };
-    const pgData = hasRealPG ? feeGroup.PG : { per_year: 47500, total_course: 95000, currency: 'INR' };
-    const phdData = hasRealPhD ? feeGroup.PhD : { per_year: 42000, total_course: 126000, currency: 'INR' };
-    const hostelVal = hasRealHostel ? Number(feeGroup.hostel_per_year) : 71190;
-    const currencyVal = feeGroup.UG?.currency || feeGroup.PG?.currency || feeGroup.PhD?.currency || 'INR';
+    const ugData = hasRealUG ? feeGroup.UG : { per_year: 0, total_course: 0, currency: '' };
+    const pgData = hasRealPG ? feeGroup.PG : { per_year: 0, total_course: 0, currency: '' };
+    const phdData = hasRealPhD ? feeGroup.PhD : { per_year: 0, total_course: 0, currency: '' };
+    const hostelVal = hasRealHostel ? Number(feeGroup.hostel_per_year) : 0;
+    const currencyVal = feeGroup.UG?.currency || feeGroup.PG?.currency || feeGroup.PhD?.currency || (hasRealHostel ? feeGroup.hostel_currency : '') || '';
 
-    // Build Chart Multi-Year Trend Fallbacks
-    let chartYears = ['2022', '2023', '2024'];
-    let ugHistory = [51000, 53500, Number(ugData.per_year)];
-    let pgHistory = [42500, 45000, Number(pgData.per_year)];
-    let phdHistory = [38000, 40000, Number(phdData.per_year)];
+    // Build Chart Multi-Year Trend - only if real fee data exists
+    let chartYears = ['Year 1', 'Year 2', 'Year 3', 'Year 4'];
+    let ugHistory = [0, 0, 0, 0];
+    let pgHistory = [0, 0, 0, 0];
+    let phdHistory = [0, 0, 0, 0];
 
-    if (finalFees.fees_by_year && finalFees.fees_by_year.length >= 2) {
-        chartYears = finalFees.fees_by_year.map((f: any) => f.year.toString());
-        ugHistory = finalFees.fees_by_year.map((f: any) => {
-            const val = f.UG?.per_year;
-            return typeof val === 'number' ? val : parseFloat(String(val || 0).replace(/[^0-9.-]+/g, '')) || 0;
-        });
-        pgHistory = finalFees.fees_by_year.map((f: any) => {
-            const val = f.PG?.per_year;
-            return typeof val === 'number' ? val : parseFloat(String(val || 0).replace(/[^0-9.-]+/g, '')) || 0;
-        });
-        phdHistory = finalFees.fees_by_year.map((f: any) => {
-            const val = f.PhD?.per_year;
-            return typeof val === 'number' ? val : parseFloat(String(val || 0).replace(/[^0-9.-]+/g, '')) || 0;
-        });
+    if (hasAnyFeeData) {
+        if (finalFees.fees_by_year && finalFees.fees_by_year.length >= 2) {
+            chartYears = finalFees.fees_by_year.map((f: any) => f.year.toString());
+            ugHistory = finalFees.fees_by_year.map((f: any) => {
+                const val = f.UG?.per_year || f.amount;
+                return typeof val === 'number' ? val : parseFloat(String(val || 0).replace(/[^0-9.-]+/g, '')) || 0;
+            });
+            pgHistory = finalFees.fees_by_year.map((f: any) => {
+                const val = f.PG?.per_year;
+                return typeof val === 'number' ? val : parseFloat(String(val || 0).replace(/[^0-9.-]+/g, '')) || 0;
+            });
+            phdHistory = finalFees.fees_by_year.map((f: any) => {
+                const val = f.PhD?.per_year;
+                return typeof val === 'number' ? val : parseFloat(String(val || 0).replace(/[^0-9.-]+/g, '')) || 0;
+            });
+        } else {
+            ugHistory = [Number(ugData.per_year) || 0, Number(ugData.per_year) || 0, Number(ugData.per_year) || 0, Number(ugData.per_year) || 0];
+            pgHistory = [Number(pgData.per_year) || 0, Number(pgData.per_year) || 0, Number(pgData.per_year) || 0, Number(pgData.per_year) || 0];
+            phdHistory = [Number(phdData.per_year) || 0, Number(phdData.per_year) || 0, Number(phdData.per_year) || 0, Number(phdData.per_year) || 0];
+        }
     }
 
     // Scroll Observer for Chart Animation
@@ -270,15 +280,15 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '20px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.05)', padding: '10px 15px', borderRadius: '10px' }}>
                         <span style={{ fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,0.7)' }}>Programs</span>
-                        <span style={{ fontSize: '16px', fontWeight: '700', color: 'white' }}>58</span>
+                        <span style={{ fontSize: '16px', fontWeight: '700', color: 'white' }}>{programsCount && programsCount > 0 ? programsCount : '-'}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.05)', padding: '10px 15px', borderRadius: '10px' }}>
                         <span style={{ fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,0.7)' }}>Departments</span>
-                        <span style={{ fontSize: '16px', fontWeight: '700', color: 'white' }}>30</span>
+                        <span style={{ fontSize: '16px', fontWeight: '700', color: 'white' }}>{departmentsCount && departmentsCount > 0 ? departmentsCount : '-'}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.05)', padding: '10px 15px', borderRadius: '10px' }}>
                         <span style={{ fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,0.7)' }}>Online</span>
-                        <span style={{ fontSize: '16px', fontWeight: '700', color: 'white' }}>30</span>
+                        <span style={{ fontSize: '16px', fontWeight: '700', color: 'white' }}>-</span>
                     </div>
                 </div>
 
@@ -337,18 +347,6 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                         }}
                     >
                         <span></span> Hostel
-                    </button>
-                    <button
-                        onClick={() => setSelectedFeeCategory('special')}
-                        style={{
-                            background: selectedFeeCategory === 'special' ? 'rgba(255, 255, 255, 0.15)' : 'transparent',
-                            color: 'white', border: 'none', borderRadius: '8px', padding: '12px 15px',
-                            textAlign: 'left', fontWeight: '600', fontSize: '14px', cursor: 'pointer',
-                            display: 'flex', alignItems: 'center', gap: '10px', transition: 'all 0.2s',
-                            borderLeft: selectedFeeCategory === 'special' ? '4px solid #9a3197' : '4px solid transparent'
-                        }}
-                    >
-                        <span></span> Special Courses (new)
                     </button>
                 </div>
             </div>
@@ -439,7 +437,7 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                             {formatFee(Number(ugData.total_course), ugData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb', color: '#6b7280' }}>
-                                            {ugData.currency || currencyVal}
+                                            {ugData.currency || currencyVal || "-"}
                                         </td>
                                     </tr>
                                 )}
@@ -457,7 +455,7 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                             {formatFee(Number(pgData.total_course), pgData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb', color: '#6b7280' }}>
-                                            {pgData.currency || currencyVal}
+                                            {pgData.currency || currencyVal || "-"}
                                         </td>
                                     </tr>
                                 )}
@@ -475,7 +473,7 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                             {formatFee(Number(phdData.total_course), phdData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb', color: '#6b7280' }}>
-                                            {phdData.currency || currencyVal}
+                                            {phdData.currency || currencyVal || "-"}
                                         </td>
                                     </tr>
                                 )}
@@ -493,25 +491,7 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                             -
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb', color: '#6b7280' }}>
-                                            {hasRealHostel ? (feeGroup.hostel_currency || currencyVal) : 'INR'}
-                                        </td>
-                                    </tr>
-                                )}
-
-                                {/* Special Courses Row */}
-                                {(selectedFeeCategory === 'all' || selectedFeeCategory === 'special') && (
-                                    <tr style={{ background: '#ffffff', transition: 'background 0.15s' }}>
-                                        <td style={{ padding: '15px 20px', fontWeight: '600', color: '#070642', borderBottom: '1px solid #e5e7eb' }}>
-                                            <span style={{ marginRight: '10px', fontSize: '16px' }}></span> Special Courses (new)
-                                        </td>
-                                        <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(12500, currencyVal)}
-                                        </td>
-                                        <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(50000, currencyVal)}
-                                        </td>
-                                        <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb', color: '#6b7280' }}>
-                                            {currencyVal}
+                                            {hasRealHostel ? (feeGroup.hostel_currency || currencyVal) : "-"}
                                         </td>
                                     </tr>
                                 )}
@@ -585,22 +565,112 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                     </section>
                 )}
 
-                {/* Official Website Source Link Callout */}
-                {website && (
-                    <section className="content-section" style={{ background: '#eff6ff', borderLeft: '5px solid #bfdbfe', padding: '15px 20px', borderRadius: '12px' }}>
-                        <span style={{ color: '#1e40af', fontSize: '14px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                             Official Website Reference:
-                            <a
-                                href={website.startsWith('http') ? website : `https://${website}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{ color: '#1d4ed8', textDecoration: 'underline', fontWeight: '700', wordBreak: 'break-all' }}
-                            >
-                                {website}
-                            </a>
-                        </span>
-                    </section>
-                )}
+                {/* Verified Tuition & Fee Sources */}
+                {(() => {
+                    const sourcesList: Array<{ title: string; type: string; url: string }> = [];
+                    const seenUrls = new Set<string>();
+
+                    const addSource = (title?: string, type?: string, url?: string) => {
+                        if (!url || typeof url !== "string" || !url.trim()) return;
+                        const cleanUrl = url.trim();
+                        if (seenUrls.has(cleanUrl)) return;
+                        seenUrls.add(cleanUrl);
+                        sourcesList.push({
+                            title: title && title.trim() ? title.trim() : "Official Tuition & Fee Portal",
+                            type: type && type.trim() ? type.trim() : "Tuition Fee Disclosure",
+                            url: cleanUrl.startsWith("http") ? cleanUrl : `https://${cleanUrl}`,
+                        });
+                    };
+
+                    const rawSources = (fees as any)?.data_sources || (fees as any)?.sources;
+                    if (Array.isArray(rawSources)) {
+                        rawSources.forEach((s: any) => {
+                            if (typeof s === "string") addSource("Tuition Fee Disclosure", "Official Record", s);
+                            else if (s && typeof s === "object") addSource(s.title, s.type, s.url);
+                        });
+                    }
+
+                    if (website) {
+                        addSource("Official Institution Portal & Fee Schedule", "Primary Website", website);
+                    }
+
+                    if (sourcesList.length === 0) return null;
+
+                    return (
+                        <section className="content-section" style={{ marginTop: "20px" }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+                                <FileText style={{ width: 18, height: 18, color: "var(--primary, #9a3197)" }} />
+                                <h2 className="section-title" style={{ margin: 0 }}>
+                                    Verified Tuition & Fee Sources
+                                </h2>
+                            </div>
+                            <table className="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Document / Source Title</th>
+                                        <th>Category / Type</th>
+                                        <th>Official Verification Link</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {sourcesList.map((src, idx) => (
+                                        <tr key={idx}>
+                                            <td>
+                                                <strong>{src.title}</strong>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    style={{
+                                                        display: "inline-block",
+                                                        padding: "3px 10px",
+                                                        borderRadius: "12px",
+                                                        fontSize: "12px",
+                                                        fontWeight: 700,
+                                                        background: "var(--primary-light, #fef1fb)",
+                                                        color: "var(--primary, #9a3197)",
+                                                    }}
+                                                >
+                                                    {src.type}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                {(() => {
+                                                    const cleanUrl = src.url.startsWith("http") ? src.url : `https://${src.url}`;
+                                                    const isLong = cleanUrl.length >= 40;
+                                                    return (
+                                                        <a
+                                                            href={cleanUrl}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            title={cleanUrl}
+                                                            style={{
+                                                                display: "inline-flex",
+                                                                alignItems: "center",
+                                                                gap: "6px",
+                                                                padding: isLong ? "6px 14px" : "0",
+                                                                borderRadius: isLong ? "8px" : "0",
+                                                                background: isLong ? "var(--primary-light, #fef1fb)" : "transparent",
+                                                                border: isLong ? "1px solid rgba(154, 49, 151, 0.25)" : "none",
+                                                                color: "var(--primary, #9a3197)",
+                                                                fontWeight: 600,
+                                                                fontSize: "13px",
+                                                                textDecoration: "none",
+                                                                transition: "all 0.2s ease",
+                                                            }}
+                                                        >
+                                                            <span>{isLong ? "Go to link" : cleanUrl}</span>
+                                                            <ExternalLink style={{ width: 13, height: 13, flexShrink: 0 }} />
+                                                        </a>
+                                                    );
+                                                })()}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </section>
+                    );
+                })()}
 
                 {/* Dashboard Home Navigation Button */}
                 <button

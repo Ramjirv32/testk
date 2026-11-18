@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL } from '@/lib/config';
+import { notifyAdminToast } from '@/lib/admin-toast';
+import { adminFetch, AdminApiError } from '@/lib/admin-api';
 
 interface Registration {
     id: string;
@@ -71,7 +73,7 @@ export default function MBTIAdminPage() {
         setLoading(true);
         try {
             if (activeTab !== 'results') {
-                const response = await fetch(`${API_URL}/api/admin/mbti/registrations?status=${activeTab}`, {
+                const response = await adminFetch(`${API_URL}/api/admin/mbti/registrations?status=${activeTab}`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
@@ -82,7 +84,7 @@ export default function MBTIAdminPage() {
                     setRegistrations(data.registrations || []);
                 }
             } else {
-                const response = await fetch(`${API_URL}/api/admin/test-results?test_type=mvti`, {
+                const response = await adminFetch(`${API_URL}/api/admin/test-results?test_type=mvti`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },
@@ -96,7 +98,7 @@ export default function MBTIAdminPage() {
 
             await fetchStats();
         } catch (error) {
-            console.error('Error fetching data:', error);
+            notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load MBTI registrations. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -105,16 +107,16 @@ export default function MBTIAdminPage() {
     const fetchStats = async () => {
         try {
             const [pendingRes, approvedRes, rejectedRes, resultsRes] = await Promise.all([
-                fetch(`${API_URL}/api/admin/mbti/registrations?status=pending`, {
+                adminFetch(`${API_URL}/api/admin/mbti/registrations?status=pending`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/mbti/registrations?status=approved`, {
+                adminFetch(`${API_URL}/api/admin/mbti/registrations?status=approved`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/mbti/registrations?status=rejected`, {
+                adminFetch(`${API_URL}/api/admin/mbti/registrations?status=rejected`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 }),
-                fetch(`${API_URL}/api/admin/test-results?test_type=mvti`, {
+                adminFetch(`${API_URL}/api/admin/test-results?test_type=mvti`, {
                     headers: { 'Authorization': `Bearer ${token}` },
                 })
             ]);
@@ -133,7 +135,7 @@ export default function MBTIAdminPage() {
                 completed: completed.count || 0
             });
         } catch (error) {
-            console.error('Error fetching stats:', error);
+            notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load MBTI statistics. Please try again.');
         }
     };
 
@@ -143,7 +145,7 @@ export default function MBTIAdminPage() {
         }
 
         try {
-            const response = await fetch(`${API_URL}/api/admin/mbti/approve/${id}`, {
+            const response = await adminFetch(`${API_URL}/api/admin/mbti/approve/${id}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -155,11 +157,10 @@ export default function MBTIAdminPage() {
                 alert('Registration approved successfully');
                 window.location.reload();
             } else {
-                alert('Failed to approve registration');
+                notifyAdminToast('Could not approve this registration. Please try again.');
             }
-        } catch (error) {
-            console.error('Error approving registration:', error);
-            alert('An error occurred');
+        } catch {
+            notifyAdminToast('Could not approve this registration. Please check your connection and try again.');
         }
     };
 
@@ -170,7 +171,7 @@ export default function MBTIAdminPage() {
         }
 
         try {
-            const response = await fetch(`${API_URL}/api/admin/mbti/reject/${id}`, {
+            const response = await adminFetch(`${API_URL}/api/admin/mbti/reject/${id}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`,
@@ -186,11 +187,10 @@ export default function MBTIAdminPage() {
                 alert('Registration rejected successfully');
                 window.location.reload();
             } else {
-                alert('Failed to reject registration');
+                notifyAdminToast('Could not reject this registration. Please try again.');
             }
-        } catch (error) {
-            console.error('Error rejecting registration:', error);
-            alert('An error occurred');
+        } catch {
+            notifyAdminToast('Could not reject this registration. Please check your connection and try again.');
         }
     };
 

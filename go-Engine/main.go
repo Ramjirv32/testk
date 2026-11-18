@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strings"
 
 	"gobackend/config"
 	"gobackend/routes"
@@ -13,15 +14,16 @@ import (
 	collegesvc "gobackend/services/college"
 	"gobackend/services/messaging"
 	qsrankingsvc "gobackend/services/qsranking"
+	"gobackend/utils"
+	"path/filepath"
 	"time"
 
 	"github.com/joho/godotenv"
 )
 
 func main() {
-	if err := godotenv.Load(); err != nil {
-		log.Println(" No .env file found, using environment variables")
-	}
+	_ = godotenv.Load()
+	_ = godotenv.Load(filepath.Join(utils.GetProjectRoot(), ".env"))
 
 	ai.InitializeCache()
 	log.Println(" Cache initialized (1 hour TTL)")
@@ -110,8 +112,10 @@ func main() {
 		}
 	}
 
-	if err := authsvc.CreateAdminUser(); err != nil {
-		log.Printf(" Admin user creation: %v", err)
+	if strings.EqualFold(strings.TrimSpace(os.Getenv("BOOTSTRAP_ADMIN_ON_STARTUP")), "true") {
+		if err := authsvc.CreateAdminUser(); err != nil {
+			log.Printf(" Admin user creation: %v", err)
+		}
 	}
 
 	router := routes.SetupRoutes()

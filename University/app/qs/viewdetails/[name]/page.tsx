@@ -1,44 +1,64 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type SyntheticEvent } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { API_URL, WS_URL } from '@/lib/config';
 import styles from './page.module.css';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
-type Payload = { status: 'ready' | 'pending' | 'scraping'; profile?: any; ranking?: any; running?: boolean };
+const QS_DEFAULT_LOGO = '/images/qs-universities/qs-university-default.jpg';
+const PENDING_TIMEOUT_MS = 90_000;
+
+type Payload = { status: 'ready' | 'pending' | 'scraping' | 'failed'; profile?: any; ranking?: any; running?: boolean; error?: string };
+
+// Next already decodes route params; a second decode throws on names containing '%'.
+function safeDecode(value: string) {
+  try { return decodeURIComponent(value); } catch { return value; }
+}
+
+function logoWithFallback(event: SyntheticEvent<HTMLImageElement>) {
+  const image = event.currentTarget;
+  if (!image.src.endsWith(QS_DEFAULT_LOGO)) image.src = QS_DEFAULT_LOGO;
+}
 
 export default function QSViewDetailsPage() {
   const params = useParams();
-  const name = decodeURIComponent(params.name as string);
+  const name = safeDecode(params.name as string);
   const [payload, setPayload] = useState<Payload | null>(null);
   const [error, setError] = useState('');
+  const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
     let socket: WebSocket | null = null;
     let poller: ReturnType<typeof setInterval> | null = null;
+    let timer: number | null = null;
     let cancelled = false;
     const load = async () => {
       try {
         const response = await fetch(`${API_URL}/api/qs-profile?name=${encodeURIComponent(name)}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(safeApiErrorMessage(response.status));
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Unable to load QS profile');
         if (cancelled) return;
         setPayload(data);
-        if (data.status === 'ready') return;
+        if (data.status === 'ready' || data.status === 'failed') return;
 
-        const runResponse = await fetch(`${API_URL}/api/qs-profile/run`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }),
-        });
-        const runData = await runResponse.json();
-        if (!runResponse.ok) throw new Error(runData.error || 'Unable to start QS profile scraper');
-        if (runData.status === 'ready') {
-          setPayload(runData);
-          return;
-        }
         socket = new WebSocket(`${WS_URL}/ws/qs-profile?name=${encodeURIComponent(name)}`);
+        // "pending" means no profile row exists yet; "scraping" with running=false
+        // means the stored profile is stale, so both need a fresh scrape.
+        if (data.status === 'pending' || (data.status === 'scraping' && !data.running)) {
+          const runResponse = await fetch(`${API_URL}/api/qs-profile/run`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }),
+          });
+          if (!runResponse.ok) throw new Error(safeApiErrorMessage(runResponse.status));
+          const runData = await runResponse.json();
+          if (runData.status === 'ready') {
+            setPayload(runData);
+            return;
+          }
+        }
         socket.onmessage = (event) => {
           const update = JSON.parse(event.data) as Payload;
           if (!cancelled) setPayload((current) => ({ ...current, ...update }));
@@ -51,38 +71,59 @@ export default function QSViewDetailsPage() {
             const progressResponse = await fetch(`${API_URL}/api/qs-profile?name=${encodeURIComponent(name)}`, { cache: 'no-store' });
             const progress = await progressResponse.json();
             if (!cancelled && progressResponse.ok) setPayload(progress);
-            if (progress.status === 'ready' && poller) {
+            if ((progress.status === 'ready' || progress.status === 'failed') && poller) {
               clearInterval(poller);
               poller = null;
               socket?.close();
             }
           } catch { /* WebSocket remains the primary live channel. */ }
         }, 2000);
-      } catch (reason) {
-        if (!cancelled) setError(reason instanceof Error ? reason.message : 'Unable to load QS profile');
+      } catch {
+        if (!cancelled) setError('Could not load this university profile. Please check your connection and try again.');
       }
     };
     load();
-    return () => { cancelled = true; socket?.close(); if (poller) clearInterval(poller); };
+    timer = window.setTimeout(() => { if (!cancelled) setTimedOut(true); }, PENDING_TIMEOUT_MS);
+    return () => { cancelled = true; socket?.close(); if (poller) clearInterval(poller); if (timer) window.clearTimeout(timer); };
   }, [name]);
 
   if (!payload && !error) return <div className={styles.center}><div className={styles.spinner} /><h1>Loading QS profile…</h1></div>;
-  if (error && !payload) return <div className={styles.center}><h1>{error}</h1><Link href="/all-university">← All universities</Link></div>;
-  if (payload?.status !== 'ready' || !payload.profile) return <PendingProfile name={name} ranking={payload?.ranking} profile={payload?.profile} message={error} />;
+  if (error && !payload) return <div className={styles.center}><h1>{error}</h1><button type="button" onClick={() => window.location.reload()}>Retry</button><Link href="/all-university">← All universities</Link></div>;
+  if (payload?.status === 'failed') return <FailedProfile name={name} message={payload.error} ranking={payload.ranking} />;
+  if (payload?.status !== 'ready' || !payload.profile) return <PendingProfile name={name} ranking={payload?.ranking} profile={payload?.profile} message={error} timedOut={timedOut} />;
   return <ReadyProfile profile={payload.profile} />;
 }
 
-function PendingProfile({ name, ranking, profile, message }: { name: string; ranking?: any; profile?: any; message?: string }) {
+function FailedProfile({ name, message, ranking }: { name: string; message?: string; ranking?: any }) {
+  return <main className={styles.page}>
+    <section className={styles.pendingHero}><Link href="/all-university">← All universities</Link><div className={styles.pendingCard}>
+      {ranking?.logo_path && <Image src={ranking.logo_path} alt={`${name} logo`} width={90} height={90} onError={logoWithFallback} />}
+      <div><p>QS PROFILE UNAVAILABLE</p><h1>{name}</h1><span>{ranking?.location}</span></div>
+    </div></section>
+    <section className={styles.progress}>
+      <h2>This QS profile could not be fetched</h2>
+      <p>QS did not return a usable profile page for this university. Retry the scrape, or open the QS listing directly.</p>
+      {message && <small>{message}</small>}
+      <p>
+        <button type="button" onClick={() => window.location.reload()}>Retry</button>
+        {ranking?.inner_url && <> · <a href={ranking.inner_url} target="_blank" rel="noreferrer">Open on QS ↗</a></>}
+      </p>
+    </section>
+  </main>;
+}
+
+function PendingProfile({ name, ranking, profile, message, timedOut }: { name: string; ranking?: any; profile?: any; message?: string; timedOut?: boolean }) {
   const completed: string[] = profile?.completed_sections || [];
   return <main className={styles.page}>
     <section className={styles.pendingHero}><Link href="/all-university">← All universities</Link><div className={styles.pendingCard}>
-      {ranking?.logo_path && <Image src={ranking.logo_path} alt={`${name} logo`} width={90} height={90} />}
+      {ranking?.logo_path && <Image src={ranking.logo_path} alt={`${name} logo`} width={90} height={90} onError={logoWithFallback} />}
       <div><p>QS PROFILE SCRAPING</p><h1>{name}</h1><span>{ranking?.location}</span></div>
     </div></section>
-    <section className={styles.progress}><div className={styles.spinner} /><h2>Please wait about 10–15 seconds</h2><p>The selected university is being scraped now. Each completed section is stored in MongoDB and sent to this page live.</p>
+    <section className={styles.progress}><div className={styles.spinner} /><h2>{timedOut ? 'This is taking longer than expected' : 'Please wait about 10–15 seconds'}</h2><p>{timedOut ? 'The scraper has not reported back yet. Leave the page open for live updates, or reload to retry the request.' : 'The selected university is being scraped now. Each completed section is stored in MongoDB and sent to this page live.'}</p>
       {completed.length > 0 && <div className={styles.groups}>{completed.map(section => <span key={section}>✓ {section.replaceAll('_', ' ')}</span>)}</div>}
       {profile?.about && <p className={styles.prose}>{profile.about}</p>}
-      <div className={styles.progressBar}><i /></div><small>{message || 'Live updates are connected through WebSocket. This page will update automatically.'}</small></section>
+      <div className={styles.progressBar}><i /></div><small>{message || 'Live updates are connected through WebSocket. This page will update automatically.'}</small>
+      {timedOut && <p><button type="button" onClick={() => window.location.reload()}>Reload</button></p>}</section>
   </main>;
 }
 
@@ -203,7 +244,8 @@ function UniversityInfoSection({ qs, fallback }: { qs: any; fallback: string }) 
 function RankingsSection({ text, criteria }: { text: string; criteria: Array<{ label: string; score: string }> }) {
   const cleaned = cleanText(text);
   const parsed = criteria.length ? criteria : parseRankingCriteria(cleaned);
-  const intro = cleaned.split(/\nRankings\n|\nRanking criteria\n/i)[0];
+  const lineBreak = String.fromCharCode(10);
+  const intro = cleaned.split(new RegExp(`${lineBreak}Rankings${lineBreak}|${lineBreak}Ranking criteria${lineBreak}`, 'i'))[0];
   return <section id="rankings" className={styles.section}><p className={styles.eyebrow}>Performance</p><h2>Rankings and ratings</h2>{intro && <p className={styles.sectionIntro}>{intro}</p>}{parsed.length > 0 ? <div className={styles.metricGrid}>{parsed.map(metric => <div key={metric.label}><span>{metric.label}</span><strong>{String(metric.score).replace(/^=+/, '')}</strong></div>)}</div> : <p className={styles.prose}>{cleaned || 'QS has not published detailed ranking criteria.'}</p>}</section>;
 }
 

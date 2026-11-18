@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
 import { API_URL } from '@/lib/config';
+import { formatAdminDateTime } from '@/lib/admin-time';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface UserAnswer {
     question_id: number;
@@ -44,6 +46,7 @@ export default function AdminTestResults() {
     const [testType, setTestType] = useState<'mvti' | 'cognitive' | 'pescio' | 'psychometric'>('mvti');
     const [results, setResults] = useState<TestResult[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState('');
     const [selectedResult, setSelectedResult] = useState<TestResult | null>(null);
 
     useEffect(() => {
@@ -59,6 +62,7 @@ export default function AdminTestResults() {
 
     const fetchResults = async () => {
         setLoading(true);
+        setLoadError('');
         try {
             let endpoint = `${API_URL}/api/admin/test-results?test_type=${testType}`;
 
@@ -76,13 +80,12 @@ export default function AdminTestResults() {
 
             if (response.ok) {
                 const data = await response.json();
-
-                let normalizedResults = data.results || [];
-
-                setResults(normalizedResults);
+                setResults(data.results || []);
+            } else {
+                setLoadError(safeApiErrorMessage(response.status));
             }
-        } catch (error) {
-            console.error('Error fetching test results:', error);
+        } catch {
+            setLoadError('Could not load test results. Please check your connection and try again.');
         } finally {
             setLoading(false);
         }
@@ -143,7 +146,7 @@ export default function AdminTestResults() {
                     result.student_type,
                     result.mbti_type || 'N/A',
                     `${result.total_score}/${result.max_score}`,
-                    new Date(result.completed_at).toLocaleString()
+                    formatAdminDateTime(result.completed_at)
                 ];
             } else {
                 return [
@@ -153,7 +156,7 @@ export default function AdminTestResults() {
                     `${result.total_score}/${result.max_score}`,
                     `${result.percentage.toFixed(1)}%`,
                     result.percentage >= 50 ? 'Passed' : 'Failed',
-                    new Date(result.completed_at).toLocaleString()
+                    formatAdminDateTime(result.completed_at)
                 ];
             }
         });
@@ -228,6 +231,8 @@ export default function AdminTestResults() {
                         ))}
                     </div>
                 </div>
+
+                {loadError && <div role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center justify-between gap-3"><span>{loadError}</span><button type="button" onClick={() => void fetchResults()} className="rounded border border-red-300 px-3 py-1 font-semibold">Retry</button></div>}
 
                 {}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">

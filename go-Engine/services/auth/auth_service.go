@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 	"time"
 
 	"gobackend/config"
@@ -18,6 +19,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -56,10 +58,16 @@ func GenerateJWT(user *models.User) (string, error) {
 	}
 
 	claims := jwt.MapClaims{
-		"user_id": user.ID,
-		"email":   user.Email,
-		"role":    user.Role,
-		"exp":     time.Now().Add(24 * time.Hour).Unix(),
+		"user_id":              user.ID,
+		"email":                user.Email,
+		"role":                 user.Role,
+		"adminType":            user.AdminType,
+		"platformAccess":       user.PlatformAccess,
+		"permissions":          user.Permissions,
+		"isActive":             user.IsActive,
+		"authVersion":          user.AuthVersion,
+		"requirePasswordReset": user.RequirePasswordReset,
+		"exp":                  time.Now().Add(24 * time.Hour).Unix(),
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
@@ -90,11 +98,16 @@ func ValidateJWT(tokenString string) (*jwt.MapClaims, error) {
 	return nil, errors.New("invalid token")
 }
 
-func (a *AuthService) Signup(name, email, password, dateOfBirth string) (*models.User, error) {
+func (a *AuthService) Signup(name, email, password, dateOfBirth, country, phone string, greAccess, ieltsAccess bool) (*models.User, error) {
 	var existingUser models.User
 	err := config.UserCollection.FindOne(context.TODO(), bson.M{"email": email}).Decode(&existingUser)
 	if err == nil {
 		return nil, errors.New("user already exists")
+	}
+	preflightCtx, preflightCancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer preflightCancel()
+	if err := CheckSignupAgainstGREDBAdmin(preflightCtx, email); err != nil {
+		return nil, err
 	}
 
 	dob, err := time.Parse("2006-01-02", dateOfBirth)
@@ -137,6 +150,10 @@ func (a *AuthService) Signup(name, email, password, dateOfBirth string) (*models
 		DateOfBirth:       dob,
 		Age:               age,
 		StudentType:       studentType,
+		Country:           country,
+		Phone:             phone,
+		GREAccess:         greAccess,
+		IELTSAccess:       ieltsAccess,
 		IsVerified:        true,
 		VerificationToken: verificationToken,
 		CreatedAt:         time.Now(),
@@ -155,6 +172,10 @@ func (a *AuthService) Signup(name, email, password, dateOfBirth string) (*models
 		DateOfBirth: dob,
 		Age:         age,
 		StudentType: studentType,
+		Country:     country,
+		Phone:       phone,
+		GREAccess:   greAccess,
+		IELTSAccess: ieltsAccess,
 		CreatedAt:   time.Now(),
 		UpdatedAt:   time.Now(),
 	}
@@ -176,17 +197,43 @@ func (a *AuthService) Signup(name, email, password, dateOfBirth string) (*models
 	}
 
 	log.Printf(" User created: %s (Age: %d, Type: %s)", email, age, studentType)
+
+	// Keep the GRE mirror update asynchronous so student signup latency is unchanged.
+	go func() {
+		ctxTimeout, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := SyncStudentToGREDB(ctxTimeout, user); err != nil {
+			log.Printf("GRE student account sync skipped for %s: %v", email, err)
+		}
+	}()
+
 	return user, nil
 }
 
 func (a *AuthService) Login(email, password string) (*models.User, string, error) {
-	var user models.User
-	err := config.UserCollection.FindOne(context.TODO(), bson.M{"email": email}).Decode(&user)
+	var document bson.M
+	err := config.UserCollection.FindOne(context.TODO(), bson.M{"email": email}).Decode(&document)
 	if err != nil {
 		return nil, "", errors.New("invalid credentials")
 	}
+	encoded, err := bson.Marshal(document)
+	if err != nil {
+		return nil, "", errors.New("invalid credentials")
+	}
+	var user models.User
+	if err := bson.Unmarshal(encoded, &user); err != nil {
+		return nil, "", errors.New("invalid credentials")
+	}
+	if user.Role == "admin" {
+		_, hasActive := document["isActive"]
+		_, hasLegacyActive := document["is_active"]
+		_, hasAdminType := document["adminType"]
+		if !hasActive && !hasLegacyActive && !hasAdminType {
+			user.IsActive = true
+		}
+	}
 
-	if !CheckPasswordHash(password, user.Password) {
+	if !CheckPasswordHash(password, user.Password) || !adminMayAuthenticate(&user) {
 		return nil, "", errors.New("invalid credentials")
 	}
 
@@ -286,41 +333,59 @@ func GetUserByID(id string) (*models.User, error) {
 }
 
 func CreateAdminUser() error {
-	adminEmail := os.Getenv("ADMIN_EMAIL")
+	adminEmail := strings.ToLower(strings.TrimSpace(os.Getenv("ADMIN_EMAIL")))
 	adminPassword := os.Getenv("ADMIN_PASSWORD")
 
-	if adminEmail == "" || adminPassword == "" {
-		return errors.New("ADMIN_EMAIL or ADMIN_PASSWORD not set")
+	if !strings.EqualFold(adminEmail, "admin@gre.com") {
+		return errors.New("bootstrap admin email must be admin@gre.com")
+	}
+	if adminPassword == "" {
+		return errors.New("ADMIN_PASSWORD not set")
+	}
+	if config.UserCollection == nil {
+		return errors.New("user store unavailable")
 	}
 
 	var existingAdmin models.User
 	err := config.UserCollection.FindOne(context.TODO(), bson.M{"email": adminEmail}).Decode(&existingAdmin)
 	if err == nil {
-		log.Printf("ℹ️ Admin user already exists: %s", adminEmail)
+		if existingAdmin.Role != "admin" {
+			return errors.New("admin@gre.com already exists with a non-admin role; refusing to change it")
+		}
+		// Startup bootstrap is create-only: it must never reactivate an account or
+		// silently restore Super Admin grants after an explicit administrative change.
+		log.Printf("Bootstrap admin already exists; leaving its status and permissions unchanged: %s", adminEmail)
 		return nil
+	}
+	if !errors.Is(err, mongo.ErrNoDocuments) {
+		return fmt.Errorf("failed to find bootstrap admin: %w", err)
 	}
 
 	hashedPassword, err := HashPassword(adminPassword)
 	if err != nil {
 		return fmt.Errorf("failed to hash admin password: %w", err)
 	}
-
+	now := time.Now().UTC()
 	admin := &models.User{
-		ID:         primitive.NewObjectID().Hex(),
-		Email:      adminEmail,
-		Password:   hashedPassword,
-		Role:       "admin",
-		IsVerified: true,
-		CreatedAt:  time.Now(),
-		UpdatedAt:  time.Now(),
+		ID:             primitive.NewObjectID().Hex(),
+		Email:          adminEmail,
+		Password:       hashedPassword,
+		Role:           "admin",
+		AdminType:      models.AdminTypeSuperAdmin,
+		PlatformAccess: models.PlatformAccess{GRE: true, TestTraining: true},
+		Permissions:    models.AdminPermissions{StorageManagement: true},
+		IsActive:       true,
+		IsVerified:     true,
+		CreatedAt:      now,
+		UpdatedAt:      now,
 	}
-
-	_, err = config.UserCollection.InsertOne(context.TODO(), admin)
-	if err != nil {
+	if _, err := config.UserCollection.InsertOne(context.TODO(), admin); err != nil {
 		return fmt.Errorf("failed to create admin user: %w", err)
 	}
-
-	log.Printf(" Admin user created: %s", adminEmail)
+	if err := SyncManagedAdminToGREDB(context.Background(), admin); err != nil {
+		return fmt.Errorf("failed to sync bootstrap Super Admin: %w", err)
+	}
+	log.Printf("Bootstrap Super Admin created: %s", adminEmail)
 	return nil
 }
 

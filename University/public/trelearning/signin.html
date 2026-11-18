@@ -1,0 +1,402 @@
+<!DOCTYPE html><html class="white-bg-login" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+    <title>Sign in</title>
+    <link rel="SHORTCUT ICON" href="images/Achieve_fav_icon.png" />
+    <!-- bootstrap 3.0.2 -->
+    <link href="css/signin/bootstrap.min.css" rel="stylesheet"  type="text/css">
+    <!-- font Awesome -->
+    <link href="css/signin/font-awesome.css" rel="stylesheet"  type="text/css">
+    <!-- Style -->
+    <link href="css/signin/style.css" rel="stylesheet"  type="text/css">
+    <!-- iNilabs css -->
+    <link href="css/signin/inilabs.css" rel="stylesheet"  type="text/css">
+    <link href="css/signin/responsive.css" rel="stylesheet"  type="text/css">
+    
+</head>
+
+
+<body class="white-bg-login">
+    <!--<div class="header_section">-->
+    <!--    <a href="https://360hos.360degweb.com/achievables/home"><h2>Back to Home</h2></a>-->
+    <!--    <php-->
+    <!--        if(inicompute($siteinfos->photo)) {-->
+    <!--            echo "<center><img src=".base_url('uploads/images/'.$siteinfos->photo)." /></center>";-->
+    <!--        }-->
+    <!--    ?>-->
+    <!--</div>-->
+
+    <!--<div class="col-md-6 col-md-offset-3 marg" style="margin-top:30px;">-->
+    <!--    <php-->
+    <!--        if(inicompute($siteinfos->photo)) {-->
+    <!--            echo "<center><img src=".base_url('uploads/images/'.$siteinfos->photo)." /></center>";-->
+    <!--        }-->
+    <!--    ?>-->
+    <!--    <center><h4>Galaxy Achievable</h4></center>-->
+    <!--</div>-->
+
+    <style>
+.popup_logo
+{
+    display: flex;
+    margin: auto;
+    width: 150px;
+}
+
+html, body
+{
+    background: #fff !important;
+}
+.form-box
+{
+    margin: auto !important;
+}
+.heading_tag
+
+{
+    text-align: center;
+    font-size: 30px;
+    font-weight: 600;
+    color: #000;
+}
+.form-box > .header
+{
+    margin-top: 75px !important;
+}
+.display_block
+{
+    display: flex;
+    align-items: center;
+}
+.login_section
+{
+    width: 50%;
+    padding: 20px;
+}
+.login-img
+{
+    width: 45%;
+}
+.form-box
+{
+    width: 800px !important;
+}
+.form-box > .header
+{
+    width: 800px;
+}
+    .form_block {
+        padding: 0px 40px;
+    }
+    .login-img img {
+        width: 100%;
+    }
+    i {
+        width: 32px;
+    }
+    
+    section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: #000;
+        animation: gradient 10s ease infinite;
+    }
+    
+    @keyframes gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+    .box {
+        position: relative;
+    }
+    .box .square {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        animation: square 10s linear infinite;
+        animation-delay: calc(-1s * var(--i));
+    }
+    @keyframes square {
+        0%, 100% {
+            transform: translateY(-20px);
+        }
+        50% {
+            transform: translateY(20px);
+        }
+    }
+    .box .square:nth-child(1) {
+        width: 100px;
+        height: 100px;
+        top: 65px;
+        right: -65px;
+    }
+    .box .square:nth-child(2) {
+        width: 150px;
+        height: 150px;
+        top: 105px;
+        left: -125px;
+        z-index: 2;
+    }
+    .box .square:nth-child(3) {
+        width: 60px;
+        height: 60px;
+        bottom: 85px;
+        right: -45px;
+        z-index: 2;
+    }
+    .box .square:nth-child(4) {
+        width: 50px;
+        height: 50px;
+        bottom: 35px;
+        left: -95px;
+    }
+    .box .square:nth-child(5) {
+        width: 50px;
+        height: 50px;
+        top: -15px;
+        left: -25px;
+    }
+    .box .square:nth-child(6) {
+        width: 85px;
+        height: 85px;
+        top: 165px;
+        right: -80px;
+        z-index: 2;
+    }
+    
+    .container {
+        position: relative;
+        padding: 20px 30px;
+        width: 800px;
+        /*min-height: 400px;*/
+       
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        border-radius: 10px;
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    }
+    
+    .container::after {
+        content: "";
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        bottom: 5px;
+        left: 5px;
+        border-radius: 5px;
+        pointer-events: none;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 2%);
+    }
+    
+    .form {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: none; /* Hide all forms by default */
+    }
+    .form.active {
+        display: block; /* Show active form */
+    }
+    .form h2 {
+        color: #fff;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    .form .inputBx {
+        position: relative;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .form .inputBx input {
+        width: 100%;
+        outline: none;
+        border: none;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 10px;
+        padding-left: 40px;
+        border-radius: 15px;
+        color: #fff;
+        font-size: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    .form .inputBx .password-control {
+        position: absolute;
+        top: 8px;
+        right: 20px;
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: url(https://snipp.ru/demo/495/view.svg) 0 0 no-repeat;
+        transition: 0.5s;
+    }
+    .form .inputBx .view {
+        background: url(https://snipp.ru/demo/495/no-view.svg) 0 0 no-repeat;
+        transition: 0.5s;
+    }
+    .form .inputBx input[type=submit] {
+        background: #fff;
+        color: #111;
+        max-width: 120px;
+        padding: 8px 10px;
+        box-shadow: none;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 1.5s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+    }
+    .form .inputBx input[type=submit]:hover {
+        background: linear-gradient(115deg, rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.25));
+        color: #fff;
+        transition: 0.5s;
+    }
+    .form .inputBx input::placeholder {
+        color: #fff;
+    }
+    .form .inputBx span {
+        position: absolute;
+        left: 30px;
+        padding: 10px;
+        display: inline-block;
+        color: #fff;
+        transition: 0.5s;
+        pointer-events: none;
+    }
+    .form .inputBx input:focus ~ span,
+    .form .inputBx input:valid ~ span {
+        transform: translateX(-30px) translateY(-25px);
+        font-size: 12px;
+    }
+    .form p {
+        color: #fff;
+        font-size: 15px;
+        margin-top: 5px;
+        text-align: center;
+    }
+    .form p a {
+        color: #fff;
+    }
+    .form p a:hover {
+        background-color: #000;
+        background-image: linear-gradient(to right, #434343 0%, black 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .remember {
+        position: relative;
+        display: inline-block;
+        color: #fff;
+        margin-bottom: 10px;
+        cursor: pointer;
+    }
+</style>
+<div class="form-box box" id="login-box">
+    <div class="square" style="--i:0;"></div>
+        <div class="square" style="--i:1;"></div>
+        <div class="square" style="--i:2;"></div>
+        <div class="square" style="--i:3;"></div>
+        <div class="square" style="--i:4;"></div>
+        <div class="square" style="--i:5;"></div>
+   
+    <form method="post">
+    <div class="">
+                
+        <div class="container">
+            <img class="popup_logo" src="images/black-logo.png">
+            <div class="row">
+                <div class="col-lg-12 display_block">
+                    <div class="login-img">
+                        <img src="images/online-test-about.png" alt="Login" style="max-width:100%;">
+                    </div>
+            
+                    <div class="login_section">
+                        <div class="form-group">
+                            <input class="form-control" placeholder="Username" name="username" type="text" autofocus value="">
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" placeholder="Password" name="password" type="password">
+                        </div>
+
+                        <div class="checkbox">
+                            <label>
+                                <input type="checkbox" value="Remember Me" name="remember">
+                                <span> &nbsp; Remember Me</span>
+                            </label>
+                            <span class="pull-right">
+                                <label>
+                                    <a href="reset.html"> Forgot Password?</a>
+                                </label>
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="h-captcha" data-sitekey="a3769b0e-6eea-4bba-b186-1a2cd7e06652" data-callback="verifyCaptcha"></div>
+                        </div>
+                        
+                        <input type="submit" class="btn btn-lg btn-success btn-block" id="signinButton" value="SIGN IN" disabled />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+</div>
+
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script>
+    function verifyCaptcha(token) {
+        // Enable submit button when captcha is verified
+        document.getElementById('signinButton').disabled = false;
+    }
+</script>
+
+
+
+<script>
+    function show_hide_password(target, inputId) {
+        var input = document.getElementById(inputId);
+        if (input.getAttribute('type') === 'password') {
+            target.classList.add('view');
+            input.setAttribute('type', 'text');
+        } else {
+            target.classList.remove('view');
+            input.setAttribute('type', 'password');
+        }
+        return false;
+    }
+
+    function showSection(sectionId) {
+        // Hide all forms
+        const forms = document.querySelectorAll('.form');
+        forms.forEach(form => form.classList.remove('active'));
+
+        // Show the selected form
+        document.getElementById(sectionId).classList.add('active');
+    }
+</script>
+
+    
+    <script type="text/javascript" src="js/signin/jquery.js"></script>
+    <script type="text/javascript" src="js/signin/bootstrap.min.js"></script>
+
+    </body>
+</html>

@@ -2,22 +2,51 @@ package models
 
 import "time"
 
+type AdminType string
+
+const (
+	AdminTypeSuperAdmin        AdminType = "super_admin"
+	AdminTypeGRETrainingAdmin  AdminType = "gre_training_admin"
+	AdminTypeTestTrainingAdmin AdminType = "test_training_admin"
+)
+
+type PlatformAccess struct {
+	GRE          bool `json:"gre" bson:"gre"`
+	TestTraining bool `json:"testTraining" bson:"testTraining"`
+}
+
+type AdminPermissions struct {
+	StorageManagement bool `json:"storageManagement" bson:"storageManagement"`
+}
+
 type User struct {
-	ID                string    `json:"id" bson:"_id,omitempty"`
-	Name              string    `json:"name" bson:"name"`
-	Email             string    `json:"email" bson:"email"`
-	Password          string    `json:"-" bson:"password"`
-	Role              string    `json:"role" bson:"role"`
-	DateOfBirth       time.Time `json:"date_of_birth" bson:"date_of_birth"`
-	Age               int       `json:"age" bson:"age"`
-	StudentType       string    `json:"student_type" bson:"student_type"`
-	IsVerified        bool      `json:"is_verified" bson:"is_verified"`
-	VerificationToken string    `json:"-" bson:"verification_token"`
-	ResetToken        string    `json:"-" bson:"reset_token"`
-	ResetTokenExpiry  time.Time `json:"-" bson:"reset_token_expiry"`
-	CreatedAt         time.Time `json:"created_at" bson:"created_at"`
-	UpdatedAt         time.Time `json:"updated_at" bson:"updated_at"`
-	LastLogin         time.Time `json:"last_login" bson:"last_login"`
+	ID                   string           `json:"id" bson:"_id,omitempty"`
+	Name                 string           `json:"name" bson:"name"`
+	Email                string           `json:"email" bson:"email"`
+	Password             string           `json:"-" bson:"password"`
+	Role                 string           `json:"role" bson:"role"`
+	AdminType            AdminType        `json:"adminType,omitempty" bson:"adminType,omitempty"`
+	PlatformAccess       PlatformAccess   `json:"platformAccess,omitempty" bson:"platformAccess,omitempty"`
+	Permissions          AdminPermissions `json:"permissions,omitempty" bson:"permissions,omitempty"`
+	IsActive             bool             `json:"isActive,omitempty" bson:"isActive,omitempty"`
+	AuthVersion          int64            `json:"-" bson:"authVersion,omitempty"`
+	RequirePasswordReset bool             `json:"requirePasswordReset,omitempty" bson:"requirePasswordReset,omitempty"`
+	CreatedBy            string           `json:"createdBy,omitempty" bson:"createdBy,omitempty"`
+	UpdatedBy            string           `json:"updatedBy,omitempty" bson:"updatedBy,omitempty"`
+	DateOfBirth          time.Time        `json:"date_of_birth" bson:"date_of_birth"`
+	Age                  int              `json:"age" bson:"age"`
+	StudentType          string           `json:"student_type" bson:"student_type"`
+	Country              string           `json:"country" bson:"country"`
+	Phone                string           `json:"phone" bson:"phone"`
+	GREAccess            bool             `json:"gre_access" bson:"gre_access"`
+	IELTSAccess          bool             `json:"ielts_access" bson:"ielts_access"`
+	IsVerified           bool             `json:"is_verified" bson:"is_verified"`
+	VerificationToken    string           `json:"-" bson:"verification_token"`
+	ResetToken           string           `json:"-" bson:"reset_token"`
+	ResetTokenExpiry     time.Time        `json:"-" bson:"reset_token_expiry"`
+	CreatedAt            time.Time        `json:"created_at" bson:"created_at"`
+	UpdatedAt            time.Time        `json:"updated_at" bson:"updated_at"`
+	LastLogin            time.Time        `json:"last_login" bson:"last_login"`
 }
 
 type LoginRequest struct {
@@ -30,6 +59,10 @@ type SignupRequest struct {
 	Email       string `json:"email" binding:"required,email"`
 	Password    string `json:"password" binding:"required,min=6"`
 	DateOfBirth string `json:"date_of_birth" binding:"required"`
+	Country     string `json:"country"`
+	Phone       string `json:"phone"`
+	GREAccess   bool   `json:"gre_access"`
+	IELTSAccess bool   `json:"ielts_access"`
 }
 
 type StudentDetails struct {
@@ -39,6 +72,10 @@ type StudentDetails struct {
 	DateOfBirth time.Time `json:"date_of_birth" bson:"date_of_birth"`
 	Age         int       `json:"age" bson:"age"`
 	StudentType string    `json:"student_type" bson:"student_type"`
+	Country     string    `json:"country" bson:"country"`
+	Phone       string    `json:"phone" bson:"phone"`
+	GREAccess   bool      `json:"gre_access" bson:"gre_access"`
+	IELTSAccess bool      `json:"ielts_access" bson:"ielts_access"`
 	CreatedAt   time.Time `json:"created_at" bson:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at" bson:"updated_at"`
 }

@@ -11,28 +11,43 @@ interface DepartmentsTabProps {
 
 export default function DepartmentsTab({ college, richDepartments = [] }: DepartmentsTabProps) {
   // Use rich departments if available, else format raw string departments
-  const rawDepts = college.departments || [];
-  const displayDepts = richDepartments.length > 0
+  let rawDepts: any[] = [];
+  if (Array.isArray(college?.departments)) {
+    rawDepts = college.departments;
+  } else if (college?.departments && typeof college.departments === 'object') {
+    const obj = college.departments as any;
+    if (Array.isArray(obj.items)) {
+      rawDepts = obj.items.map((it: any) => it.name || it);
+    } else if (Array.isArray(obj.departments)) {
+      rawDepts = obj.departments;
+    }
+  }
+  const displayDepts = Array.isArray(richDepartments) && richDepartments.length > 0
     ? richDepartments.map(d => ({
-      unit_id: d.unit_id,
-      name: d.name,
-      slug: d.slug,
-      tier: d.tier,
-      hod_name: d.hod_name,
-      established_year: d.established_year,
-      faculty_count: d.faculty_count,
-      student_strength: d.student_strength
+      unit_id: d.unit_id || `DEP-${d.name || ''}`,
+      name: d.name || String(d),
+      slug: (d.slug || String(d.name || d)).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      tier: d.tier || 'DEPARTMENT',
+      hod_name: d.hod_name || 'not_available',
+      established_year: d.established_year || 'not_available',
+      faculty_count: d.faculty_count || 'not_available',
+      student_strength: d.student_strength || 'not_available'
     }))
-    : rawDepts.map((d, index) => ({
-      unit_id: `DEP-${index + 1}`,
-      name: d,
-      slug: d.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      tier: 'DEPARTMENT',
-      hod_name: 'not_available',
-      established_year: 'not_available',
-      faculty_count: 'not_available',
-      student_strength: 'not_available'
-    }));
+    : Array.isArray(rawDepts)
+      ? rawDepts.map((d, index) => {
+        const dName = typeof d === 'string' ? d : (d?.name ? String(d.name) : String(d));
+        return {
+          unit_id: `DEP-${index + 1}`,
+          name: dName,
+          slug: dName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          tier: 'DEPARTMENT',
+          hod_name: 'not_available',
+          established_year: 'not_available',
+          faculty_count: 'not_available',
+          student_strength: 'not_available'
+        };
+      })
+      : [];
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
@@ -43,16 +58,30 @@ export default function DepartmentsTab({ college, richDepartments = [] }: Depart
   const paginatedDepts = displayDepts.slice(startIndex, startIndex + itemsPerPage);
 
   const formatDeptValue = (val: any): string => {
-    if (val === null || val === undefined || val === "" || val === 0) return "Not Available";
-    if (typeof val === "string" && (val.toLowerCase() === "not_available" || val.toLowerCase() === "not available")) {
-      return "Not Available";
+    if (val === null || val === undefined || val === "" || val === 0 || val === -1) return "-";
+    const s = String(val).trim();
+    const lower = s.toLowerCase();
+    if (
+      lower === "not available in supplied information" ||
+      lower === "not stated in provided information" ||
+      lower === "not available" ||
+      lower === "not_available" ||
+      lower === "not ranked" ||
+      lower === "not_ranked" ||
+      lower === "n/a" ||
+      lower === "na" ||
+      lower === "null" ||
+      lower === "undefined"
+    ) {
+      return "-";
     }
-    return String(val);
+    return s;
   };
 
-  const estYear = college.established || 1997;
-  const facultyCount = college.faculty_staff_detail?.total_faculty || college.faculty_staff || 28;
-  const totalStudents = college.student_statistics_detail?.total_enrollment || college.student_history?.student_count_comparison_last_3_years?.[0]?.total_enrolled || 380;
+  const estYear = college.established && college.established > 0 ? String(college.established) : "-";
+  const facultyCount = college.faculty_staff_detail?.total_faculty || college.faculty_staff || "-";
+  const rawTotStudents = college.student_statistics_detail?.total_enrollment || college.student_history?.student_count_comparison_last_3_years?.[0]?.total_enrolled;
+  const totalStudents = rawTotStudents && Number(rawTotStudents) > 0 ? Number(rawTotStudents).toLocaleString('en-IN') : "-";
 
   return (
     <div className="tab-content" style={{ animation: 'fadeIn 0.3s ease' }}>
@@ -84,7 +113,7 @@ export default function DepartmentsTab({ college, richDepartments = [] }: Depart
         {/* Card 4 */}
         <div style={{ background: '#fff', padding: '20px', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 2px 10px rgba(0,0,0,0.05)', textAlign: 'center' }}>
           <span style={{ fontSize: '12px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '700', display: 'block', marginBottom: '6px' }}>Student Strength</span>
-          <span style={{ fontSize: '24px', fontWeight: '800', color: '#070642' }}>{totalStudents.toLocaleString('en-IN')}</span>
+          <span style={{ fontSize: '24px', fontWeight: '800', color: '#070642' }}>{totalStudents}</span>
         </div>
       </div>
 

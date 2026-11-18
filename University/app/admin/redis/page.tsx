@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { API_URL } from '@/lib/config';
+import { formatAdminDateTime } from '@/lib/admin-time';
+import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface RedisStats {
     total_colleges: number;
@@ -24,6 +26,8 @@ export default function RedisManagementPage() {
     const [cachedColleges, setCachedColleges] = useState<string[]>([]);
     const [filteredColleges, setFilteredColleges] = useState<string[]>([]);
     const [loading, setLoading] = useState(true);
+    const [statsLoadError, setStatsLoadError] = useState('');
+    const [collegesLoadError, setCollegesLoadError] = useState('');
     const [actionLoading, setActionLoading] = useState(false);
     const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
@@ -64,6 +68,8 @@ export default function RedisManagementPage() {
     };
 
     const fetchRedisStats = async () => {
+        setLoading(true);
+        setStatsLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/redis/stats`, {
                 headers: {
@@ -71,18 +77,21 @@ export default function RedisManagementPage() {
                 },
             });
 
-            if (response.ok) {
+            if (!response.ok) {
+                setStatsLoadError(safeApiErrorMessage(response.status));
+            } else {
                 const data = await response.json();
                 setStats(data);
             }
-        } catch (error) {
-            console.error('Failed to fetch Redis stats:', error);
+        } catch {
+            setStatsLoadError('Could not load cache statistics. Please check your connection and try again.');
         } finally {
             setLoading(false);
         }
     };
 
     const fetchCachedColleges = async () => {
+        setCollegesLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/redis/colleges`, {
                 headers: {
@@ -90,13 +99,15 @@ export default function RedisManagementPage() {
                 },
             });
 
-            if (response.ok) {
+            if (!response.ok) {
+                setCollegesLoadError(safeApiErrorMessage(response.status));
+            } else {
                 const data = await response.json();
                 setCachedColleges(data.colleges || []);
                 setFilteredColleges(data.colleges || []);
             }
-        } catch (error) {
-            console.error('Failed to fetch cached colleges:', error);
+        } catch {
+            setCollegesLoadError('Could not load cached colleges. Please check your connection and try again.');
         }
     };
 
@@ -121,11 +132,10 @@ export default function RedisManagementPage() {
                 fetchCachedColleges();
                 window.location.reload();
             } else {
-                const data = await response.json();
-                showToast(`Failed: ${data.error}`, 'error');
+                showToast(safeApiErrorMessage(response.status), 'error');
             }
-        } catch (error) {
-            showToast('Failed to populate Redis', 'error');
+        } catch {
+            showToast('Could not populate Redis. Please check your connection and try again.', 'error');
         } finally {
             setActionLoading(false);
         }
@@ -151,11 +161,10 @@ export default function RedisManagementPage() {
                 fetchCachedColleges();
                 window.location.reload();
             } else {
-                const data = await response.json();
-                showToast(`Failed: ${data.error}`, 'error');
+                showToast(safeApiErrorMessage(response.status), 'error');
             }
-        } catch (error) {
-            showToast('Failed to clear Redis', 'error');
+        } catch {
+            showToast('Could not clear the cache. Please check your connection and try again.', 'error');
         } finally {
             setActionLoading(false);
         }
@@ -181,11 +190,10 @@ export default function RedisManagementPage() {
                 fetchCachedColleges();
                 window.location.reload();
             } else {
-                const data = await response.json();
-                showToast(`Failed: ${data.error}`, 'error');
+                showToast(safeApiErrorMessage(response.status), 'error');
             }
-        } catch (error) {
-            showToast('Failed to delete from cache', 'error');
+        } catch {
+            showToast('Could not remove this item from cache. Please check your connection and try again.', 'error');
         } finally {
             setDeleteLoading(null);
         }
@@ -233,6 +241,7 @@ export default function RedisManagementPage() {
                             </h6>
                         </div>
                         <div className="card-body p-3">
+                            {statsLoadError && <div role="alert" className="alert alert-danger py-2">{statsLoadError} <button type="button" className="btn btn-sm btn-outline-danger ms-2" onClick={() => void fetchRedisStats()}>Retry</button></div>}
                             <div className="mb-3">
                                 <div className="d-flex justify-content-between align-items-center mb-2">
                                     <span className="text-muted" style={{ fontSize: '13px' }}>Total Cached Colleges</span>
@@ -267,7 +276,7 @@ export default function RedisManagementPage() {
                                 <div className="d-flex justify-content-between align-items-center">
                                     <span className="text-muted" style={{ fontSize: '13px' }}>Last Updated</span>
                                     <span className="text-muted" style={{ fontSize: '12px' }}>
-                                        {stats?.timestamp ? new Date(stats.timestamp).toLocaleString() : 'N/A'}
+                                        {stats?.timestamp ? formatAdminDateTime(stats.timestamp) : 'N/A'}
                                     </span>
                                 </div>
                             </div>
@@ -365,6 +374,7 @@ export default function RedisManagementPage() {
                     </div>
                 </div>
                 <div className="card-body p-3">
+                    {collegesLoadError && <div role="alert" className="alert alert-danger py-2">{collegesLoadError} <button type="button" className="btn btn-sm btn-outline-danger ms-2" onClick={() => void fetchCachedColleges()}>Retry</button></div>}
                     {}
                     <div className="mb-3">
                         <div className="position-relative">

@@ -483,90 +483,96 @@ func MergeSectionData(stats *models.CollegeStats, section string, data map[strin
 // CallGroqForValidation sends a validation request to Groq and parses the response
 func CallGroqForValidation(prompt string) (models.CollegeValidationResponse, error) {
 	apiKey := os.Getenv("GROQ_API_KEY")
-	if apiKey == "" {
-		return models.CollegeValidationResponse{
-			IsValid: false,
-			Error:   "GROQ_API_KEY not configured",
-		}, fmt.Errorf("GROQ_API_KEY not set in environment")
-	}
+	var content string
 
-	groqReq := GroqRequest{
-		Model: GROQ_MODEL_ID,
-		Messages: []GroqMessage{
-			{
-				Role:    "system",
-				Content: "You are a college name validation expert. You MUST respond with ONLY a valid JSON object. No preamble, no explanation, no markdown, no code fences. Start with { and end with }.",
+	if apiKey != "" {
+		groqReq := GroqRequest{
+			Model: GROQ_MODEL_ID,
+			Messages: []GroqMessage{
+				{
+					Role:    "system",
+					Content: "You are a college name validation expert. You MUST respond with ONLY a valid JSON object. No preamble, no explanation, no markdown, no code fences. Start with { and end with }.",
+				},
+				{
+					Role:    "user",
+					Content: prompt,
+				},
 			},
-			{
-				Role:    "user",
-				Content: prompt,
+			Temperature: 0.1,
+		}
+
+		reqBody, err := json.Marshal(groqReq)
+		if err == nil {
+			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+			defer cancel()
+
+			req, err := http.NewRequestWithContext(ctx, "POST", "https://api.groq.com/openai/v1/chat/completions", bytes.NewBuffer(reqBody))
+			if err == nil {
+				req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", apiKey))
+				req.Header.Set("Content-Type", "application/json")
+				client := &http.Client{}
+				resp, err := client.Do(req)
+				if err == nil && resp.StatusCode == http.StatusOK {
+					defer resp.Body.Close()
+					if body, bErr := io.ReadAll(resp.Body); bErr == nil {
+						var groqResp GroqResponse
+						if jErr := json.Unmarshal(body, &groqResp); jErr == nil && len(groqResp.Choices) > 0 {
+							content = groqResp.Choices[0].Message.Content
+						}
+					}
+				} else if resp != nil {
+					resp.Body.Close()
+				}
+			}
+		}
+	}
+
+	// OmniRoute fallback if Groq was not configured or failed
+	if content == "" {
+		omniURL := "http://127.0.0.1:20128/v1/chat/completions"
+		omniKey := "sk-086c536d6a5f7f3f-027d6d-03d0958f"
+		payload := map[string]interface{}{
+			"model": "gpt-5.6-luna-medium",
+			"messages": []map[string]string{
+				{"role": "system", "content": "You are a college validation expert. Respond with ONLY a valid JSON object with keys: is_valid (boolean), name (string), country (string), location (string), reason (string). Start with { and end with }."},
+				{"role": "user", "content": prompt},
 			},
-		},
-		Temperature: 0.1,
+			"temperature": 0.1,
+		}
+		b, _ := json.Marshal(payload)
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		defer cancel()
+		req, _ := http.NewRequestWithContext(ctx, "POST", omniURL, bytes.NewBuffer(b))
+		req.Header.Set("Authorization", "Bearer "+omniKey)
+		req.Header.Set("Content-Type", "application/json")
+		client := &http.Client{}
+		resp, err := client.Do(req)
+		if err == nil && resp.StatusCode == http.StatusOK {
+			defer resp.Body.Close()
+			if body, bErr := io.ReadAll(resp.Body); bErr == nil {
+				var omniResp GroqResponse
+				if jErr := json.Unmarshal(body, &omniResp); jErr == nil && len(omniResp.Choices) > 0 {
+					content = omniResp.Choices[0].Message.Content
+				}
+			}
+		} else if resp != nil {
+			resp.Body.Close()
+		}
 	}
 
-	reqBody, err := json.Marshal(groqReq)
-	if err != nil {
+	if content == "" {
 		return models.CollegeValidationResponse{
 			IsValid: false,
-			Error:   "Failed to marshal request",
-		}, err
+			Error:   "Validation service unavailable",
+		}, fmt.Errorf("no response from validation services")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-	defer cancel()
-
-	req, err := http.NewRequestWithContext(ctx, "POST", "https://api.groq.com/openai/v1/chat/completions", bytes.NewBuffer(reqBody))
-	if err != nil {
-		return models.CollegeValidationResponse{
-			IsValid: false,
-			Error:   "Failed to create HTTP request",
-		}, err
-	}
-
-	req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", apiKey))
-	req.Header.Set("Content-Type", "application/json")
-
-	client := &http.Client{}
-	resp, err := client.Do(req)
-	if err != nil {
-		return models.CollegeValidationResponse{
-			IsValid: false,
-			Error:   "Groq API request failed",
-		}, err
-	}
-	defer resp.Body.Close()
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return models.CollegeValidationResponse{
-			IsValid: false,
-			Error:   "Failed to read response",
-		}, err
-	}
-
-	var groqResp GroqResponse
-	if err := json.Unmarshal(body, &groqResp); err != nil {
-		log.Printf(" Failed to parse Groq response: %v. Body: %s", err, string(body))
-		return models.CollegeValidationResponse{
-			IsValid: false,
-			Error:   "Failed to parse Groq response",
-		}, err
-	}
-
-	if len(groqResp.Choices) == 0 {
-		return models.CollegeValidationResponse{
-			IsValid: false,
-			Error:   "No response from Groq",
-		}, fmt.Errorf("empty choices from Groq")
-	}
-
-	content := groqResp.Choices[0].Message.Content
-	log.Printf(" Groq validation response: %s", content)
+	cleaned := CleanJSON(content)
+	log.Printf(" Validation response cleaned: %s", cleaned)
 
 	var validationResp models.CollegeValidationResponse
-	if err := json.Unmarshal([]byte(content), &validationResp); err != nil {
-		log.Printf(" Failed to parse validation JSON: %v", err)
+	if err := json.Unmarshal([]byte(cleaned), &validationResp); err != nil {
+		log.Printf(" Failed to parse validation JSON: %v. Raw: %s", err, content)
 		return models.CollegeValidationResponse{
 			IsValid: false,
 			Error:   "Failed to parse validation response",

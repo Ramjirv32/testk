@@ -29,7 +29,7 @@ const footerColumns = [
       { label: 'University', href: '/all-university' },
       { label: 'Students', href: '/login' },
       { label: 'School Solutions', href: '/school_solution' },
-      { label: 'Learning Hub', href: '/learning_hub' }
+      { label: 'Learning Hub', href: 'https://learning.toprankinguniversity.com' }
     ]
   }
 ];

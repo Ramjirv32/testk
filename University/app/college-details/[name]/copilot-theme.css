@@ -1,0 +1,47 @@
+:root {
+  --copilot-kit-primary-color: #9a3197;
+  --copilot-kit-contrast-color: #ffffff;
+  --copilot-kit-background-color: #ffffff;
+  --copilot-kit-input-background-color: #f8fafc;
+  --copilot-kit-secondary-color: #fef1fb;
+  --copilot-kit-secondary-contrast-color: #070642;
+  --copilot-kit-separator-color: #e2e8f0;
+  --copilot-kit-muted-color: #64748b;
+  --copilot-kit-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.copilotKitPopup {
+  z-index: 99999 !important;
+  font-family: var(--copilot-kit-font-family) !important;
+}
+
+.copilotKitWindow {
+  border-radius: 16px !important;
+  box-shadow: 0 12px 40px rgba(7, 6, 66, 0.18) !important;
+  border: 1px solid #e2e8f0 !important;
+  font-family: var(--copilot-kit-font-family) !important;
+  overflow: hidden !important;
+}
+
+.copilotKitButton {
+  background: linear-gradient(135deg, #9a3197 0%, #070642 100%) !important;
+  box-shadow: 0 4px 14px rgba(154, 49, 151, 0.35) !important;
+  border-radius: 9999px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.copilotKitButton:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 20px rgba(154, 49, 151, 0.45) !important;
+}
+
+.copilotKitHeader {
+  background: linear-gradient(135deg, #070642 0%, #17156d 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.copilotKitHeaderTitle {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}

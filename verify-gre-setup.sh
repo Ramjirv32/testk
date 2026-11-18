@@ -64,12 +64,13 @@ echo ""
 echo "📁 PROJECT FILES"
 echo "─────────────────────────────────────────────────────────────"
 
+GRE_DIR="${BROWSEROS_ROOT:-$HOME/BrowserOS}/ui-backend/gre-backend"
 files=(
-  "/home/ramji/BrowserOS/ui-backend/gre-backend/.env"
-  "/home/ramji/BrowserOS/ui-backend/gre-backend/package.json"
-  "/home/ramji/BrowserOS/ui-backend/gre-backend/src/server.js"
-  "/home/ramji/BrowserOS/ui-backend/gre-backend/src/app.js"
-  "/home/ramji/BrowserOS/ui-backend/gre-backend/src/config/database.js"
+  "${GRE_DIR}/.env"
+  "${GRE_DIR}/package.json"
+  "${GRE_DIR}/src/server.js"
+  "${GRE_DIR}/src/app.js"
+  "${GRE_DIR}/src/config/database.js"
 )
 
 for file in "${files[@]}"; do
