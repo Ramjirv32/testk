@@ -63,6 +63,9 @@ var entityStopwords = map[string]bool{
 	"many": true, "much": true, "public": true, "private": true, "indian": true,
 	"international": true, "city": true, "country": true, "near": true,
 	"with": true, "without": true, "about": true, "from": true,
+	// Determiners/function words are never institution entities.
+	"each": true, "every": true, "respective": true, "all": true, "any": true,
+	"link": true, "links": true, "column": true, "columns": true, "available": true,
 }
 
 func init() {

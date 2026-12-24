@@ -161,16 +161,144 @@ func programShapeCacheSuffix(message string) string {
 	if wantsProgramNamesOnly(message) {
 		s += "_names"
 	}
+	for _, c := range requestedColumns(message) {
+		if c != "name" {
+			s += "_" + c
+		}
+	}
 	return s
 }
 
 // shapeProgramTables honours explicit row-count and "course name alone"
 // requests on programme tables while preserving the real total in the title.
+// columnRoleByKey maps a programme table column key to its canonical role.
+func columnRoleByKey(key string) string {
+	switch {
+	case strings.Contains(key, "course_name") || strings.Contains(key, "program_name"):
+		return "name"
+	case strings.Contains(key, "course_link") || strings.Contains(key, "program_link"):
+		return "link"
+	case strings.Contains(key, "degree"):
+		return "degree"
+	case strings.Contains(key, "duration"):
+		return "duration"
+	case strings.Contains(key, "department"):
+		return "department"
+	case strings.Contains(key, "domestic_fee"):
+		return "domestic_fee"
+	case strings.Contains(key, "international_fee"):
+		return "international_fee"
+	case strings.Contains(key, "entry") || strings.Contains(key, "requirement"):
+		return "entry"
+	}
+	return key
+}
+
+// canonicalColumnOrder is the display order for selected programme columns.
+var canonicalColumnOrder = []string{"name", "degree", "duration", "department", "domestic_fee", "international_fee", "entry", "link"}
+
+// requestedColumns reads explicit column requests from a message, e.g.
+// "course link for each course available add as column two" -> [name link],
+// "duration and domestic fee" -> [name duration domestic_fee]. A names-only
+// request yields [name]. Empty means no column shaping requested.
+func requestedColumns(message string) []string {
+	low := strings.ToLower(message)
+	want := map[string]bool{}
+	add := func(role string) { want[role] = true }
+	if regexp.MustCompile(`(?i)\b(course|programme|program)?\s*links?\b|\burl\b`).MatchString(low) {
+		add("link")
+	}
+	if strings.Contains(low, "duration") {
+		add("duration")
+	}
+	if strings.Contains(low, "degree") {
+		add("degree")
+	}
+	if strings.Contains(low, "department") || strings.Contains(low, "faculty") {
+		add("department")
+	}
+	if strings.Contains(low, "domestic fee") {
+		add("domestic_fee")
+	}
+	if strings.Contains(low, "international fee") {
+		add("international_fee")
+	}
+	if !want["domestic_fee"] && !want["international_fee"] &&
+		regexp.MustCompile(`(?i)\bfees?\b`).MatchString(low) &&
+		regexp.MustCompile(`(?i)\b(add|include|column|show|with)\b`).MatchString(low) {
+		add("domestic_fee")
+		add("international_fee")
+	}
+	if strings.Contains(low, "eligibility") || strings.Contains(low, "entry requirement") {
+		add("entry")
+	}
+	if len(want) == 0 {
+		if wantsProgramNamesOnly(message) {
+			return []string{"name"}
+		}
+		return nil
+	}
+	// Any explicit column request always keeps the course name first.
+	want["name"] = true
+	out := []string{}
+	for _, r := range canonicalColumnOrder {
+		if want[r] {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+// isShapeRefinement reports whether a message only refines the previous
+// table shape (columns/limit/format) rather than asking a new question.
+func isShapeRefinement(message string) bool {
+	return regexp.MustCompile(`(?i)\b(column|columns|link|links|table|tab|name|names|alone|only|rows?|add|include)\b`).MatchString(message)
+}
+
+// inheritedProgramShape scans recent user history for the shaping choices
+// (level, row limit, columns) of the previous programme request so follow-ups
+// like "add course link as column two" keep PG + 50 rows.
+func inheritedProgramShape(history []ChatMessage) (level string, limit int, cols []string) {
+	for i := len(history) - 1; i >= 0; i-- {
+		if !strings.EqualFold(history[i].Role, "user") {
+			continue
+		}
+		m := history[i].Content
+		if level == "" {
+			level = programLevelPreference(m)
+		}
+		if limit == 0 {
+			limit = requestedProgramLimit(m)
+		}
+		if len(cols) == 0 {
+			cols = requestedColumns(m)
+		}
+		if level != "" && limit > 0 && len(cols) > 0 {
+			break
+		}
+	}
+	return level, limit, cols
+}
+
 func shapeProgramTables(blocks []Block, message string) []Block {
-	limit := requestedProgramLimit(message)
-	namesOnly := wantsProgramNamesOnly(message)
-	if limit <= 0 && !namesOnly {
+	cols := requestedColumns(message)
+	// Explicit names-only wins over inherited/explicit fee-column heuristics
+	// only when no concrete column (link/duration/...) was requested.
+	if len(cols) == 0 && wantsProgramNamesOnly(message) {
+		cols = []string{"name"}
+	}
+	return shapeProgramTablesCtx(blocks, requestedProgramLimit(message), cols)
+}
+
+// shapeProgramTablesCtx applies a row limit and column-role selection to
+// programme tables, preserving the real total in the title.
+func shapeProgramTablesCtx(blocks []Block, limit int, roles []string) []Block {
+	if limit <= 0 && len(roles) == 0 {
 		return blocks
+	}
+	want := map[string]bool{}
+	for _, r := range roles {
+		want[r] = true
 	}
 	out := make([]Block, len(blocks))
 	copy(out, blocks)
@@ -187,17 +315,30 @@ func shapeProgramTables(blocks []Block, message string) []Block {
 				total = n
 			}
 		}
-		if namesOnly && len(b.Columns) > 1 {
-			key := b.Columns[0].Key
-			b.Columns = b.Columns[:1]
-			rows := make([]map[string]string, len(b.Rows))
-			for j, r := range b.Rows {
-				rows[j] = map[string]string{}
-				if v, ok := r[key]; ok {
-					rows[j][key] = v
+		if len(want) > 0 && len(b.Columns) > 1 {
+			cols := []TableCol{}
+			for _, c := range b.Columns {
+				if want[columnRoleByKey(c.Key)] {
+					cols = append(cols, c)
 				}
 			}
-			b.Rows = rows
+			if len(cols) > 0 && len(cols) < len(b.Columns) {
+				keep := map[string]bool{}
+				for _, c := range cols {
+					keep[c.Key] = true
+				}
+				rows := make([]map[string]string, len(b.Rows))
+				for j, r := range b.Rows {
+					rows[j] = map[string]string{}
+					for k := range keep {
+						if v, ok := r[k]; ok {
+							rows[j][k] = v
+						}
+					}
+				}
+				b.Columns = cols
+				b.Rows = rows
+			}
 		}
 		if limit > 0 && len(b.Rows) > limit {
 			b.Rows = b.Rows[:limit]

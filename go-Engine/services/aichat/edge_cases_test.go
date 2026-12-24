@@ -147,6 +147,56 @@ func TestSecondTaskRegex_SplitsCompareAndList(t *testing.T) {
 	}
 }
 
+func TestShapeRefinement_KeepsMelbourneContextAndAddsLinkColumn(t *testing.T) {
+	ref := CollegeRef{Name: "University of Melbourne", ShortName: "Melbourne", Slug: "university-of-melbourne", Location: "Parkville, Victoria", Country: "Australia"}
+	msg := "course link for each coure avaiable add as column two give table now"
+	if hasDifferentCollegeCue(msg, ref) {
+		t.Fatalf("shape-refinement follow-up must keep Melbourne context")
+	}
+	cols := requestedColumns(msg)
+	if len(cols) != 2 || cols[0] != "name" || cols[1] != "link" {
+		t.Fatalf("requestedColumns(%q)=%v, want [name link]", msg, cols)
+	}
+	// History inheritance: level/limit from the previous PG request.
+	hist := []ChatMessage{
+		{Role: "user", Content: "now give me 50 pg course on university of melboune now list in tab  course name alone fine"},
+		{Role: "assistant", Content: "University of Melbourne offers 424 programmes..."},
+	}
+	level, limit, hcols := inheritedProgramShape(hist)
+	if level != "PG" || limit != 50 || len(hcols) != 1 || hcols[0] != "name" {
+		t.Fatalf("inherited level=%q limit=%d cols=%v, want PG/50/[name]", level, limit, hcols)
+	}
+	// Shaping applies Course + Course Link with 50 rows and the real total.
+	rows := make([]map[string]string, 70)
+	for i := range rows {
+		rows[i] = map[string]string{
+			"course_name": fmt.Sprintf("Course %d", i+1),
+			"course_link": fmt.Sprintf("https://example.edu/c%d", i+1),
+			"degree_type": "Master",
+		}
+	}
+	blocks := []Block{{
+		Type: "table", Section: "programs", Title: "PG Programmes (showing 70 of 424)",
+		Columns: []TableCol{
+			{Header: "Course", Key: "course_name"},
+			{Header: "Degree", Key: "degree_type"},
+			{Header: "Course Link", Key: "course_link"},
+		},
+		Rows: rows,
+	}}
+	out := shapeProgramTablesCtx(blocks, 50, cols)
+	b := out[0]
+	if len(b.Rows) != 50 || len(b.Columns) != 2 || b.Columns[1].Key != "course_link" {
+		t.Fatalf("shaped rows=%d cols=%+v", len(b.Rows), b.Columns)
+	}
+	if b.Rows[0]["course_link"] == "" {
+		t.Fatalf("course link missing in shaped row: %+v", b.Rows[0])
+	}
+	if b.Title != "PG Programmes (showing 50 of 424)" {
+		t.Fatalf("title=%q", b.Title)
+	}
+}
+
 func TestSuggestionNameCore_KAISTVariants(t *testing.T) {
 	want := "korea advanced institute of science and technology"
 	for _, name := range []string{

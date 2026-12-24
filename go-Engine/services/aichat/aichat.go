@@ -256,6 +256,10 @@ var followUpWords = map[string]bool{
 	"tab": true, "tabs": true, "table": true, "tables": true, "list": true,
 	"name": true, "names": true, "alone": true, "fine": true, "column": true,
 	"columns": true, "row": true, "rows": true, "format": true, "sorted": true,
+	// Determiners/function words in shape-refinement requests must never be
+	// read as a new college ("course link for each course ...").
+	"each": true, "every": true, "respective": true, "add": true, "added": true,
+	"available": true, "avail": true,
 }
 
 // hasDifferentCollegeCue reports whether message likely asks about a different
@@ -1072,9 +1076,30 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 	college := refFromDoc(doc)
 	programPref := ""
 	programShape := ""
+	shapeLimit := 0
+	var shapeCols []string
 	if topic == "programs" {
 		programPref = programLevelPreference(message)
 		programShape = programShapeCacheSuffix(message)
+		shapeLimit = requestedProgramLimit(message)
+		shapeCols = requestedColumns(message)
+		// Shape-refinement follow-ups ("add course link as column two") keep
+		// the previous table's level/limit/columns — but only when continuing
+		// the same college by context, never across a college switch.
+		if matchedBy == "context" {
+			hl, hlim, hcols := inheritedProgramShape(req.History)
+			if programPref == "" {
+				programPref = hl
+			}
+			if isShapeRefinement(message) {
+				if shapeLimit == 0 {
+					shapeLimit = hlim
+				}
+				if len(shapeCols) == 0 {
+					shapeCols = hcols
+				}
+			}
+		}
 	}
 	// Section-level cache for heavy sections (UG/PG/PhD -> programs,
 	// departments, scholarships): any phrasing for the same college+section
@@ -1101,7 +1126,7 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 	var sources []Source
 	if topic == "programs" {
 		blocks, facts, sources = buildProgramsWithPref(doc, programPref)
-		blocks = shapeProgramTables(blocks, message)
+		blocks = shapeProgramTablesCtx(blocks, shapeLimit, shapeCols)
 	} else {
 		blocks, facts, sources = BuildBlocks(topic, doc)
 	}
