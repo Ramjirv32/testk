@@ -126,6 +126,7 @@ type Msg = {
   topic?: string;
   sources?: ChatResponse['sources'];
   isError?: boolean;
+  retryMeta?: { slug?: string; topic?: string };
 };
 
 type Session = {
@@ -1694,6 +1695,7 @@ export default function TruAiPage() {
   const sendingRef = useRef(false);
   const stopRequestedRef = useRef(false);
   const messagesRef = useRef<Msg[]>([]);
+  const sessionsRef = useRef<Session[]>([]);
   useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
@@ -1775,13 +1777,16 @@ export default function TruAiPage() {
     // Restore this tab's chat session (survives refresh, ends with the tab).
     const loaded = loadSessions();
     setSessions(loaded);
+    sessionsRef.current = loaded;
     let hasChat = false;
     if (loaded.length) {
       const latest = [...loaded].sort((a, b) => b.ts - a.ts)[0];
       if (latest.messages.length) {
         hasChat = true;
         setActiveId(latest.id);
+        activeIdRef.current = latest.id;
         setMessages(latest.messages);
+        messagesRef.current = latest.messages;
         const lastAi = [...latest.messages].reverse().find((m) => m.role === 'ai');
         if (lastAi?.college?.slug) setLastSlug(lastAi.college.slug);
         if (lastAi?.topic && lastAi.topic !== 'overview') setLastTopic(lastAi.topic);
@@ -1904,11 +1909,18 @@ export default function TruAiPage() {
           }
         }
         const merged = [...byId.values()].sort((a, b) => b.ts - a.ts).slice(0, 50);
-        setSessions(merged);
+        setSessions((prev) => {
+          const localOnly = prev.filter((s) => !byId.has(s.id) && s.messages.length > 0);
+          const combined = [...localOnly, ...merged].sort((a, b) => b.ts - a.ts).slice(0, 50);
+          sessionsRef.current = combined;
+          return combined;
+        });
         if (!activeIdRef.current && merged.length && merged[0].messages.length) {
           const latest = merged[0];
           setActiveId(latest.id);
+          activeIdRef.current = latest.id;
           setMessages(latest.messages);
+          messagesRef.current = latest.messages;
           setLastSlug(latest.lastSlug || '');
           setLastTopic(latest.lastTopic || '');
         }
@@ -1962,13 +1974,18 @@ export default function TruAiPage() {
 
   function persistSession(id: string, title: string, msgs: Msg[], slug?: string, topic?: string) {
     const ts = Date.now();
-    const existing = sessions.find((s) => s.id === id);
+    const existing = sessionsRef.current.find((s) => s.id === id);
     const finalTitle = existing?.title || title;
     const record: Session = { id, title: finalTitle, ts, lastSlug: slug || '', lastTopic: topic || '', messages: msgs };
+    const prevList = sessionsRef.current;
+    const nextList = existing ? prevList.map((s) => (s.id === id ? record : s)) : [record, ...prevList];
+    sessionsRef.current = nextList;
     setSessions((prev) => {
       const prevExisting = prev.find((s) => s.id === id);
       const safeRecord = prevExisting ? { ...record, title: prevExisting.title || finalTitle } : record;
-      return prevExisting ? prev.map((s) => (s.id === id ? safeRecord : s)) : [safeRecord, ...prev];
+      const out = prevExisting ? prev.map((s) => (s.id === id ? safeRecord : s)) : [safeRecord, ...prev];
+      sessionsRef.current = out;
+      return out;
     });
     if (user) {
       fetch(`${API_URL}/api/ai-chat/sessions`, {
@@ -1990,6 +2007,7 @@ export default function TruAiPage() {
     setActiveId(null);
     activeIdRef.current = null;
     setMessages([]);
+    messagesRef.current = [];
     setStreamingIdx(null);
     setLastSlug('');
     setLastTopic('');
@@ -2007,6 +2025,7 @@ export default function TruAiPage() {
     setActiveId(session.id);
     activeIdRef.current = session.id;
     setMessages(session.messages);
+    messagesRef.current = session.messages;
     setStreamingIdx(null);
     const lastAi = [...session.messages].reverse().find((m) => m.role === 'ai');
     setLastSlug(session.lastSlug || lastAi?.college?.slug || '');
@@ -2029,12 +2048,28 @@ export default function TruAiPage() {
   async function send(rawText: string, opts?: { slug?: string; topic?: string; free?: boolean; retry?: boolean }) {
     const text = rawText.trim();
     if (!text || loading || sendingRef.current) return;
-    if (limitReached) {
+    if (limitReached && !opts?.free) {
       setShowLoginModal(true);
       return;
     }
     sendingRef.current = true;
     stopRequestedRef.current = false;
+    let chargedGuest = false;
+    let guestChargeRefunded = false;
+    const refundGuestCharge = () => {
+      if (!chargedGuest || guestChargeRefunded) return;
+      guestChargeRefunded = true;
+      setUsageCount((prev) => {
+        const next = Math.max(0, prev - 1);
+        try {
+          localStorage.setItem(USAGE_KEY, JSON.stringify({ date: todayStr(), count: next }));
+        } catch {
+          /* storage unavailable */
+        }
+        return next;
+      });
+    };
+    const retryMeta = opts?.slug || opts?.topic ? { slug: opts?.slug, topic: opts?.topic } : undefined;
     // Guest daily limit: 3 free chats per day (onboarding country pick is free).
     // Logging in lifts the limit entirely.
     if (!user && !opts?.free) {
@@ -2042,6 +2077,7 @@ export default function TruAiPage() {
         sendingRef.current = false;
         return;
       }
+      chargedGuest = true;
       const nextCount = usageCount + 1;
       setUsageCount(nextCount);
       try {
@@ -2062,6 +2098,7 @@ export default function TruAiPage() {
     if (freshChat) {
       baseMsgs = [];
       setMessages([]);
+      messagesRef.current = [];
       setLastSlug('');
       setLastTopic('');
       setActiveId(null);
@@ -2079,6 +2116,7 @@ export default function TruAiPage() {
     const nextMessages =
       opts?.retry && baseMsgs !== currentMsgs ? baseMsgs : [...freshNote, ...baseMsgs, { role: 'user', text } as Msg];
     setMessages(nextMessages);
+    messagesRef.current = nextMessages;
     setInput('');
     setLoadingMascot(pickLoadingMascot(text, opts?.topic));
     setProgressSteps([]);
@@ -2094,10 +2132,10 @@ export default function TruAiPage() {
     const controller = new AbortController();
     abortRef.current = controller;
 
-    const isExplicitGlobal = /\b(how many|total|count|top\s+\d*|best\s+colleges|qs\s+rank|nirf\s+top|list\s+of)\b/i.test(text) && !opts?.slug;
     const reqBody = JSON.stringify({
       message: text,
-      collegeSlug: opts?.slug || (isExplicitGlobal || freshChat ? undefined : lastSlug || undefined),
+      sessionId,
+      collegeSlug: opts?.slug || (freshChat ? undefined : lastSlug || undefined),
       topic: opts?.topic || undefined,
       history,
     });
@@ -2169,7 +2207,11 @@ export default function TruAiPage() {
           } else if (evName === 'answer_delta' && typeof payload.delta === 'string' && payload.delta.length > 0) {
             streamedAnswer += payload.delta;
           } else if (evName === 'done' && payload.response) {
-            data = payload.response;
+            data = {
+              ...payload.response,
+              answer: payload.response.answer || streamedAnswer,
+              blocks: payload.response.blocks ?? streamedBlocks,
+            };
           } else if (evName === 'cancelled') {
             streamCancelled = true;
           } else if (evName === 'error') {
@@ -2208,7 +2250,10 @@ export default function TruAiPage() {
             if (trailingFrame.trim()) processFrame(trailingFrame);
           }
         }
-        if (streamCancelled) return;
+        if (streamCancelled) {
+          refundGuestCharge();
+          return;
+        }
         if (!data) {
           data = {
             answer: streamedAnswer,
@@ -2216,16 +2261,19 @@ export default function TruAiPage() {
             college: streamedCollege,
             topic: streamedTopic || 'overview',
             sources: streamedSources,
+            error: streamedAnswer || (streamedBlocks?.length ?? 0) > 0 ? undefined : 'Connection interrupted before response completed. Please try again.',
           };
         }
       }
 
-      if (controller.signal.aborted || activeIdRef.current !== sessionId) {
-        if (stopRequestedRef.current && activeIdRef.current === sessionId) {
+      if (controller.signal.aborted || activeIdRef.current !== sessionId || abortRef.current !== controller) {
+        if (stopRequestedRef.current && activeIdRef.current === sessionId && abortRef.current === controller) {
           stopRequestedRef.current = false;
-          const stoppedMsg: Msg = { role: 'ai', text: 'Generation stopped.', isError: true };
+          refundGuestCharge();
+          const stoppedMsg: Msg = { role: 'ai', text: 'Generation stopped.', isError: true, retryMeta };
           const finalMsgs = [...nextMessages, stoppedMsg];
           setMessages(finalMsgs);
+          messagesRef.current = finalMsgs;
           setStreamingIdx(null);
           persistSession(sessionId, text, finalMsgs, lastSlug, lastTopic);
         }
@@ -2243,14 +2291,18 @@ export default function TruAiPage() {
           } catch {
             /* storage unavailable */
           }
+        } else {
+          refundGuestCharge();
         }
         const errMsg: Msg = {
           role: 'ai',
           text: data?.error || 'Sorry, something went wrong. Please try again in a moment.',
           isError: true,
+          retryMeta,
         };
         const finalMsgs = [...nextMessages, errMsg];
         setMessages(finalMsgs);
+        messagesRef.current = finalMsgs;
         setStreamingIdx(nextMessages.length);
         persistSession(sessionId, text, finalMsgs, lastSlug, lastTopic);
         return;
@@ -2258,7 +2310,7 @@ export default function TruAiPage() {
       const resolved = data as ChatResponse;
       const GLOBAL_TOPICS = new Set(['count', 'rankings', 'top', 'general', 'greeting', 'help', 'college_list', 'recommendation']);
       const isGlobalResp = !resolved.college?.slug && GLOBAL_TOPICS.has(resolved.topic);
-      const nextSlug = resolved.college?.slug ? resolved.college.slug : isGlobalResp ? '' : lastSlug;
+      const nextSlug = resolved.college?.slug ? resolved.college.slug : (isGlobalResp || resolved.notFound) ? '' : lastSlug;
       const nextTopic =
         resolved.topic && resolved.topic !== 'overview' && !GLOBAL_TOPICS.has(resolved.topic)
           ? resolved.topic
@@ -2274,30 +2326,36 @@ export default function TruAiPage() {
       };
       const finalMsgs = [...nextMessages, aiMsg];
       setMessages(finalMsgs);
+      messagesRef.current = finalMsgs;
       setStreamingIdx(nextMessages.length);
       persistSession(sessionId, text, finalMsgs, nextSlug, nextTopic);
       setLastSlug(nextSlug);
       setLastTopic(nextTopic);
     } catch (err: any) {
-      if (activeIdRef.current !== sessionId) return;
+      if (activeIdRef.current !== sessionId || abortRef.current !== controller) return;
       if (err?.name === 'AbortError') {
         if (stopRequestedRef.current) {
           stopRequestedRef.current = false;
-          const stoppedMsg: Msg = { role: 'ai', text: 'Generation stopped.', isError: true };
+          refundGuestCharge();
+          const stoppedMsg: Msg = { role: 'ai', text: 'Generation stopped.', isError: true, retryMeta };
           const finalMsgs = [...nextMessages, stoppedMsg];
           setMessages(finalMsgs);
+          messagesRef.current = finalMsgs;
           setStreamingIdx(null);
           persistSession(sessionId, text, finalMsgs, lastSlug, lastTopic);
         }
         return;
       }
+      refundGuestCharge();
       const errMsg: Msg = {
         role: 'ai',
         text: "I can't reach the server right now. Please try again in a moment.",
         isError: true,
+        retryMeta,
       };
       const finalMsgs = [...nextMessages, errMsg];
       setMessages(finalMsgs);
+      messagesRef.current = finalMsgs;
       setStreamingIdx(nextMessages.length);
       persistSession(sessionId, text, finalMsgs, lastSlug, lastTopic);
     } finally {
@@ -2404,7 +2462,9 @@ export default function TruAiPage() {
   // directly in chat.
   function startChat(pick?: RecommendedCollege) {
     setActiveId(null);
+    activeIdRef.current = null;
     setMessages([]);
+    messagesRef.current = [];
     setStreamingIdx(null);
     setLastSlug('');
     setLastTopic('');
@@ -2958,7 +3018,13 @@ export default function TruAiPage() {
                         onSuggestion={sendSuggestion}
                         onRetry={
                           msg.isError && idx > 0 && messages[idx - 1]?.role === 'user'
-                            ? () => send(messages[idx - 1].text, { free: true, retry: true })
+                            ? () =>
+                                send(messages[idx - 1].text, {
+                                  free: true,
+                                  retry: true,
+                                  slug: msg.retryMeta?.slug,
+                                  topic: msg.retryMeta?.topic,
+                                })
                             : undefined
                         }
                       />

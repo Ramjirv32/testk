@@ -156,7 +156,7 @@ func TestBuildApprovedSearchFilter_AlwaysEnforcesApproved(t *testing.T) {
 		{"", "fees", 2},
 		{"India", "fees", 3},
 	} {
-		f := buildApprovedSearchFilter(tc.country, tc.section)
+		f := buildApprovedSearchFilter(SearchFilterOpts{Country: tc.country, Section: tc.section})
 		if len(f.Must) != tc.wantLen {
 			t.Fatalf("(%q,%q) Must len = %d, want %d", tc.country, tc.section, len(f.Must), tc.wantLen)
 		}

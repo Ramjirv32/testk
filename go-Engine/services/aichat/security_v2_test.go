@@ -107,3 +107,31 @@ func TestSessionStore_RequiresUserID(t *testing.T) {
 		t.Fatalf("expected UpsertSession with empty userID to fail")
 	}
 }
+
+
+func TestSanitizeOutput_PreservesValidCSAndEnglishTerms(t *testing.T) {
+	cases := []string{
+		"Database Management Systems is a core subject in CSE.",
+		"The course catalog lists 21 programmes.",
+		"Null pointer dereference must be handled in C and C++.",
+		"OS uses the records stored on disk.",
+	}
+	for _, raw := range cases {
+		clean := SanitizeOutput(raw)
+		if clean != raw {
+			t.Fatalf("SanitizeOutput mangled valid text:\nraw:   %q\nclean: %q", raw, clean)
+		}
+	}
+	if got := SanitizeOutput("Connected to mongodb://user:pass@10.0.0.1:27017/db"); strings.Contains(got, "user:pass") || strings.Contains(got, "10.0.0.1") {
+		t.Fatalf("expected connection string redacted, got %q", got)
+	}
+	if got := cleanBlockText("Database Management Systems"); got != "Database Management Systems" {
+		t.Fatalf("cleanBlockText mangled course name: %q", got)
+	}
+	if got := cleanBlockText("null"); got != notAvailableText {
+		t.Fatalf("cleanBlockText(null) = %q, want %q", got, notAvailableText)
+	}
+	if got := cleanDisplayText("Null pointer exception"); got != "Null pointer exception" {
+		t.Fatalf("cleanDisplayText mangled text: %q", got)
+	}
+}

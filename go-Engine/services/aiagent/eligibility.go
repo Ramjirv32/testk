@@ -443,7 +443,7 @@ func FetchCutoffsForCandidates(ctx context.Context, candidates []qshistory.Ranki
 		"pg_courses_detail":  1,
 		"phd_courses_detail": 1,
 	}
-	cur, err := col.Find(ctx, filter, options.Find().SetProjection(proj).SetLimit(1000))
+	cur, err := col.Find(ctx, filter, options.Find().SetProjection(proj))
 	if err != nil {
 		return out, err
 	}
@@ -589,8 +589,8 @@ func EvaluateEligibilityWithCutoffs(prof StudentAcademicProfile, candidates []qs
 		if prof.GPA > 0 && co.GPA > 0 {
 			if prof.GPAScale > 0 && co.GPAScale > 0 && math.Abs(prof.GPAScale-co.GPAScale) > 1e-9 {
 				unknownNotes = append(unknownNotes, "GPA scales differ (yours /"+formatScore(prof.GPAScale)+" vs required /"+formatScore(co.GPAScale)+")")
-			} else if prof.GPAScale > 0 && co.GPAScale == 0 {
-				unknownNotes = append(unknownNotes, "the GPA scale for the requirement isn't specified")
+			} else if (prof.GPAScale > 0 && co.GPAScale == 0) || (prof.GPAScale == 0 && co.GPAScale > 0) {
+				unknownNotes = append(unknownNotes, "the GPA scale for the requirement or your profile isn't specified")
 			} else {
 				scale := prof.GPAScale
 				if scale == 0 {

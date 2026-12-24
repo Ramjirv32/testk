@@ -3,8 +3,11 @@ package aichat
 import (
 	"fmt"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
+
+	"gobackend/services/aiagent"
 )
 
 // ---------- Response scope, small talk and format helpers ----------
@@ -129,10 +132,15 @@ var (
 	programShowingRe   = regexp.MustCompile(`^(.+?) \(showing \d+ of (\d+)\)$`)
 )
 
+var programRowColGuardRe = regexp.MustCompile(`(?i)\b\d{1,3}\s+(?:columns?|cols?|links?|fields?|urls?)\b`)
+
 // requestedProgramLimit reads an explicit row count from prompts like
 // "give me 50 PG courses" (capped to the single-section display limit).
 func requestedProgramLimit(message string) int {
-	for _, re := range []*regexp.Regexp{programRowLimitRe1, programRowLimitRe2} {
+	for i, re := range []*regexp.Regexp{programRowLimitRe1, programRowLimitRe2} {
+		if i == 0 && programRowColGuardRe.MatchString(message) {
+			continue
+		}
 		if m := re.FindStringSubmatch(message); len(m) == 2 {
 			if n, err := strconv.Atoi(m[1]); err == nil && n > 0 {
 				if n > maxSectionRowsSingle {
@@ -165,6 +173,78 @@ func programShapeCacheSuffix(message string) string {
 		if c != "name" {
 			s += "_" + c
 		}
+	}
+	return s
+}
+
+// resolvedColumnRole normalizes raw column names (including LLM-emitted labels
+// like "Course Link") into canonical programme column roles.
+func resolvedColumnRole(raw string) string {
+	low := strings.ToLower(strings.TrimSpace(raw))
+	low = strings.ReplaceAll(low, "-", "_")
+	low = strings.ReplaceAll(low, " ", "_")
+	switch low {
+	case "name", "course", "course_name", "program", "programme", "program_name", "courses", "programs", "programmes":
+		return "name"
+	case "link", "links", "url", "urls", "course_link", "program_link", "programme_link":
+		return "link"
+	case "degree", "degrees":
+		return "degree"
+	case "duration", "durations":
+		return "duration"
+	case "department", "departments", "faculty":
+		return "department"
+	case "fee", "fees", "domestic_fee", "tuition", "tuition_fee":
+		return "domestic_fee"
+	case "international_fee", "intl_fee", "international":
+		return "international_fee"
+	case "entry", "entry_requirement", "entry_requirements", "eligibility", "requirements":
+		return "entry"
+	}
+	return columnRoleByKey(low)
+}
+
+// normalizeColumnList maps raw/LLM column labels to canonical roles, keeping
+// order and removing duplicates.
+func normalizeColumnList(cols []string) []string {
+	seen := map[string]bool{}
+	out := make([]string, 0, len(cols))
+	for _, c := range cols {
+		r := resolvedColumnRole(c)
+		if r == "" || seen[r] {
+			continue
+		}
+		seen[r] = true
+		out = append(out, r)
+	}
+	return out
+}
+
+// resolvedProgramShapeSuffix builds the section-cache shape suffix from the
+// final resolved row limit and column roles (including LLM-resolved filters and
+// inherited shape refinements) so shaped responses never collide with the
+// unshaped section cache entry.
+func resolvedProgramShapeSuffix(limit int, cols []string, namesOnly bool) string {
+	s := ""
+	if limit > 0 {
+		s += fmt.Sprintf("_l%d", limit)
+	}
+	if namesOnly {
+		s += "_names"
+	}
+	seen := map[string]bool{}
+	norm := make([]string, 0, len(cols))
+	for _, c := range cols {
+		r := resolvedColumnRole(c)
+		if r == "" || r == "name" || seen[r] {
+			continue
+		}
+		seen[r] = true
+		norm = append(norm, r)
+	}
+	sort.Strings(norm)
+	for _, r := range norm {
+		s += "_" + r
 	}
 	return s
 }
@@ -207,6 +287,18 @@ func requestedColumns(message string) []string {
 	add := func(role string) { want[role] = true }
 	if regexp.MustCompile(`(?i)\b(course|programme|program)?\s*links?\b|\burl\b`).MatchString(low) {
 		add("link")
+	} else {
+		for _, tok := range strings.Fields(strings.Map(func(r rune) rune {
+			if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+				return r
+			}
+			return ' '
+		}, low)) {
+			if aiagent.NearToken(tok, "link") || aiagent.NearToken(tok, "links") {
+				add("link")
+				break
+			}
+		}
 	}
 	if strings.Contains(low, "duration") {
 		add("duration")

@@ -802,12 +802,11 @@ func scoreCatalogEntry(msgFold string, e *catalogEntry, qTokens []string, idf fu
 	coverage := matchedWeight / totalWeight
 
 	if coverage < 1 {
-		// Partial: below the auto-select threshold so it only surfaces as a
-		// suggestion (or resolves ambiguity). An alias hit alone (e.g. "vit"
-		// while another query token is unmatched) stays a suggestion too.
+		// Partial: below the auto-select threshold (>= 70) so it only surfaces as
+		// a suggestion or resolves ambiguity.
 		score := int(64 * coverage * coverage)
 		if singleAliasScore > 0 {
-			partialAlias := singleAliasScore - 12 // strong 80, derived 72
+			partialAlias := 65
 			if partialAlias > score {
 				score = partialAlias
 			}

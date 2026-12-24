@@ -71,18 +71,33 @@ func (e *Embedder) modelName() string {
 	return e.Model
 }
 
+func truncateRunes(s string, max int) string {
+	r := []rune(s)
+	if len(r) <= max {
+		return s
+	}
+	return string(r[:max])
+}
+
 func (e *Embedder) Embed(ctx context.Context, text string) ([]float32, error) {
 	if e == nil || e.Client == nil {
 		return nil, fmt.Errorf("embedder not initialized")
 	}
-	// mxbai-embed-large has a 512-token context window; shrink automatically if dense text exceeds it.
-	if len(text) > 1000 {
-		text = text[:1000]
+	text = truncateRunes(strings.TrimSpace(text), 900)
+	if text == "" {
+		return nil, fmt.Errorf("empty embed text")
 	}
 	var lastErr error
 	for attempt := 0; attempt < 3; attempt++ {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
+		}
+		if attempt > 0 {
+			select {
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			case <-time.After(time.Duration(attempt*150) * time.Millisecond):
+			}
 		}
 		body, _ := json.Marshal(map[string]string{
 			"model":  e.Model,
@@ -102,9 +117,6 @@ func (e *Embedder) Embed(ctx context.Context, text string) ([]float32, error) {
 		resp.Body.Close()
 		if resp.StatusCode >= 500 {
 			lastErr = fmt.Errorf("embed status %d", resp.StatusCode)
-			if len(text) > 400 {
-				text = text[:len(text)*2/3]
-			}
 			continue
 		}
 		if resp.StatusCode != http.StatusOK {

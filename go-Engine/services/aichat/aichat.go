@@ -13,6 +13,7 @@
 package aichat
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"encoding/json"
@@ -47,9 +48,14 @@ type ChatMessage struct {
 
 type Request struct {
 	Message     string        `json:"message"`
+	SessionID   string        `json:"sessionId,omitempty"`
 	CollegeSlug string        `json:"collegeSlug,omitempty"`
 	Topic       string        `json:"topic,omitempty"`
 	History     []ChatMessage `json:"history,omitempty"`
+	// GuestID is populated server-side from the HttpOnly guest cookie (never decoded from JSON).
+	GuestID string `json:"-"`
+	// OnDelta is an optional server-side streaming sink invoked as LLM tokens arrive.
+	OnDelta func(string) `json:"-"`
 }
 
 type CollegeRef struct {
@@ -73,6 +79,7 @@ type Source struct {
 type Response struct {
 	Answer          string       `json:"answer"`
 	SecurityBlocked bool         `json:"securityBlocked,omitempty"`
+	Personalized    bool         `json:"personalized,omitempty"`
 	College         *CollegeRef  `json:"college,omitempty"`
 	MatchedBy       string       `json:"matchedBy,omitempty"`
 	Topic           string       `json:"topic"`
@@ -203,9 +210,9 @@ var topicWords = map[string]bool{
 }
 
 var genericQualifiers = map[string]bool{
-	"university": true, "college": true, "institute": true,
-	"institution": true, "technology": true, "science": true,
-	"engineering": true, "management": true, "school": true,
+	"university": true, "universities": true, "college": true, "colleges": true,
+	"institute": true, "institutes": true, "institution": true, "institutions": true,
+	"technology": true, "science": true, "engineering": true, "management": true, "school": true,
 }
 
 var followUpWords = map[string]bool{
@@ -316,7 +323,16 @@ func hasDifferentCollegeCue(message string, prev CollegeRef) bool {
 	for i := 0; i < len(toks)-1; i++ {
 		if toks[i] == "of" || toks[i] == "at" || toks[i] == "about" || toks[i] == "for" {
 			next := toks[i+1]
-			if isQueryToken(next) && !followUpWords[next] && !matchesPrev(next) {
+			if isQueryToken(next) && !followUpWords[next] && !matchesPrev(next) && !academicCueRe.MatchString(next) {
+				return true
+			}
+		}
+	}
+	// Rule 3: bare unknown college name (e.g. "kumaraguru") with no section topic
+	// or program level must not fall back to the previous college.
+	if DetectTopic(message) == "overview" && programLevelPreference(message) == "" {
+		for _, t := range toks {
+			if isQueryToken(t) && !followUpWords[t] && !topicWords[t] && !genericQualifiers[t] && !matchesPrev(t) && !academicCueRe.MatchString(t) {
 				return true
 			}
 		}
@@ -417,7 +433,8 @@ func sameCountrySuggestions(ctx context.Context, country string, limit int) []Co
 	}
 	col := config.TruDB.Collection("college_details", options.Collection().SetReadPreference(readpref.SecondaryPreferred()))
 	filter := bson.M{
-		"country": bson.M{"$regex": "^" + regexp.QuoteMeta(country) + "$", "$options": "i"},
+		"country":       bson.M{"$regex": "^" + regexp.QuoteMeta(country) + "$", "$options": "i"},
+		"qs_rank_order": bson.M{"$gt": 0},
 	}
 	opts := options.Find().
 		SetSort(bson.D{{Key: "qs_rank_order", Value: 1}, {Key: "college_name", Value: 1}}).
@@ -565,7 +582,11 @@ func previousUserPrompts(history []ChatMessage, n int) []string {
 	return out
 }
 
-func llmAnswer(ctx context.Context, history []ChatMessage, question, topic, collegeName, facts string) (string, error) {
+func llmAnswer(ctx context.Context, history []ChatMessage, question, topic, collegeName, facts string, onDeltaFn ...func(string)) (string, error) {
+	var onDelta func(string)
+	if len(onDeltaFn) > 0 {
+		onDelta = onDeltaFn[0]
+	}
 	settings := rag.LoadSettings()
 	if settings.LLMBaseURL == "" || settings.LLMModel == "" {
 		return "", fmt.Errorf("llm not configured")
@@ -606,6 +627,9 @@ func llmAnswer(ctx context.Context, history []ChatMessage, question, topic, coll
 		"temperature": 0.2,
 		"max_tokens":  maxTokens,
 	}
+	if onDelta != nil {
+		payload["stream"] = true
+	}
 	body, err := json.Marshal(payload)
 	if err != nil {
 		return "", err
@@ -623,6 +647,13 @@ func llmAnswer(ctx context.Context, history []ChatMessage, question, topic, coll
 		return "", err
 	}
 	defer res.Body.Close()
+	if onDelta != nil && strings.Contains(strings.ToLower(res.Header.Get("Content-Type")), "text/event-stream") {
+		if res.StatusCode != http.StatusOK {
+			raw, _ := io.ReadAll(io.LimitReader(res.Body, 1<<20))
+			return "", fmt.Errorf("llm status %d: %s", res.StatusCode, truncateStr(string(raw), 200))
+		}
+		return readOpenAIStream(res.Body, onDelta)
+	}
 	raw, _ := io.ReadAll(io.LimitReader(res.Body, 4<<20))
 	if res.StatusCode != http.StatusOK {
 		return "", fmt.Errorf("llm status %d: %s", res.StatusCode, truncateStr(string(raw), 200))
@@ -638,6 +669,94 @@ func llmAnswer(ctx context.Context, history []ChatMessage, question, topic, coll
 		return "", fmt.Errorf("llm response unparsable")
 	}
 	answer := strings.TrimSpace(parsed.Choices[0].Message.Content)
+	if answer == "" {
+		return "", fmt.Errorf("llm empty answer")
+	}
+	return SanitizeOutput(answer), nil
+}
+
+// readOpenAIStream parses an OpenAI-compatible SSE token stream, invoking
+// onDelta with sanitized incremental chunks and returning the full answer.
+// Segments are held until whitespace/punctuation so secrets or URLs split
+// across tokens are redacted as a whole.
+func readOpenAIStream(body io.Reader, onDelta func(string)) (string, error) {
+	scanner := bufio.NewScanner(body)
+	scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
+
+	var full strings.Builder
+	var pending strings.Builder
+	emitSanitized := func(txt string) {
+		if txt == "" {
+			return
+		}
+		if clean := SanitizeOutput(txt); strings.TrimSpace(clean) != "" {
+			onDelta(clean)
+		}
+	}
+	flushPending := func(force bool) {
+		txt := pending.String()
+		if txt == "" {
+			return
+		}
+		if !force {
+			if idx := strings.LastIndexAny(txt, " \n\t.,;:!?"); idx >= 0 {
+				emitSanitized(txt[:idx+1])
+				pending.Reset()
+				pending.WriteString(txt[idx+1:])
+				return
+			}
+			if len(txt) < 96 {
+				return
+			}
+		}
+		emitSanitized(txt)
+		pending.Reset()
+	}
+
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if !strings.HasPrefix(line, "data:") {
+			continue
+		}
+		data := strings.TrimSpace(strings.TrimPrefix(line, "data:"))
+		if data == "" {
+			continue
+		}
+		if data == "[DONE]" {
+			break
+		}
+		var chunk struct {
+			Choices []struct {
+				Delta struct {
+					Content string `json:"content"`
+				} `json:"delta"`
+				Message struct {
+					Content string `json:"content"`
+				} `json:"message"`
+			} `json:"choices"`
+		}
+		if err := json.Unmarshal([]byte(data), &chunk); err != nil {
+			continue
+		}
+		if len(chunk.Choices) == 0 {
+			continue
+		}
+		part := chunk.Choices[0].Delta.Content
+		if part == "" {
+			part = chunk.Choices[0].Message.Content
+		}
+		if part == "" {
+			continue
+		}
+		full.WriteString(part)
+		pending.WriteString(part)
+		flushPending(false)
+	}
+	if err := scanner.Err(); err != nil && full.Len() == 0 {
+		return "", err
+	}
+	flushPending(true)
+	answer := strings.TrimSpace(full.String())
 	if answer == "" {
 		return "", fmt.Errorf("llm empty answer")
 	}
@@ -800,20 +919,18 @@ func answerWithEventsRaw(ctx context.Context, req Request, userID string, onEven
 	// Guard preserved here: topic-only questions with no college at all
 	// ("courses", "placements") must ask which college the user means — they
 	// must never reach the planner/semantic search.
-	forceLegacy := false
+	userScope := aiagent.WorkspaceScope(strings.TrimSpace(userID), req.GuestID)
+	var resolvedFilters aiagent.ConversationFilters
+	var resolvedCollegeQuery string
+	trustSlugFromRouter := false
 	if aiagent.IsAgentV2Enabled() {
-		det := aiagent.ParseIntent(ctx, message, req.CollegeSlug, req.Topic)
-		if strings.TrimSpace(req.CollegeSlug) == "" && det.CollegeQuery == "" && !det.NeedsAuth &&
-			!det.IsComparison && len(queryMatchTokens(message)) == 0 &&
-			det.Topic != "greeting" && det.Topic != "count" && det.Topic != "qs_top" && det.Topic != "college_list" {
-			forceLegacy = true
-		}
-	}
-	if aiagent.IsAgentV2Enabled() && !forceLegacy {
 		start := time.Now()
 		wfRes, wfErr := aiagent.RunWorkflow(ctx, aiagent.WorkflowRequest{
 			RequestID:           aiobs.RequestID(ctx),
+			SessionID:           strings.TrimSpace(req.SessionID),
+			UserScope:           userScope,
 			UserID:              strings.TrimSpace(userID),
+			GuestID:             req.GuestID,
 			Message:             message,
 			Slug:                req.CollegeSlug,
 			Topic:               req.Topic,
@@ -826,6 +943,7 @@ func answerWithEventsRaw(ctx context.Context, req Request, userID string, onEven
 				Answer:          wfRes.Answer,
 				Topic:           wfRes.Topic,
 				SecurityBlocked: wfRes.SecurityBlocked,
+				Personalized:    wfRes.Personalized,
 				Blocks:          convertWorkflowBlocks(wfRes.Blocks),
 			}
 			if aiagent.ShadowEnabled() {
@@ -836,8 +954,45 @@ func answerWithEventsRaw(ctx context.Context, req Request, userID string, onEven
 		if wfErr != nil && ctx.Err() != nil {
 			return Response{}, ctx.Err()
 		}
+		if wfErr == nil && wfRes.FallbackLegacy {
+			if wfRes.ClearActiveCollege {
+				req.CollegeSlug = ""
+			} else if wfRes.ResolvedSlug != "" {
+				req.CollegeSlug = wfRes.ResolvedSlug
+				trustSlugFromRouter = true
+			}
+			if wfRes.Topic != "" {
+				req.Topic = wfRes.Topic
+			}
+			resolvedFilters = wfRes.ResolvedFilters
+			resolvedCollegeQuery = wfRes.ResolvedCollegeQuery
+		}
 	}
-	return answerLegacy(ctx, req)
+	resp, err := answerLegacyWithFilters(ctx, req, resolvedCollegeQuery, resolvedFilters, trustSlugFromRouter)
+	if err == nil {
+		syncConversationStateFromResponse(ctx, userID, req.GuestID, req.SessionID, resp)
+	}
+	return resp, err
+}
+
+func syncConversationStateFromResponse(ctx context.Context, userID, guestID, sessionID string, resp Response) {
+	sid := strings.TrimSpace(sessionID)
+	if sid == "" {
+		return
+	}
+	scope := aiagent.WorkspaceScope(userID, guestID)
+	st := aiagent.LoadConversationStateWithHandoff(ctx, scope, guestID, sid)
+	if resp.NotFound {
+		aiagent.ClearActiveCollege(&st)
+	} else if resp.College != nil && resp.College.Slug != "" {
+		st.ActiveCollegeID = resp.College.ID
+		st.ActiveCollegeSlug = resp.College.Slug
+		st.ActiveCollegeName = resp.College.Name
+		if resp.Topic != "" {
+			st.ActiveTopic = resp.Topic
+		}
+	}
+	aiagent.SaveConversationState(ctx, st)
 }
 
 // legacyCollegeIntent reports whether the request should use the deterministic
@@ -867,12 +1022,19 @@ func legacyCollegeIntent(ctx context.Context, req Request, message string) bool 
 // Mongo college match -> section blocks -> LLM prose / template fallback). It is
 // retained for flag-off rollback and RAG_SHADOW comparison.
 func answerLegacy(ctx context.Context, req Request) (Response, error) {
+	return answerLegacyWithFilters(ctx, req, "", aiagent.ConversationFilters{}, false)
+}
+
+func answerLegacyWithFilters(ctx context.Context, req Request, overrideCollegeQuery string, filters aiagent.ConversationFilters, trustSlug bool) (Response, error) {
 	EnforceInputLimits(&req)
 	message := strings.TrimSpace(req.Message)
 	if message == "" {
 		return Response{}, fmt.Errorf("empty message")
 	}
 	topic := DetectTopic(message)
+	if topic == "overview" && (programLevelPreference(message) != "" || filters.Level != "") {
+		topic = "programs"
+	}
 	if topic == "overview" && req.Topic != "" {
 		if _, ok := topicLabels[req.Topic]; ok {
 			topic = req.Topic
@@ -909,9 +1071,13 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 		return resp, nil
 	}
 
-	// College matching from the message text (catalogue-based: full names,
-	// aliases, acronyms, partial names, typos and city aliases).
-	ranked := matchColleges(ctx, message)
+	// College matching from the structured router's college_query (if provided)
+	// or the raw message text.
+	matchTarget := message
+	if strings.TrimSpace(overrideCollegeQuery) != "" && strings.TrimSpace(req.CollegeSlug) == "" {
+		matchTarget = overrideCollegeQuery
+	}
+	ranked := matchColleges(ctx, matchTarget)
 
 	var matched *CollegeRef
 	matchedBy := ""
@@ -938,7 +1104,7 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 	if matched == nil && req.CollegeSlug != "" {
 		if ref, ok := collegeBySlug(ctx, req.CollegeSlug); ok {
 			competingMatch := len(ranked) > 0 && ranked[0].ref.Slug != ref.Slug && ranked[0].score >= 70
-			if !competingMatch && !hasDifferentCollegeCue(message, ref) {
+			if trustSlug || (!competingMatch && !hasDifferentCollegeCue(message, ref)) {
 				m := ref
 				matched = &m
 				matchedBy = "context"
@@ -1020,7 +1186,7 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 		// Unsupported / out-of-scope prompt (jokes, general knowledge, maths,
 		// small talk we did not catch above, filler-only messages...): say
 		// plainly what TRU AI can help with instead of "not found".
-		if topic == "overview" && (len(qTokens) == 0 || (!hasAcademicCue(message) && !isAboutQuery(message))) {
+		if strings.TrimSpace(overrideCollegeQuery) == "" && topic == "overview" && (len(qTokens) == 0 || (!hasAcademicCue(message) && !isAboutQuery(message))) {
 			return Response{Answer: offTopicRefusal, Topic: "general"}, nil
 		}
 		if detectOffTopic(message) && !hasAcademicCue(message) && !isAboutQuery(message) {
@@ -1095,9 +1261,17 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 	var shapeCols []string
 	if topic == "programs" {
 		programPref = programLevelPreference(message)
-		programShape = programShapeCacheSuffix(message)
+		if programPref == "" && filters.Level != "" {
+			programPref = filters.Level
+		}
 		shapeLimit = requestedProgramLimit(message)
+		if shapeLimit == 0 && filters.Limit > 0 {
+			shapeLimit = filters.Limit
+		}
 		shapeCols = requestedColumns(message)
+		if len(shapeCols) == 0 && len(filters.Columns) > 0 {
+			shapeCols = normalizeColumnList(filters.Columns)
+		}
 		// Shape-refinement follow-ups ("add course link as column two") keep
 		// the previous table's level/limit/columns — but only when continuing
 		// the same college by context, never across a college switch.
@@ -1112,21 +1286,46 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 				}
 				if len(shapeCols) == 0 {
 					shapeCols = hcols
+				} else if len(hcols) > 0 && regexp.MustCompile(`(?i)\b(add|include|also|with)\b`).MatchString(message) {
+					seenC := map[string]bool{}
+					merged := make([]string, 0, len(hcols)+len(shapeCols))
+					for _, c := range append(hcols, shapeCols...) {
+						if !seenC[c] {
+							seenC[c] = true
+							merged = append(merged, c)
+						}
+					}
+					shapeCols = merged
 				}
 			}
+		}
+		// Compute the effective shape suffix from the FINAL resolved limit and
+		// column roles (including LLM-resolved filters + inherited refinements)
+		// so shaped responses never collide with the unshaped section cache.
+		namesOnly := wantsProgramNamesOnly(message) || (len(shapeCols) == 1 && resolvedColumnRole(shapeCols[0]) == "name")
+		programShape = resolvedProgramShapeSuffix(shapeLimit, shapeCols, namesOnly)
+	}
+	formatPref := detectFormatPreference(message)
+	if formatPref == "" {
+		switch f := strings.ToLower(strings.TrimSpace(filters.Format)); f {
+		case "table", "chart":
+			formatPref = f
 		}
 	}
 	// Section-level cache for heavy sections (UG/PG/PhD -> programs,
 	// departments, scholarships): any phrasing for the same college+section
 	// reuses the cached response until the global cache version bumps.
 	sectionKey := ""
-	if len(req.History) == 0 && isHeavySectionTopic(topic) {
+	if isHeavySectionTopic(topic) {
 		cacheTopic := topic
 		if topic == "programs" && programPref != "" {
 			cacheTopic = "programs_" + strings.ToLower(programPref)
 		}
 		if topic == "programs" && programShape != "" {
 			cacheTopic += programShape
+		}
+		if formatPref != "" {
+			cacheTopic += "_fmt_" + formatPref
 		}
 		sectionKey = sectionCacheKey(ctx, college.ID, cacheTopic)
 		if sectionKey != "" {
@@ -1147,7 +1346,7 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 	}
 	// Honour an explicit "in a table" / "as a chart" request when the topic
 	// has that block type; otherwise keep the default visual mix.
-	blocks = shapeBlocksForFormat(blocks, detectFormatPreference(message))
+	blocks = shapeBlocksForFormat(blocks, formatPref)
 
 	if len(blocks) == 0 && len(facts) == 0 {
 		label := topicLabels[topic]
@@ -1176,7 +1375,7 @@ func answerLegacy(ctx context.Context, req Request) (Response, error) {
 		answer = programsSummaryAnswer(college, blocks)
 	} else {
 		var llmErr error
-		answer, llmErr = llmAnswer(ctx, req.History, message, topic, college.Name, factsText)
+		answer, llmErr = llmAnswer(ctx, req.History, message, topic, college.Name, factsText, req.OnDelta)
 		aiobs.RecordLLMCall(llmErr != nil)
 		if llmErr != nil {
 			log.Printf(" ai-chat llm fallback: %v", llmErr)

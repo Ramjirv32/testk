@@ -22,6 +22,8 @@ type Intent struct {
 	Years             []int    `json:"years,omitempty"`
 	LastNYears        int      `json:"last_n_years,omitempty"`
 	Limit             int      `json:"limit,omitempty"`
+	RankFrom          int      `json:"rank_from,omitempty"`
+	RankTo            int      `json:"rank_to,omitempty"`
 	NeedsAuth         bool     `json:"needs_auth"`
 	IsGlobalFiltered  bool     `json:"is_global_filtered"`
 	IsComparison      bool     `json:"is_comparison,omitempty"`
@@ -37,6 +39,12 @@ var (
 	reJustN     = regexp.MustCompile(`\b(?:just|only|first|list\s+of|give\s+me|list)\s+(\d+)\b`)
 	reNAlone    = regexp.MustCompile(`\b(\d+)\s+(?:alone|only|colleges?|collges?|universit(?:y|ies)|universties|univs?)\b`)
 	reLastN     = regexp.MustCompile(`\blast\s+(\d{1,2})\s+years?\b`)
+	reRankRange = []*regexp.Regexp{
+		regexp.MustCompile(`\brank(?:s|ed|ing)?\s*(\d{1,4})\s*(?:-|–|—|\bto\b)\s*(\d{1,4})\b`),
+		regexp.MustCompile(`\bbetween\s+(\d{1,4})\s+and\s+(\d{1,4})\b`),
+		regexp.MustCompile(`\bfrom\s+(\d{1,4})\s*(?:-|–|—|\bto\b)\s*(\d{1,4})\b`),
+	}
+	reSingleRank = regexp.MustCompile(`\b(?:qs\s+)?rank(?:s|ed|ing)?\s*(?:#|no\.?\s*)?(\d{1,4})\b`)
 	reNamedInst = regexp.MustCompile(`(?i)\b([a-z][a-z.&'-]+(?:\s+[a-z][a-z.&'-]+){0,3})\s+(?:university|college|institute)\b`)
 	reAllCaps   = regexp.MustCompile(`\b([A-Z][A-Z0-9]{2,7})\b`)
 )
@@ -63,15 +71,21 @@ var entityStopwords = map[string]bool{
 	"many": true, "much": true, "public": true, "private": true, "indian": true,
 	"international": true, "city": true, "country": true, "near": true,
 	"with": true, "without": true, "about": true, "from": true,
-	// Determiners/function words are never institution entities.
+	// Determiners/function/academic words are never institution entities.
 	"each": true, "every": true, "respective": true, "all": true, "any": true,
 	"link": true, "links": true, "column": true, "columns": true, "available": true,
+	"ug": true, "pg": true, "phd": true, "kpi": true, "kpis": true,
+	"master": true, "masters": true, "bachelor": true, "bachelors": true, "doctoral": true,
+	"computer": true, "data": true, "mechanical": true,
 }
 
 func init() {
 	for _, e := range countryAliases {
-		for _, w := range strings.Fields(strings.ToLower(e.alias + " " + e.value)) {
-			entityStopwords[w] = true
+		for _, part := range []string{e.alias, e.value} {
+			fields := strings.Fields(strings.ToLower(part))
+			if len(fields) == 1 {
+				entityStopwords[fields[0]] = true
+			}
 		}
 	}
 }
@@ -309,6 +323,11 @@ func ParseIntent(_ context.Context, msg, collegeSlug, explicitTopic string) Inte
 			in.LastNYears = n
 		}
 	}
+	// Rank-range extraction ("rank 100-110", "from rank 100 to 110",
+	// "between 100 and 110"). Year pairs (2026-2027) are rejected.
+	if from, to, ok := parseRankRange(low); ok {
+		in.RankFrom, in.RankTo = from, to
+	}
 	for _, entry := range countryAliases {
 		if containsWord(low, entry.alias) {
 			in.Country = entry.value
@@ -381,10 +400,13 @@ func ParseIntent(_ context.Context, msg, collegeSlug, explicitTopic string) Inte
 		return in
 	}
 
-	// 5. QS Top-N query (single-edition ranking list, not multi-year comparison)
+	// 5. QS Top-N / rank-range query (single-edition ranking list, not
+	// multi-year comparison)
 	if !in.IsComparison && isQSTopQuery(low, in) {
 		in.Topic = "qs_top"
-		if in.Limit == 0 {
+		if in.RankFrom > 0 {
+			in.Limit = in.RankTo
+		} else if in.Limit == 0 {
 			in.Limit = 10
 		}
 		in.CollegeSlug = "" // Never leak previous college context
@@ -636,6 +658,7 @@ func isPersonalQuery(low string) bool {
 		"my ielts", "my gre", "my gpa", "my score", "my scores", "my profile",
 		"based on my", "using my ielts", "using my gre", "am i eligible",
 		"for my profile", "my academic profile", "suitable for me",
+		"my marks", "my cgpa", "my percentage", "fit my", "my band", "my grades",
 	}
 	for _, m := range markers {
 		if strings.Contains(low, m) {
@@ -645,7 +668,51 @@ func isPersonalQuery(low string) bool {
 	return false
 }
 
+// LooksPersonalQuery reports whether the message appears to ask for
+// personalized profile/score evaluation.
+func LooksPersonalQuery(message string) bool {
+	return isPersonalQuery(strings.ToLower(strings.TrimSpace(message)))
+}
+
+// parseRankRange extracts an inclusive rank range from patterns like
+// "rank 100-110", "from rank 100 to 110", "between 100 and 110". Rejects
+// year pairs and out-of-range values.
+func parseRankRange(low string) (int, int, bool) {
+	for _, re := range reRankRange {
+		m := re.FindStringSubmatch(low)
+		if len(m) != 3 {
+			continue
+		}
+		from, err1 := strconv.Atoi(m[1])
+		to, err2 := strconv.Atoi(m[2])
+		if err1 != nil || err2 != nil {
+			continue
+		}
+		isYear := func(n int) bool { return n >= 1900 && n <= 2099 }
+		if isYear(from) && isYear(to) {
+			continue
+		}
+		if from < 1 || to < 1 || from > 2000 || to > 2000 {
+			continue
+		}
+		if from > to {
+			from, to = to, from
+		}
+		return from, to, true
+	}
+	if m := reSingleRank.FindStringSubmatch(low); len(m) == 2 {
+		n, err := strconv.Atoi(m[1])
+		if err == nil && n >= 1 && n <= 2000 && (n < 1900 || n > 2099) {
+			return n, n, true
+		}
+	}
+	return 0, 0, false
+}
+
 func isQSTopQuery(low string, in Intent) bool {
+	if in.RankFrom > 0 && in.RankTo >= in.RankFrom {
+		return true
+	}
 	if strings.Contains(low, "qs top") || strings.Contains(low, "top qs") ||
 		(strings.Contains(low, "qs") && (strings.Contains(low, "top") || strings.Contains(low, "ranking"))) {
 		return true
@@ -701,7 +768,7 @@ func detectSectionTopic(low string) string {
 		topic string
 		words []string
 	}{
-		{"student_statistics", []string{"student stat", "how many students", "total students", "enrollment", "gender ratio", "intake"}},
+		{"student_statistics", []string{"student stat", "how many students", "total students", "enrollment", "gender ratio", "intake", "kpi"}},
 		{"placements", []string{"placement", "average package", "highest package", "median package", "salary", "recruiter"}},
 		{"fees", []string{"tuition", "fee structure", "total fee", "fees", "fee", "cost of studying"}},
 		{"rankings", []string{"ranking", "rankings", "qs rank", "nirf", "world rank"}},
@@ -709,10 +776,16 @@ func detectSectionTopic(low string) string {
 		{"admissions", []string{"admission", "admissions", "eligib", "entrance exam", "apply process", "deadline", "cutoff"}},
 		{"campus", []string{"campus", "hostel", "facilit", "infrastructure", "library"}},
 		{"departments", []string{"department", "departments"}},
-		{"programs", []string{"course", "courses", "program", "programs", "programme", "degree"}},
+		{"programs", []string{"course", "courses", "program", "programs", "programme", "degree", "ug", "pg", "phd"}},
 	}
 	for _, r := range rules {
 		for _, w := range r.words {
+			if len(w) <= 4 {
+				if containsWord(low, w) {
+					return r.topic
+				}
+				continue
+			}
 			if strings.Contains(low, w) {
 				return r.topic
 			}
@@ -721,12 +794,29 @@ func detectSectionTopic(low string) string {
 	return "overview"
 }
 
+func isAlphaNumASCII(b byte) bool {
+	return (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9')
+}
+
 func containsWord(haystack, word string) bool {
 	if word == "" {
 		return false
 	}
-	re := regexp.MustCompile(`(?:^|[^a-z0-9])` + regexp.QuoteMeta(word) + `(?:$|[^a-z0-9])`)
-	return re.MatchString(haystack)
+	start := 0
+	for {
+		idx := strings.Index(haystack[start:], word)
+		if idx < 0 {
+			return false
+		}
+		abs := start + idx
+		end := abs + len(word)
+		leftOK := abs == 0 || !isAlphaNumASCII(haystack[abs-1])
+		rightOK := end == len(haystack) || !isAlphaNumASCII(haystack[end])
+		if leftOK && rightOK {
+			return true
+		}
+		start = abs + 1
+	}
 }
 
 func titleCase(s string) string {

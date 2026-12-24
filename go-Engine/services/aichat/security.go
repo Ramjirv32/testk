@@ -57,7 +57,6 @@ var (
 		{regexp.MustCompile(`(?i)\b(mongodb(?:\+srv)?://[^\s"'<>]+|redis://[^\s"'<>]+|https?://[^\s"'<>]*qdrant[^\s"'<>]*)\b`), "[redacted]"},
 		{regexp.MustCompile(`\b(sk-[A-Za-z0-9_-]{12,}|AIza[0-9A-Za-z_-]{20,}|gsk_[A-Za-z0-9_-]{12,})\b`), "[redacted]"},
 		{regexp.MustCompile(`(?i)\bBearer\s+[A-Za-z0-9._-]{16,}\b`), "Bearer [redacted]"},
-		{regexp.MustCompile(`(?i)\b(mongodb|qdrant|redis)\b`), "[redacted]"},
 		{regexp.MustCompile(`(?i)\b(colleges_all_v1|colleges_v1|college_details|findfit_colleges|rag_state|ai_chat_sessions|qs_rankings_meta)\b`), "[redacted]"},
 		{regexp.MustCompile(`(?i)\b(overview|rankings?|placements?|placements_statistics|fees|admissions|scholarships|student_statistics|campus|infrastructure_accommodations|departments|ug|pg|phd)\.json\b`), "[redacted]"},
 	}
@@ -142,34 +141,65 @@ func WrapUntrustedFacts(facts string) string {
 	return "<verified_facts>\n" + cleaned + "\n</verified_facts>"
 }
 
-// SanitizeOutput removes accidental leaks of internal databases, collections,
-// JSON filenames, or credentials before sending to clients or storing in Redis.
+// SanitizeOutput removes accidental leaks of internal secrets, connection
+// strings, collection names, or JSON filenames before sending to clients or
+// caching. It deliberately preserves valid English/CS terms such as "database",
+// "catalog", "null pointer", and "records".
 func SanitizeOutput(answer string) string {
 	out := answer
 	for _, rule := range outputRedactRules {
 		out = rule.re.ReplaceAllString(out, rule.repl)
 	}
-	// Never surface literal null tokens or DB-style wording from data/LLM text.
-	out = standaloneNullRe.ReplaceAllString(out, "")
 	out = scrubDataArtifacts(out)
-	// Extra natural-language cleanup for any remaining DB-style phrases.
-	extra := []struct {
-		re   *regexp.Regexp
-		repl string
-	}{
-		{regexp.MustCompile(`(?i)\bin (?:our|the) (?:database|sources|records)\b`), ""},
-		{regexp.MustCompile(`(?i)\b(?:our|the) (?:database|sources|records)\b`), ""},
-		{regexp.MustCompile(`(?i)\bverified sources\b`), ""},
-		{regexp.MustCompile(`(?i)\bpublished (?:in (?:the )?sources|cutoff|requirement)\b`), "specified"},
-		{regexp.MustCompile(`(?i)\bdata ?base\b`), ""},
-		{regexp.MustCompile(`(?i)\bcatalog\b`), ""},
-	}
-	for _, rule := range extra {
-		out = rule.re.ReplaceAllString(out, rule.repl)
-	}
+	out = stripDataNull(out)
 	out = regexp.MustCompile(`[ \t]{2,}`).ReplaceAllString(out, " ")
 	out = regexp.MustCompile(`\s+([,.;:])`).ReplaceAllString(out, "$1")
 	return out
+}
+
+var dataNullWordRe = regexp.MustCompile(`(?i)\bnull\b`)
+
+// nullKeepNextWords identifies legitimate technical/English uses of "null"
+// (e.g. "null pointer", "null hypothesis") that must not be scrubbed.
+var nullKeepNextWords = map[string]bool{
+	"pointer": true, "pointers": true, "reference": true, "references": true,
+	"exception": true, "check": true, "safety": true, "character": true, "char": true,
+	"byte": true, "terminator": true, "string": true, "value": true, "values": true,
+	"ability": true, "hypothesis": true, "result": true, "results": true,
+	"distribution": true, "model": true, "set": true, "space": true,
+}
+
+// stripDataNull strips literal data-value "null" artifacts (e.g. "fees are null")
+// while preserving technical phrases such as "null pointer dereference".
+func stripDataNull(s string) string {
+	locs := dataNullWordRe.FindAllStringIndex(s, -1)
+	if len(locs) == 0 {
+		return s
+	}
+	var b strings.Builder
+	last := 0
+	for _, loc := range locs {
+		b.WriteString(s[last:loc[0]])
+		rest := strings.TrimLeft(s[loc[1]:], " \t")
+		next := make([]byte, 0, 16)
+		for i := 0; i < len(rest) && len(next) < 16; i++ {
+			c := rest[i]
+			if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') {
+				if c >= 'A' && c <= 'Z' {
+					c += 'a' - 'A'
+				}
+				next = append(next, c)
+				continue
+			}
+			break
+		}
+		if nullKeepNextWords[string(next)] {
+			b.WriteString(s[loc[0]:loc[1]])
+		}
+		last = loc[1]
+	}
+	b.WriteString(s[last:])
+	return b.String()
 }
 
 // AllowIdentityWindow enforces a per-user or per-device fixed-window rate limit
@@ -179,16 +209,17 @@ func AllowIdentityWindow(ctx context.Context, key string, limit int, window time
 	if limit <= 0 || key == "" {
 		return true
 	}
+	if window < time.Second {
+		window = time.Second
+	}
 	if config.RedisClient != nil {
 		bucket := time.Now().UTC().Unix() / int64(window.Seconds())
 		rkey := fmt.Sprintf("tru_ai:rl:%s:%d", key, bucket)
 		cctx, cancel := context.WithTimeout(ctx, 1500*time.Millisecond)
 		defer cancel()
-		n, err := config.RedisClient.Incr(cctx, rkey).Result()
+		ttlSec := int64((window + 10*time.Second).Seconds())
+		n, err := config.RedisClient.Eval(cctx, atomicIncrExpireLua, []string{rkey}, ttlSec).Int64()
 		if err == nil {
-			if n == 1 {
-				_ = config.RedisClient.Expire(cctx, rkey, window+10*time.Second).Err()
-			}
 			return n <= int64(limit)
 		}
 	}

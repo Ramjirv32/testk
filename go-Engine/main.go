@@ -20,7 +20,6 @@ import (
 	findfitsvc "gobackend/services/findfit"
 	"gobackend/services/messaging"
 	qsrankingsvc "gobackend/services/qsranking"
-	"gobackend/services/rag"
 	"gobackend/services/ragv2"
 	"gobackend/services/storage"
 	studentsvc "gobackend/services/student"
@@ -192,7 +191,7 @@ func main() {
 	// them cleanly (rag = legacy v1 index, ragv2 = durable outbox + reconcile).
 	workerCtx, workerCancel := context.WithCancel(context.Background())
 	defer workerCancel()
-	go rag.StartSyncWorker(workerCtx)
+	// Legacy rag.StartSyncWorker retired in favor of ragv2.StartWorker (avoids EMBED_BASE_URL protocol conflict).
 	go ragv2.StartWorker(workerCtx)
 
 	if err := messaging.InitRabbitMQ(); err != nil {

@@ -10,6 +10,7 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"gobackend/services/aiagent"
@@ -49,14 +50,15 @@ func StreamV2(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	uid, ok := enforceChatRateLimit(w, r)
-	if !ok {
-		return
-	}
 	req, ok := decodeChatRequest(w, r)
 	if !ok {
 		return
 	}
+	uid, guestID, ok := enforceChatRateLimit(w, r)
+	if !ok {
+		return
+	}
+	req.GuestID = guestID
 
 	reqID := newRequestID()
 	start := time.Now()
@@ -101,6 +103,19 @@ func StreamV2(w http.ResponseWriter, r *http.Request) {
 		"version":    "v2",
 		"request_id": reqID,
 	})
+
+	var deltaSent atomic.Bool
+	req.OnDelta = func(chunk string) {
+		if chunk == "" || r.Context().Err() != nil {
+			return
+		}
+		deltaSent.Store(true)
+		emit("answer_delta", map[string]any{
+			"version":    "v2",
+			"request_id": reqID,
+			"delta":      chunk,
+		})
+	}
 
 	ctx, cancel := context.WithTimeout(aiobs.WithRequestID(r.Context(), reqID), 75*time.Second)
 	defer cancel()
@@ -167,18 +182,56 @@ func StreamV2(w http.ResponseWriter, r *http.Request) {
 			"sources":    resp.Sources,
 		})
 	}
+	if resp.Answer != "" && !deltaSent.Load() {
+		for _, chunk := range chunkAnswerDeltas(resp.Answer, 64) {
+			if r.Context().Err() != nil {
+				return
+			}
+			emit("answer_delta", map[string]any{
+				"version":    "v2",
+				"request_id": reqID,
+				"delta":      chunk,
+			})
+		}
+	}
+	// Answer text has already been streamed via answer_delta frames (either
+	// incrementally from the LLM or chunked above); send completion metadata
+	// and blocks in done without duplicating the full answer on the wire.
+	doneResp := resp
 	if resp.Answer != "" {
-		emit("answer_delta", map[string]any{
-			"version":    "v2",
-			"request_id": reqID,
-			"delta":      resp.Answer,
-		})
+		doneResp.Answer = ""
 	}
 	emit("done", map[string]any{
 		"version":    "v2",
 		"request_id": reqID,
-		"response":   resp,
+		"response":   doneResp,
 	})
 	logStatus = "ok"
 	answerForLog = resp.Answer
+}
+
+func chunkAnswerDeltas(s string, maxRunes int) []string {
+	r := []rune(s)
+	if len(r) <= maxRunes || maxRunes <= 0 {
+		return []string{s}
+	}
+	var out []string
+	for start := 0; start < len(r); {
+		end := start + maxRunes
+		if end >= len(r) {
+			out = append(out, string(r[start:]))
+			break
+		}
+		// Break at whitespace when nearby to keep words intact.
+		cut := end
+		for j := end; j > start+maxRunes/2; j-- {
+			if r[j-1] == ' ' || r[j-1] == '\n' {
+				cut = j
+				break
+			}
+		}
+		out = append(out, string(r[start:cut]))
+		start = cut
+	}
+	return out
 }

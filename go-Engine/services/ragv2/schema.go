@@ -132,10 +132,7 @@ func flattenText(v interface{}, depth int) string {
 		return flattenText([]interface{}(x), depth)
 	case []interface{}:
 		var parts []string
-		for i, item := range x {
-			if i >= 20 {
-				break
-			}
+		for _, item := range x {
 			if s := flattenText(item, depth+1); s != "" {
 				parts = append(parts, s)
 			}
@@ -264,25 +261,51 @@ func ExtractSections(doc bson.M, embedVersion string) []SectionPayload {
 		if combined == "" {
 			combined = fmt.Sprintf("%s (%s, %s) — %s", name, city, country, sec)
 		}
-		if len(combined) > 3000 {
-			combined = combined[:3000]
-		}
 		header := fmt.Sprintf("College: %s | Country: %s | Section: %s\n", name, country, sec)
-		out = append(out, SectionPayload{
-			CollegeID:        cid,
-			Slug:             slug,
-			Name:             name,
-			ShortName:        shortName,
-			Country:          country,
-			City:             city,
-			Section:          sec,
-			ChunkIndex:       0,
-			SourceVersion:    sourceVer,
-			EmbeddingVersion: embedVersion,
-			ApprovalStatus:   "approved",
-			Text:             header + combined,
-			UpdatedAt:        updatedAt,
-		})
+		textChunks := splitRuneChunks(combined, 800, 100)
+		for idx, ch := range textChunks {
+			out = append(out, SectionPayload{
+				CollegeID:        cid,
+				Slug:             slug,
+				Name:             name,
+				ShortName:        shortName,
+				Country:          country,
+				City:             city,
+				Section:          sec,
+				ChunkIndex:       idx,
+				SourceVersion:    sourceVer,
+				EmbeddingVersion: embedVersion,
+				ApprovalStatus:   "approved",
+				Text:             header + ch,
+				UpdatedAt:        updatedAt,
+			})
+		}
+	}
+	return out
+}
+
+func splitRuneChunks(s string, chunkRunes, overlap int) []string {
+	r := []rune(strings.TrimSpace(s))
+	if len(r) == 0 {
+		return nil
+	}
+	if len(r) <= chunkRunes {
+		return []string{string(r)}
+	}
+	if overlap >= chunkRunes {
+		overlap = chunkRunes / 4
+	}
+	var out []string
+	step := chunkRunes - overlap
+	for start := 0; start < len(r); start += step {
+		end := start + chunkRunes
+		if end > len(r) {
+			end = len(r)
+		}
+		out = append(out, string(r[start:end]))
+		if end == len(r) {
+			break
+		}
 	}
 	return out
 }

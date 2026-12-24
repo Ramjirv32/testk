@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -74,8 +75,11 @@ func normalizedAnswerKey(ctx context.Context, req Request) (string, bool) {
 }
 
 func normalizedAnswerKeyForUser(ctx context.Context, req Request, userID string) (string, bool) {
-	if len(req.History) > 0 {
-		return "", false
+	nonEmptyHist := 0
+	for _, h := range req.History {
+		if strings.TrimSpace(h.Content) != "" {
+			nonEmptyHist++
+		}
 	}
 	msgNorm := fold(req.Message)
 	if msgNorm == "" {
@@ -83,29 +87,54 @@ func normalizedAnswerKeyForUser(ctx context.Context, req Request, userID string)
 	}
 	uid := strings.TrimSpace(userID)
 	in := aiagent.ParseIntent(ctx, req.Message, req.CollegeSlug, req.Topic)
-	if in.NeedsAuth {
+	personal := in.NeedsAuth || aiagent.LooksPersonalQuery(req.Message)
+	if personal && uid == "" {
 		// Never share personal profile/recommendation responses in public cache.
-		if uid == "" {
-			return "", false
-		}
+		return "", false
 	}
-	// Global intents (count, top) are independent of prior college/topic context.
+	// Global intents (count, top, college_list) are independent of prior college/topic context.
 	detected := DetectTopic(req.Message)
 	slugNorm := strings.ToLower(strings.TrimSpace(req.CollegeSlug))
 	topicNorm := strings.ToLower(strings.TrimSpace(req.Topic))
-	if detected == "count" || detected == "top" || in.Topic == "qs_top" || in.Topic == "count" {
+	if detected == "count" || detected == "top" || in.Topic == "qs_top" || in.Topic == "count" || in.Topic == "college_list" {
 		slugNorm = ""
 		topicNorm = in.Topic
+	} else if nonEmptyHist > 0 && slugNorm == "" && strings.TrimSpace(req.SessionID) == "" {
+		// Unscoped follow-up with no slug or server session_id cannot be safely keyed.
+		return "", false
 	}
-	raw := msgNorm + "|" + slugNorm + "|" + topicNorm
-	if in.NeedsAuth {
+	// Always include server-side active college + topic + level + shaping filters
+	// when SessionID is present (even when the frontend also sends collegeSlug),
+	// so "just course name and link" after UG vs after PG never collide.
+	canonParts := []string{msgNorm, slugNorm, topicNorm}
+	if sid := strings.TrimSpace(req.SessionID); sid != "" {
+		scope := aiagent.WorkspaceScope(uid, req.GuestID)
+		st := aiagent.LoadConversationStateWithHandoff(ctx, scope, req.GuestID, sid)
+		if st.ActiveCollegeSlug != "" {
+			cols := append([]string(nil), st.Filters.Columns...)
+			sort.Strings(cols)
+			canonParts = append(canonParts,
+				"scope="+scope,
+				"st_slug="+st.ActiveCollegeSlug,
+				"st_topic="+st.ActiveTopic,
+				"st_lvl="+strings.ToUpper(strings.TrimSpace(st.Filters.Level)),
+				"st_cols="+strings.Join(cols, ","),
+				fmt.Sprintf("st_lim=%d", st.Filters.Limit),
+				"st_fmt="+strings.ToLower(strings.TrimSpace(st.Filters.Format)),
+			)
+		} else {
+			canonParts = append(canonParts, "scope="+scope, "st_empty=1")
+		}
+	}
+	raw := strings.Join(canonParts, "|")
+	if personal {
 		raw = "user:" + uid + "|" + raw
 	}
 	sum := sha256.Sum256([]byte(raw))
 	ver := redisVersion(ctx)
-	schemaTag := "response-schema-v3"
+	schemaTag := "response-schema-v5"
 	if aiagent.IsAgentV2Enabled() {
-		schemaTag = "response-schema-v4-agent"
+		schemaTag = "response-schema-v6-agent"
 	}
 	return "tru_ai:ans:v" + ver + ":" + schemaTag + ":" + hex.EncodeToString(sum[:16]), true
 }
@@ -181,6 +210,7 @@ func AnswerCachedForUserWithEvents(ctx context.Context, req Request, userID stri
 
 	var cached Response
 	if redisGetJSON(ctx, key, &cached) && cached.Answer != "" {
+		syncConversationStateFromResponse(ctx, userID, req.GuestID, req.SessionID, cached)
 		aiobs.RecordCache("HIT")
 		return cached, "HIT", nil
 	}
@@ -188,37 +218,81 @@ func AnswerCachedForUserWithEvents(ctx context.Context, req Request, userID stri
 	inflightMu.Lock()
 	if call, exists := inflight[key]; exists {
 		inflightMu.Unlock()
-		call.wg.Wait()
-		aiobs.RecordCache("COALESCED")
-		return call.resp, "COALESCED", call.err
+		doneCh := make(chan struct{})
+		go func() {
+			call.wg.Wait()
+			close(doneCh)
+		}()
+		select {
+		case <-ctx.Done():
+			return Response{}, "CANCELLED", ctx.Err()
+		case <-doneCh:
+			if call.err == nil {
+				syncConversationStateFromResponse(ctx, userID, req.GuestID, req.SessionID, call.resp)
+			}
+			aiobs.RecordCache("COALESCED")
+			return call.resp, "COALESCED", call.err
+		}
 	}
 	call := &inflightCall{}
 	call.wg.Add(1)
 	inflight[key] = call
 	inflightMu.Unlock()
 
-	resp, err := AnswerWithEvents(ctx, req, userID, onEvent)
-	call.resp = resp
-	call.err = err
+	leaderCtx, leaderCancel := context.WithTimeout(context.WithoutCancel(ctx), 75*time.Second)
+	var resp Response
+	var err error
+	func() {
+		defer leaderCancel()
+		defer func() {
+			if r := recover(); r != nil {
+				err = fmt.Errorf("aichat panic recovered: %v", r)
+			}
+			call.resp = resp
+			call.err = err
+			inflightMu.Lock()
+			delete(inflight, key)
+			inflightMu.Unlock()
+			call.wg.Done()
+		}()
+		resp, err = AnswerWithEvents(leaderCtx, req, userID, onEvent)
+	}()
 
-	if err == nil && resp.Answer != "" && !resp.SecurityBlocked {
+	if shouldCacheSuccessfulResponse(resp, err) {
 		resp.Answer = SanitizeOutput(resp.Answer)
-		call.resp = resp
 		ttl := aiAnswerCacheTTL
 		if resp.NotFound {
 			ttl = aiNotFoundCacheTTL
 		}
-		redisSetJSON(ctx, key, resp, ttl)
+		writeCtx, writeCancel := context.WithTimeout(context.WithoutCancel(ctx), 2*time.Second)
+		redisSetJSON(writeCtx, key, resp, ttl)
+		writeCancel()
 	}
-
-	inflightMu.Lock()
-	delete(inflight, key)
-	inflightMu.Unlock()
-	call.wg.Done()
 
 	aiobs.RecordCache("MISS")
 	return resp, "MISS", err
 }
+
+// shouldCacheResponse prevents security-blocked and personalized responses
+// (e.g. LLM-routed eligibility recommendations for logged-in users) from ever
+// being written to Redis or shared across users.
+func shouldCacheResponse(resp Response) bool {
+	return resp.Answer != "" && !resp.SecurityBlocked && !resp.Personalized
+}
+
+// shouldCacheSuccessfulResponse requires a successful (nil error) response so
+// partial answers from errored calls are never persisted.
+func shouldCacheSuccessfulResponse(resp Response, err error) bool {
+	return err == nil && shouldCacheResponse(resp)
+}
+
+const atomicIncrExpireLua = `
+local n = redis.call('INCR', KEYS[1])
+if n == 1 then
+  redis.call('EXPIRE', KEYS[1], tonumber(ARGV[1]))
+end
+return n
+`
 
 // AllowGuestChatDistributed enforces the daily guest limit in Redis when
 // available (so multi-instance deployments share the same counter) and falls
@@ -236,11 +310,8 @@ func AllowGuestChatDistributed(ctx context.Context, key string, limit int) (bool
 		rkey := fmt.Sprintf("tru_ai:guest:%s:%s", today, key)
 		cctx, cancel := context.WithTimeout(ctx, redisOpTimeout)
 		defer cancel()
-		n, err := config.RedisClient.Incr(cctx, rkey).Result()
+		n, err := config.RedisClient.Eval(cctx, atomicIncrExpireLua, []string{rkey}, int64((25 * time.Hour).Seconds())).Int64()
 		if err == nil {
-			if n == 1 {
-				_ = config.RedisClient.Expire(cctx, rkey, 25*time.Hour).Err()
-			}
 			if int(n) > limit {
 				return false, 0
 			}

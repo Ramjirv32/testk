@@ -7,6 +7,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/qdrant/go-client/qdrant"
 	"google.golang.org/grpc/codes"
@@ -22,14 +23,22 @@ func NewQdrantRepo(rawURL string) (*QdrantRepo, error) {
 	if strings.TrimSpace(rawURL) == "" {
 		rawURL = os.Getenv("QDRANT_URL")
 	}
-	u, err := url.Parse(strings.TrimSpace(rawURL))
+	rawURL = strings.TrimSpace(rawURL)
+	if rawURL == "" {
+		rawURL = "http://localhost:6334"
+	}
+	if !strings.Contains(rawURL, "://") {
+		rawURL = "http://" + rawURL
+	}
+	u, err := url.Parse(rawURL)
 	if err != nil {
 		return nil, err
 	}
 	host := u.Hostname()
 	if host == "" {
-		host = "localhost"
+		return nil, fmt.Errorf("qdrant url %q missing host", rawURL)
 	}
+	useTLS := strings.EqualFold(u.Scheme, "https")
 	port := 6334
 	if p := u.Port(); p != "" {
 		if parsed, err := strconv.Atoi(p); err == nil {
@@ -43,6 +52,7 @@ func NewQdrantRepo(rawURL string) (*QdrantRepo, error) {
 	client, err := qdrant.NewClient(&qdrant.Config{
 		Host:   host,
 		Port:   port,
+		UseTLS: useTLS,
 		APIKey: strings.TrimSpace(os.Getenv("QDRANT_API_KEY")),
 	})
 	if err != nil {
@@ -173,13 +183,31 @@ func (r *QdrantRepo) AliasTarget(ctx context.Context, aliasName string) (string,
 
 // AliasHealth reports whether the configured alias (e.g. tru_sections_current)
 // resolves to an existing Qdrant collection. It is bounded by ctx.
+var (
+	healthQdrantMu   sync.Mutex
+	healthQdrantRepo *QdrantRepo
+)
+
+func getHealthQdrantRepo() (*QdrantRepo, error) {
+	healthQdrantMu.Lock()
+	defer healthQdrantMu.Unlock()
+	if healthQdrantRepo != nil {
+		return healthQdrantRepo, nil
+	}
+	q, err := NewQdrantRepo("")
+	if err != nil {
+		return nil, err
+	}
+	healthQdrantRepo = q
+	return q, nil
+}
+
 func AliasHealth(ctx context.Context) (alias, target string, ok bool) {
 	alias = AliasName()
-	q, err := NewQdrantRepo("")
+	q, err := getHealthQdrantRepo()
 	if err != nil {
 		return alias, "", false
 	}
-	defer q.Close()
 	t, err := q.AliasTarget(ctx, alias)
 	if err != nil || t == "" {
 		return alias, t, false
@@ -267,54 +295,140 @@ type SearchHit struct {
 	Score     float32 `json:"score"`
 }
 
-func buildApprovedSearchFilter(country, section string) *qdrant.Filter {
+// SearchFilterOpts scopes Qdrant v2 vector search with hard metadata filters.
+type SearchFilterOpts struct {
+	CollegeID string
+	Slug      string
+	Country   string
+	City      string
+	Section   string
+	QueryText string
+	Limit     uint64
+}
+
+func buildApprovedSearchFilter(opts SearchFilterOpts) *qdrant.Filter {
 	must := []*qdrant.Condition{
 		qdrant.NewMatch("approval_status", "approved"),
 	}
-	if strings.TrimSpace(country) != "" {
-		must = append(must, qdrant.NewMatch("country", strings.TrimSpace(country)))
+	if strings.TrimSpace(opts.CollegeID) != "" {
+		must = append(must, qdrant.NewMatch("college_id", strings.TrimSpace(opts.CollegeID)))
 	}
-	if strings.TrimSpace(section) != "" {
-		must = append(must, qdrant.NewMatch("section", strings.TrimSpace(section)))
+	if strings.TrimSpace(opts.Slug) != "" {
+		must = append(must, qdrant.NewMatch("slug", strings.TrimSpace(opts.Slug)))
+	}
+	if strings.TrimSpace(opts.Country) != "" {
+		must = append(must, qdrant.NewMatch("country", strings.TrimSpace(opts.Country)))
+	}
+	if strings.TrimSpace(opts.City) != "" {
+		must = append(must, qdrant.NewMatch("city", strings.TrimSpace(opts.City)))
+	}
+	if strings.TrimSpace(opts.Section) != "" {
+		must = append(must, qdrant.NewMatch("section", strings.TrimSpace(opts.Section)))
 	}
 	return &qdrant.Filter{Must: must}
 }
 
 // SearchApproved runs vector search enforcing approval_status == "approved" at read time.
 func (r *QdrantRepo) SearchApproved(ctx context.Context, collection string, vector []float32, country, section string, limit uint64) ([]SearchHit, error) {
+	return r.SearchApprovedWithFilter(ctx, collection, vector, SearchFilterOpts{
+		Country: country,
+		Section: section,
+		Limit:   limit,
+	})
+}
+
+// SearchApprovedWithFilter runs metadata-filtered search (college_id, slug, country, city, section)
+// and applies hybrid lexical RRF-style score boosting when QueryText is provided.
+func (r *QdrantRepo) SearchApprovedWithFilter(ctx context.Context, collection string, vector []float32, opts SearchFilterOpts) ([]SearchHit, error) {
 	if r == nil || r.client == nil {
 		return nil, fmt.Errorf("qdrant client not initialized")
 	}
 	if strings.TrimSpace(collection) == "" {
-		collection = CollectionV2Name()
+		collection = AliasName()
 	}
+	limit := opts.Limit
 	if limit == 0 {
 		limit = 10
+	}
+	fetchLimit := limit
+	if strings.TrimSpace(opts.QueryText) != "" && fetchLimit < 20 {
+		fetchLimit = limit * 3
+		if fetchLimit > 30 {
+			fetchLimit = 30
+		}
 	}
 	res, err := r.client.Query(ctx, &qdrant.QueryPoints{
 		CollectionName: collection,
 		Query:          qdrant.NewQuery(vector...),
-		Filter:         buildApprovedSearchFilter(country, section),
-		Limit:          qdrant.PtrOf(limit),
+		Filter:         buildApprovedSearchFilter(opts),
+		Limit:          qdrant.PtrOf(fetchLimit),
 		WithPayload:    qdrant.NewWithPayload(true),
 	})
 	if err != nil {
 		return nil, err
 	}
+	qTokens := lexicalTokens(opts.QueryText)
 	hits := make([]SearchHit, 0, len(res))
 	for _, pt := range res {
 		pl := pt.GetPayload()
+		txt := pl["text"].GetStringValue()
+		score := pt.GetScore()
+		if len(qTokens) > 0 {
+			score += lexicalOverlapBoost(qTokens, pl["name"].GetStringValue()+" "+txt)
+		}
 		hits = append(hits, SearchHit{
 			CollegeID: pl["college_id"].GetStringValue(),
 			Slug:      pl["slug"].GetStringValue(),
 			Name:      pl["name"].GetStringValue(),
 			Country:   pl["country"].GetStringValue(),
 			Section:   pl["section"].GetStringValue(),
-			Text:      pl["text"].GetStringValue(),
-			Score:     pt.GetScore(),
+			Text:      txt,
+			Score:     score,
 		})
 	}
+	if len(qTokens) > 1 && len(hits) > 1 {
+		// Sort by hybrid-fused score descending.
+		for i := 1; i < len(hits); i++ {
+			for j := i; j > 0 && hits[j].Score > hits[j-1].Score; j-- {
+				hits[j], hits[j-1] = hits[j-1], hits[j]
+			}
+		}
+	}
+	if uint64(len(hits)) > limit {
+		hits = hits[:limit]
+	}
 	return hits, nil
+}
+
+func lexicalTokens(s string) []string {
+	low := strings.ToLower(strings.TrimSpace(s))
+	if low == "" {
+		return nil
+	}
+	fields := strings.FieldsFunc(low, func(r rune) bool {
+		return !((r >= 'a' && r <= 'z') || (r >= '0' && r <= '9'))
+	})
+	out := make([]string, 0, len(fields))
+	for _, f := range fields {
+		if len(f) >= 2 {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+func lexicalOverlapBoost(qTokens []string, docText string) float32 {
+	if len(qTokens) == 0 || docText == "" {
+		return 0
+	}
+	lowDoc := strings.ToLower(docText)
+	hits := 0
+	for _, tok := range qTokens {
+		if strings.Contains(lowDoc, tok) {
+			hits++
+		}
+	}
+	return 0.15 * float32(hits) / float32(len(qTokens))
 }
 
 // CountPoints counts total, approved, or unapproved points in the collection.

@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"gobackend/config"
@@ -24,7 +25,10 @@ import (
 // WorkflowRequest is the input to the Eino orchestration graph.
 type WorkflowRequest struct {
 	RequestID    string
+	SessionID    string
+	UserScope    string
 	UserID       string
+	GuestID      string
 	Message      string
 	Slug         string
 	Topic        string
@@ -48,14 +52,21 @@ type WorkflowBlock struct {
 
 // WorkflowResult is the assembled output from the Eino orchestration graph.
 type WorkflowResult struct {
-	Answer          string                           `json:"answer"`
-	Topic           string                           `json:"topic"`
-	Route           RouteKind                        `json:"route"`
-	SecurityBlocked bool                             `json:"securityBlocked,omitempty"`
-	Blocks          []WorkflowBlock                  `json:"blocks,omitempty"`
-	QSHits          []qshistory.RankingEditionRecord `json:"-"`
-	RAGHits         []ragv2.SearchHit                `json:"-"`
-	FallbackLegacy  bool                             `json:"-"`
+	Answer               string                           `json:"answer"`
+	Topic                string                           `json:"topic"`
+	Route                RouteKind                        `json:"route"`
+	SecurityBlocked      bool                             `json:"securityBlocked,omitempty"`
+	Personalized         bool                             `json:"personalized,omitempty"`
+	ClearActiveCollege   bool                             `json:"clearActiveCollege,omitempty"`
+	ResolvedSlug         string                           `json:"resolvedSlug,omitempty"`
+	ResolvedCollegeQuery string                           `json:"resolvedCollegeQuery,omitempty"`
+	ResolvedFilters      ConversationFilters              `json:"resolvedFilters,omitempty"`
+	CanonicalAction      string                           `json:"canonicalAction,omitempty"`
+	StandaloneRAGQuery   string                           `json:"standaloneRagQuery,omitempty"`
+	Blocks               []WorkflowBlock                  `json:"blocks,omitempty"`
+	QSHits               []qshistory.RankingEditionRecord `json:"-"`
+	RAGHits              []ragv2.SearchHit                `json:"-"`
+	FallbackLegacy       bool                             `json:"-"`
 }
 
 func emitTool(req WorkflowRequest, id, name, label, status string, start time.Time, err error) {
@@ -120,63 +131,134 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 			}, nil
 		}
 
-		// 3. Agent-first planning (Agentic RAG): the Eino ToolCallingChatModel
-		// planner runs FIRST for every non-trivial free-text query and chooses
-		// the tool (get_college_section / search_colleges_semantic /
-		// query_qs_rankings / list_colleges / count_colleges /
-		// evaluate_eligibility). The deterministic ParseIntent is kept as a
-		// validation/fallback layer, not the primary router:
-		//   - Safety guards that never depend on the LLM: exact greetings
-		//     (step 1), explicit slug+topic UI clicks (step 2), ambiguous
-		//     campuses (must clarify), guest personal queries (auth wall),
-		//     multi-edition comparisons (structured), and topic-only prompts
-		//     (handled before the workflow in aichat.go).
-		//   - Coherence guard: if the deterministic intent is a high-confidence
-		//     structured intent (QS/list/count/personal) and the plan picks a
-		//     different tool family — or gets an explicit year/limit/place
-		//     wrong — the deterministic intent wins. A known-college section
-		//     query must never be hijacked into generic semantic matches.
-		//   - If the planner/breaker fails, deterministic intent is used.
+		// 3. Server-Side ConversationState + Canonical Structured Router:
+		//    - First check high-confidence deterministic structured guards
+		//      (ambiguous campuses, guest auth wall, multi-edition comparison,
+		//      explicit QS rankings/range, explicit college list, count) so we
+		//      do not waste LLM tokens/latency on deterministic MongoDB queries.
+		//    - Otherwise run RouteWithLLM with ConversationState so slang, typos,
+		//      Tanglish, 1-word follow-ups ("PG"), college switches ("kumaraguru"),
+		//      and column edits ("just course name and linkn") resolve cleanly.
+		//    - If the LLM router fails or breaker is open, fall back to det.
+		convState := LoadConversationStateWithHandoff(ctx, req.UserScope, req.GuestID, req.SessionID)
+		if convState.ActiveCollegeSlug == "" && strings.TrimSpace(req.Slug) != "" {
+			convState.ActiveCollegeSlug = strings.TrimSpace(req.Slug)
+		}
+
 		var in Intent
 		var plannedTool string
 		var semanticQuery string
+		var activeCollegeIDFilter string
+		var activeSlugFilter string
 
 		det := ParseIntent(ctx, req.Message, req.Slug, req.Topic)
-		// 2b. Follow-up context guard: the frontend carries the previous college
-		// slug. When the message names no new college and is not an auth wall,
-		// ambiguity or multi-edition comparison, let the deterministic legacy
-		// pipeline resolve the college from slug context. Without this guard a
-		// short follow-up like "tell come para about now" after PSG stats is
-		// sent to the semantic planner and loses the PSG context.
-		if isSlugFollowUp(det) {
-			return WorkflowResult{Route: RouteAgenticWorkflow, Topic: det.Topic, FallbackLegacy: true}, nil
-		}
 		detRoute := DecideRoute(det, req.UserID != "")
 		in = det
-		guardOnly := det.IsAmbiguous ||
+
+		deterministicFirst := det.IsAmbiguous ||
 			(det.IsComparison && !det.NeedsAuth) ||
-			det.NeedsAuth && req.UserID == "" ||
+			(det.NeedsAuth && req.UserID == "") ||
 			detRoute == RouteDeterministicGreeting ||
-			detRoute == RouteAuthRequired
-		if !guardOnly {
+			detRoute == RouteAuthRequired ||
+			detRoute == RouteDeterministicCount ||
+			detRoute == RouteDeterministicQSTop ||
+			detRoute == RouteDeterministicCollegeList
+
+		if !deterministicFirst {
 			t0 := time.Now()
-			emitTool(req, "tc-intent", "plan_with_llm", "Planning your request", "start", t0, nil)
-			if plan, err := PlanWithLLM(ctx, req.PlannerModel, req.Message, req.Slug, req.Topic, req.PreviousUserPrompts); err == nil {
+			emitTool(req, "tc-intent", "route_user_query", "Understanding your request", "start", t0, nil)
+			if plan, err := RouteWithLLM(ctx, req.PlannerModel, convState, req.Message, req.Slug, req.Topic, req.PreviousUserPrompts); err == nil {
 				aiobs.RecordLLMCall(false)
-				emitTool(req, "tc-intent", "plan_with_llm", "Planning your request", "end", t0, nil)
-				if plannerConflictsWithDeterministic(det, detRoute, plan.Intent, plan.ToolName) {
-					// Deterministic guard wins for exact structured intents.
-					in = det
-					plannedTool = ""
-				} else {
-					in = plan.Intent
-					plannedTool = plan.ToolName
-					semanticQuery = plan.SemanticQuery
+				emitTool(req, "tc-intent", "route_user_query", "Understanding your request", "end", t0, nil)
+				MergeCanonicalPlan(&convState, plan)
+				SaveConversationState(ctx, convState)
+
+				if plan.Action == "ask_which_college" || (plan.CollegeScope == "clear_active" && (plan.Action == "" || plan.Action == "get_college_section") && strings.TrimSpace(plan.CollegeQuery) == "") {
+					return WorkflowResult{
+						Route:              RouteAgenticWorkflow,
+						Topic:              "general",
+						ClearActiveCollege: true,
+						CanonicalAction:    "ask_which_college",
+						Answer:             "Sure — which college or university would you like to check next?",
+					}, nil
+				}
+
+				if plan.Action == "off_topic" {
+					ClearActiveCollege(&convState)
+					SaveConversationState(ctx, convState)
+					return WorkflowResult{
+						Route:              RouteAgenticWorkflow,
+						Topic:              "general",
+						ClearActiveCollege: true,
+						CanonicalAction:    "off_topic",
+						Answer:             "I'm TRU AI — I can only help with university and college questions like fees, placements, rankings, admissions, scholarships, campus and courses.",
+					}, nil
+				}
+
+				// Map CanonicalRoutePlan to Intent / tool execution.
+				in.Country = plan.Filters.Country
+				in.City = plan.Filters.City
+				in.Region = plan.Filters.Region
+				in.Year = plan.Filters.Year
+				in.RankFrom = plan.Filters.RankFrom
+				in.RankTo = plan.Filters.RankTo
+				in.Limit = plan.Filters.Limit
+				if plan.Topic != "" {
+					in.Topic = plan.Topic
+				}
+				if plan.Filters.Level != "" && (in.Topic == "" || in.Topic == "overview") {
+					in.Topic = "programs"
+				}
+
+				switch plan.Action {
+				case "list_colleges":
+					in.Topic = "college_list"
+					in.CollegeSlug = ""
+					in.CollegeQuery = ""
+				case "query_qs_rankings":
+					in.Topic = "qs_top"
+					in.CollegeSlug = ""
+					in.CollegeQuery = ""
+				case "count_colleges":
+					in.Topic = "count"
+					in.CollegeSlug = ""
+					in.CollegeQuery = ""
+				case "evaluate_eligibility":
+					in.Topic = "recommendation"
+					in.NeedsAuth = true
+					in.CollegeSlug = ""
+				case "semantic_search":
+					plannedTool = "search_colleges_semantic"
+					semanticQuery = plan.StandaloneRAGQuery
+					if semanticQuery == "" {
+						semanticQuery = req.Message
+					}
+					if plan.CollegeScope == "keep_active" {
+						activeCollegeIDFilter = convState.ActiveCollegeID
+						activeSlugFilter = convState.ActiveCollegeSlug
+					}
+				default:
+					// get_college_section / compare / clarify
+					resolvedSlug := ""
+					if plan.CollegeScope == "keep_active" {
+						resolvedSlug = convState.ActiveCollegeSlug
+					}
+					return WorkflowResult{
+						Route:                RouteAgenticWorkflow,
+						Topic:                in.Topic,
+						ClearActiveCollege:   plan.CollegeScope == "clear_active",
+						ResolvedSlug:         resolvedSlug,
+						ResolvedCollegeQuery: plan.CollegeQuery,
+						ResolvedFilters:      convState.Filters,
+						CanonicalAction:      plan.Action,
+						StandaloneRAGQuery:   plan.StandaloneRAGQuery,
+						FallbackLegacy:       true,
+					}, nil
 				}
 			} else {
-				// LLM unavailable / breaker open / invalid output -> deterministic fallback.
+				// LLM unavailable / breaker open / invalid output -> emergency deterministic fallback.
 				aiobs.RecordLLMCall(true)
-				emitTool(req, "tc-intent", "plan_with_llm", "Planning your request", "end", t0, nil)
+				emitTool(req, "tc-intent", "route_user_query", "Understanding your request", "error", t0, err)
 				in = det
 			}
 		}
@@ -192,7 +274,7 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 			if lim == 0 || lim > 20 {
 				lim = 5
 			}
-			hits, err := SearchQdrantApproved(ctx, q, in.Country, in.Topic, lim)
+			hits, err := SearchQdrantApprovedScoped(ctx, q, activeCollegeIDFilter, activeSlugFilter, in.Country, in.Topic, lim)
 			if err != nil {
 				emitTool(req, "tc-sem", "search_colleges_semantic", "Searching universities", "error", tSem, err)
 				if ctx.Err() != nil {
@@ -305,9 +387,16 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 				col := config.TruDB.Collection("college_details", options.Collection().SetReadPreference(readpref.SecondaryPreferred()))
 				var err error
 				total, err = col.CountDocuments(ctx, bson.M{})
-				if err != nil && ctx.Err() != nil {
+				if err != nil {
 					emitTool(req, "tc-count", "count_colleges", "Counting universities", "error", tCount, err)
-					return WorkflowResult{FallbackLegacy: true}, ctx.Err()
+					if ctx.Err() != nil {
+						return WorkflowResult{FallbackLegacy: true}, ctx.Err()
+					}
+					return WorkflowResult{
+						Route:  route,
+						Topic:  "count",
+						Answer: "I couldn't reach the college catalogue right now. Please try again in a moment.",
+					}, nil
 				}
 			}
 			emitTool(req, "tc-count", "count_colleges", "Counting universities", "end", tCount, nil)
@@ -359,6 +448,8 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 				Region:         in.Region,
 				Limit:          in.Limit,
 				GlobalFiltered: in.IsGlobalFiltered,
+				RankFrom:       in.RankFrom,
+				RankTo:         in.RankTo,
 			})
 			if err != nil {
 				emitTool(req, "tc-qs", "query_qs_rankings", "Searching QS rankings", "error", tQS, err)
@@ -387,6 +478,13 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 				scope = in.City
 			}
 			if len(res.Records) == 0 {
+				if in.RankFrom > 0 {
+					return WorkflowResult{
+						Route:  route,
+						Topic:  "rankings",
+						Answer: fmt.Sprintf("I couldn't find any universities ranked %d–%d in %s for the %d QS World University Rankings.", in.RankFrom, in.RankTo, scope, res.EditionYear),
+					}, nil
+				}
 				return WorkflowResult{
 					Route:  route,
 					Topic:  "rankings",
@@ -404,11 +502,16 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 				})
 			}
 			title := fmt.Sprintf("QS Top %d Universities — %s (%d Edition)", len(res.Records), scope, res.EditionYear)
+			answer := fmt.Sprintf("Here are the top %d universities in %s from the %d QS World University Rankings:", len(res.Records), scope, res.EditionYear)
+			if in.RankFrom > 0 {
+				title = fmt.Sprintf("QS Ranked %d–%d Universities — %s (%d Edition)", in.RankFrom, in.RankTo, scope, res.EditionYear)
+				answer = fmt.Sprintf("Here are the universities ranked %d–%d in %s from the %d QS World University Rankings:", in.RankFrom, in.RankTo, scope, res.EditionYear)
+			}
 			return WorkflowResult{
 				Route:  route,
 				Topic:  "rankings",
 				QSHits: res.Records,
-				Answer: fmt.Sprintf("Here are the top %d universities in %s from the %d QS World University Rankings:", len(res.Records), scope, res.EditionYear),
+				Answer: answer,
 				Blocks: []WorkflowBlock{
 					{
 						Type:    "table",
@@ -441,10 +544,14 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 			}
 			filter := bson.M{}
 			if strings.TrimSpace(in.Country) != "" {
-				filter["country"] = bson.M{"$regex": "^" + strings.TrimSpace(in.Country) + "$", "$options": "i"}
+				filter["country"] = bson.M{"$regex": "^" + regexp.QuoteMeta(strings.TrimSpace(in.Country)) + "$", "$options": "i"}
+			} else if strings.TrimSpace(in.Region) != "" {
+				if regCountries := qshistory.RegionCountries(in.Region); len(regCountries) > 0 {
+					filter["country"] = bson.M{"$in": regCountries}
+				}
 			}
 			if strings.TrimSpace(in.City) != "" {
-				filter["location"] = bson.M{"$regex": `\b` + strings.TrimSpace(in.City) + `\b`, "$options": "i"}
+				filter["location"] = bson.M{"$regex": `\b` + regexp.QuoteMeta(strings.TrimSpace(in.City)) + `\b`, "$options": "i"}
 			}
 			col := config.TruDB.Collection("college_details", options.Collection().SetReadPreference(readpref.SecondaryPreferred()))
 			opts := options.Find().
@@ -598,9 +705,10 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 					})
 				}
 				return WorkflowResult{
-					Route:  route,
-					Topic:  "recommendation",
-					Answer: fmt.Sprintf("I compared %d universities with your profile using the admission requirements they list. Final admission decisions rest with each university — please confirm details on their official admissions page.", len(eligRows)),
+					Route:        route,
+					Topic:        "recommendation",
+					Personalized: true,
+					Answer:       fmt.Sprintf("I compared %d universities with your profile using the admission requirements they list. Final admission decisions rest with each university — please confirm details on their official admissions page.", len(eligRows)),
 					Blocks: []WorkflowBlock{
 						{
 							Type:    "table",
@@ -912,6 +1020,9 @@ func exactFieldsConflict(det, plan Intent) bool {
 	if det.Year != plan.Year {
 		return true
 	}
+	if det.RankFrom != plan.RankFrom || det.RankTo != plan.RankTo {
+		return true
+	}
 	if det.Limit != plan.Limit {
 		return true
 	}
@@ -994,9 +1105,25 @@ func groupThousands(n int64) string {
 	return b.String()
 }
 
+var (
+	compiledGraphOnce sync.Once
+	compiledGraph     compose.Runnable[WorkflowRequest, WorkflowResult]
+	compiledGraphErr  error
+)
+
+func getCompiledGraph() (compose.Runnable[WorkflowRequest, WorkflowResult], error) {
+	compiledGraphOnce.Do(func() {
+		compiledGraph, compiledGraphErr = CompileGraph(context.Background())
+	})
+	return compiledGraph, compiledGraphErr
+}
+
 // RunWorkflow executes the compiled Eino graph for a request.
 func RunWorkflow(ctx context.Context, req WorkflowRequest) (WorkflowResult, error) {
-	runnable, err := CompileGraph(ctx)
+	if err := ctx.Err(); err != nil {
+		return WorkflowResult{FallbackLegacy: true}, err
+	}
+	runnable, err := getCompiledGraph()
 	if err != nil {
 		return WorkflowResult{FallbackLegacy: true}, err
 	}

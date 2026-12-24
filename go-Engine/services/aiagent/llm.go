@@ -21,6 +21,7 @@ type SimpleCircuitBreaker struct {
 	mu        sync.Mutex
 	failures  int
 	openUntil time.Time
+	probing   bool
 	threshold int
 	cooldown  time.Duration
 }
@@ -38,8 +39,11 @@ func (cb *SimpleCircuitBreaker) Allow() bool {
 		return true
 	}
 	if time.Now().After(cb.openUntil) {
-		cb.openUntil = time.Time{}
-		cb.failures = 0
+		if cb.probing {
+			// Single-probe half-open guard prevents thundering herd on recovery.
+			return false
+		}
+		cb.probing = true
 		return true
 	}
 	return false
@@ -48,6 +52,7 @@ func (cb *SimpleCircuitBreaker) Allow() bool {
 func (cb *SimpleCircuitBreaker) RecordFailure() {
 	cb.mu.Lock()
 	defer cb.mu.Unlock()
+	cb.probing = false
 	cb.failures++
 	if cb.failures >= cb.threshold {
 		cb.openUntil = time.Now().Add(cb.cooldown)
@@ -58,12 +63,19 @@ func (cb *SimpleCircuitBreaker) RecordSuccess() {
 	cb.mu.Lock()
 	defer cb.mu.Unlock()
 	cb.failures = 0
+	cb.probing = false
 	cb.openUntil = time.Time{}
 }
 
+// State returns the current breaker state without mutating it.
 func (cb *SimpleCircuitBreaker) State() string {
-	if cb.Allow() {
+	cb.mu.Lock()
+	defer cb.mu.Unlock()
+	if cb.openUntil.IsZero() {
 		return "closed"
+	}
+	if time.Now().After(cb.openUntil) {
+		return "half-open"
 	}
 	return "open"
 }
@@ -89,12 +101,13 @@ func ShadowEnabled() bool {
 // /chat/completions endpoint (RAG_LLM_BASE_URL, RAG_LLM_MODEL, RAG_LLM_API_KEY),
 // protected by DefaultLLMBreaker and a 6-second timeout.
 type PlannerChatModel struct {
-	BaseURL string
-	APIKey  string
-	Model   string
-	Client  *http.Client
-	Breaker *SimpleCircuitBreaker
-	Tools   []*schema.ToolInfo
+	BaseURL       string
+	APIKey        string
+	Model         string
+	Client        *http.Client
+	Breaker       *SimpleCircuitBreaker
+	Tools         []*schema.ToolInfo
+	ForceToolName string
 }
 
 // NewPlannerChatModelFromEnv constructs a PlannerChatModel from environment variables.
@@ -211,7 +224,16 @@ func (m *PlannerChatModel) Generate(ctx context.Context, input []*schema.Message
 			tools = append(tools, def)
 		}
 		payload["tools"] = tools
-		payload["tool_choice"] = "auto"
+		if strings.TrimSpace(m.ForceToolName) != "" {
+			payload["tool_choice"] = map[string]interface{}{
+				"type": "function",
+				"function": map[string]string{
+					"name": strings.TrimSpace(m.ForceToolName),
+				},
+			}
+		} else {
+			payload["tool_choice"] = "auto"
+		}
 	}
 
 	body, err := json.Marshal(payload)
@@ -238,17 +260,24 @@ func (m *PlannerChatModel) Generate(ctx context.Context, input []*schema.Message
 	}
 	resp, err := client.Do(req)
 	if err != nil {
-		breaker.RecordFailure()
+		// Do not trip the global circuit breaker on caller-initiated cancellations.
+		if ctx.Err() == nil {
+			breaker.RecordFailure()
+		}
 		return nil, err
 	}
 	defer resp.Body.Close()
 
 	respBytes, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if err != nil {
-		breaker.RecordFailure()
+		if ctx.Err() == nil {
+			breaker.RecordFailure()
+		}
 		return nil, err
 	}
-	if resp.StatusCode == http.StatusPaymentRequired || resp.StatusCode >= 500 || resp.StatusCode == http.StatusTooManyRequests {
+	if resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden ||
+		resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusPaymentRequired ||
+		resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500 {
 		breaker.RecordFailure()
 		return nil, fmt.Errorf("llm gateway status %d: %s", resp.StatusCode, strings.TrimSpace(string(respBytes)))
 	}
@@ -301,18 +330,21 @@ func PlannerToolInfos() []*schema.ToolInfo {
 	return []*schema.ToolInfo{
 		{
 			Name: "list_colleges",
-			Desc: "Find colleges and universities by country and/or city, with an optional limit (e.g. 'list of colleges in India just 5').",
+			Desc: "Find colleges and universities by country, city, and/or region, with an optional limit (e.g. 'list of colleges in India just 5').",
 			ParamsOneOf: schema.NewParamsOneOfByParams(map[string]*schema.ParameterInfo{
 				"country": {Type: schema.String, Desc: "Normalized country name (e.g. India, United Kingdom, Canada)"},
 				"city":    {Type: schema.String, Desc: "City name (e.g. London, Chennai)"},
+				"region":  {Type: schema.String, Desc: "Region name (e.g. Europe, Asia)"},
 				"limit":   {Type: schema.Integer, Desc: "Number of colleges to return (default 10, max 50)"},
 			}),
 		},
 		{
 			Name: "query_qs_rankings",
-			Desc: "Query QS World University Rankings by edition year, country, city, region, or global top-N.",
+			Desc: "Query QS World University Rankings by edition year, rank range, country, city, region, or global top-N.",
 			ParamsOneOf: schema.NewParamsOneOfByParams(map[string]*schema.ParameterInfo{
 				"year":            {Type: schema.Integer, Desc: "QS edition year (e.g. 2026)"},
+				"rank_from":       {Type: schema.Integer, Desc: "Inclusive starting rank (e.g. 100 or 200)"},
+				"rank_to":         {Type: schema.Integer, Desc: "Inclusive ending rank (e.g. 110 or 210)"},
 				"country":         {Type: schema.String, Desc: "Country name"},
 				"city":            {Type: schema.String, Desc: "City name"},
 				"region":          {Type: schema.String, Desc: "Region name (e.g. Europe, Asia)"},
@@ -344,6 +376,7 @@ func PlannerToolInfos() []*schema.ToolInfo {
 			ParamsOneOf: schema.NewParamsOneOfByParams(map[string]*schema.ParameterInfo{
 				"country": {Type: schema.String, Desc: "Preferred country"},
 				"city":    {Type: schema.String, Desc: "Preferred city"},
+				"region":  {Type: schema.String, Desc: "Preferred region (e.g. Europe, Asia)"},
 				"year":    {Type: schema.Integer, Desc: "QS edition year"},
 			}),
 		},
@@ -404,6 +437,8 @@ func PlanWithLLM(ctx context.Context, cm model.ToolCallingChatModel, msg, colleg
 		City           string `json:"city"`
 		Region         string `json:"region"`
 		Year           int    `json:"year"`
+		RankFrom       int    `json:"rank_from"`
+		RankTo         int    `json:"rank_to"`
 		Limit          int    `json:"limit"`
 		GlobalFiltered bool   `json:"global_filtered"`
 		Query          string `json:"query"`
@@ -422,6 +457,8 @@ func PlanWithLLM(ctx context.Context, cm model.ToolCallingChatModel, msg, colleg
 		City:             strings.TrimSpace(args.City),
 		Region:           strings.TrimSpace(args.Region),
 		Year:             args.Year,
+		RankFrom:         args.RankFrom,
+		RankTo:           args.RankTo,
 		Limit:            args.Limit,
 		IsGlobalFiltered: args.GlobalFiltered,
 		CollegeQuery:     strings.TrimSpace(args.CollegeQuery),
@@ -468,4 +505,132 @@ func PlanWithLLM(ctx context.Context, cm model.ToolCallingChatModel, msg, colleg
 		Intent:        in,
 		SemanticQuery: strings.TrimSpace(args.Query),
 	}, nil
+}
+
+
+// CanonicalRouteToolInfos returns the single strict JSON routing tool used by RouteWithLLM.
+func CanonicalRouteToolInfos() []*schema.ToolInfo {
+	return []*schema.ToolInfo{
+		{
+			Name: "route_user_query",
+			Desc: "Classify the user's request into a canonical structured routing plan given the active server-side ConversationState.",
+			ParamsOneOf: schema.NewParamsOneOfByParams(map[string]*schema.ParameterInfo{
+				"action": {
+					Type:     schema.String,
+					Desc:     "One of: get_college_section, list_colleges, query_qs_rankings, semantic_search, evaluate_eligibility, count_colleges, compare, ask_which_college, clarify, off_topic",
+					Required: true,
+				},
+				"college_scope": {
+					Type:     schema.String,
+					Desc:     "One of: keep_active (follow-up on active college), switch_to_named (user named a new college), clear_active (user wants to leave current college or query is global)",
+					Required: true,
+				},
+				"college_query": {Type: schema.String, Desc: "College name or acronym when college_scope is switch_to_named"},
+				"topic":         {Type: schema.String, Desc: "Section topic: overview, programs, fees, placements, rankings, admissions, scholarships, student_statistics, campus, departments"},
+				"level":         {Type: schema.String, Desc: "Program level filter: UG, PG, or PhD (e.g. 'ug list' -> UG, 'pg' -> PG, 'btech' -> UG)"},
+				"country":       {Type: schema.String, Desc: "Normalized country filter if specified"},
+				"city":          {Type: schema.String, Desc: "City filter if specified"},
+				"region":        {Type: schema.String, Desc: "Region filter (e.g. Europe, Asia) if specified"},
+				"year":          {Type: schema.Integer, Desc: "Year or QS edition year if specified"},
+				"rank_from":     {Type: schema.Integer, Desc: "Inclusive starting rank for QS rank ranges"},
+				"rank_to":       {Type: schema.Integer, Desc: "Inclusive ending rank for QS rank ranges"},
+				"limit":         {Type: schema.Integer, Desc: "Requested item limit (e.g. 'just 5' -> 5)"},
+				"columns": {
+					Type:     schema.Array,
+					ElemInfo: &schema.ParameterInfo{Type: schema.String},
+					Desc:     "Requested table columns such as name, link, fee, duration, degree, department, eligibility",
+				},
+				"format":               {Type: schema.String, Desc: "Output format preference: table, chart, summary"},
+				"standalone_rag_query": {Type: schema.String, Desc: "Rewritten self-contained query merging active college/topic/filters for semantic search"},
+			}),
+		},
+	}
+}
+
+// RouteWithLLM runs the universal structured router over ConversationState + prompt.
+func RouteWithLLM(ctx context.Context, cm model.ToolCallingChatModel, state ConversationState, msg, reqSlug, reqTopic string, prevUserPrompts []string) (CanonicalRoutePlan, error) {
+	if cm == nil {
+		cm = NewPlannerChatModelFromEnv()
+	}
+	if pm, ok := cm.(*PlannerChatModel); ok && strings.TrimSpace(pm.ForceToolName) == "" {
+		cp := *pm
+		cp.ForceToolName = "route_user_query"
+		cm = &cp
+	}
+	bound, err := cm.WithTools(CanonicalRouteToolInfos())
+	if err != nil {
+		return CanonicalRoutePlan{}, err
+	}
+
+	sysPrompt := "You are the TRU AI Canonical Structured Router. Handle any phrasing, typos, slang, Tanglish (e.g. 'btech enna irukku'), or 1-word follow-ups (e.g. 'PG', 'fees?'). " +
+		"Call route_user_query with strict JSON parameters. Rules:\n" +
+		"1. If the user asks to switch to 'some other college' / 'another college' without naming one, set college_scope='clear_active' and action='ask_which_college'.\n" +
+		"2. If the user names a new college (even a single word like 'kumaraguru' or 'MIT'), set college_scope='switch_to_named' and college_query='<name>'. Never keep the old college.\n" +
+		"3. If the user asks a follow-up ('ug list', 'pg', 'just course name and linkn', 'placements?'), set college_scope='keep_active', action='get_college_section', and update only the changed topic/level/columns.\n" +
+		"4. For 'ug', 'btech', 'bachelor', set topic='programs', level='UG'. For 'pg', 'mtech', 'mba', 'masters', set topic='programs', level='PG'. For 'phd', set topic='programs', level='PhD'.\n" +
+		"5. For global QS rankings, rank ranges ('QS ranking 200 to 210'), college lists ('5 colleges in India'), college counts, or personal eligibility recommendations, set college_scope='clear_active'."
+
+	stateJSON, _ := json.Marshal(state)
+	userPrompt := fmt.Sprintf("ConversationState: %s\nExplicitRequestSlug: %s\nExplicitRequestTopic: %s\nCurrentQuery: %s",
+		string(stateJSON), strings.TrimSpace(reqSlug), strings.TrimSpace(reqTopic), strings.TrimSpace(msg))
+	if len(prevUserPrompts) > 0 {
+		if len(prevUserPrompts) > 2 {
+			prevUserPrompts = prevUserPrompts[len(prevUserPrompts)-2:]
+		}
+		userPrompt += "\nRecentUserPrompts: " + strings.Join(prevUserPrompts, " | ")
+	}
+
+	resp, err := bound.Generate(ctx, []*schema.Message{
+		schema.SystemMessage(sysPrompt),
+		schema.UserMessage(userPrompt),
+	})
+	if err != nil {
+		return CanonicalRoutePlan{}, err
+	}
+	if resp == nil || len(resp.ToolCalls) == 0 {
+		return CanonicalRoutePlan{}, fmt.Errorf("structured router did not emit route_user_query")
+	}
+	var raw struct {
+		Action             string   `json:"action"`
+		CollegeScope       string   `json:"college_scope"`
+		CollegeQuery       string   `json:"college_query"`
+		Topic              string   `json:"topic"`
+		Level              string   `json:"level"`
+		Country            string   `json:"country"`
+		City               string   `json:"city"`
+		Region             string   `json:"region"`
+		Year               int      `json:"year"`
+		RankFrom           int      `json:"rank_from"`
+		RankTo             int      `json:"rank_to"`
+		Limit              int      `json:"limit"`
+		Columns            []string `json:"columns"`
+		Format             string   `json:"format"`
+		StandaloneRAGQuery string   `json:"standalone_rag_query"`
+	}
+	if err := json.Unmarshal([]byte(resp.ToolCalls[0].Function.Arguments), &raw); err != nil {
+		return CanonicalRoutePlan{}, err
+	}
+	plan := CanonicalRoutePlan{
+		Action:       strings.TrimSpace(raw.Action),
+		CollegeScope: strings.TrimSpace(raw.CollegeScope),
+		CollegeQuery: strings.TrimSpace(raw.CollegeQuery),
+		Topic:        strings.TrimSpace(raw.Topic),
+		Filters: ConversationFilters{
+			Level:    strings.ToUpper(strings.TrimSpace(raw.Level)),
+			Country:  strings.TrimSpace(raw.Country),
+			City:     strings.TrimSpace(raw.City),
+			Region:   strings.TrimSpace(raw.Region),
+			Year:     raw.Year,
+			RankFrom: raw.RankFrom,
+			RankTo:   raw.RankTo,
+			Limit:    raw.Limit,
+			Columns:  raw.Columns,
+			Format:   strings.TrimSpace(raw.Format),
+		},
+		StandaloneRAGQuery: strings.TrimSpace(raw.StandaloneRAGQuery),
+	}
+	if plan.CollegeScope == "" {
+		plan.CollegeScope = "keep_active"
+	}
+	return plan, nil
 }

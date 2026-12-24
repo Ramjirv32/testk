@@ -2,6 +2,7 @@ package aichat
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"strings"
 
@@ -60,6 +61,9 @@ func SyncAllColleges(ctx context.Context) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	if len(vectors) != len(points) {
+		return 0, fmt.Errorf("embed vector count mismatch: got %d, want %d", len(vectors), len(points))
+	}
 	for i := range points {
 		points[i].Vector = vectors[i]
 	}
@@ -103,8 +107,11 @@ func UpsertCollegeInChatIndex(ctx context.Context, collegeID string) error {
 	}
 	point, summary := rag.BuildPoint(doc)
 	vectors, err := rag.Embed(ctx, settings, []string{summary})
-	if err != nil || len(vectors) == 0 {
+	if err != nil {
 		return err
+	}
+	if len(vectors) == 0 {
+		return fmt.Errorf("embed returned 0 vectors for college %s", collegeID)
 	}
 	point.Vector = vectors[0]
 	return rag.Upsert(ctx, settings, []rag.Point{point})

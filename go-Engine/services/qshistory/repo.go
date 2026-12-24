@@ -57,6 +57,21 @@ type TopNQuery struct {
 	RankingType    string
 	Limit          int
 	GlobalFiltered bool
+	// RankFrom/RankTo select an inclusive rank range (e.g. 100–110) instead
+	// of the top Limit. Both must be > 0 with RankTo >= RankFrom.
+	RankFrom int
+	RankTo   int
+}
+
+// RegionCountries returns a copy of the country list for a canonical QS region.
+func RegionCountries(region string) []string {
+	countries, ok := regionCountries[strings.ToLower(strings.TrimSpace(region))]
+	if !ok || len(countries) == 0 {
+		return nil
+	}
+	out := make([]string, len(countries))
+	copy(out, countries)
+	return out
 }
 
 var regionCountries = map[string][]string{
@@ -129,6 +144,12 @@ func (r *Repo) TopN(ctx context.Context, q TopNQuery) (TopNResult, error) {
 	if limit > 50 {
 		limit = 50
 	}
+	rangeMode := q.RankFrom > 0 && q.RankTo >= q.RankFrom
+	if rangeMode {
+		// Global-filter helper drops records with rank > q.Limit; widen it to
+		// the range end so only the range+location filtering applies.
+		q.Limit = q.RankTo
+	}
 
 	year := q.Year
 	if year <= 0 {
@@ -142,9 +163,13 @@ func (r *Repo) TopN(ctx context.Context, q TopNQuery) (TopNResult, error) {
 	// For "global top N filtered by location", fetch all universities with rank_order <= limit
 	// (preserving ties at the boundary rank) and then filter by location.
 	if q.GlobalFiltered && (strings.TrimSpace(q.Country) != "" || strings.TrimSpace(q.City) != "" || strings.TrimSpace(q.Region) != "") {
+		rankCond := bson.M{"$gt": 0, "$lte": limit}
+		if rangeMode {
+			rankCond = bson.M{"$gte": q.RankFrom, "$lte": q.RankTo}
+		}
 		globalFilter := bson.M{
 			"ranking_year": year,
-			"rank_order":   bson.M{"$gt": 0, "$lte": limit},
+			"rank_order":   rankCond,
 			"published":    bson.M{"$ne": false},
 		}
 		if strings.TrimSpace(q.RankingType) != "" {
@@ -174,9 +199,13 @@ func (r *Repo) TopN(ctx context.Context, q TopNQuery) (TopNResult, error) {
 		}, nil
 	}
 
+	rankCond := bson.M{"$gt": 0}
+	if rangeMode {
+		rankCond = bson.M{"$gte": q.RankFrom, "$lte": q.RankTo}
+	}
 	filter := bson.M{
 		"ranking_year": year,
-		"rank_order":   bson.M{"$gt": 0},
+		"rank_order":   rankCond,
 		"published":    bson.M{"$ne": false},
 	}
 	if strings.TrimSpace(q.RankingType) != "" {
@@ -200,9 +229,17 @@ func (r *Repo) TopN(ctx context.Context, q TopNQuery) (TopNResult, error) {
 		filter["$or"] = orClauses
 	}
 
+	fetchLimit := int64(limit)
+	if rangeMode {
+		// Inclusive range plus ties at the boundaries; generous guard cap.
+		fetchLimit = int64(q.RankTo-q.RankFrom) + 100
+		if fetchLimit < 200 {
+			fetchLimit = 200
+		}
+	}
 	opts := options.Find().
 		SetSort(bson.D{{Key: "rank_order", Value: 1}, {Key: "name", Value: 1}}).
-		SetLimit(int64(limit))
+		SetLimit(fetchLimit)
 	cur, err := r.col.Find(ctx, filter, opts)
 	if err != nil {
 		return TopNResult{}, err

@@ -265,7 +265,7 @@ func formatByKind(v interface{}, kind, currency string) string {
 			return strings.TrimSpace(s)
 		}
 		if n, ok := parseNum(v); ok {
-			if n > 0 && n <= 1 {
+			if n > 0 && n < 1 {
 				n = n * 100
 			}
 			return formatFloat(n) + "%"
@@ -460,9 +460,20 @@ func sectionData(doc map[string]interface{}, topic string) map[string]interface{
 	return merged
 }
 
+func formatYearVal(v interface{}) string {
+	if v == nil {
+		return ""
+	}
+	if n, ok := parseNum(v); ok && n == float64(int64(n)) && n >= 1900 && n <= 2100 {
+		return strconv.Itoa(int(n))
+	}
+	return textVal(v)
+}
+
 func sectionSources(data map[string]interface{}) []Source {
 	raw := asSlice(data["data_sources"])
 	out := []Source{}
+	seenURL := map[string]bool{}
 	for _, item := range raw {
 		m := asMap(item)
 		var title, url, typ string
@@ -477,6 +488,10 @@ func sectionSources(data map[string]interface{}) []Source {
 		if url == "" || !(strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://")) {
 			continue
 		}
+		if seenURL[url] {
+			continue
+		}
+		seenURL[url] = true
 		if title == "" {
 			title = "Official source"
 		}
@@ -652,7 +667,7 @@ func buildStudentStats(doc map[string]interface{}) ([]Block, []string, []Source)
 		if m == nil {
 			continue
 		}
-		year := textVal(firstPresent(m, "year", "academic_year"))
+		year := formatYearVal(firstPresent(m, "year", "academic_year"))
 		row := map[string]string{}
 		if year != "" {
 			row["year"] = year
@@ -727,9 +742,16 @@ func buildStudentStats(doc map[string]interface{}) ([]Block, []string, []Source)
 		})
 	}
 	if len(rows) > 0 {
-		last := rows[0]
-		if last["Total"] != "" {
-			facts = append(facts, fmt.Sprintf("Latest year (%s) total students: %s", last["year"], last["Total"]))
+		latest := rows[0]
+		bestY, _ := strconv.Atoi(latest["year"])
+		for _, r := range rows[1:] {
+			if y, err := strconv.Atoi(r["year"]); err == nil && y > bestY {
+				bestY = y
+				latest = r
+			}
+		}
+		if latest["Total"] != "" {
+			facts = append(facts, fmt.Sprintf("Latest year (%s) total students: %s", latest["year"], latest["Total"]))
 		}
 	}
 	return blocks, facts, sectionSources(data)
@@ -789,7 +811,7 @@ func buildPlacements(doc map[string]interface{}) ([]Block, []string, []Source) {
 				continue
 			}
 			row := map[string]string{}
-			year := textVal(firstPresent(m, "year", "academic_year", "batch"))
+			year := formatYearVal(firstPresent(m, "year", "academic_year", "batch"))
 			if year != "" {
 				row["year"] = year
 			}
@@ -1394,6 +1416,21 @@ func buildAdmissions(data map[string]interface{}) ([]Block, []string, []Source) 
 	return blocks, facts, sectionSources(data)
 }
 
+var scholarshipURLRe = regexp.MustCompile(`https?://\S+`)
+
+func cleanScholarshipText(s string, max int) string {
+	s = strings.TrimSpace(scholarshipURLRe.ReplaceAllString(s, ""))
+	s = strings.TrimRight(s, " ·-,")
+	if len([]rune(s)) <= max {
+		return s
+	}
+	cut := string([]rune(s)[:max])
+	if sp := strings.LastIndex(cut, " "); sp > max/2 {
+		cut = cut[:sp]
+	}
+	return strings.TrimRight(cut, " ·-,") + "…"
+}
+
 func buildScholarships(data map[string]interface{}) ([]Block, []string, []Source) {
 	raw := asSlice(firstPresent(data, "scholarships", "scholarship_list", "items", "data", "awards"))
 	rows := []map[string]string{}
@@ -1423,7 +1460,7 @@ func buildScholarships(data map[string]interface{}) ([]Block, []string, []Source
 					}
 				}
 				if len(rest) > 0 {
-					row["eligibility"] = truncateStr(strings.Join(rest, " · "), 120)
+					row["eligibility"] = cleanScholarshipText(strings.Join(rest, " · "), 120)
 				}
 			}
 			if len(row) > 0 {
@@ -1449,7 +1486,7 @@ func buildScholarships(data map[string]interface{}) ([]Block, []string, []Source
 			row["type"] = v
 		}
 		if v := firstText(m, "eligibility", "description", "details"); v != "" {
-			row["eligibility"] = truncateStr(v, 120)
+			row["eligibility"] = cleanScholarshipText(v, 120)
 		}
 		if len(row) > 0 {
 			rows = append(rows, row)
@@ -1618,8 +1655,6 @@ func findCourseNames(v interface{}) []string {
 // available"/"not published" that exposes internal data handling.
 const notAvailableText = "—"
 
-var standaloneNullRe = regexp.MustCompile(`(?i)\bnull\b`)
-
 // scraped-artifact scrubbing rules: remove database/extraction meta language
 // from source data before it reaches answers, tables, lists or facts.
 var dataArtifactRules = []struct {
@@ -1665,8 +1700,8 @@ func cleanDisplayText(v interface{}) string {
 	case "null", "nil", "undefined", "n/a", "na", "none", "-", "—", "–":
 		return notAvailableText
 	}
-	s = standaloneNullRe.ReplaceAllString(s, "")
 	s = scrubDataArtifacts(s)
+	s = stripDataNull(s)
 	s = strings.Join(strings.Fields(s), " ")
 	if s == "" {
 		return notAvailableText
@@ -1866,8 +1901,8 @@ func cleanBlockText(s string) string {
 	case "null", "nil":
 		return notAvailableText
 	}
-	s = standaloneNullRe.ReplaceAllString(s, "")
 	s = scrubDataArtifacts(s)
+	s = stripDataNull(s)
 	return strings.Join(strings.Fields(s), " ")
 }
 

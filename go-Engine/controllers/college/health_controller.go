@@ -39,7 +39,7 @@ func collectAIHealth(parent context.Context) aiHealthSection {
 		LLMBreaker: aiagent.DefaultLLMBreaker.State(),
 		Metrics:    aiobs.MetricsSnapshot(),
 	}
-	ctx, cancel := context.WithTimeout(parent, 1500*time.Millisecond)
+	ctx, cancel := context.WithTimeout(parent, 2500*time.Millisecond)
 	defer cancel()
 
 	var mu sync.Mutex

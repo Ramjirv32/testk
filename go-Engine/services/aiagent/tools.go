@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"sync"
 
 	"gobackend/config"
 	"gobackend/services/qshistory"
@@ -187,19 +188,52 @@ func EvaluateEligibility(prof StudentAcademicProfile, candidates []qshistory.Ran
 	return EvaluateEligibilityWithCutoffs(prof, candidates, nil)
 }
 
-// SearchQdrantApproved searches Qdrant v2 enforcing approval_status=approved.
+var (
+	qdrantPoolOnce sync.Once
+	qdrantPoolRepo *ragv2.QdrantRepo
+	qdrantPoolErr  error
+	embedPoolOnce  sync.Once
+	embedPoolCli   *ragv2.Embedder
+)
+
+func getPooledQdrantRepo() (*ragv2.QdrantRepo, error) {
+	qdrantPoolOnce.Do(func() {
+		qdrantPoolRepo, qdrantPoolErr = ragv2.NewQdrantRepo("")
+	})
+	return qdrantPoolRepo, qdrantPoolErr
+}
+
+func getPooledEmbedder() *ragv2.Embedder {
+	embedPoolOnce.Do(func() {
+		embedPoolCli = ragv2.NewEmbedderFromEnv()
+	})
+	return embedPoolCli
+}
+
+// SearchQdrantApproved searches Qdrant v2 via the pooled client & alias enforcing approval_status=approved.
 func SearchQdrantApproved(ctx context.Context, query, country, section string, limit uint64) ([]ragv2.SearchHit, error) {
-	q, err := ragv2.NewQdrantRepo("")
+	return SearchQdrantApprovedScoped(ctx, query, "", "", country, section, limit)
+}
+
+// SearchQdrantApprovedScoped searches the Qdrant alias with optional college_id/slug metadata filters.
+func SearchQdrantApprovedScoped(ctx context.Context, query, collegeID, slug, country, section string, limit uint64) ([]ragv2.SearchHit, error) {
+	q, err := getPooledQdrantRepo()
 	if err != nil {
 		return nil, err
 	}
-	defer q.Close()
-	emb := ragv2.NewEmbedderFromEnv()
+	emb := getPooledEmbedder()
 	vec, err := emb.Embed(ctx, query)
 	if err != nil {
 		return nil, err
 	}
-	return q.SearchApproved(ctx, ragv2.CollectionV2Name(), vec, country, section, limit)
+	return q.SearchApprovedWithFilter(ctx, ragv2.AliasName(), vec, ragv2.SearchFilterOpts{
+		CollegeID: collegeID,
+		Slug:      slug,
+		Country:   country,
+		Section:   section,
+		QueryText: query,
+		Limit:     limit,
+	})
 }
 
 func toFloat(v interface{}) float64 {

@@ -6,12 +6,14 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net"
 	"net/http"
 	"os"
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"gobackend/middleware"
 	"gobackend/models"
@@ -64,24 +66,34 @@ func authenticatedUserID(r *http.Request) string {
 	return ""
 }
 
-func clientIP(r *http.Request) string {
-	if cf := strings.TrimSpace(r.Header.Get("CF-Connecting-IP")); cf != "" {
-		return cf
+func isTrustedProxyHost(host string) bool {
+	ip := net.ParseIP(strings.TrimSpace(host))
+	if ip == nil {
+		return false
 	}
-	if xff := strings.TrimSpace(r.Header.Get("X-Forwarded-For")); xff != "" {
-		parts := strings.Split(xff, ",")
-		if len(parts) > 0 && strings.TrimSpace(parts[0]) != "" {
-			return strings.TrimSpace(parts[0])
+	return ip.IsLoopback() || ip.IsPrivate()
+}
+
+func clientIP(r *http.Request) string {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil || host == "" {
+		host = r.RemoteAddr
+	}
+	if isTrustedProxyHost(host) {
+		if cf := strings.TrimSpace(r.Header.Get("CF-Connecting-IP")); cf != "" {
+			return cf
+		}
+		if xff := strings.TrimSpace(r.Header.Get("X-Forwarded-For")); xff != "" {
+			parts := strings.Split(xff, ",")
+			if len(parts) > 0 && strings.TrimSpace(parts[0]) != "" {
+				return strings.TrimSpace(parts[0])
+			}
+		}
+		if xri := strings.TrimSpace(r.Header.Get("X-Real-IP")); xri != "" {
+			return xri
 		}
 	}
-	if xri := strings.TrimSpace(r.Header.Get("X-Real-IP")); xri != "" {
-		return xri
-	}
-	host, _, err := net.SplitHostPort(r.RemoteAddr)
-	if err == nil && host != "" {
-		return host
-	}
-	return r.RemoteAddr
+	return host
 }
 
 func isValidGuestID(v string) bool {
@@ -116,7 +128,17 @@ func getOrIssueGuestID(w http.ResponseWriter, r *http.Request) string {
 	return id
 }
 
-func enforceChatRateLimit(w http.ResponseWriter, r *http.Request) (string, bool) {
+// existingGuestID returns the validated guest cookie value if present, without
+// issuing a new cookie. Used for authenticated requests to migrate pre-login
+// guest ConversationState on mid-chat login.
+func existingGuestID(r *http.Request) string {
+	if c, err := r.Cookie(guestCookieName); err == nil && isValidGuestID(c.Value) {
+		return strings.ToLower(c.Value)
+	}
+	return ""
+}
+
+func enforceChatRateLimit(w http.ResponseWriter, r *http.Request) (string, string, bool) {
 	// Campus-NAT-safe limits:
 	// - Authenticated users are rate-limited by user_id (NOT shared campus IP).
 	// - Guests are limited primarily by HttpOnly device cookie with a high IP safety ceiling.
@@ -128,9 +150,9 @@ func enforceChatRateLimit(w http.ResponseWriter, r *http.Request) (string, bool)
 				"error": "Too many messages sent too quickly. Please wait a moment and try again.",
 				"code":  "USER_RATE_LIMITED",
 			})
-			return "", false
+			return "", "", false
 		}
-		return uid, true
+		return uid, existingGuestID(r), true
 	}
 
 	guestLimit := envInt("TRU_AI_GUEST_LIMIT", 3)
@@ -138,10 +160,10 @@ func enforceChatRateLimit(w http.ResponseWriter, r *http.Request) (string, bool)
 	guestID := getOrIssueGuestID(w, r)
 	if ok, _ := aichatsvc.AllowGuestChatDistributed(r.Context(), "cookie:"+guestID, guestLimit); !ok {
 		utils.RespondJSON(w, http.StatusTooManyRequests, map[string]interface{}{
-			"error": "Your 3 free guest chats for today are over. Please sign in to keep chatting without limits.",
+			"error": fmt.Sprintf("Your %d free guest chats for today are over. Please sign in to keep chatting without limits.", guestLimit),
 			"code":  "GUEST_LIMIT_REACHED",
 		})
-		return "", false
+		return "", "", false
 	}
 	if ip := clientIP(r); ip != "" {
 		if ok, _ := aichatsvc.AllowGuestChatDistributed(r.Context(), "ip:"+ip, ipCeiling); !ok {
@@ -149,10 +171,10 @@ func enforceChatRateLimit(w http.ResponseWriter, r *http.Request) (string, bool)
 				"error": "Daily guest chat limit reached for this network. Please sign in to continue.",
 				"code":  "GUEST_LIMIT_REACHED",
 			})
-			return "", false
+			return "", "", false
 		}
 	}
-	return "", true
+	return "", guestID, true
 }
 
 func decodeChatRequest(w http.ResponseWriter, r *http.Request) (aichatsvc.Request, bool) {
@@ -167,7 +189,7 @@ func decodeChatRequest(w http.ResponseWriter, r *http.Request) (aichatsvc.Reques
 		utils.RespondError(w, http.StatusBadRequest, utils.CodeInvalidRequest, "Please type a question first.")
 		return req, false
 	}
-	if len(req.Message) > 1000 {
+	if utf8.RuneCountInString(req.Message) > 1000 {
 		utils.RespondError(w, http.StatusBadRequest, utils.CodeInvalidRequest, "Your question is too long. Please shorten it.")
 		return req, false
 	}
@@ -185,14 +207,15 @@ func Chat(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		return
 	}
-	uid, ok := enforceChatRateLimit(w, r)
-	if !ok {
-		return
-	}
 	req, ok := decodeChatRequest(w, r)
 	if !ok {
 		return
 	}
+	uid, guestID, ok := enforceChatRateLimit(w, r)
+	if !ok {
+		return
+	}
+	req.GuestID = guestID
 	reqID := newRequestID()
 	w.Header().Set("X-Request-ID", reqID)
 	ctx, cancel := context.WithTimeout(aiobs.WithRequestID(r.Context(), reqID), 75*time.Second)

@@ -83,6 +83,40 @@ func TestSlugFollowUpGuard(t *testing.T) {
 	}
 }
 
+func TestParseIntent_RankRange(t *testing.T) {
+	ctx := context.Background()
+	cases := []struct {
+		msg      string
+		from, to int
+		topic    string
+	}{
+		{"list me top colleges in qs from rank 100 - 110 name and ranking now", 100, 110, "qs_top"},
+		{"from rank 100 - 110 bro", 100, 110, "qs_top"},
+		{"QS universities ranked 100 to 110", 100, 110, "qs_top"},
+		{"between 50 and 60 in QS rankings", 50, 60, "qs_top"},
+		{"rank 110-100 universities in QS", 100, 110, "qs_top"},
+	}
+	for _, c := range cases {
+		in := ParseIntent(ctx, c.msg, "university-of-melbourne", "")
+		if in.RankFrom != c.from || in.RankTo != c.to || in.Topic != c.topic {
+			t.Fatalf("ParseIntent(%q): from=%d to=%d topic=%q, want %d-%d %q (%+v)", c.msg, in.RankFrom, in.RankTo, in.Topic, c.from, c.to, c.topic, in)
+		}
+		if in.CollegeSlug != "" {
+			t.Fatalf("ParseIntent(%q): slug must be cleared for QS range: %+v", c.msg, in)
+		}
+	}
+	// Year pairs must not be read as rank ranges.
+	in := ParseIntent(ctx, "QS rankings 2026-2027", "", "")
+	if in.RankFrom != 0 {
+		t.Fatalf("year pair misread as rank range: %+v", in)
+	}
+	// Plain top-N unaffected.
+	in = ParseIntent(ctx, "QS top 5 universities 2026", "", "")
+	if in.RankFrom != 0 || in.Limit != 5 || in.Topic != "qs_top" {
+		t.Fatalf("top-5 broken: %+v", in)
+	}
+}
+
 func TestTrailingPlacePhrase(t *testing.T) {
 	cases := map[string]string{
 		"top colleges in Atlantis":      "Atlantis",

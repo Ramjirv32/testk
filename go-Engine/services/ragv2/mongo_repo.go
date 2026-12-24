@@ -118,18 +118,19 @@ func (r *MongoRepo) FetchApprovedColleges(ctx context.Context) ([]bson.M, error)
 	return out, nil
 }
 
-// FetchCollegeByID returns a single college_details document by string or ObjectID.
+// FetchCollegeByID returns a single college_details document by string or ObjectID
+// using Primary read preference so outbox workers never false-delete on replica lag.
 func (r *MongoRepo) FetchCollegeByID(ctx context.Context, id string) (bson.M, error) {
-	col, err := r.collegesCollection()
-	if err != nil {
-		return nil, err
+	if r.db == nil {
+		return nil, fmt.Errorf("mongo database not initialized")
 	}
+	col := r.db.Collection("college_details", options.Collection().SetReadPreference(readpref.Primary()))
 	filter := bson.M{"_id": id}
 	if oid, err := primitive.ObjectIDFromHex(id); err == nil {
 		filter = bson.M{"$or": []bson.M{{"_id": oid}, {"_id": id}}}
 	}
 	var doc bson.M
-	err = col.FindOne(ctx, filter, options.FindOne().SetProjection(publicCollegeProjection)).Decode(&doc)
+	err := col.FindOne(ctx, filter, options.FindOne().SetProjection(publicCollegeProjection)).Decode(&doc)
 	return doc, err
 }
 
@@ -178,24 +179,51 @@ func (r *MongoRepo) EnqueueOutbox(ctx context.Context, collegeID, action string)
 	return err
 }
 
-// FetchDueOutbox returns pending outbox items ready for processing.
+// FetchDueOutbox atomically claims pending outbox items ready for processing
+// using a short lease so concurrent workers do not double-process the same item.
 func (r *MongoRepo) FetchDueOutbox(ctx context.Context, limit int64) ([]OutboxItem, error) {
 	col, err := r.outboxCollection()
 	if err != nil {
 		return nil, err
 	}
-	cur, err := col.Find(ctx, bson.M{
-		"status":        bson.M{"$in": []string{"pending", "failed"}},
-		"next_retry_at": bson.M{"$lte": time.Now().UTC()},
-		"attempts":      bson.M{"$lt": 5},
-	}, options.Find().SetLimit(limit).SetSort(bson.D{{Key: "updated_at", Value: 1}}))
-	if err != nil {
-		return nil, err
+	if limit <= 0 {
+		limit = 16
 	}
-	defer cur.Close(ctx)
+	now := time.Now().UTC()
+	leaseUntil := now.Add(2 * time.Minute)
 	var items []OutboxItem
-	if err := cur.All(ctx, &items); err != nil {
-		return nil, err
+	for i := int64(0); i < limit; i++ {
+		var item OutboxItem
+		filter := bson.M{
+			"$or": []bson.M{
+				{
+					"status":        bson.M{"$in": []string{"pending", "failed"}},
+					"next_retry_at": bson.M{"$lte": now},
+					"attempts":      bson.M{"$lt": 5},
+				},
+				{
+					"status":        "processing",
+					"next_retry_at": bson.M{"$lte": now},
+					"attempts":      bson.M{"$lt": 5},
+				},
+			},
+		}
+		update := bson.M{"$set": bson.M{
+			"status":        "processing",
+			"next_retry_at": leaseUntil,
+			"updated_at":    now,
+		}}
+		opts := options.FindOneAndUpdate().
+			SetSort(bson.D{{Key: "updated_at", Value: 1}}).
+			SetReturnDocument(options.After)
+		err := col.FindOneAndUpdate(ctx, filter, update, opts).Decode(&item)
+		if err == mongo.ErrNoDocuments {
+			break
+		}
+		if err != nil {
+			return items, err
+		}
+		items = append(items, item)
 	}
 	return items, nil
 }
