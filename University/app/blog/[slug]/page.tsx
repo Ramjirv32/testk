@@ -1,12 +1,11 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
+import sanitizeHtml from 'sanitize-html';
+import { API_URL } from '@/lib/config';
 
 interface Blog {
-  id: number;
+  id: string | number;
   title: string;
   slug: string;
   description: string;
@@ -23,7 +22,7 @@ const categories = {
   4: 'No Message'
 };
 
-const allBlogs: Blog[] = [
+const fallbackBlogs: Blog[] = [
   {
     id: 1,
     slug: 'university-rankings-influence-study-abroad',
@@ -248,57 +247,113 @@ const allBlogs: Blog[] = [
   },
 ];
 
-export default function BlogDetailsPage() {
-  const params = useParams();
-  const slug = params.slug as string;
-  
-  const [blog, setBlog] = useState<Blog | null>(null);
-  const [latestBlogs, setLatestBlogs] = useState<Blog[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [relatedBlogs, setRelatedBlogs] = useState<Blog[]>([]);
+type PageProps = { params: Promise<{ slug: string }> };
 
-  useEffect(() => {
+const blogFallbackEnabled = process.env.NEXT_PUBLIC_BLOG_FALLBACK === 'true';
 
-    const currentBlog = allBlogs.find(b => b.slug === slug) || null;
-    
-    if (currentBlog) {
-      setBlog(currentBlog);
-      
+function normalizeBlogs(raw: unknown): Blog[] {
+  const list = Array.isArray((raw as { blogs?: unknown })?.blogs)
+    ? ((raw as { blogs: unknown[] }).blogs)
+    : [];
+  return list.map((b) => {
+    const row = b as Record<string, unknown>;
+    return {
+      id: String(row.id ?? ''),
+      title: String(row.title ?? ''),
+      slug: String(row.slug ?? ''),
+      description: String(row.description || ''),
+      content: String(row.content || ''),
+      image: String(row.image || '/images/blog-1.jpg'),
+      date: String(row.date || ''),
+      category_id: Number(row.category_id || 0),
+    };
+  });
+}
 
-      const sortedByDate = [...allBlogs].sort((a, b) => 
-        new Date(b.date).getTime() - new Date(a.date).getTime()
-      );
-      setLatestBlogs(sortedByDate.slice(0, 3));
-      
-
-      const related = allBlogs.filter(
-        b => b.category_id === currentBlog.category_id && b.id !== currentBlog.id
-      ).slice(0, 3);
-      setRelatedBlogs(related);
-    }
-    
-    setLoading(false);
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>
-        <p>Loading...</p>
-      </div>
-    );
+async function fetchBlogs(): Promise<Blog[]> {
+  try {
+    const res = await fetch(`${API_URL}/api/blogs`, { next: { revalidate: 300 } });
+    if (!res.ok) return blogFallbackEnabled ? fallbackBlogs : [];
+    const list = normalizeBlogs(await res.json()).map((b) => ({ ...b, content: sanitizeBlogHtml(b.content) }));
+    if (list.length > 0) return list;
+    return (blogFallbackEnabled ? fallbackBlogs : []).map((b) => ({ ...b, content: sanitizeBlogHtml(b.content) }));
+  } catch {
+    return (blogFallbackEnabled ? fallbackBlogs : []).map((b) => ({ ...b, content: sanitizeBlogHtml(b.content) }));
   }
+}
 
-  if (!blog) {
+// Server-side equivalent of lib/sanitize.ts. Blog HTML is stored in Mongo and
+// must never be trusted verbatim, but the browser sanitizer cannot run during
+// SSR. Keeping both allowlists in sync is the price of rendering the body in
+// the initial HTML (which is the whole point of this page).
+function sanitizeBlogHtml(dirty: string): string {
+  return sanitizeHtml(dirty, {
+    allowedTags: ['a', 'abbr', 'b', 'blockquote', 'br', 'caption', 'cite', 'code', 'col',
+      'colgroup', 'dd', 'div', 'dl', 'dt', 'em', 'figcaption', 'figure', 'h1', 'h2', 'h3',
+      'h4', 'h5', 'h6', 'hr', 'i', 'img', 'kbd', 'li', 'mark', 'ol', 'p', 'pre', 'q', 's',
+      'small', 'span', 'strong', 'sub', 'sup', 'table', 'tbody', 'td', 'tfoot', 'th',
+      'thead', 'tr', 'u', 'ul'],
+    allowedAttributes: {
+      a: ['href', 'title', 'target', 'rel', 'class', 'id'],
+      img: ['src', 'alt', 'title', 'width', 'height', 'class', 'id'],
+      '*': ['class', 'id', 'colspan', 'rowspan', 'cite', 'datetime', 'start', 'type'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto', 'tel'],
+    allowProtocolRelative: false,
+    transformTags: {
+      a: (tagName, attribs) => {
+        if (attribs.target === '_blank') {
+          return { tagName, attribs: { ...attribs, rel: 'noopener noreferrer' } };
+        }
+        return { tagName, attribs };
+      },
+    },
+  });
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const blogs = await fetchBlogs();
+  const blog = blogs.find((b) => b.slug === decodeURIComponent(slug));
+  if (!blog) return { title: 'Blog | Top Ranking University' };
+  return {
+    title: { absolute: `${blog.title} | Top Ranking University` },
+    description: blog.description || undefined,
+    alternates: { canonical: `/blog/${blog.slug}` },
+    openGraph: {
+      title: blog.title,
+      description: blog.description || undefined,
+      type: 'article',
+      images: blog.image ? [{ url: blog.image }] : undefined,
+    },
+  };
+}
+
+export default async function BlogDetailsPage({ params }: PageProps) {
+  const { slug } = await params;
+  const allBlogs = await fetchBlogs();
+  const currentBlog = allBlogs.find((b) => b.slug === decodeURIComponent(slug));
+
+  if (!currentBlog) {
     return (
       <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>
         <h2>Blog not found</h2>
-        <p>Sorry, we couldn't find the blog you're looking for.</p>
+        <p>Sorry, we couldn&apos;t find the blog you&apos;re looking for.</p>
         <Link href="/all-blogs" style={{ color: '#9a3197', fontWeight: '600' }}>
           ← Back to All Blogs
         </Link>
       </div>
     );
   }
+
+  const blog: Blog = currentBlog;
+  const sortedByDate = [...allBlogs].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+  );
+  const latestBlogs = sortedByDate.slice(0, 3);
+  const relatedBlogs = allBlogs
+    .filter((b) => b.category_id === currentBlog.category_id && b.id !== currentBlog.id)
+    .slice(0, 3);
 
   return (
     <>

@@ -26,6 +26,8 @@ import {
 
 Chart.register(DoughnutController, ArcElement, ChartTooltip, ChartLegend);
 
+const DASH = '-';
+
 interface ScholarshipEntry {
     scholarship_id?: string;
     college_id?: string;
@@ -47,143 +49,39 @@ interface ScholarshipsProps {
     website?: string;
 }
 
-const mockDefaultScholarships = (collegeName: string): ScholarshipEntry[] => [
-    {
-        scholarship_id: 'SCH-001',
-        name: 'Jadavpur University Free Studentship',
-        amount: 'not_available',
-        currency: 'INR',
-        type: 'Ends-based',
-        coverage: 'Tuition Support',
-        eligibility: 'Needy and meritorious to needy and meolitisnumais and domicilals.'
-    },
-    {
-        scholarship_id: 'SCH-002',
-        name: 'Swami Vivekananda Merit-cum-Means Scholarship',
-        amount: 600000,
-        currency: 'INR',
-        type: 'Ends-based',
-        coverage: 'Tuition Support',
-        eligibility: 'West Bengal domicile, west Bengal not conneceeable to pemmiment in country, ceats, and nsnot Bengal domicile, etc...'
-    },
-    {
-        scholarship_id: 'SCH-003',
-        name: 'SC/ST Stipends',
-        amount: 'not_available',
-        currency: 'INR',
-        type: 'Merit',
-        coverage: 'Tuition Support',
-        eligibility: 'Needy and meritorious for Scholarship'
-    },
-    {
-        scholarship_id: 'SCH-004',
-        name: 'Physically Handicapped Scholarship',
-        amount: 'not_available',
-        currency: 'INR',
-        type: 'Merit',
-        coverage: 'Tuition Support',
-        eligibility: 'West Bengal domicile for Scholarship'
-    },
-    {
-        scholarship_id: 'SCH-005',
-        name: 'AICTE PG (GATE/GPAT)',
-        amount: 600000,
-        currency: 'INR',
-        type: 'Merit',
-        coverage: 'Tuition Support',
-        eligibility: 'West Bengal domicile to conectionament Scholarship'
-    },
-    {
-        scholarship_id: 'SCH-006',
-        name: 'Reliance Foundation Postgraduate Scholarships',
-        amount: 500000,
-        currency: 'INR',
-        type: 'Ends-based',
-        coverage: 'Tuition Support',
-        eligibility: 'Needy and meritorious to postgraduate endoizans in Postgraduate Postgraduate Scholarships.'
-    },
-    {
-        scholarship_id: 'SCH-007',
-        name: 'J. K. Mitra Scholarship',
-        amount: 50000,
-        currency: 'INR',
-        type: 'Ends-based',
-        coverage: 'Tuition Support',
-        eligibility: 'Needy and meritorious most needy and domicile.'
-    },
-    {
-        scholarship_id: 'SCH-008',
-        name: 'Dhirendre Narayan Guha Thakurta',
-        amount: 9205,
-        currency: 'INR',
-        type: 'Endowment',
-        coverage: 'Endowment support',
-        eligibility: 'Academic merit selected.'
-    },
-    {
-        scholarship_id: 'SCH-009',
-        name: 'Gopal Chandra Talukder',
-        amount: 8205,
-        currency: 'INR',
-        type: 'Endowment',
-        coverage: 'Endowment',
-        eligibility: 'Academic merit selected.'
-    },
-    {
-        scholarship_id: 'SCH-010',
-        name: 'Sailabala Biswas',
-        amount: '2,500 INR one-time',
-        currency: 'INR',
-        type: 'Endowment',
-        coverage: 'Endowment',
-        eligibility: 'Academic merit selected.'
-    },
-    {
-        scholarship_id: 'SCH-011',
-        name: 'Sailabala Biswas',
-        amount: 2500,
-        currency: 'INR',
-        type: 'Endowment',
-        coverage: 'Endowment',
-        eligibility: 'Academic merit selected.'
-    },
-    {
-        scholarship_id: 'SCH-012',
-        name: 'Dhirendra Narayan Talukder',
-        amount: 9205,
-        currency: 'INR',
-        type: 'Endowment',
-        coverage: 'Endowment',
-        eligibility: 'Academic merit selected.'
-    },
-    {
-        scholarship_id: 'SCH-013',
-        name: 'Betola daswam',
-        amount: 2500,
-        currency: 'INR',
-        type: 'Endowment',
-        coverage: 'Endowment',
-        eligibility: 'Academic merit selected.'
-    },
-    {
-        scholarship_id: 'SCH-014',
-        name: 'Barama Narayan Scholarship',
-        amount: 2500,
-        currency: 'INR',
-        type: 'Endowment',
-        coverage: 'Endowment',
-        eligibility: 'Academic merit selected.'
-    },
-    {
-        scholarship_id: 'SCH-015',
-        name: 'Ghanal Chandra Talukder',
-        amount: 2500,
-        currency: 'INR',
-        type: 'Endowment',
-        coverage: 'Endowment',
-        eligibility: 'Academic merit selected.'
+const detectCurrency = (amount?: string | number | null): string => {
+    if (typeof amount === 'string') {
+        const v = amount.toLowerCase();
+        if (v.includes('$') || v.includes('usd')) return 'USD';
+        if (v.includes('€') || v.includes('eur')) return 'EUR';
+        if (v.includes('£') || v.includes('gbp')) return 'GBP';
+        if (v.includes('₹') || v.includes('inr')) return 'INR';
     }
-];
+    return 'INR';
+};
+
+const normalizeScholarship = (s: unknown): ScholarshipEntry => {
+    if (Array.isArray(s)) {
+        return {
+            scholarship_name: String(s[0] || ''),
+            name: String(s[0] || ''),
+            coverage: String(s[1] || ''),
+            type: String(s[2] || ''),
+            amount: (s[3] as string | number | null) ?? 'not_available',
+            currency: detectCurrency(s[3] as string | number | null),
+            eligibility: String(s[4] || ''),
+        } as ScholarshipEntry;
+    }
+    const row = (s || {}) as ScholarshipEntry;
+    return {
+        ...row,
+        name: row.name || row.scholarship_name || row.title || 'Scholarship',
+        scholarship_name: row.scholarship_name || row.name || row.title || 'Scholarship',
+        type: row.type || '',
+        coverage: row.coverage || '',
+        currency: row.currency || detectCurrency(row.amount),
+    } as ScholarshipEntry;
+};
 
 export default function Scholarships({ scholarshipItems = [], collegeName, website }: ScholarshipsProps) {
     const doughnutChartRef = useRef<Chart | null>(null);
@@ -192,7 +90,7 @@ export default function Scholarships({ scholarshipItems = [], collegeName, websi
     const [selectedCategory, setSelectedCategory] = useState('all');
 
     // Retrieve either prop items or show "No Data" - NO MOCKS
-    const list = scholarshipItems && scholarshipItems.length > 0 ? scholarshipItems : [];
+    const list = (scholarshipItems || []).map(normalizeScholarship);
 
     // Normalize types for counters
     const needList = list.filter(s => s.type?.toLowerCase().includes('need') || s.type?.toLowerCase().includes('ends-based'));
@@ -211,6 +109,7 @@ export default function Scholarships({ scholarshipItems = [], collegeName, websi
     const meritCount = meritList.length;
     const govCount = govList.length;
     const endowmentCount = endowmentList.length;
+  const otherCount = Math.max(0, totalCount - (needCount + meritCount + govCount + endowmentCount));
 
     // Filter Items by Search + Category Pill
     const filteredList = list.filter(item => {
@@ -332,7 +231,14 @@ export default function Scholarships({ scholarshipItems = [], collegeName, websi
             return 'not_available';
         }
         const upper = (currency || 'INR').toUpperCase().trim();
-        if (typeof val === 'string' && (val.includes('INR') || val.includes('EUR') || val.includes('USD') || val.includes('TRY') || val.includes('AED'))) return val;
+        if (typeof val === 'string') {
+            const trimmed = val.trim();
+            // A scholarship amount can be prose ("Up to 100% tuition waiver")
+            // or a percentage. Never attach a currency symbol to it.
+            if (/%/.test(trimmed)) return trimmed;
+            if (/\b(INR|EUR|USD|GBP|ARS|TRY|AED|AUD|CAD|SGD|JPY|BRL|MXN|CLP|COP)\b/i.test(trimmed)) return trimmed;
+            if (/[a-zA-Z]/.test(trimmed)) return trimmed;
+        }
         const num = typeof val === 'number' ? val : parseFloat(String(val).replace(/[^0-9.-]+/g, ''));
         if (isNaN(num)) return String(val);
         return `${num.toLocaleString()} ${upper}`;
@@ -682,24 +588,43 @@ export default function Scholarships({ scholarshipItems = [], collegeName, websi
                 </div>
             )}
 
-            {/* 5. Scholarship Distribution Donut Chart Section */}
-            <section className="content-section" style={{ background: 'white', padding: '30px', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,0,0,0.02)' }}>
-                <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '10px', borderBottom: '2px solid #0f1c5c', paddingBottom: '12px', color: '#0f1c5c', fontWeight: 800, fontSize: '20px' }}>
-                    <span style={{ color: '#ec4899', marginRight: '6px' }}>|</span> Sector-wise Placements
-                </h2>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '20px' }}>
-                    <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#475569', textAlign: 'center', margin: '0 0 10px' }}>
-                        Scholarship Distribution by Type and Academic Field
-                    </h3>
-                    <div style={{ display: 'flex', gap: '30px', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' }}>
-                        {/* Doughnut Chart Canvas */}
-                        <div style={{ width: '400px', height: '240px', position: 'relative' }}>
-                            <canvas id="scholarshipDoughnutChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            {/* 5. Scholarship Distribution Summary (table, not an empty chart) */}
+            {totalCount > 0 && (
+                <section className="content-section" style={{ background: 'white', padding: '30px', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,0,0,0.02)' }}>
+                    <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '10px', borderBottom: '2px solid #0f1c5c', paddingBottom: '12px', color: '#0f1c5c', fontWeight: 800, fontSize: '20px' }}>
+                        <span style={{ color: '#ec4899', marginRight: '6px' }}>|</span> Scholarship Distribution
+                    </h2>
+                    <table className="data-table">
+                        <thead>
+                            <tr>
+                                <th>Scholarship type</th>
+                                <th>Count</th>
+                                <th>Share</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {[
+                                { label: 'Need-based', count: needCount },
+                                { label: 'Merit-based', count: meritCount },
+                                { label: 'Government / Specific', count: govCount },
+                                { label: 'Endowment', count: endowmentCount },
+                                { label: 'Other (fee waiver / doctoral / special)', count: otherCount },
+                            ].map((row) => (
+                                <tr key={row.label}>
+                                    <td style={{ fontWeight: 600 }}>{row.label}</td>
+                                    <td>{row.count}</td>
+                                    <td>{totalCount > 0 ? `${Math.round((row.count / totalCount) * 100)}%` : DASH}</td>
+                                </tr>
+                            ))}
+                            <tr>
+                                <td style={{ fontWeight: 800 }}>Total</td>
+                                <td style={{ fontWeight: 800 }}>{totalCount}</td>
+                                <td style={{ fontWeight: 800 }}>100%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            )}
 
             {/* 6. Scholarship Partners & Bodies */}
           

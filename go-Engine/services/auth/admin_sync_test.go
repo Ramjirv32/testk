@@ -107,3 +107,35 @@ func TestHashOneTimeTokenUsesSHA256Digest(t *testing.T) {
 		t.Fatalf("unexpected one-time token hash: %q", hash)
 	}
 }
+
+func TestAdminPanelLoginError(t *testing.T) {
+	superAdmin := &models.User{Role: "admin", IsActive: true, AdminType: models.AdminTypeSuperAdmin}
+	if err := adminPanelLoginError(superAdmin); err != nil {
+		t.Fatalf("super admin was denied panel login: %v", err)
+	}
+
+	testTraining := &models.User{Role: "admin", IsActive: true, AdminType: models.AdminTypeTestTrainingAdmin, PlatformAccess: models.PlatformAccess{TestTraining: true}}
+	if err := adminPanelLoginError(testTraining); err != nil {
+		t.Fatalf("test-training admin was denied panel login: %v", err)
+	}
+
+	testTrainingDisabled := &models.User{Role: "admin", IsActive: true, AdminType: models.AdminTypeTestTrainingAdmin, PlatformAccess: models.PlatformAccess{TestTraining: false}}
+	if err := adminPanelLoginError(testTrainingDisabled); !errors.Is(err, ErrGREAdminMustUseGREPanel) {
+		t.Fatalf("test-training admin without access = %v, want ErrGREAdminMustUseGREPanel", err)
+	}
+
+	greAdmin := &models.User{Role: "admin", IsActive: true, AdminType: models.AdminTypeGRETrainingAdmin}
+	if err := adminPanelLoginError(greAdmin); !errors.Is(err, ErrGREAdminMustUseGREPanel) {
+		t.Fatalf("GRE admin = %v, want ErrGREAdminMustUseGREPanel", err)
+	}
+
+	inactive := &models.User{Role: "admin", IsActive: false, AdminType: models.AdminTypeSuperAdmin}
+	if err := adminPanelLoginError(inactive); !errors.Is(err, ErrInactiveAdmin) {
+		t.Fatalf("inactive admin = %v, want ErrInactiveAdmin", err)
+	}
+
+	student := &models.User{Role: "user"}
+	if err := adminPanelLoginError(student); err != nil {
+		t.Fatalf("student was blocked by the admin panel gate: %v", err)
+	}
+}

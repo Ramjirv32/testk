@@ -2,173 +2,17 @@ package testctrl
 
 import (
 	"encoding/json"
-	"fmt"
+	"errors"
+	"gobackend/controllers/assessment/assesshttp"
 	"gobackend/models"
-		authsvc "gobackend/services/auth"
 	assessmentsvc "gobackend/services/assessment"
+	authsvc "gobackend/services/auth"
 	"gobackend/utils"
 	"log"
 	"net/http"
 
 	"github.com/gorilla/mux"
 )
-
-func GetTestQuestions(w http.ResponseWriter, r *http.Request) {
-	userID := r.Header.Get("X-User-ID")
-	if userID == "" {
-		utils.RespondJSON(w, http.StatusUnauthorized, map[string]string{
-			"error": "Unauthorized",
-		})
-		return
-	}
-
-	user, err := authsvc.GetUserByID(userID)
-	if err != nil {
-		utils.RespondJSON(w, http.StatusNotFound, map[string]string{
-			"error": "User not found",
-		})
-		return
-	}
-
-	var testType models.TestType
-	var questions []models.TestQuestion
-
-	if user.Age >= 18 {
-
-		testType = models.MVTITest
-		questions = assessmentsvc.GetMVTIQuestions()
-	} else {
-
-		testType = models.CognitiveTest
-		questions = assessmentsvc.GetCognitiveQuestions()
-	}
-
-	completed, err := assessmentsvc.CheckTestCompletion(userID, testType)
-	if err == nil && completed {
-		utils.RespondJSON(w, http.StatusForbidden, map[string]string{
-			"error":     "Test already completed",
-			"test_type": string(testType),
-			"message":   "You have already completed this test. You cannot retake it.",
-		})
-		return
-	}
-
-	var questionsForClient []map[string]interface{}
-	for _, q := range questions {
-		questionsForClient = append(questionsForClient, map[string]interface{}{
-			"question_id": q.QuestionID,
-			"question":    q.Question,
-			"options":     q.Options,
-		})
-	}
-
-	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
-		"test_type": testType,
-		"age":       user.Age,
-		"questions": questionsForClient,
-	})
-}
-
-func SubmitTest(w http.ResponseWriter, r *http.Request) {
-	userID := r.Header.Get("X-User-ID")
-	if userID == "" {
-		utils.RespondJSON(w, http.StatusUnauthorized, map[string]string{
-			"error": "Unauthorized",
-		})
-		return
-	}
-
-	var req models.SubmitTestRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": "Invalid request body",
-		})
-		return
-	}
-
-	user, err := authsvc.GetUserByID(userID)
-	if err != nil {
-		utils.RespondJSON(w, http.StatusNotFound, map[string]string{
-			"error": "User not found",
-		})
-		return
-	}
-
-	var expectedTestType models.TestType
-	if user.Age >= 18 {
-		expectedTestType = models.MVTITest
-	} else {
-		expectedTestType = models.CognitiveTest
-	}
-
-	var testType models.TestType
-	if req.TestType == "mvti" {
-		testType = models.MVTITest
-	} else if req.TestType == "cognitive" {
-		testType = models.CognitiveTest
-	} else {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": "Invalid test type",
-		})
-		return
-	}
-
-	if testType != expectedTestType {
-		log.Printf(" SECURITY: User %s (age %d) attempted to submit wrong test type: %s (expected: %s)", userID, user.Age, testType, expectedTestType)
-		utils.RespondJSON(w, http.StatusForbidden, map[string]string{
-			"error":    "You are not eligible for this test type",
-			"message":  fmt.Sprintf("Based on your age (%d), you should take the %s test", user.Age, expectedTestType),
-			"expected": string(expectedTestType),
-		})
-		return
-	}
-
-	completed, err := assessmentsvc.CheckTestCompletion(userID, testType)
-	if err == nil && completed {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": "Test already completed",
-		})
-		return
-	}
-
-	var answers []struct {
-		QuestionID     int `json:"question_id"`
-		SelectedOption int `json:"selected_option"`
-	}
-	for _, a := range req.Answers {
-		answers = append(answers, struct {
-			QuestionID     int `json:"question_id"`
-			SelectedOption int `json:"selected_option"`
-		}{
-			QuestionID:     a.QuestionID,
-			SelectedOption: a.SelectedOption,
-		})
-	}
-
-	interactions := make(map[int]models.QuestionInteraction)
-	for key, value := range req.QuestionInteractions {
-		var questionID int
-		fmt.Sscanf(key, "%d", &questionID)
-		interactions[questionID] = value
-	}
-
-	result, err := assessmentsvc.SubmitTest(userID, user.Email, testType, user.Age, user.StudentType, answers, interactions, req.TotalTimeSpent)
-	if err != nil {
-		log.Printf(" Test submission error: %v", err)
-		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": "Failed to submit test",
-		})
-		return
-	}
-
-	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
-		"message":     "Test submitted successfully",
-		"result":      result,
-		"total_score": result.TotalScore,
-		"max_score":   result.MaxScore,
-		"percentage":  result.Percentage,
-	})
-}
 
 func GetUserTestStatus(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("X-User-ID")
@@ -188,7 +32,7 @@ func GetUserTestStatus(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var testType models.TestType
-	if user.Age >= 18 {
+	if authsvc.EffectiveAge(user) >= 18 {
 
 		testType = models.MVTITest
 	} else {
@@ -205,7 +49,7 @@ func GetUserTestStatus(w http.ResponseWriter, r *http.Request) {
 
 	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
 		"test_type": testType,
-		"age":       user.Age,
+		"age":       authsvc.EffectiveAge(user),
 		"completed": completed,
 		"result":    result,
 	})
@@ -215,14 +59,30 @@ func GetAllTestResults(w http.ResponseWriter, r *http.Request) {
 	testTypeParam := r.URL.Query().Get("test_type")
 
 	var testType models.TestType
-	if testTypeParam == "mvti" {
+	if testTypeParam == "mvti" || testTypeParam == "mbti" {
 		testType = models.MVTITest
 	} else if testTypeParam == "cognitive" {
 		testType = models.CognitiveTest
 	} else {
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": "Invalid test type. Use 'mvti' or 'cognitive'",
+			"error": "Invalid test type. Use 'mvti' (MBTI) or 'cognitive'.",
 		})
+		return
+	}
+
+	p := utils.ParsePageParams(r, 20, 100)
+	if p.Paginated {
+		results, total, err := assessmentsvc.GetTestResultsPage(testType, p.Query, p.Page, p.Limit)
+		if err != nil {
+			log.Printf(" Error fetching test results: %v", err)
+			utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{"error": "Failed to fetch test results"})
+			return
+		}
+		utils.RespondJSON(w, http.StatusOK, utils.WithPageMetadata(map[string]interface{}{
+			"test_type": testType,
+			"count":     len(results),
+			"results":   results,
+		}, total, p))
 		return
 	}
 
@@ -241,7 +101,6 @@ func GetAllTestResults(w http.ResponseWriter, r *http.Request) {
 		"results":   results,
 	})
 }
-
 func GetUserTestResults(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("X-User-ID")
 	if userID == "" {
@@ -263,11 +122,13 @@ func GetUserTestResults(w http.ResponseWriter, r *http.Request) {
 
 	mvtiResult, err := assessmentsvc.GetUserTestResult(userID, models.MVTITest)
 	if err == nil && mvtiResult != nil {
+		mvtiResult.TestType = models.MVTITest
 		allResults = append(allResults, *mvtiResult)
 	}
 
 	cognitiveResult, err := assessmentsvc.GetUserTestResult(userID, models.CognitiveTest)
 	if err == nil && cognitiveResult != nil {
+		cognitiveResult.TestType = models.CognitiveTest
 		allResults = append(allResults, *cognitiveResult)
 	}
 
@@ -285,13 +146,13 @@ func GetTestResultByID(w http.ResponseWriter, r *http.Request) {
 
 	testTypeParam := r.URL.Query().Get("test_type")
 	var testType models.TestType
-	if testTypeParam == "mvti" {
+	if testTypeParam == "mvti" || testTypeParam == "mbti" {
 		testType = models.MVTITest
 	} else if testTypeParam == "cognitive" {
 		testType = models.CognitiveTest
 	} else {
 		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{
-			"error": "Invalid test type. Use 'mvti' or 'cognitive'",
+			"error": "Invalid test type. Use 'mvti' (MBTI) or 'cognitive'.",
 		})
 		return
 	}
@@ -307,4 +168,42 @@ func GetTestResultByID(w http.ResponseWriter, r *http.Request) {
 	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
 		"result": result,
 	})
+}
+
+func SaveAttemptProgressHandler(slug string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		userID := r.Header.Get("X-User-ID")
+		if userID == "" {
+			utils.RespondJSON(w, http.StatusUnauthorized, map[string]string{"error": "Unauthorized"})
+			return
+		}
+		var req struct {
+			AttemptID string      `json:"attempt_id"`
+			TabID     string      `json:"tab_id"`
+			Answers   map[int]int `json:"answers"`
+			Flag      string      `json:"flag"`
+			TabSwitch bool        `json:"tab_switch"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			utils.RespondJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid request body"})
+			return
+		}
+		attemptID := req.AttemptID
+		if attemptID == "" {
+			attemptID = r.URL.Query().Get("attempt_id")
+		}
+		if req.TabID == "" {
+			req.TabID = r.URL.Query().Get("tab_id")
+		}
+		if err := assessmentsvc.SaveAttemptProgress(slug, userID, attemptID, req.TabID, req.Answers, req.Flag, req.TabSwitch); err != nil {
+			if errors.Is(err, assessmentsvc.ErrAttemptNotWritable) {
+				utils.RespondJSON(w, http.StatusConflict, map[string]string{"error": err.Error(), "code": "attempt_not_writable"})
+				return
+			}
+			assesshttp.WriteServiceError(w, slug+" save progress", err)
+			return
+		}
+		st, _ := assessmentsvc.GetAttemptState(slug, userID, attemptID)
+		utils.RespondJSON(w, http.StatusOK, map[string]interface{}{"ok": true, "attempt": st})
+	}
 }

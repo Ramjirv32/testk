@@ -1,0 +1,90 @@
+{
+  "university": "Armenian State University of Economics",
+  "country": "Armenia",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 5,
+  "programs": [
+    [
+      "PhD in General Economics (Ը.00.01)",
+      "PhD (Candidate of Sciences in Economics)",
+      "Economic Theory, Macroeconomics & Microeconomics",
+      "3 years (full-time) / 4 years (part-time)",
+      "Faculty of Economics / Chair of Applied Economics & Chair of Economic Theory",
+      "State-funded quota with 100% tuition waiver (scholarship benefit) plus monthly state stipend (~AMD 15,000-30,000/mo) for admitted state-order candidates; paid tuition track approx. AMD 1,200,000-2,000,000/year (~USD 2,500-5,000/year for international candidates)",
+      "Master's or certified specialist degree in economics or allied disciplines; qualifying minimum exams in Foreign Language (English, French, or German), Informatics/Computer Literacy, and subject-specific competitive entrance examination; research proposal/published scientific papers",
+      "https://asue.am/en/international-programs/foreign-students-education/pages/phd"
+    ],
+    [
+      "PhD in Economics, Management of the Economy and its Spheres (Ը.00.02)",
+      "PhD (Candidate of Sciences in Economics)",
+      "Management, Marketing, Business Organization & Sectoral/Environmental Economics",
+      "3 years (full-time) / 4 years (part-time)",
+      "Faculty of Management / Faculty of Marketing & Business Organization",
+      "State-funded tuition waiver quota with monthly state stipend; paid/self-funded track approx. AMD 1,200,000-2,000,000/year (approx. USD 2,500-5,000/year for international candidates); research grants from Amberd Research Center",
+      "Master's degree in business administration, management, marketing, or economics; passing grades in foreign language, informatics, and professional oral examination in management/business economics; approved research concept and supervisor consent",
+      "https://asue.am/en/international-programs/foreign-students-education/pages/phd"
+    ],
+    [
+      "PhD in Finance, Accounting (Ը.00.03)",
+      "PhD (Candidate of Sciences in Economics)",
+      "Finance, Banking, Insurance, Financial Accounting & Auditing",
+      "3 years (full-time) / 4 years (part-time)",
+      "Faculty of Applied Finance / Faculty of Accounting and Auditing",
+      "State-funded quota with full tuition compensation and state stipend; paid tuition basis approx. AMD 1,200,000-2,000,000/year (~USD 2,500-5,000/year for foreign students); potential Central Bank of Armenia or institutional research grants",
+      "Master's degree in finance, banking, accounting, auditing, or allied quantitative economics; entrance exams in professional specialty (Ը.00.03), foreign language, and computer science; list of academic publications or detailed research outline",
+      "https://asue.am/en/international-programs/foreign-students-education/pages/phd"
+    ],
+    [
+      "PhD in World Economics (Ը.00.06)",
+      "PhD (Candidate of Sciences in Economics)",
+      "International Economics & International Economic Relations",
+      "3 years (full-time) / 4 years (part-time)",
+      "Faculty of Regulation of Economy and International Economic Relations",
+      "State-funded competitive quota with tuition waiver and monthly stipend; paid track approx. AMD 1,200,000-2,000,000/year (~USD 2,500-5,000/year for international applicants); Erasmus+ mobility grants where available",
+      "Master's degree in economics, international economic relations, or global trade; entrance examination in international economics, foreign language proficiency, and informatics; research proposal in global economics",
+      "https://asue.am/en/international-programs/foreign-students-education/pages/phd"
+    ],
+    [
+      "PhD in Economic-Mathematical Methods and Modeling (Ը.00.08)",
+      "PhD (Candidate of Sciences in Economics)",
+      "Mathematical Economics, Econometrics, Modeling & Business Information Systems",
+      "3 years (full-time) / 4 years (part-time)",
+      "Faculty of Computer Science and Statistics / Chair of Business Information Systems and Information Technologies",
+      "State-funded quota (free tuition + state stipend); fee-paying basis approx. AMD 1,200,000-2,000,000/year (~USD 2,500-5,000/year for international students); university laboratory research support",
+      "Master's degree in mathematical economics, statistics, data science, informatics, or applied mathematics; competitive examination in economic-mathematical methods and IT, foreign language exam, and computer science test; research topic outline",
+      "https://asue.am/en/international-programs/foreign-students-education/pages/phd"
+    ]
+  ],
+  "funding_overview": [
+    "Postgraduate doctoral education (Aspirantura) in Armenia is regulated by the Higher Education and Post-Graduate Education Law and the Supreme Certifying Committee (SCC / ԲՈԿ) under the Ministry of Education, Science, Culture and Sports (MoESCS) of the Republic of Armenia.",
+    "ASUE offers two primary enrollment tracks for doctoral candidates: (1) State-budget funded places (պետպատվեր) which include 100% tuition fee compensation by the state in the form of a scholarship/grant plus a modest monthly state student stipend (~AMD 15,000 to AMD 30,000/month); and (2) Paid/contractual basis (վճարովի) where candidates pay tuition ranging between AMD 1,200,000 and AMD 2,000,000 per year for domestic students and approximately USD 2,500 to USD 5,000 per year for foreign/international students.",
+    "In addition to Aspirantura (full-time 3 years, part-time 4 years), ASUE facilitates the External PhD Candidate system (Hatsord / Հայցորդություն, up to 5 years), designed for working professionals who complete examinations and defend their dissertation without attending regular daily coursework, paying annual registration/academic assessment fees.",
+    "Dissertation defenses are conducted before the ASUE Specialized Academic Council 014 (Տնտեսագիտության 014 մասնագիտական խորհուրդ), empowered by the Supreme Certifying Committee to award the degree of Candidate of Economic Sciences (equivalent to PhD in Economics and Management), as well as the higher post-doctoral degree of Doctor of Economic Sciences (Doktor Nauk)."
+  ],
+  "sources": [
+    "Tier 1 (Official): ASUE Postgraduate & PhD Programs Catalog (https://asue.am/en/international-programs/foreign-students-education/pages/phd)",
+    "Tier 1 (Official): ASUE Aspirantura Admissions Portal 2025-2026 / 2026-2027 (https://asue.am/am/admission/2025-2026/phd/admission and https://asue.am/am/faculty/das/phd)",
+    "Tier 1 (Official): ASUE Academic Department & Chair Specifications (https://asue.am/en/faculty/management/chair-of-management and https://asue.am/en/faculty/marqet/econ-comp-sci-and-inform-ystems)",
+    "Tier 1 (Official): Supreme Certifying Committee of the RA / ASUE Specialized Professional Council 014 in Economics (https://asue.am/upload/files/professional-advice/014-composition.pdf)",
+    "Tier 2 (National Framework): Republic of Armenia Ministry of Education, Science, Culture and Sport (MoESCS) Postgraduate Admission Quotas & Order",
+    "Tier 3 (Rankings): Times Higher Education (THE) Impact Rankings (ASUE 1501+ band) and QS EECA University Rankings (#241-250)"
+  ],
+  "rankings": {
+    "qs": "241-250 (QS Emerging Europe and Central Asia / EECA Rankings; unranked in QS Global World University Rankings)",
+    "us_news": null,
+    "the": "1501+ (Times Higher Education Impact Rankings 2025; unranked in THE World University Rankings)"
+  }
+}

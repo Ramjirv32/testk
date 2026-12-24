@@ -1,0 +1,128 @@
+{
+  "college_name": "Central European University",
+  "country": "Austria",
+  "student_statistics": {
+    "canonical_name": "Central European University",
+    "country": "Austria",
+    "data": {
+      "notes": {
+        "conflicts": "CEU's 2026-2027 fact sheet reports 1,450+ total enrolled students with a 22/54/24 bachelor/master/doctoral split; the QS university profile reports 1,363 total students with 18.6% undergraduate and 81.4% postgraduate; the THE profile reports 1,501 students. These reflect different scopes and data collection periods. The institution's own latest fact sheet is used for the primary metrics.",
+        "partial_list": true,
+        "reason": "CEU's Institutional Factbook enrollment page is JavaScript/Tableau-rendered and its embedded data could not be extracted from the page snapshot; published fact sheet, annual report and ranking-body profile figures were used instead.",
+        "reporting_year": "2026"
+      },
+      "student_demographics": {
+        "demographics_history_3yr": [
+          {
+            "notes": "CEU 2026-2027 fact sheet reports '1,450+ Total Enrolled Students', with Bachelor cohort 300+, Master cohort 800+, Doctoral cohort 350+, and 110+ countries represented. Enrolled students by level of study are reported as Bachelor 22%, Master 54%, Doctoral 24%. Values recorded are the published base figures.",
+            "phd_researchers": 350,
+            "postgraduate_students": 800,
+            "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+            "total_students": 1450,
+            "undergraduate_gender_breakdown": {
+              "female_percent": 63,
+              "male_percent": 37,
+              "note": "Class of 2024 bachelor's graduates per CEU undergraduate career outcomes report; no 2026 level-specific gender split is published."
+            },
+            "undergraduate_students": 300,
+            "year": 2026
+          },
+          {
+            "notes": "CEU Annual Report 2024-25 states 1,300 students enrolled in its Austrian-accredited degree programs in academic year 2024-25, a decrease of approximately 3% from the preceding year. Undergraduate Studies accounted for 242 enrolled students. Master's and doctoral subtotals are not published as figures in the report text, and the preceding-year exact headcount is not stated.",
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-03/ceu-annual-report-2024-25.pdf",
+            "total_students": 1300,
+            "undergraduate_students": 242,
+            "year": 2025
+          },
+          {
+            "notes": "Academic year 2023-24 enrollment is described only as approximately 3% higher than the 1,300 recorded for 2024-25; no exact figure was published on the pages consulted, so no number is reported.",
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-03/ceu-annual-report-2024-25.pdf",
+            "total_students": null,
+            "undergraduate_students": null,
+            "year": 2024
+          }
+        ],
+        "full_time_students": null,
+        "gender_breakdown_by_level": {
+          "phd_researchers": {
+            "note": "CEU does not publish a clear current gender split for doctoral students in the consulted official sources."
+          },
+          "postgraduate": {
+            "note": "CEU does not publish a clear current gender split for master's students in the consulted official sources."
+          },
+          "undergraduate": {
+            "female_percent": 63,
+            "male_percent": 37,
+            "note": "CEU Class of 2024 undergraduate career outcomes report; not a 2026 figure."
+          }
+        },
+        "gender_ratio": {
+          "female_percent": 60,
+          "male_percent": 40,
+          "note": "Times Higher Education World University Rankings 2027 profile reports a student gender ratio of 60 F : 40 M for CEU."
+        },
+        "part_time_students": null,
+        "phd_researchers": 350,
+        "postgraduate_students": 800,
+        "state_diversity": {
+          "in_state": null,
+          "international": 96,
+          "note": "THE World University Rankings 2027 profile reports 96% international students; CEU's 2026-2027 fact sheet reports 110+ countries represented. QS reports 1,309 international students out of 1,363 total.",
+          "out_of_state": null
+        },
+        "total_students": 1450,
+        "undergraduate_students": 300
+      }
+    },
+    "data_sources": [
+      {
+        "title": "Central European University Fact Sheet 2026-2027",
+        "type": "official",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf"
+      },
+      {
+        "title": "Central European University Annual Report 2024-25",
+        "type": "official",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2026-03/ceu-annual-report-2024-25.pdf"
+      },
+      {
+        "title": "Institutional Factbook: Student Enrollment",
+        "type": "official",
+        "url": "https://www.ceu.edu/facts-figures/institutional-factbook/enrollment"
+      },
+      {
+        "title": "CEU Undergraduate Studies Brochure 2026-2027",
+        "type": "official",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/brochureundergraduate20262027.pdf"
+      },
+      {
+        "title": "CEU Celebrates the Class of 2025 During its 34th Commencement Ceremony",
+        "type": "official",
+        "url": "https://www.ceu.edu/news/2025-06/ceu-celebrates-class-2025-during-its-34th-commencement-ceremony"
+      },
+      {
+        "title": "Central European University - Times Higher Education World University Rankings profile",
+        "type": "official",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/central-european-university"
+      },
+      {
+        "title": "Central European University - QS World University Rankings profile",
+        "type": "official",
+        "url": "https://www.topuniversities.com/universities/central-european-university"
+      },
+      {
+        "title": "CEU Career Outcomes Report - Class of 2024 Undergraduates",
+        "type": "official",
+        "url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-undergraduate-careeroutcomesreport-ceu.pdf"
+      }
+    ],
+    "official_website": "https://www.ceu.edu/",
+    "resolution_status": "resolved",
+    "tab": "student_statistics"
+  },
+  "total": 7
+}

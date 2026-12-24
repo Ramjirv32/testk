@@ -1,0 +1,120 @@
+{
+  "college_name": "Armenian State University of Economics",
+  "short_name": "ASUE",
+  "country": "Armenia",
+  "iso_alpha_2": "AM",
+  "iso_alpha_3": "ARM",
+  "rankings": {
+    "latest_year": 2026,
+    "national_rank": null,
+    "state_rank": null,
+    "qs_world_rank": null,
+    "qs_regional_rank": "241-250 (QS EECA University Rankings 2022)",
+    "the_world_rank": null,
+    "arwu_shanghai_rank": null,
+    "us_news_global_rank": null,
+    "academic_reputation_score": null,
+    "employer_reputation_score": null,
+    "ranking_applicability": {
+      "qs_world": false,
+      "the_world": false,
+      "arwu": false,
+      "us_news": false,
+      "nirf": false,
+      "naac": false,
+      "tef": false,
+      "other_national": true
+    },
+    "national_accreditations": [
+      {
+        "body": "National Center for Professional Education Quality Assurance Foundation (ANQA)",
+        "grade_or_status": "Positive (Institutional Accreditation for 6 years, joint review with AQAS Germany)",
+        "year": 2026,
+        "country_scope": "AM"
+      },
+      {
+        "body": "National Center for Professional Education Quality Assurance Foundation (ANQA)",
+        "grade_or_status": "Positive (Institutional Accreditation for 4 years)",
+        "year": 2021,
+        "country_scope": "AM"
+      },
+      {
+        "body": "Agency for Quality Assurance through Accreditation of Study Programmes (AQAS / International)",
+        "grade_or_status": "Accredited (Joint Institutional Review and Program Accreditation)",
+        "year": 2025,
+        "country_scope": "AM"
+      }
+    ],
+    "ranking_summary": "Armenian State University of Economics (ASUE) is the premier public economics and business university in Armenia. While ASUE is not ranked in the overall QS World University Rankings, ARWU, or THE World University Rankings, it has attained international rankings in specialized and regional league tables: ranking in band 241-250 in the QS Emerging Europe and Central Asia (EECA) University Rankings 2022 (up from 251-300 in 2021), appearing in the Times Higher Education (THE) Impact Rankings (featured in band 1001+ globally for SDG impact), and ranking in the UI GreenMetric World University Rankings. ASUE holds full national institutional accreditation from ANQA (re-accredited with a positive decision through 2032 in collaboration with AQAS Germany).",
+    "five_year_ranking_path": [
+      {
+        "year": 2023,
+        "ranking_body": "Other",
+        "category": "Sustainability / Green Campus (UI GreenMetric)",
+        "rank_or_band": "1001-1050",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2022,
+        "ranking_body": "QS Regional",
+        "category": "EECA University Rankings",
+        "rank_or_band": "241-250",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2021,
+        "ranking_body": "QS Regional",
+        "category": "EECA University Rankings",
+        "rank_or_band": "251-300",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2021,
+        "ranking_body": "THE",
+        "category": "Impact Rankings",
+        "rank_or_band": "1001+",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "National",
+        "category": "Institutional Accreditation (ANQA / AQAS)",
+        "rank_or_band": "Accredited",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      }
+    ],
+    "department_rankings": [],
+    "data_sources": [
+      {
+        "title": "ANQA - State Accreditation Register of Armenia (Armenian State University of Economics)",
+        "url": "https://register.anqa.am/Accreditations/Details?Id=7e290b42-3076-4a0e-634f-08de7458e7e9",
+        "type": "official"
+      },
+      {
+        "title": "Armenian State University of Economics (ASUE) - International Ranking Portal",
+        "url": "https://asue.am/en/international-programs/-international-ranking",
+        "type": "official"
+      },
+      {
+        "title": "ASUE - QS EECA University Rankings 2022 Results",
+        "url": "https://asue.am/en/news/asue-has-significantly-improved-its-position-in-qs-eeca-university-rankings-2022-rating",
+        "type": "official"
+      },
+      {
+        "title": "ASUE - Times Higher Education Impact Ranking Official Disclosure",
+        "url": "https://asue.am/en/news/asue-was-included-in-the-authoritative-the-times-impact-ranking",
+        "type": "official"
+      }
+    ]
+  }
+}

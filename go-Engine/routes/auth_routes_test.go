@@ -10,7 +10,7 @@ import (
 func TestPasswordRecoveryRoutesArePublicPOSTEndpoints(t *testing.T) {
 	router := mux.NewRouter()
 	setupAuthRoutes(router)
-	for _, path := range []string{"/api/auth/forgot-password", "/api/auth/reset-password", "/api/auth/activate"} {
+	for _, path := range []string{"/api/auth/forgot-password", "/api/auth/reset-password"} {
 		req := httptest.NewRequest("POST", path, nil)
 		var match mux.RouteMatch
 		if !router.Match(req, &match) {

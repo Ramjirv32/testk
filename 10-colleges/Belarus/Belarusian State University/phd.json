@@ -1,0 +1,259 @@
+{
+  "university": "Belarusian State University",
+  "country": "Belarus",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 20,
+  "programs": [
+    [
+      "PhD (Aspirantura) in Physics and Mathematics — Mathematics",
+      "Candidate of Sciences (PhD)",
+      "Mathematics (mathematical analysis, differential equations, mathematical physics, geometry and topology, probability theory and mathematical statistics, mathematical logic/algebra/number theory, computing mathematics, discrete mathematics and mathematical cybernetics)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate (soiskatelstvo)",
+      "Faculty of Mechanics and Mathematics; Faculty of Applied Mathematics and Informatics",
+      "State-funded places (Republican budget) available with stipend for full-time state-funded students; fee-paid places also offered (approx. USD 3,700/yr full-time, USD 2,200/yr part-time as per older published schedule); extra scholarships via Belarusian Republican Foundation for Fundamental Research",
+      "Master's degree (or higher); pass candidate exams in Philosophy and Methodology of Science, foreign language, and IT basics before enrolment for full-time/part-time; pass entrance exam in the specialty (not required for soiskatelstvo form)",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Physics and Mathematics — Mechanics",
+      "Candidate of Sciences (PhD)",
+      "Mechanics (mechanics of deformed solid state; mechanics of liquid, gas and plasma)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Mechanics and Mathematics",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available (approx. USD 3,700/yr full-time)",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam (not required for soiskatelstvo)",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Physics and Mathematics — Physics",
+      "Candidate of Sciences (PhD)",
+      "Physics (experimental physics instruments/methods, theoretical physics, radiophysics, physical electronics, optics, condensed state physics, plasma physics, semiconductor physics, electrophysics, thermal physics, atomic nucleus and elementary particle physics, laser physics)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Physics; Faculty of Radiophysics and Computer Technologies",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; priority specialties include Optics, Condensed State Physics, Semiconductor Physics, Thermal Physics, Atomic Nucleus Physics, Laser Physics",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam. Some specialties available in English",
+      "https://physics.bsu.by/obrazovanie/aspirantura"
+    ],
+    [
+      "PhD (Aspirantura) in Chemical Sciences",
+      "Candidate of Sciences (PhD)",
+      "Chemistry (inorganic, analytical, organic, physical chemistry; high-molecular compounds; chemistry of high energy; chemistry of solid state)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Chemistry",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Biological Sciences",
+      "Candidate of Sciences (PhD)",
+      "Biology (biophysics, molecular biology, biochemistry, plant physiology and biochemistry, biotechnology incl. bionanotechnology, molecular genetics, botany, microbiology, zoology, entomology, genetics, ecology, hydrobiology, parasitology, soil science, physiology, plant protection)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Biology",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam per specialty",
+      "https://bio.bsu.by/science/doctoral/"
+    ],
+    [
+      "PhD (Aspirantura) in Technical Sciences",
+      "Candidate of Sciences (PhD)",
+      "Technical sciences (measurement instruments/methods for ionizing radiation and x-ray devices; instruments and methods for monitoring environment/substances/materials; mathematical modeling, numerical methods and software packages)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "International Sakharov Environmental Institute (ISEI BSU); various technical faculties",
+      "State-funded (Republican budget) and fee-paid basis; soiskatelstvo for candidate exams only on fee-paid basis",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics before enrolment for full-time/part-time; entry specialty exam",
+      "https://www.iseu.bsu.by/en/science/postgraduate-studies/"
+    ],
+    [
+      "PhD (Aspirantura) in Medical Sciences",
+      "Candidate of Sciences (PhD)",
+      "Medical sciences (clinical immunology, allergology)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "International Sakharov Environmental Institute (ISEI BSU)",
+      "State-funded (Republican budget) and fee-paid basis",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://www.iseu.bsu.by/en/science/postgraduate-studies/"
+    ],
+    [
+      "PhD (Aspirantura) in Historical Sciences",
+      "Candidate of Sciences (PhD)",
+      "History (domestic/national history; general/world history; archaeology; ethnography, ethnology and anthropology; historiography, source study and methods of historical research; history of international relations and foreign policy)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of History; Faculty of International Relations",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; some specialties available in English",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Economic Sciences",
+      "Candidate of Sciences (PhD)",
+      "Economics (economic theory; economy and national economy management by branches incl. logistics, entrepreneurship, economic security, regional economy; mathematical and instrumental methods of economics; world economy)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Economics; School of Business of BSU",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; competition for state-funded economics places is very high",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://sb.bsu.by/nauka/aspirantura"
+    ],
+    [
+      "PhD (Aspirantura) in Philosophical Sciences",
+      "Candidate of Sciences (PhD)",
+      "Philosophy (ontology and theory of knowledge; history of philosophy; aesthetics; ethics; logic; philosophy of science and techniques; social philosophy; religious studies, philosophical anthropology and philosophy of culture)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Philosophy and Social Sciences",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; some specialties available in English",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Philological Sciences",
+      "Candidate of Sciences (PhD)",
+      "Philology (Belarusian/Russian/foreign literature; theory of literature and textual study; folklore studies; journalism; Belarusian/Russian/Slavonic languages; theory of language; comparative-historical, typological and comparative linguistics; applied and mathematical linguistics; languages of foreign countries)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Philology; Faculty of Journalism; Faculty of International Relations",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; Theory of Language and Foreign (English) Literature available in English",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://philology.bsu.by/ru/navuka/aspirantura"
+    ],
+    [
+      "PhD (Aspirantura) in Juridical Sciences",
+      "Candidate of Sciences (PhD)",
+      "Law (theory and history of law; constitutional law; civil/business/family/private international law; labour law; natural resources/agrarian/ecological law; criminal law and criminology; criminal procedure, criminalistics and judicial expertise; international and European law; judiciary/prosecution/legal profession; administrative and financial law; civil and arbitration procedure)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Law; Faculty of International Relations",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; high competition",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Pedagogical Sciences",
+      "Candidate of Sciences (PhD)",
+      "Pedagogical sciences (general pedagogics, history of pedagogics and education; theory and methods of education and upbringing by fields/levels; theory and methods of physical upbringing, sport training, health-improving and adaptive physical culture)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Philosophy and Social Sciences; Faculty of Physics (methods of teaching physics); Faculty of Foreign Languages; ISEI BSU",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available. Applicants for pedagogical specialties need higher pedagogical education and at least 2 years work experience in education",
+      "Master's (or higher pedagogical) degree; at least 2 years education work experience; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Psychological Sciences",
+      "Candidate of Sciences (PhD)",
+      "Psychology (general psychology, psychology of personality, history of psychology; medical psychology; social psychology; pedagogical psychology)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Philosophy and Social Sciences",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Sociological Sciences",
+      "Candidate of Sciences (PhD)",
+      "Sociology (theory, methodology and history of sociology; economic sociology and demography; social structure, social institutes and processes; sociology of culture and spiritual life; sociology of management)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Philosophy and Social Sciences",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; some specialties available in English",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Political Sciences",
+      "Candidate of Sciences (PhD)",
+      "Political science (theory of politics, history and methodology of political science; political institutions, ethnopolitical conflict studies, national and political processes and technologies; political issues of international relations and global development)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Law; Faculty of International Relations",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; some specialties available in English",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://fir.bsu.by/science-n-menu/postgraduate-in-menu"
+    ],
+    [
+      "PhD (Aspirantura) in Earth Sciences (Geography and Geology)",
+      "Candidate of Sciences (PhD)",
+      "Earth sciences (general and regional geology; physical geography and biogeography, geography of soils and geochemistry of landscapes; economic, social and political geography; geomorphology and evolution geography; geoecology)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Geography and Geoinformatics",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available; some specialties available in English",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD (Aspirantura) in Culturology",
+      "Candidate of Sciences (PhD)",
+      "Culturology (theory and history of culture)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of International Relations / humanities faculties",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://fir.bsu.by/science-n-menu/postgraduate-in-menu"
+    ],
+    [
+      "PhD (Aspirantura) in Agricultural Sciences",
+      "Candidate of Sciences (PhD)",
+      "Agricultural sciences (plant protection)",
+      "3 years full-time; 4 years part-time; up to 5 years as external candidate",
+      "Faculty of Biology",
+      "State-funded places with stipend for full-time state-funded students; fee-paid places available",
+      "Master's degree; candidate exams in Philosophy, foreign language, IT basics; entry specialty exam",
+      "https://bio.bsu.by/science/doctoral/"
+    ],
+    [
+      "Doctor of Sciences (Doctorantura) — field-based doctoral route (Stage II)",
+      "Doctor of Sciences (Doctor Nauk / DSc)",
+      "All research fields offered at BSU (approx. 122 scientific specialties across physical-mathematical, chemical, biological, technical, medical, historical, economic, philosophical, philological, juridical, pedagogical, psychological, sociological, political, earth and cultural sciences)",
+      "3 years full-time; up to 5 years as external candidate (soiskatelstvo)",
+      "Coordinated by the Postgraduate and Doctoral Studies Department, Main Research Directorate, BSU; across all faculties and research institutes",
+      "State-funded (Republican budget) places available; fee-paid places also offered (approx. USD 4,500 for 3-year doctoral programme per older published schedule)",
+      "Candidate of Sciences degree (equivalent to PhD); scientific publications (articles, monographs, patents) forming the basis of a doctoral dissertation completable within the set term",
+      "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/"
+    ],
+    [
+      "PhD by research — external candidature (Soiskatelstvo) route",
+      "Candidate of Sciences (PhD) / Doctor of Sciences",
+      "All research fields; independent dissertation preparation under scientific supervision (no fixed programme of courses; candidate exams taken during study if master's degree not held)",
+      "Up to 5 years",
+      "Postgraduate and Doctoral Studies Department; all faculties",
+      "Fee-paid basis only for candidate-exam preparation; otherwise state-funded or fee-paid per contract. No entrance exam required",
+      "Higher education diploma and/or master's degree; demonstrated research inclination via publications, research projects or conferences; for part-time/soiskatelstvo at least 2 years practical work experience in positions requiring higher education",
+      "https://bsu.by/obrazovanie/aspirantura-doktorantura-soiskatelstvo/soiskatelstvo-kak-forma-obucheniya-v-aspiranture-i-doktoranture.php"
+    ]
+  ],
+  "funding_overview": [
+    "Postgraduate (aspirantura/PhD) and doctoral education is delivered on state-funded (Republican budget) places financed by state order and by fee-paid contracts with organizations or individuals.",
+    "Full-time state-funded postgraduate students receive a stipend; part-time and external (soiskatelstvo) candidates are generally self-funded or employer-funded.",
+    "Published (older) international fee schedule: full-time PhD ~USD 3,700/yr; part-time ~USD 2,200/yr; external candidate ~USD 4,000/yr; candidate-exam preparation ~USD 4,000; doctoral programme ~USD 4,500. English-taught specialties indicated at approx. USD 5,000-5,500 (individual calculation). International applicants are admitted on a fee-paid basis.",
+    "Additional research funding available through the Belarusian Republican Foundation for Fundamental Research and state research programmes where BSU is the parent organization."
+  ],
+  "notes": "Belarusian State University follows the Belarusian (post-Soviet) two-tier scientific-degree system and does NOT use individually named PhD programs. Doctoral training is FIELD-BASED: Stage I = aspirantura leading to Candidate of Sciences (Kandidat Nauk), internationally recognized as equivalent to PhD; Stage II = doctorantura leading to Doctor of Sciences (Doktor Nauk). Entries above are the faculty/field-level doctoral routes, grouped by branch of science per the national Higher Attestation Commission (VAK) specialty codes. BSU currently trains in ~134-136 aspirantura scientific specialties and ~122 doctorantura specialties; the individual specialty codes are listed inside each field entry. Some 30+ specialties are available in English. Rounds to 20 deduplicated routes (17 Candidate-of-Sciences field routes + Doctorantura route + external soiskatelstvo route, with field variants noted). Fees/duration drawn from published BSU/ISEI sources; exact per-year fees vary and the newest schedule should be confirmed with the BSU admissions office (abiturient@bsu.by). Education is mainly in Russian; some specialties and several master's courses are taught in English. Ranking figures below are approximate/indicative.",
+  "sources": [
+    "https://bsu.by/en/obrazovanie/aspirantura-doktorantura-soiskatelstvo/",
+    "https://bsu.by/obrazovanie/aspirantura-doktorantura-soiskatelstvo/",
+    "https://bsu.by/obrazovanie/aspirantura-doktorantura-soiskatelstvo/aspirantura/",
+    "https://bsu.by/obrazovanie/aspirantura-doktorantura-soiskatelstvo/soiskatelstvo-kak-forma-obucheniya-v-aspiranture-i-doktoranture.php",
+    "https://bsu.by/en/bgu-segodnya/bgu-v-tsifrakh.php",
+    "https://bsu.by/en/educational-process.php",
+    "https://bsu.by/upload/page/79933.pdf",
+    "https://bio.bsu.by/science/doctoral/",
+    "https://philology.bsu.by/ru/navuka/aspirantura",
+    "https://physics.bsu.by/obrazovanie/aspirantura",
+    "https://fir.bsu.by/science-n-menu/postgraduate-in-menu",
+    "https://sb.bsu.by/nauka/aspirantura",
+    "https://www.iseu.bsu.by/en/science/postgraduate-studies/",
+    "https://turkey.mfa.gov.by/docs/belarusian_higher_education-32227.pdf"
+  ],
+  "rankings": {
+    "qs": "551-600 (approx., QS World University Rankings)",
+    "us_news": "null",
+    "the": "1001-1200 (approx., THE World University Rankings)"
+  }
+}

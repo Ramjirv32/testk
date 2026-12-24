@@ -1,0 +1,298 @@
+{
+  "university": "American International University-Bangladesh",
+  "country": "Bangladesh",
+  "focus": "Departments & Faculties",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "unit_fields": [
+      "unit_name",
+      "unit_type",
+      "parent_unit",
+      "unit_link"
+    ]
+  },
+  "total_units": 34,
+  "organization": [
+    [
+      "Faculty of Arts and Social Sciences",
+      "faculty",
+      null,
+      "https://www.aiub.edu/faculties/fass"
+    ],
+    [
+      "Faculty of Business Administration",
+      "faculty",
+      null,
+      "https://www.aiub.edu/faculties/fba"
+    ],
+    [
+      "Faculty of Engineering",
+      "faculty",
+      null,
+      "https://www.aiub.edu/faculties/engg"
+    ],
+    [
+      "Faculty of Health and Life Sciences",
+      "faculty",
+      null,
+      "https://www.aiub.edu/faculties/fhls"
+    ],
+    [
+      "Faculty of Science and Technology",
+      "faculty",
+      null,
+      "https://www.aiub.edu/faculties/fst"
+    ],
+    [
+      "Department of Law",
+      "department",
+      "Faculty of Arts and Social Sciences",
+      "https://www.aiub.edu/faculties/fass/department-of-laws"
+    ],
+    [
+      "Department of Economics",
+      "department",
+      "Faculty of Arts and Social Sciences",
+      "https://www.aiub.edu/faculties/fass/dept-of-economics"
+    ],
+    [
+      "Department of English",
+      "department",
+      "Faculty of Arts and Social Sciences",
+      "https://www.aiub.edu/faculties/fass/dept-of-english"
+    ],
+    [
+      "Department of Journalism and Mass Communication",
+      "department",
+      "Faculty of Arts and Social Sciences",
+      "https://www.aiub.edu/faculties/fass/dept-of-mmc"
+    ],
+    [
+      "Department of Social Science",
+      "department",
+      "Faculty of Arts and Social Sciences",
+      "https://www.aiub.edu/faculties/fass/department-of-social-science"
+    ],
+    [
+      "Department of Accounting",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-accounting"
+    ],
+    [
+      "Department of Business Analytics",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-business-analytics-"
+    ],
+    [
+      "Department of Business Economics",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-business-economics"
+    ],
+    [
+      "Department of Innovation and Entrepreneurship Development",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-innovation-and-entrepreneurship"
+    ],
+    [
+      "Department of Finance",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-finance"
+    ],
+    [
+      "Department of Investment Management",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-investment-management-"
+    ],
+    [
+      "Department of Management",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-management-and-hrm"
+    ],
+    [
+      "Department of HRM",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-hrm"
+    ],
+    [
+      "Department of Management Information Systems",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-management-information-systems"
+    ],
+    [
+      "Department of Marketing",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-marketing"
+    ],
+    [
+      "Department of International Business",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-international-business"
+    ],
+    [
+      "Department of Tourism and Hospitality Management",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-travelling-and-tourism"
+    ],
+    [
+      "Department of Operations and Supply Chain Management",
+      "department",
+      "Faculty of Business Administration",
+      "https://www.aiub.edu/faculties/fba/departments/department-of-operations-and-supply-chain-management"
+    ],
+    [
+      "Electrical & Electronic Engineering (EEE)",
+      "department",
+      "Faculty of Engineering",
+      "https://www.aiub.edu/faculties/engg/departments/eee"
+    ],
+    [
+      "Industrial & Production Engineering (IPE)",
+      "department",
+      "Faculty of Engineering",
+      "https://www.aiub.edu/faculties/engg/departments/ipe"
+    ],
+    [
+      "Architecture",
+      "department",
+      "Faculty of Engineering",
+      "https://www.aiub.edu/faculties/engg/departments/arch"
+    ],
+    [
+      "Computer Engineering (CoE)",
+      "department",
+      "Faculty of Engineering",
+      "https://www.aiub.edu/faculties/engg/departments/coe"
+    ],
+    [
+      "Department of Public Health",
+      "department",
+      "Faculty of Health and Life Sciences",
+      "https://www.aiub.edu/faculties/fhls/dept-of-public-health"
+    ],
+    [
+      "Department of Biochemistry and Molecular Biology",
+      "department",
+      "Faculty of Health and Life Sciences",
+      "https://www.aiub.edu/faculties/fhls/department-of-biochemistry-and-molecular-biology"
+    ],
+    [
+      "Department of Microbiology",
+      "department",
+      "Faculty of Health and Life Sciences",
+      "https://www.aiub.edu/faculties/fhls/department-of-microbiology"
+    ],
+    [
+      "Department of Data Science",
+      "department",
+      "Faculty of Science and Technology",
+      "https://www.aiub.edu/faculties/fst/departments/department-of-data-science"
+    ],
+    [
+      "Department of Network Engineering",
+      "department",
+      "Faculty of Science and Technology",
+      "https://www.aiub.edu/faculties/fst/departments/department-of-network-engineering"
+    ],
+    [
+      "Department of Chemistry",
+      "department",
+      "Faculty of Science and Technology",
+      "https://www.aiub.edu/faculties/fst/departments/department-of-chemistry"
+    ],
+    [
+      "Department of Physics",
+      "department",
+      "Faculty of Science and Technology",
+      "https://www.aiub.edu/faculties/fst/departments/department-of-physics"
+    ],
+    [
+      "Department of Mathematics",
+      "department",
+      "Faculty of Science and Technology",
+      "https://www.aiub.edu/faculties/fst/departments/departments-of-mathematics"
+    ],
+    [
+      "Department of Computer Science",
+      "department",
+      "Faculty of Science and Technology",
+      "https://www.aiub.edu/faculties/fst/departments/department-of-computer-science"
+    ],
+    [
+      "Institute of Continuing Education",
+      "institute",
+      null,
+      "https://ice.aiub.edu/"
+    ],
+    [
+      "Dr. Anwarul Abedin Institute of Innovation (D2A2I)",
+      "institute",
+      null,
+      "https://d2a2i.aiub.edu/"
+    ],
+    [
+      "Research Center for Sustainable Energy Research (CSER)",
+      "center",
+      null,
+      "https://www.aiub.edu/research/research-center/center-for-sustainable-energy-research-cser"
+    ],
+    [
+      "Center for Nanotechnology Research (CNR)",
+      "center",
+      null,
+      "https://www.aiub.edu/research/research-center/center-for-nanotechnology-research-cnr"
+    ],
+    [
+      "Business Incubation Center (BIC)",
+      "center",
+      null,
+      "https://www.aiub.edu/research/research-center/business-incubation-center"
+    ],
+    [
+      "Center for VLSI and Embedded Systems (CVES)",
+      "center",
+      null,
+      "https://www.aiub.edu/research/research-center/center-for-vlsi-and-embedded-systems-cves"
+    ]
+  ],
+  "research_institutes": [
+    "Institute of Continuing Education (ICE) — https://ice.aiub.edu/",
+    "Dr. Anwarul Abedin Institute of Innovation (D2A2I) — https://d2a2i.aiub.edu/",
+    "Center for Sustainable Energy Research (CSER) — https://www.aiub.edu/research/research-center/center-for-sustainable-energy-research-cser",
+    "Center for Nanotechnology Research (CNR) — https://www.aiub.edu/research/research-center/center-for-nanotechnology-research-cnr",
+    "Business Incubation Center (BIC) — https://www.aiub.edu/research/research-center/business-incubation-center",
+    "Center for VLSI and Embedded Systems (CVES) — https://www.aiub.edu/research/research-center/center-for-vlsi-and-embedded-systems-cves",
+    "AI Supercomputing Lab — https://www.aiub.edu/research/research-lab/ai-supercomputing-lab",
+    "Cyber Security and Digital Forensics Lab — https://www.aiub.edu/research/research-lab/cyber-security-and-digital-forensics-laboratory",
+    "Animation and Game Development Lab — https://www.aiub.edu/research/research-lab/the-next-generation-animation-and-game-development-lab",
+    "Molecular Biology Laboratory",
+    "Bioinformatics Laboratory",
+    "Biotechnology Laboratory"
+  ],
+  "notes": "Structure is faculty-based: 5 top-level faculties (FASS, FBA, FE, FHLS, FST) under the university, with departments beneath them. Faculty of Engineering names its departments by discipline/abbreviation (EEE, IPE, CoE, Architecture) rather than 'Department of' prefix; a Mechanical Engineering program is offered under the faculty without a separate department page listed. Department of Economics is administratively under FASS but Economics is also taught within the BBA program in FBA. Two standalone institutes (ICE, D2A2I) and four research centers operate outside the faculty structure. AIUB is a private university; accreditation oversight by Bangladesh Accreditation Council (BAC) and University Grants Commission (UGC); internal quality assurance via IQAC. Entry year 2027 noted; department/faculty units listed reflect the institution's current published structure. Some department URLs contain trailing hyphens or minor slug irregularities as published on the official site — verify with official source if exact addressing is required.",
+  "sources": [
+    "Tier 1 (official): https://www.aiub.edu/faculties",
+    "Tier 1 (official): https://www.aiub.edu/faculties/fass",
+    "Tier 1 (official): https://www.aiub.edu/faculties/fba",
+    "Tier 1 (official): https://www.aiub.edu/faculties/engg",
+    "Tier 1 (official): https://www.aiub.edu/faculties/fhls",
+    "Tier 1 (official): https://www.aiub.edu/faculties/fst",
+    "Tier 1 (official): https://www.aiub.edu/research (research centers/institutes)"
+  ],
+  "rankings": {
+    "qs": null,
+    "us_news": null,
+    "the": null
+  }
+}

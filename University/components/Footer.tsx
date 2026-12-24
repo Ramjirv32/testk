@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import NewsletterForm from './Footer/NewsletterForm';
 import Image from 'next/image';
 import { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -101,19 +102,20 @@ export default function Footer() {
 
       <footer className="footer_section">
         <div className="container">
+          <NewsletterForm />
           <div className="row">
             <div className="col-lg-3 col-md-3 col-sm-12">
               <div className="footer_link">
                 <h5>TRU.COM</h5>
                 <ul className="footer_ul_li">
                   <li>
-                    <Link href="/all-blogs">Blogs</Link>
+                    <Link prefetch={false} href="/all-blogs">Blogs</Link>
                   </li>
                   <li>
-                    <Link href="/academic_institution">Academic Institutions</Link>
+                    <Link prefetch={false} href="/academic_institution">Academic Institutions</Link>
                   </li>
                   <li>
-                    <Link href="/contact">Contact Us</Link>
+                    <Link prefetch={false} href="/contact">Contact Us</Link>
                   </li>
                 </ul>
               </div>
@@ -123,19 +125,19 @@ export default function Footer() {
                 <h5>Help</h5>
                 <ul className="footer_ul_li">
                   <li>
-                    <Link href="/career">Career</Link>
+                    <Link prefetch={false} href="/career">Career</Link>
                   </li>
                   <li>
                     <a href="/login" onClick={(e) => handleLinkClick(e, '/login')}>Membership Details</a>
                   </li>
                   <li>
-                    <Link href="/terms_condition">Terms & Conditions</Link>
+                    <Link prefetch={false} href="/terms_condition">Terms & Conditions</Link>
                   </li>
                   <li>
-                    <Link href="/contact">Customer Support</Link>
+                    <Link prefetch={false} href="/contact">Customer Support</Link>
                   </li>
                   <li>
-                    <Link href="/privacy_policy">Privacy Policy</Link>
+                    <Link prefetch={false} href="/privacy_policy">Privacy Policy</Link>
                   </li>
                 </ul>
               </div>
@@ -145,7 +147,10 @@ export default function Footer() {
                 <h5>Resources</h5>
                 <ul className="footer_ul_li">
                   <li>
-                    <Link href="/all-university">University</Link>
+                    <Link prefetch={false} href="/all-university">University</Link>
+                  </li>
+                  <li>
+                    <Link prefetch={false} href="/compare">Compare Universities</Link>
                   </li>
                   <li>
                     <a href="/login" onClick={(e) => handleLinkClick(e, '/login')}>Students</a>

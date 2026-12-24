@@ -1,0 +1,159 @@
+{
+  "college_name": "Belarusian State University",
+  "country": "Belarus",
+  "iso_alpha_2": "BY",
+  "iso_alpha_3": "BLR",
+  "rankings": {
+    "academic_reputation_score": null,
+    "arwu_shanghai_rank": null,
+    "data_sources": [
+      {
+        "title": "QS World University Rankings - Belarusian State University profile, Wayback capture dated 16 Feb 2026",
+        "type": "ranking",
+        "url": "https://web.archive.org/web/20260216094258/https://www.topuniversities.com/universities/belarusian-state-university"
+      },
+      {
+        "title": "QS World University Rankings - Belarusian State University profile",
+        "type": "ranking",
+        "url": "https://www.topuniversities.com/universities/belarusian-state-university"
+      },
+      {
+        "title": "ShanghaiRanking ARWU - Belarusian State University profile",
+        "type": "ranking",
+        "url": "https://www.shanghairanking.com/institution/belarusian-state-university"
+      },
+      {
+        "title": "Times Higher Education - Belarusian State University profile, temporarily suspended",
+        "type": "ranking",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/belarusian-state-university"
+      },
+      {
+        "title": "uniRank - Belarusian State University institutional recognition record",
+        "type": "ranking",
+        "url": "https://www.unirank.org/by/uni/belarusian-state-university/"
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "Physics",
+        "rank": "401-500",
+        "ranking_body": "ARWU Global Ranking of Academic Subjects (GRAS)",
+        "score": null,
+        "year": 2024
+      }
+    ],
+    "employer_reputation_score": null,
+    "five_year_ranking_path": [
+      {
+        "badge_type": null,
+        "category": "QS World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "=295",
+        "ranking_body": "QS World",
+        "score": null,
+        "year": 2022
+      },
+      {
+        "badge_type": null,
+        "category": "QS World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "=288",
+        "ranking_body": "QS World",
+        "score": null,
+        "year": 2023
+      },
+      {
+        "badge_type": null,
+        "category": "QS World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "=387",
+        "ranking_body": "QS World",
+        "score": null,
+        "year": 2024
+      },
+      {
+        "badge_type": null,
+        "category": "QS World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "387",
+        "ranking_body": "QS World",
+        "score": null,
+        "year": 2025
+      },
+      {
+        "badge_type": null,
+        "category": "QS World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "447",
+        "ranking_body": "QS World",
+        "score": null,
+        "year": 2026
+      }
+    ],
+    "latest_year": 2026,
+    "national_accreditations": [
+      {
+        "body": "Ministry of Education of the Republic of Belarus",
+        "country_scope": "BY",
+        "grade_or_status": "Official institutional recognition and state accreditation",
+        "year": 2004
+      }
+    ],
+    "national_rank": null,
+    "qs_regional_rank": null,
+    "qs_world_rank": "447 (QS World University Rankings 2026)",
+    "ranking_applicability": {
+      "arwu": true,
+      "naac": false,
+      "nirf": false,
+      "other_national": false,
+      "qs_world": true,
+      "tef": false,
+      "the_world": true,
+      "us_news": true
+    },
+    "ranking_dimensions": [
+      {
+        "dimension": "GRAS Physics - World-Class Faculty",
+        "maximum_score": null,
+        "score": 0,
+        "source_url": "https://www.shanghairanking.com/institution/belarusian-state-university",
+        "year": 2024
+      },
+      {
+        "dimension": "GRAS Physics - World-Class Output",
+        "maximum_score": null,
+        "score": 26.3,
+        "source_url": "https://www.shanghairanking.com/institution/belarusian-state-university",
+        "year": 2024
+      },
+      {
+        "dimension": "GRAS Physics - High Quality Research (Q1)",
+        "maximum_score": null,
+        "score": 24.5,
+        "source_url": "https://www.shanghairanking.com/institution/belarusian-state-university",
+        "year": 2024
+      },
+      {
+        "dimension": "GRAS Physics - Research Impact (CNCI)",
+        "maximum_score": null,
+        "score": 33.9,
+        "source_url": "https://www.shanghairanking.com/institution/belarusian-state-university",
+        "year": 2024
+      },
+      {
+        "dimension": "GRAS Physics - International Collaboration",
+        "maximum_score": null,
+        "score": 19.5,
+        "source_url": "https://www.shanghairanking.com/institution/belarusian-state-university",
+        "year": 2024
+      }
+    ],
+    "ranking_summary": "No official Belarus national league table was located, so no national or state rank is reported. QS is the only global body whose own table page was verified for this institution: its university profile (archived 16 Feb 2026) states a QS World University Rankings 2026 position of #447, and its ranking history shows #=295 (2022), #=288 (2023), #=387 (2024), #387 (2025) and #447 (2026). The same QS profile lists #301-350 in the QS WUR Ranking By Subject, #251-300 in the Graduate Employability Ranking and #22 in the EECA University Rankings, but no edition year is printed for those three tables, so they are not used as edition-labelled fields. Times Higher Education returns a Belarusian State University profile marked temporarily suspended with no rank. The ShanghaiRanking profile lists no ARWU overall position, only Physics at #401-500 in the 2024 Global Ranking of Academic Subjects. The U.S. News global university page was unreachable, so its rank is null. Institutionally, Belarusian State University is recognized and accredited by the Ministry of Education of the Republic of Belarus, with first recognition recorded in 2004.",
+    "state_rank": null,
+    "the_world_rank": null,
+    "us_news_global_rank": null
+  },
+  "short_name": "BSU",
+  "total": 17
+}

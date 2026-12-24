@@ -1,75 +1,25 @@
-# Dependencies
+# Dependencies / build output
 node_modules/
-
-# Environment variables
-.env
-.env.local
-.env.*
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.log
-*.tmp
-*.swp
-.vscode/
-.idea/
+.next/
+out/
 dist/
 build/
-target/
-.gradle/
-.mypy_cache/
-.pytest_cache/
-htmlcov/
+__pycache__/
+*.pyc
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+*.local
+
+# Go binaries / logs
+go-Engine-server
+go-Engine-server-*
+*.log
+*.cpuprofile
+
+# OS / editor
 .DS_Store
-Thumbs.db
-
-# Compressed files
-*.zip
-*.gz
-*.tar
-*.tgz
-*.bz2
-*.xz
-*.7z
-*.rar
-*.zst
-*.lz4
-*.lzh
-*.cab
-*.arj
-*.rpm
-*.deb
-*.Z
-*.lz
-*.lzo
-*.tar.gz
-*.tar.bz2
-*.tar.xz
-*.tar.zst
-
-# Go Binaries
-go-Engine/server
-go-Engine/engine_check_bin
-go-Engine/gobackend
-go-Engine/main
-go-Engine/bin/
-
-# Next.js
-.next/
-University/.next/
+.idea/
+.vscode/

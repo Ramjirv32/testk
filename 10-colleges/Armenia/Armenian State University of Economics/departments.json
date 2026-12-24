@@ -1,0 +1,217 @@
+{
+  "university": "Armenian State University of Economics",
+  "country": "Armenia",
+  "focus": "Departments & Faculties",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "unit_fields": [
+      "unit_name",
+      "unit_type",
+      "parent_unit",
+      "unit_link"
+    ]
+  },
+  "total_units": 30,
+  "organization": [
+    [
+      "ASUE College (Yerevan State Financial and Economic College)",
+      "college",
+      null,
+      "https://asue.am/en/asue/college"
+    ],
+    [
+      "Gyumri Branch",
+      "college",
+      null,
+      "https://asue.am/en/gyumri"
+    ],
+    [
+      "Yeghegnadzor Branch",
+      "college",
+      null,
+      "https://asue.am/en/yeghegnadzor"
+    ],
+    [
+      "Faculty of Management",
+      "faculty",
+      null,
+      "https://asue.am/en/faculty/management"
+    ],
+    [
+      "Chair of Management",
+      "department",
+      "Faculty of Management",
+      "https://asue.am/en/faculty/management/chair-of-management"
+    ],
+    [
+      "Chair of Service-Based Business Management",
+      "department",
+      "Faculty of Management",
+      "https://asue.am/en/faculty/management/chair-of-microeconomics-and-organization"
+    ],
+    [
+      "Chair of Languages",
+      "department",
+      "Faculty of Management",
+      "https://asue.am/en/faculty/management/languagues"
+    ],
+    [
+      "Chair of Higher Mathematics",
+      "department",
+      "Faculty of Management",
+      "https://asue.am/en/faculty/other"
+    ],
+    [
+      "UNESCO Chair on Education Management",
+      "department",
+      "Faculty of Management",
+      "https://asue.am/en/faculty/management/unesco-chair-on-education-management"
+    ],
+    [
+      "Faculty of Economics",
+      "faculty",
+      null,
+      "https://asue.am/en/faculty/economics"
+    ],
+    [
+      "Chair of Theory of Economics",
+      "department",
+      "Faculty of Economics",
+      "https://asue.am/en/faculty/mth/chair-of-theory-of-economics"
+    ],
+    [
+      "Chair of Applied Economics",
+      "department",
+      "Faculty of Economics",
+      "https://asue.am/en/faculty/mth/chair-of-macroeconomics"
+    ],
+    [
+      "Chair of International Economic Relations",
+      "department",
+      "Faculty of Economics",
+      "https://asue.am/en/faculty/mth/chair-of-international-economic-relations"
+    ],
+    [
+      "Chair of Environment and Sustainable Development",
+      "department",
+      "Faculty of Economics",
+      "https://asue.am/en/faculty/mth/chair-of-environmental-economics"
+    ],
+    [
+      "Chair of Social Sciences",
+      "department",
+      "Faculty of Economics",
+      "https://asue.am/en/faculty/other"
+    ],
+    [
+      "Faculty of Applied Finance",
+      "faculty",
+      null,
+      "https://asue.am/en/faculty/fin"
+    ],
+    [
+      "Chair of Finance",
+      "department",
+      "Faculty of Applied Finance",
+      "https://asue.am/en/faculty/fin/chair-of-finance"
+    ],
+    [
+      "Chair of Financial Markets and Institutions",
+      "department",
+      "Faculty of Applied Finance",
+      "https://asue.am/en/faculty/fin/chair-of-banking-and-insurance"
+    ],
+    [
+      "Faculty of Marketing and Business Administration",
+      "faculty",
+      null,
+      "https://asue.am/en/faculty/marqet"
+    ],
+    [
+      "Chair of Marketing",
+      "department",
+      "Faculty of Marketing and Business Administration",
+      "https://asue.am/en/faculty/other"
+    ],
+    [
+      "Chair of Business Administration",
+      "department",
+      "Faculty of Marketing and Business Administration",
+      "https://asue.am/en/faculty/other"
+    ],
+    [
+      "Chair of International Business",
+      "department",
+      "Faculty of Marketing and Business Administration",
+      "https://asue.am/en/faculty/other"
+    ],
+    [
+      "Chair of Physical Education, Emergency Situations and Civil Defense",
+      "department",
+      "Faculty of Marketing and Business Administration",
+      "https://asue.am/en/faculty/other"
+    ],
+    [
+      "Faculty of Accounting and Auditing",
+      "faculty",
+      null,
+      "https://asue.am/en/faculty/hashv"
+    ],
+    [
+      "Chair of Financial Accounting",
+      "department",
+      "Faculty of Accounting and Auditing",
+      "https://asue.am/en/faculty/other"
+    ],
+    [
+      "Chair of Managerial Accounting and Auditing",
+      "department",
+      "Faculty of Accounting and Auditing",
+      "https://asue.am/en/faculty/other"
+    ],
+    [
+      "Faculty of Information Technologies and Data Science",
+      "faculty",
+      null,
+      "https://asue.am/en/faculty/inf"
+    ],
+    [
+      "Chair of Statistics and Data Science",
+      "department",
+      "Faculty of Information Technologies and Data Science",
+      "https://asue.am/en/faculty/inf"
+    ],
+    [
+      "Chair of Actuarial and Financial Mathematics",
+      "department",
+      "Faculty of Information Technologies and Data Science",
+      "https://asue.am/en/faculty/inf"
+    ],
+    [
+      "Chair of Business Information Systems and Information Technologies",
+      "department",
+      "Faculty of Information Technologies and Data Science",
+      "https://asue.am/en/faculty/inf"
+    ]
+  ],
+  "research_institutes": [
+    "AMBERD Research Center (ASUE Think Tank)",
+    "Research Center for Financial Technologies and Innovations",
+    "Center for Lifelong Learning and Continuing Education"
+  ],
+  "notes": "Armenian State University of Economics (ASUE) operates under a specialized post-Soviet faculty-chair model consisting of 6 core academic faculties hosting 21 academic chairs (departments), including an affiliated vocational college (Yerevan State Financial and Economic College) and two regional branch campuses in Gyumri and Yeghegnadzor (admissions to Yeghegnadzor were suspended in 2022/2023 with current cohort phase-out). AMBERD Research Center functions as ASUE's primary university-affiliated think tank.",
+  "sources": [
+    "https://asue.am/en/faculty [Tier 1 - Official]",
+    "https://asue.am/en/faculty/other [Tier 1 - Official]",
+    "https://asue.am/en/amberd/about [Tier 1 - Official]",
+    "https://asue.am/en/asue/college [Tier 1 - Official]",
+    "https://www.hesc.am/en/organizations/armenian-state-university-of-economics-snco-gyumri-branch/ [Tier 2 - National/Portal]",
+    "https://www.topuniversities.com/universities/armenian-state-university-economics [Tier 3 - Ranking]",
+    "https://www.timeshighereducation.com/world-university-rankings/armenian-state-university-economics [Tier 3 - Ranking]"
+  ],
+  "rankings": {
+    "qs": "#241-250 (QS EECA)",
+    "us_news": null,
+    "the": "Reporter / 1501+ (THE Impact Rankings 2025)"
+  }
+}

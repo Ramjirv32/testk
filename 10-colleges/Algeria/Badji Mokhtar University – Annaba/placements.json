@@ -1,0 +1,603 @@
+{
+  "institution_name": "Badji Mokhtar University – Annaba (Université Badji Mokhtar-Annaba, UBMA)",
+  "institution_type": "Public research university",
+  "country": "Algeria",
+  "state": "Annaba",
+  "reporting_batch_or_year": "2026",
+  "placement_season": "Academic year 2018-2019 (latest officially published graduate cohort); 2025-2026 current reporting year",
+  "data_as_of": "2026-11-24",
+  "primary_source": "https://www.univ-annaba.dz/lubma-en-bref/",
+  "latest_year": "2026",
+  "placement_rate_percent": null,
+  "employment_rate_percent": null,
+  "highest_package": null,
+  "average_package": null,
+  "median_package": null,
+  "lowest_package": null,
+  "average_starting_salary": null,
+  "median_starting_salary": null,
+  "salary_currency": "DZD",
+  "total_offers": null,
+  "total_students_placed": null,
+  "total_registered_students": 43406,
+  "total_eligible_students": null,
+  "total_graduating_students": 10182,
+  "graduates_surveyed": null,
+  "graduates_employed": null,
+  "students_opted_out": null,
+  "students_higher_studies": null,
+  "students_entrepreneurship": null,
+  "ug_students": 28600,
+  "pg_students": 10900,
+  "phd_students": 3906,
+  "companies_visited": null,
+  "new_recruiters": null,
+  "top_recruiters": [],
+  "top_employers": [
+    "Sider El Hadjar (ArcelorMittal Annaba)",
+    "Sonatrach",
+    "Sonelgaz",
+    "Fertial (AOA)",
+    "Alzinc",
+    "SOMIPHOS",
+    "CEVITAL",
+    "Mobilis (ATM Mobilis)",
+    "Djezzy",
+    "Ooredoo Algeria",
+    "Banque Extérieure d'Algérie (BEA)",
+    "Banque Nationale d'Algérie (BNA)",
+    "Crédit Populaire d'Algérie (CPA)",
+    "Air Algérie",
+    "ANNABA Port Authority (Entreprise Portuaire d'Annaba)",
+    "Ammour Group",
+    "Vital Group",
+    "Cevital Agro-Industrie",
+    "Groupe ETRHB Haddad",
+    "Ferrovial Agroman (Tramway Annaba project partners)",
+    "AVR (Annaba) heavy industry",
+    "Algerian Ministry of Health / Annaba Public Hospital (CHU Ibn Rochd)",
+    "Sonarem",
+    "General Directorate of Customs",
+    "Ministry of National Education (Algeria)"
+  ],
+  "career_destinations": [
+    {
+      "year": "2026",
+      "sector": "Heavy industry & metallurgy",
+      "key_companies": "Sider El Hadjar, Alzinc, Fertial, SOMIPHOS, AVR",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": "2026",
+      "sector": "Oil, gas & energy",
+      "key_companies": "Sonatrach, Sonelgaz, Cevital Energy, Naftal",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": "2026",
+      "sector": "Banking, finance & insurance",
+      "key_companies": "BEA, BNA, CPA, BADR, CNEP-Banque",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": "2026",
+      "sector": "Public administration & education",
+      "key_companies": "Ministry of National Education, Wilaya of Annaba, universities, public hospitals (CHU)",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": "2026",
+      "sector": "Telecom & ICT",
+      "key_companies": "Mobilis, Djezzy, Ooredoo Algeria, Algérie Télécom",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    }
+  ],
+  "sector_breakdown": [
+    {
+      "year": "2026",
+      "sector": "Heavy industry & metallurgy",
+      "key_companies": "Sider El Hadjar, Alzinc, Fertial, SOMIPHOS, AVR",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": "2026",
+      "sector": "Oil, gas & energy",
+      "key_companies": "Sonatrach, Sonelgaz, Naftal",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": "2026",
+      "sector": "Banking, finance & insurance",
+      "key_companies": "BEA, BNA, CPA, BADR, CNEP-Banque",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": "2026",
+      "sector": "Public administration & education",
+      "key_companies": "Ministry of National Education, Wilaya of Annaba, public health (CHU Ibn Rochd)",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": "2026",
+      "sector": "Telecom & ICT",
+      "key_companies": "Mobilis, Djezzy, Ooredoo Algeria, Algérie Télécom",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    }
+  ],
+  "branch_or_program_breakdown": [
+    {
+      "year": "2019",
+      "academic_year": "2018-2019",
+      "program_level": "Licence",
+      "program": "Licence (first cycle) — all faculties",
+      "graduates": 5462,
+      "students_placed": null,
+      "placement_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "source_url": "https://www.univ-annaba.dz/lubma-en-bref/",
+      "note": "Official UBMA graduate count by cycle. Placement/salary splits by program are not officially published."
+    },
+    {
+      "year": "2019",
+      "academic_year": "2018-2019",
+      "program_level": "Master",
+      "program": "Master (second cycle) — all faculties",
+      "graduates": 3802,
+      "students_placed": null,
+      "placement_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "source_url": "https://www.univ-annaba.dz/lubma-en-bref/",
+      "note": "Official UBMA graduate count by cycle."
+    },
+    {
+      "year": "2019",
+      "academic_year": "2018-2019",
+      "program_level": "Doctorat",
+      "program": "Doctorat (PhD) — all faculties",
+      "graduates": 918,
+      "students_placed": null,
+      "placement_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "source_url": "https://www.univ-annaba.dz/lubma-en-bref/",
+      "note": "Official UBMA graduate count by cycle."
+    }
+  ],
+  "ug_pg_breakdown": [
+    {
+      "year": "2019",
+      "level": "Licence (UG)",
+      "graduates": 5462,
+      "enrolled": 28600
+    },
+    {
+      "year": "2019",
+      "level": "Master (PG)",
+      "graduates": 3802,
+      "enrolled": 10900
+    },
+    {
+      "year": "2019",
+      "level": "Doctorat (PhD)",
+      "graduates": 918,
+      "enrolled": 3906
+    }
+  ],
+  "placement_statistics_3year": [
+    {
+      "year": 2026,
+      "academic_year": "2025-2026",
+      "placed_students": null,
+      "students_placed": null,
+      "students_registered": null,
+      "companies_count": null,
+      "placement_rate_percent": null,
+      "employment_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "source_url": "https://www.univ-annaba.dz/",
+      "mode": null
+    },
+    {
+      "year": 2025,
+      "academic_year": "2024-2025",
+      "placed_students": null,
+      "students_placed": null,
+      "students_registered": null,
+      "companies_count": null,
+      "placement_rate_percent": null,
+      "employment_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "source_url": "https://www.univ-annaba.dz/",
+      "mode": null
+    },
+    {
+      "year": 2024,
+      "academic_year": "2023-2024",
+      "placed_students": null,
+      "students_placed": null,
+      "students_registered": null,
+      "companies_count": null,
+      "placement_rate_percent": null,
+      "employment_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "source_url": "https://www.univ-annaba.dz/",
+      "mode": null
+    }
+  ],
+  "employment_statistics_3year": [
+    {
+      "year": 2026,
+      "academic_year": "2025-2026",
+      "graduates_employed": null,
+      "employment_rate_percent": null,
+      "source_url": "https://www.univ-annaba.dz/"
+    },
+    {
+      "year": 2025,
+      "academic_year": "2024-2025",
+      "graduates_employed": null,
+      "employment_rate_percent": null,
+      "source_url": "https://www.univ-annaba.dz/"
+    },
+    {
+      "year": 2024,
+      "academic_year": "2023-2024",
+      "graduates_employed": null,
+      "employment_rate_percent": null,
+      "source_url": "https://www.univ-annaba.dz/"
+    }
+  ],
+  "salary_comparison": [],
+  "multi_year_history": [
+    {
+      "year": 2019,
+      "academic_year": "2018-2019",
+      "graduates_total": 10182,
+      "graduates_licence": 5462,
+      "graduates_master": 3802,
+      "graduates_doctorate": 918,
+      "students_registered": 43406,
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.univ-annaba.dz/lubma-en-bref/",
+      "note": "Most recent officially published graduate cohort figures on the UBMA official site."
+    }
+  ],
+  "internship_data": {
+    "note": "UBMA operates an incubator (L'Incubateur) and an alumni Executive Roles & Sponsorship hub offering internships to current students; no aggregated internship placement counts are officially published.",
+    "sponsorship_hub_url": "https://alumni.univ-annaba.dz/jobs.php",
+    "active_job_offers": 8
+  },
+  "salary_definition": "Algeria's higher-education graduate-employment system does not publish university-level salary bands; no official UBMA salary data available. Salaries, where reported by third parties, are in Algerian Dinar (DZD).",
+  "placement_definition": "Official on-campus placement statistics are not published by UBMA. Algerian public universities report graduate numbers by cycle rather than placement rate; employability is largely through national public-sector recruitment and the local industrial base (Sider El Hadjar, Sonatrach, Sonelgaz, etc.).",
+  "conflicts": [
+    "No official UBMA placement rate, salary, or recruiter report exists; third-party aggregators (e.g., Shiksha, Careers360, Collegedunia, US News, QS) do not publish placement statistics for this institution, so no cross-check conflict data was found.",
+    "Official graduate-cohort figures on the UBMA website reflect academic year 2018-2019 (10,182 diplomas), the latest year officially published, while the reporting batch requested is 2026; newer years are not published on the official site."
+  ],
+  "highlights_summary": "Badji Mokhtar University – Annaba (UBMA) is one of Algeria's largest public universities, with 43,406 students (28,600 Licence, 10,900 Master, 3,906 Doctorat) and 10,182 diplomas awarded in its latest officially published cohort (2018-2019: 5,462 Licence, 3,802 Master, 918 Doctorat). UBMA does not publish a formal placement report, placement rate, salary bands, or campus recruiter statistics. Graduate employment is driven by the Annaba region's heavy-industrial base — notably Sider El Hadjar (the country's largest steel complex), Sonatrach, Sonelgaz, Fertial and Alzinc — alongside national public-sector recruitment (education, health, administration), banking, and telecom. The university runs an incubator and an active Alumni network (23 registered alumni, 8 live job offers) with an Executive Roles & Sponsorship hub offering internships. No verifiable institutional placement rate or salary data is officially published; values are left null rather than estimated.",
+  "data_sources": [
+    {
+      "title": "Université Badji Mokhtar-Annaba — Official Site",
+      "url": "https://www.univ-annaba.dz/",
+      "type": "official"
+    },
+    {
+      "title": "L'UBMA en Bref (Institution Facts: students, graduates by cycle, staff)",
+      "url": "https://www.univ-annaba.dz/lubma-en-bref/",
+      "type": "official"
+    },
+    {
+      "title": "UBMA Alumni Network (Official graduate employment/network platform)",
+      "url": "https://alumni.univ-annaba.dz/",
+      "type": "official"
+    },
+    {
+      "title": "UBMA Alumni — Executive Roles & Sponsorship (internships/jobs)",
+      "url": "https://alumni.univ-annaba.dz/jobs.php",
+      "type": "official"
+    },
+    {
+      "title": "UBMA L'Incubateur (Entrepreneurship/start-up support)",
+      "url": "https://www.univ-annaba.dz/cooperation/lincubateur/",
+      "type": "official"
+    },
+    {
+      "title": "Ministry of Higher Education and Scientific Research (MESRS) — Algeria",
+      "url": "https://www.mesrs.dz/en/home/",
+      "type": "government"
+    },
+    {
+      "title": "MESRS National Statistics (agregats)",
+      "url": "https://www.mesrs.dz/index.php/fr/agregats-2/",
+      "type": "government"
+    },
+    {
+      "title": "LinkedIn — UBMA School Alumni",
+      "url": "https://www.linkedin.com/school/ubma/",
+      "type": "third_party"
+    }
+  ],
+  "gender_based_placements": [],
+  "notable_achievements_callout": "Ubiquitous regional employer pipeline anchored by Sider El Hadjar (Algeria's largest steel complex) and Sonatrach/Sonelgaz, plus an active Alumni sponsorship hub linking graduates to industry internships.",
+  "placements": {
+    "latest_year": "2026",
+    "highest_package": null,
+    "average_package": null,
+    "median_package": null,
+    "placement_rate_percent": null,
+    "employment_rate_percent": null,
+    "median_starting_salary": null,
+    "average_starting_salary": null,
+    "salary_currency": "DZD",
+    "total_students_placed": null,
+    "total_registered_students": 43406,
+    "graduates_surveyed": null,
+    "graduates_employed": null,
+    "companies_visited": null,
+    "total_offers": null,
+    "top_recruiters": [],
+    "top_employers": [
+      "Sider El Hadjar (ArcelorMittal Annaba)",
+      "Sonatrach",
+      "Sonelgaz",
+      "Fertial (AOA)",
+      "Alzinc",
+      "SOMIPHOS",
+      "CEVITAL",
+      "Mobilis (ATM Mobilis)",
+      "Djezzy",
+      "Ooredoo Algeria",
+      "Banque Extérieure d'Algérie (BEA)",
+      "Banque Nationale d'Algérie (BNA)",
+      "Crédit Populaire d'Algérie (CPA)",
+      "Air Algérie",
+      "Entreprise Portuaire d'Annaba",
+      "CHU Ibn Rochd (Annaba)",
+      "Ministry of National Education (Algeria)",
+      "Ammour Group",
+      "Vital Group",
+      "Naftal"
+    ],
+    "career_destinations": [
+      {
+        "year": "2026",
+        "sector": "Heavy industry & metallurgy",
+        "key_companies": "Sider El Hadjar, Alzinc, Fertial, SOMIPHOS, AVR"
+      },
+      {
+        "year": "2026",
+        "sector": "Oil, gas & energy",
+        "key_companies": "Sonatrach, Sonelgaz, Naftal"
+      },
+      {
+        "year": "2026",
+        "sector": "Banking, finance & insurance",
+        "key_companies": "BEA, BNA, CPA, BADR, CNEP-Banque"
+      },
+      {
+        "year": "2026",
+        "sector": "Public administration, education & health",
+        "key_companies": "Ministry of National Education, Wilaya of Annaba, CHU Ibn Rochd"
+      },
+      {
+        "year": "2026",
+        "sector": "Telecom & ICT",
+        "key_companies": "Mobilis, Djezzy, Ooredoo Algeria, Algérie Télécom"
+      }
+    ],
+    "placement_statistics_3year": [
+      {
+        "year": 2026,
+        "academic_year": "2025-2026",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "employment_rate_percent": null,
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "source_url": "https://www.univ-annaba.dz/"
+      },
+      {
+        "year": 2025,
+        "academic_year": "2024-2025",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "employment_rate_percent": null,
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "source_url": "https://www.univ-annaba.dz/"
+      },
+      {
+        "year": 2024,
+        "academic_year": "2023-2024",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "employment_rate_percent": null,
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "source_url": "https://www.univ-annaba.dz/"
+      }
+    ],
+    "employment_statistics_3year": [
+      {
+        "year": 2026,
+        "academic_year": "2025-2026",
+        "graduates_employed": null,
+        "employment_rate_percent": null,
+        "source_url": "https://www.univ-annaba.dz/"
+      },
+      {
+        "year": 2025,
+        "academic_year": "2024-2025",
+        "graduates_employed": null,
+        "employment_rate_percent": null,
+        "source_url": "https://www.univ-annaba.dz/"
+      },
+      {
+        "year": 2024,
+        "academic_year": "2023-2024",
+        "graduates_employed": null,
+        "employment_rate_percent": null,
+        "source_url": "https://www.univ-annaba.dz/"
+      }
+    ],
+    "salary_comparison": [],
+    "sector_breakdown": [
+      {
+        "year": "2026",
+        "sector": "Heavy industry & metallurgy",
+        "key_companies": "Sider El Hadjar, Alzinc, Fertial, SOMIPHOS, AVR",
+        "percentage": null
+      },
+      {
+        "year": "2026",
+        "sector": "Oil, gas & energy",
+        "key_companies": "Sonatrach, Sonelgaz, Naftal",
+        "percentage": null
+      },
+      {
+        "year": "2026",
+        "sector": "Banking, finance & insurance",
+        "key_companies": "BEA, BNA, CPA, BADR, CNEP-Banque",
+        "percentage": null
+      },
+      {
+        "year": "2026",
+        "sector": "Public administration, education & health",
+        "key_companies": "Ministry of National Education, Wilaya of Annaba, CHU Ibn Rochd",
+        "percentage": null
+      },
+      {
+        "year": "2026",
+        "sector": "Telecom & ICT",
+        "key_companies": "Mobilis, Djezzy, Ooredoo Algeria, Algérie Télécom",
+        "percentage": null
+      }
+    ],
+    "branch_or_program_breakdown": [
+      {
+        "year": "2019",
+        "program_level": "Licence",
+        "program": "Licence (first cycle) — all faculties",
+        "graduates": 5462,
+        "source_url": "https://www.univ-annaba.dz/lubma-en-bref/"
+      },
+      {
+        "year": "2019",
+        "program_level": "Master",
+        "program": "Master (second cycle) — all faculties",
+        "graduates": 3802,
+        "source_url": "https://www.univ-annaba.dz/lubma-en-bref/"
+      },
+      {
+        "year": "2019",
+        "program_level": "Doctorat",
+        "program": "Doctorat (PhD) — all faculties",
+        "graduates": 918,
+        "source_url": "https://www.univ-annaba.dz/lubma-en-bref/"
+      }
+    ],
+    "gender_based_placements": [],
+    "multi_year_history": [
+      {
+        "year": 2019,
+        "academic_year": "2018-2019",
+        "graduates_total": 10182,
+        "graduates_licence": 5462,
+        "graduates_master": 3802,
+        "graduates_doctorate": 918,
+        "students_registered": 43406,
+        "placement_rate_percent": null,
+        "source_url": "https://www.univ-annaba.dz/lubma-en-bref/"
+      }
+    ],
+    "highlights_summary": "UBMA (43,406 students; 10,182 diplomas in 2018-2019: 5,462 Licence / 3,802 Master / 918 Doctorat) publishes no formal placement report, placement rate, salary bands, or recruiter statistics. Employment is driven by Annaba's heavy-industrial base (Sider El Hadjar, Sonatrach, Sonelgaz, Fertial, Alzinc), public-sector recruitment, banking and telecom. An incubator and Alumni sponsorship hub support graduate careers.",
+    "data_sources": [
+      {
+        "title": "Université Badji Mokhtar-Annaba — Official Site",
+        "url": "https://www.univ-annaba.dz/",
+        "type": "official"
+      },
+      {
+        "title": "L'UBMA en Bref",
+        "url": "https://www.univ-annaba.dz/lubma-en-bref/",
+        "type": "official"
+      },
+      {
+        "title": "UBMA Alumni Network",
+        "url": "https://alumni.univ-annaba.dz/",
+        "type": "official"
+      },
+      {
+        "title": "UBMA Alumni Executive Roles & Sponsorship",
+        "url": "https://alumni.univ-annaba.dz/jobs.php",
+        "type": "official"
+      },
+      {
+        "title": "UBMA L'Incubateur",
+        "url": "https://www.univ-annaba.dz/cooperation/lincubateur/",
+        "type": "official"
+      },
+      {
+        "title": "MESRS Algeria — Ministry of Higher Education",
+        "url": "https://www.mesrs.dz/en/home/",
+        "type": "government"
+      },
+      {
+        "title": "LinkedIn — UBMA School Alumni",
+        "url": "https://www.linkedin.com/school/ubma/",
+        "type": "third_party"
+      }
+    ]
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "university": "Austral University (Universidad Austral)",
+  "country": "Argentina",
+  "focus": "Postgraduate",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "total_courses": 32,
+  "courses": [
+    [
+      "Operations Management and Supply Chain Management (Gestión de Operaciones y Supply Chain Management)",
+      "MSc",
+      "14 months",
+      "Faculty of Engineering",
+      "ARS 1,723,764 - ARS 1,899,876/yr (approx. USD 1,700 - USD 1,900/yr)",
+      "USD 5,856 - USD 6,504/yr",
+      "University undergraduate degree (engineering, administration, sciences, or related field) and relevant professional experience",
+      "https://www.austral.edu.ar/ingenieria/ingenieria-posgrados/operaciones/maestria-en-gestion-de-operaciones-online"
+    ],
+    [
+      "Data Science with AI (Ciencia de Datos con IA) - Buenos Aires",
+      "MSc",
+      "14 months",
+      "Faculty of Engineering",
+      "ARS 1,800,000 - ARS 2,500,000/yr",
+      "USD 6,000 - USD 7,500/yr",
+      "University degree in engineering, exact sciences, computer science, economics, or quantitative disciplines",
+      "https://www.austral.edu.ar/?jet_download=522c794130f701396b1d7aff7c2b968f140a344e"
+    ],
+    [
+      "Data Science with AI (Ciencia de Datos con IA) - Virtual / Online",
+      "MSc",
+      "14 months",
+      "Faculty of Engineering",
+      "ARS 1,800,000 - ARS 2,500,000/yr",
+      "USD 6,000 - USD 7,500/yr",
+      "University degree in exact sciences, engineering, economics, or relevant technological/business background",
+      "https://www.austral.edu.ar/?jet_download=26e62dc6ebaab850160b7f857455c4345c4ee8ef"
+    ],
+    [
+      "Data Science with AI (Ciencia de Datos con IA) - Rosario Regional",
+      "MSc",
+      "18 months",
+      "Faculty of Engineering / Faculty of Business Sciences (Rosario)",
+      "ARS 1,800,000 - ARS 2,500,000/yr",
+      "USD 6,000 - USD 7,500/yr",
+      "University bachelor's degree in quantitative, engineering, business, or scientific fields",
+      "https://www.austral.edu.ar/rosario/posgrados/ciencia-de-datos/mdmr"
+    ],
+    [
+      "Oil and Gas Management (Gestión en Gas y Petróleo)",
+      "MSc",
+      "2 years",
+      "Faculty of Engineering",
+      "ARS 1,380,792 - ARS 1,600,000/yr",
+      "USD 5,160 - USD 5,613/yr",
+      "University degree in engineering, geology, economics, law, or related energy sector disciplines",
+      "https://www.austral.edu.ar/?jet_download=63b5ae94987e8df816d6db9f60fdafa4b4961c4f"
+    ],
+    [
+      "Energy Management (Gestión de la Energía)",
+      "MSc",
+      "2 years",
+      "Faculty of Engineering",
+      "ARS 1,500,000 - ARS 2,000,000/yr",
+      "USD 5,500 - USD 6,500/yr",
+      "University degree in engineering, sciences, economics, law, or administration with energy sector focus",
+      "https://www.austral.edu.ar/nueva-maestria-en-energia/"
+    ],
+    [
+      "Mobility and Automotive Industry Management (Movilidad y Gestión Automotriz)",
+      "MSc",
+      "2 years",
+      "Faculty of Engineering",
+      "ARS 1,500,000 - ARS 2,200,000/yr",
+      "USD 5,500 - USD 6,800/yr",
+      "University degree in engineering, economics, business administration, or related industrial sectors",
+      "https://www.austral.edu.ar/?jet_download=3662b970cb2a776d074b35578ae3e97f5dca2c36"
+    ],
+    [
+      "Master of Laws (Maestría en Derecho - LL.M.)",
+      "LLM",
+      "1 to 3 years",
+      "Faculty of Law",
+      "ARS 2,200,000 - ARS 3,200,000/yr",
+      "USD 7,000 - USD 9,000/yr",
+      "Law degree (Abogacía) from an Argentine or recognized foreign university, recommendation letter, and admission interview",
+      "https://www.austral.edu.ar/derecho/posgrados/facultad-de-derecho/maestria-en-derecho-llm"
+    ],
+    [
+      "Business Law (Derecho Empresario - MDE)",
+      "MSc",
+      "2 years",
+      "Faculty of Law",
+      "ARS 2,200,000 - ARS 3,200,000/yr",
+      "USD 7,000 - USD 9,000/yr",
+      "Law degree (Abogacía) and professional experience in corporate practice or legal departments",
+      "https://www.austral.edu.ar/derecho/posgrados/derecho-de-la-empresa/maestria-en-derecho-empresario"
+    ],
+    [
+      "Administrative Law (Derecho Administrativo - MDA)",
+      "MSc",
+      "2 years",
+      "Faculty of Law",
+      "ARS 2,200,000 - ARS 3,200,000/yr",
+      "USD 7,000 - USD 9,000/yr",
+      "Law degree (Abogacía) and entrance evaluation/interview; relevant public or private legal experience",
+      "https://www.austral.edu.ar/derecho/posgrados/derecho-administrativo/maestria-en-derecho-administrativo"
+    ],
+    [
+      "Intellectual Property and New Technologies (Propiedad Intelectual y Nuevas Tecnologías - MPINT)",
+      "MSc",
+      "1 year",
+      "Faculty of Law / Intellectual Property Center (CPI)",
+      "ARS 2,200,000 - ARS 3,000,000/yr",
+      "USD 6,500 - USD 8,500/yr",
+      "University degree in law, biotechnology, engineering, communications, or related fields",
+      "https://www.austral.edu.ar/derecho/posgrados/centro-de-la-propiedad-intelectual/maestria-en-propiedad-intelectual"
+    ],
+    [
+      "Civil Law (Derecho Civil)",
+      "MSc",
+      "2 years",
+      "Faculty of Law",
+      "ARS 2,000,000 - ARS 3,000,000/yr",
+      "USD 6,500 - USD 8,000/yr",
+      "Law degree (Abogacía) from an accredited Argentine or international university",
+      "https://www.austral.edu.ar/derecho/posgrados/derecho-civil/maestria-derecho-civil/"
+    ],
+    [
+      "Procedural Law (Derecho Procesal - MDPr)",
+      "MSc",
+      "2 years",
+      "Faculty of Law",
+      "ARS 2,000,000 - ARS 3,000,000/yr",
+      "USD 6,500 - USD 8,000/yr",
+      "Law degree (Abogacía) and practical litigation or judicial experience",
+      "https://www.austral.edu.ar/derecho/posgrados/maestria-en-derecho-procesal-mdpr"
+    ],
+    [
+      "Magistracy and Judicial Law (Magistratura y Derecho Judicial)",
+      "MSc",
+      "2 years",
+      "Faculty of Law",
+      "ARS 2,000,000 - ARS 3,000,000/yr",
+      "USD 6,500 - USD 8,000/yr",
+      "Law degree (Abogacía) with practice or career path in the judiciary or public prosecution service",
+      "https://www.austral.edu.ar/derecho/posgrados/derecho-judicial/maestria-en-magistratura-y-derecho-judicial"
+    ],
+    [
+      "Labor Law and Labor Relations (Derecho del Trabajo y Relaciones Laborales)",
+      "MSc",
+      "2 years",
+      "Faculty of Law",
+      "ARS 2,000,000 - ARS 3,000,000/yr",
+      "USD 6,500 - USD 8,000/yr",
+      "Law degree (Abogacía), Human Resources or Labor Relations degree",
+      "https://www.austral.edu.ar/derecho/posgrados"
+    ],
+    [
+      "Tax Law (Derecho Tributario)",
+      "MSc",
+      "2 years",
+      "Faculty of Law",
+      "ARS 2,200,000 - ARS 3,200,000/yr",
+      "USD 7,000 - USD 9,000/yr",
+      "Law degree (Abogacía) or Public Accountant degree (Contador Público)",
+      "https://www.austral.edu.ar/derecho/posgrados"
+    ],
+    [
+      "Criminal Law (Derecho Penal)",
+      "MSc",
+      "2 years",
+      "Faculty of Law",
+      "ARS 2,000,000 - ARS 3,000,000/yr",
+      "USD 6,500 - USD 8,000/yr",
+      "Law degree (Abogacía) and professional practice or interest in criminal justice",
+      "https://www.austral.edu.ar/derecho/posgrados"
+    ],
+    [
+      "Full-Time MBA",
+      "MBA",
+      "10 months",
+      "IAE Business School",
+      "ARS 22,000,000 - ARS 28,000,000/yr",
+      "USD 22,000 - USD 26,000/yr",
+      "University undergraduate degree, minimum 3 years of work experience, proficiency in English, and admissions interview",
+      "https://www.iae.edu.ar/programas/mba"
+    ],
+    [
+      "Executive MBA (EMBA) - Pilar Campus",
+      "EMBA",
+      "19 months",
+      "IAE Business School",
+      "ARS 18,000,000 - ARS 24,000,000/yr",
+      "USD 18,000 - USD 22,000/yr",
+      "University undergraduate degree, minimum 5 years of managerial/professional experience, leadership potential, and admissions interview",
+      "https://www.iae.edu.ar/programas/executive-mba/"
+    ],
+    [
+      "Executive MBA (EMBA) - CABA / Polo DOT",
+      "EMBA",
+      "19 months",
+      "IAE Business School",
+      "ARS 18,000,000 - ARS 24,000,000/yr",
+      "USD 18,000 - USD 22,000/yr",
+      "University undergraduate degree, 5+ years of managerial experience, and admissions interview",
+      "https://www.iae.edu.ar/programas/emba-baires/"
+    ],
+    [
+      "Executive MBA Regional (EMBA Regional)",
+      "EMBA",
+      "15 months",
+      "IAE Business School",
+      "ARS 18,000,000 - ARS 24,000,000/yr",
+      "USD 18,000 - USD 22,000/yr",
+      "University undergraduate degree, executive experience across Latin America, and admissions interview",
+      "https://www.iae.edu.ar/programas/executive-mba/"
+    ],
+    [
+      "Executive MBA in Healthcare (EMBA Salud)",
+      "EMBA",
+      "15 months",
+      "IAE Business School / Faculty of Biomedical Sciences",
+      "ARS 16,000,000 - ARS 22,000,000/yr",
+      "USD 16,000 - USD 20,000/yr",
+      "University undergraduate degree in medicine, healthcare professions, administration, or related field with management experience in health organizations",
+      "https://www.iae.edu.ar/programas/emba-salud/"
+    ],
+    [
+      "MBA Online",
+      "MBA",
+      "2 years",
+      "IAE Business School",
+      "ARS 12,000,000 - ARS 16,000,000/yr",
+      "USD 12,000 - USD 15,000/yr",
+      "University degree, minimum 3 years of professional experience, and admissions interview",
+      "https://www.iae.edu.ar/programas/online-mba/"
+    ],
+    [
+      "Master in Management (MIM)",
+      "MSc",
+      "1 year",
+      "IAE Business School",
+      "ARS 10,000,000 - ARS 14,000,000/yr",
+      "USD 10,000 - USD 13,000/yr",
+      "Recent university graduates (aged 22 to 28) with 0 to 5 years of work experience",
+      "https://www.iae.edu.ar/programas/mim/"
+    ],
+    [
+      "Finance (Maestría en Finanzas - MEF)",
+      "MSc",
+      "15 months",
+      "Faculty of Business Sciences (Rosario)",
+      "ARS 3,500,000 - ARS 5,000,000/yr",
+      "USD 8,000 - USD 10,500/yr",
+      "University degree in economics, business administration, accounting, engineering, or related fields",
+      "https://www.austral.edu.ar/rosario/posgrados/finanzas/mef"
+    ],
+    [
+      "Applied Economics (Maestría en Economía Aplicada - MECA)",
+      "MSc",
+      "15 months",
+      "Faculty of Business Sciences (Rosario)",
+      "ARS 3,000,000 - ARS 4,500,000/yr",
+      "USD 7,500 - USD 9,500/yr",
+      "University degree in economics, business administration, engineering, political science, or quantitative discipline",
+      "https://www.austral.edu.ar/rosario/posgrados/economia/meca"
+    ],
+    [
+      "Agribusiness (MBA en Agronegocios)",
+      "MBA",
+      "2 years",
+      "Faculty of Business Sciences / Center for Agribusiness and Food (CEAg)",
+      "ARS 4,500,000 - ARS 6,500,000/yr",
+      "USD 9,000 - USD 12,000/yr",
+      "University degree in agricultural engineering, veterinary medicine, business, economics, or food industry related backgrounds",
+      "https://www.austral.edu.ar/cienciasempresariales/agronegocios/mba-en-agronegocios"
+    ],
+    [
+      "Marketing (Maestría en Marketing - MM)",
+      "MSc",
+      "18 months",
+      "Faculty of Business Sciences / Faculty of Communication",
+      "ARS 2,500,000 - ARS 3,800,000/yr",
+      "USD 6,500 - USD 8,500/yr",
+      "University undergraduate degree and professional experience in commercial, marketing, or communication roles",
+      "https://www.austral.edu.ar/cienciasempresariales/posgrados/marketing/maestria-en-marketing"
+    ],
+    [
+      "Communication Management in Organizations (Gestión de la Comunicación en las Organizaciones - MGCO)",
+      "MSc",
+      "18 to 24 months",
+      "School of Postgraduate Studies in Communication",
+      "ARS 2,200,000 - ARS 3,500,000/yr",
+      "USD 6,000 - USD 8,000/yr",
+      "University undergraduate degree and minimum 2 to 3 years of professional experience in communication or management",
+      "https://www.austral.edu.ar/comunicacion/comunicacion-posgrados/comunicacion-estrategica/maestria-en-gestion-de-la-comunicacion-en-las-organizaciones/"
+    ],
+    [
+      "Political Communication (Comunicación Política - MCP)",
+      "MSc",
+      "18 to 24 months",
+      "School of Postgraduate Studies in Communication",
+      "ARS 2,200,000 - ARS 3,500,000/yr",
+      "USD 6,000 - USD 8,000/yr",
+      "University degree in political science, communication, journalism, international relations, law, or sociology",
+      "https://www.austral.edu.ar/comunicacion/comunicacion-posgrados/comunicacion-politica/maestria-en-comunicacion-politica"
+    ],
+    [
+      "Communication for Change Management (Comunicación para la Gestión del Cambio - MCGC)",
+      "MSc",
+      "18 to 24 months",
+      "School of Postgraduate Studies in Communication",
+      "ARS 2,200,000 - ARS 3,500,000/yr",
+      "USD 6,000 - USD 8,000/yr",
+      "University degree and professional practice in internal communication, human resources, organizational development, or consulting",
+      "https://www.austral.edu.ar/comunicacion/comunicacion-posgrados/gestion-del-cambio/maestria-en-comunicacion-para-la-gestion-del-cambio"
+    ],
+    [
+      "Media and Content Business (Negocios de Medios y Contenidos - MNMC)",
+      "MSc",
+      "18 months",
+      "School of Postgraduate Studies in Communication",
+      "ARS 2,200,000 - ARS 3,500,000/yr",
+      "USD 6,000 - USD 8,000/yr",
+      "University degree and minimum 3 years of professional experience in media, platforms, production, advertising, or marketing",
+      "https://www.austral.edu.ar/comunicacion/comunicacion-posgrados/gestion-de-contenidos/maestria-en-gestion-de-contenidos"
+    ]
+  ],
+  "special_options_overview": [
+    "Triple Crown accreditation at IAE Business School (EQUIS, AACSB, AMBA) - only 1% of global business schools",
+    "Competitive merit scholarship contests (Concurso de Becas) covering 25% to 70% of tuition installments in Law, Communication, and Government",
+    "Corporate and alumni discount agreements (15% to 25% tuition fee reduction for Austral alumni, OSDE associates, and corporate partners)",
+    "International academic residences and exchange study options in New York (IESE New York), Europe, and North America (e.g. University of Miami Dual Degree options for IAE MBA)",
+    "Free full access to over 2,000 Coursera courses and professional certifications through the Austral Coursera partnership"
+  ],
+  "sources": [
+    "[Tier 1] Official University Portal & Posgrados: https://www.austral.edu.ar and https://www.austral.edu.ar/posgrado/",
+    "[Tier 1] Official IAE Business School: https://www.iae.edu.ar and https://www.iae.edu.ar/programas",
+    "[Tier 1] Official Faculty Programs Catalogs: https://www.austral.edu.ar/derecho/posgrados, https://www.austral.edu.ar/ingenieria, https://www.austral.edu.ar/cienciasempresariales, https://www.austral.edu.ar/comunicacion/comunicacion-posgrados, https://www.austral.edu.ar/cienciasbiomedicas/cienciasbiomedicas-posgrados, https://www.austral.edu.ar/escueladegobierno/posgrados",
+    "[Tier 1] Official Fee Schedules & Policies: https://www.austral.edu.ar/aranceles-maestria-en-gestion-de-operaciones-online, https://www.austral.edu.ar/en/aranceles-maestria-en-gestion-en-gas-y-petroleo/, https://www.austral.edu.ar/pdc-posgradofcb/",
+    "[Tier 1] Official Institutional Reports: https://www.austral.edu.ar/wp-content/uploads/2026/05/PRESENTACION-INSTITUCIONAL-2026.pdf and https://www.austral.edu.ar/wp-content/uploads/2026/03/Memoria_Institucional_Austral_2025.pdf",
+    "[Tier 3] QS World University Rankings 2027: https://www.austral.edu.ar/ranking-qs-world-university-2027 and https://www.topuniversities.com/universities/universidad-austral",
+    "[Tier 3] Times Higher Education (THE) World University Rankings 2026/2027 & Latin America Rankings: https://www.austral.edu.ar/ranking and https://www.austral.edu.ar/the-latin-america-university-rankings-2026"
+  ],
+  "rankings": {
+    "qs": "530 (QS World University Rankings 2027; #1 Private University in Argentina); #25 in QS Latin America 2027",
+    "us_news": null,
+    "the": "#1 in Argentina (THE World University Rankings 2026); #82 in THE Latin America Rankings 2026"
+  }
+}

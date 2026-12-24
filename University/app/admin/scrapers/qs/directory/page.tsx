@@ -1,12 +1,6 @@
-'use client';
+import { redirect } from 'next/navigation';
 
-import AdminLayout from '@/components/admin/AdminLayout';
-import QSAdminDashboard from '@/components/admin/QSAdminDashboard';
-
+/** The QS directory admin view was merged into the ranking data table. */
 export default function QSDirectoryAdminPage() {
-    return (
-        <AdminLayout>
-            <QSAdminDashboard kind="directory" />
-        </AdminLayout>
-    );
+    redirect('/admin/scrapers/qs/ranking');
 }

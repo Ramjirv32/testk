@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { FileText, CreditCard, CheckSquare, Upload, Search, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
 import { getCurrencySymbol } from '../types';
+import { dsAdmissions } from '../deepseek-types';
 
 interface AdmissionsTabProps {
   admissions: any[];
@@ -10,22 +11,46 @@ interface AdmissionsTabProps {
 }
 
 export default function AdmissionsTab({ admissions = [], college = {} }: AdmissionsTabProps) {
-  const adm = admissions[0] || {};
+  //  DeepSeek admissions.json takes precedence over the legacy payload 
+  const dsAdm = dsAdmissions(college);
+  const adm = dsAdm || admissions[0] || {};
   const [openStep, setOpenStep] = useState<number | null>(null);
 
   //  Data extraction with no hardcoded fallbacks 
-  const ugTests: string[] = adm.standardized_tests?.undergraduate || [];
-  const pgTests: string[] = adm.standardized_tests?.postgraduate || [];
-  const phdTests: string[] = adm.standardized_tests?.phd || [];
+  const dsMerit = (dsAdm?.merit_selection_criteria || {}) as Record<string, any>;
+  const dsExam = (level: string) => {
+    const exam = dsMerit[level]?.entrance_exam;
+    return typeof exam === 'string' && exam.trim() ? [exam.trim()] : [];
+  };
 
-  const importantDates: any[] = adm.important_dates || [];
-  const processSteps: any[] = adm.admission_process_steps || [];
-  const mandatoryDocs: string[] = adm.mandatory_documents || [];
-  const pgDocs: string[] = adm.additional_documents_pg || [];
-  const paymentMethods: string[] = adm.payment_methods || [];
-  const officialLinks: any = adm.official_links || {};
+  const ugTests: string[] = dsAdm
+    ? (dsAdm.accepted_exams ?? dsExam('undergraduate'))
+    : (adm.standardized_tests?.undergraduate || []);
+  const pgTests: string[] = dsAdm
+    ? dsExam('postgraduate')
+    : (adm.standardized_tests?.postgraduate || []);
+  const phdTests: string[] = dsAdm
+    ? dsExam('doctoral')
+    : (adm.standardized_tests?.phd || []);
 
-  const meritCriteria: any = adm.merit_criteria || {};
+  const importantDates: any[] = dsAdm?.important_dates ?? adm.important_dates ?? [];
+  const processSteps: any[] = dsAdm?.admission_steps ?? adm.admission_process_steps ?? [];
+  const mandatoryDocs: string[] = dsAdm?.documents_required ?? adm.mandatory_documents ?? [];
+  const pgDocs: string[] = dsAdm ? [] : (adm.additional_documents_pg || []);
+  const paymentMethods: string[] = dsAdm ? [] : (adm.payment_methods || []);
+  const officialLinks: any = dsAdm
+    ? {
+        application_portal: dsAdm.application_portal,
+        official_website: dsAdm.application_portal || college.website,
+      }
+    : (adm.official_links || {});
+
+  const meritCriteria: any = dsAdm
+    ? {
+        undergraduate: dsMerit.undergraduate,
+        postgraduate: dsMerit.postgraduate,
+      }
+    : (adm.merit_criteria || {});
   const ugMerit = meritCriteria.undergraduate || {};
   const pgMerit = meritCriteria.postgraduate || {};
 
@@ -34,7 +59,8 @@ export default function AdmissionsTab({ admissions = [], college = {} }: Admissi
   const applicationPortal = officialLinks.application_portal || admissionsUrl || collegeUrl;
 
   // Application fee — check all possible currency keys
-  const rawAppFee = adm.application_fee || adm.application_fee_inr || adm.application_fee_usd || adm.application_fee_gbp || null;
+  const rawAppFee = dsAdm?.application_fee
+    || adm.application_fee || adm.application_fee_inr || adm.application_fee_usd || adm.application_fee_gbp || null;
 
   const parseFeeItems = (feeVal: any): { exam: string; amount: string; category?: string }[] => {
     if (!feeVal) return [];

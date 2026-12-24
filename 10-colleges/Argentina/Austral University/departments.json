@@ -1,0 +1,198 @@
+{
+  "university": "Austral University",
+  "country": "Argentina",
+  "focus": "Departments & Faculties",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "unit_fields": [
+      "unit_name",
+      "unit_type",
+      "parent_unit",
+      "unit_link"
+    ]
+  },
+  "total_units": 26,
+  "organization": [
+    [
+      "Faculty of Biomedical Sciences",
+      "faculty",
+      null,
+      "https://www.austral.edu.ar/cienciasbiomedicas"
+    ],
+    [
+      "Faculty of Business Sciences - Pilar Campus",
+      "faculty",
+      null,
+      "https://www.austral.edu.ar/cienciasempresariales"
+    ],
+    [
+      "Faculty of Business Sciences - Rosario Campus",
+      "faculty",
+      null,
+      "https://www.austral.edu.ar/rosario/"
+    ],
+    [
+      "Faculty of Communication",
+      "faculty",
+      null,
+      "https://www.austral.edu.ar/comunicacion/"
+    ],
+    [
+      "Faculty of Law",
+      "faculty",
+      null,
+      "https://www.austral.edu.ar/derecho/"
+    ],
+    [
+      "Faculty of Engineering",
+      "faculty",
+      null,
+      "https://www.austral.edu.ar/ingenieria"
+    ],
+    [
+      "School of Education",
+      "school",
+      null,
+      "https://www.austral.edu.ar/educacion/"
+    ],
+    [
+      "School of Politics, Government and International Relations",
+      "school",
+      null,
+      "https://www.austral.edu.ar/escueladegobierno"
+    ],
+    [
+      "IAE Business School",
+      "school",
+      null,
+      "https://www.iae.edu.ar/"
+    ],
+    [
+      "Institute of Family Sciences",
+      "institute",
+      null,
+      "https://www.austral.edu.ar/familia/"
+    ],
+    [
+      "Institute of Philosophy",
+      "institute",
+      null,
+      "https://www.austral.edu.ar/filosofia/"
+    ],
+    [
+      "School of Medicine",
+      "school",
+      "Faculty of Biomedical Sciences",
+      "https://www.austral.edu.ar/biomedicas/facultad"
+    ],
+    [
+      "School of Nursing",
+      "school",
+      "Faculty of Biomedical Sciences",
+      "https://www.austral.edu.ar/biomedicas/facultad"
+    ],
+    [
+      "School of Psychology",
+      "school",
+      "Faculty of Biomedical Sciences",
+      "https://www.austral.edu.ar/biomedicas/facultad"
+    ],
+    [
+      "School of Nutrition",
+      "school",
+      "Faculty of Biomedical Sciences",
+      "https://www.austral.edu.ar/biomedicas/facultad"
+    ],
+    [
+      "Department of Biomedical Education",
+      "department",
+      "Faculty of Biomedical Sciences",
+      "https://www.austral.edu.ar/biomedicas/facultad"
+    ],
+    [
+      "Department of Bioethics",
+      "department",
+      "Faculty of Biomedical Sciences",
+      "https://www.austral.edu.ar/biomedicas/facultad"
+    ],
+    [
+      "Department of Industrial Engineering and Operations",
+      "department",
+      "Faculty of Engineering",
+      "https://www.austral.edu.ar/ingenieria/facultad"
+    ],
+    [
+      "Department of Computer Science and Software Engineering",
+      "department",
+      "Faculty of Engineering",
+      "https://www.austral.edu.ar/ingenieria/facultad"
+    ],
+    [
+      "Department of Biomedical Engineering",
+      "department",
+      "Faculty of Engineering",
+      "https://www.austral.edu.ar/ingenieria/facultad"
+    ],
+    [
+      "Department of Management",
+      "department",
+      "Faculty of Business Sciences - Rosario Campus",
+      "https://www.austral.edu.ar/rosario/autoridades-sede-rosario"
+    ],
+    [
+      "Department of Finance",
+      "department",
+      "Faculty of Business Sciences - Rosario Campus",
+      "https://www.austral.edu.ar/rosario/autoridades-sede-rosario"
+    ],
+    [
+      "Department of Accounting",
+      "department",
+      "Faculty of Business Sciences - Rosario Campus",
+      "https://www.austral.edu.ar/rosario/autoridades-sede-rosario"
+    ],
+    [
+      "Department of Mathematics",
+      "department",
+      "Faculty of Business Sciences - Rosario Campus",
+      "https://www.austral.edu.ar/rosario/autoridades-sede-rosario"
+    ],
+    [
+      "Department of Humanities",
+      "department",
+      "Faculty of Business Sciences - Rosario Campus",
+      "https://www.austral.edu.ar/rosario/autoridades-sede-rosario"
+    ],
+    [
+      "Department of Law (Rosario)",
+      "department",
+      "Faculty of Business Sciences - Rosario Campus",
+      "https://www.austral.edu.ar/rosario/autoridades-sede-rosario"
+    ]
+  ],
+  "research_institutes": [
+    "Institute of Translational Medicine Research (IIMT - CONICET / Austral)",
+    "Austral University Hospital (Hospital Universitario Austral)",
+    "Austral Science and Technology Park (Parque Empresarial Austral)",
+    "Center for Studies in Sustainability and Social Innovation (CESIS Austral)",
+    "Agribusiness and Food Center (CEAG)",
+    "Industry 4.0 Center (Centro de Industria 4.0)",
+    "Center for Interdisciplinary Studies in Health Management and Economics (CEGES)",
+    "Center for Global Governance Studies (CEGG)",
+    "Observatory of Cybercrime and Digital Evidence in Criminal Investigations (OCEDIC)"
+  ],
+  "notes": "Universidad Austral is organized across three main geographical campuses (Campus Pilar, Sede Buenos Aires/Cerrito, and Sede Rosario). The Faculty of Business Sciences operates two distinct academic governing bodies for Buenos Aires/Pilar and Rosario. The Faculty of Biomedical Sciences is integrated directly with the Austral University Hospital (forming the Academic Health Center) and houses internal professional schools for Medicine, Nursing, Psychology, and Nutrition. Post-graduate and executive business education is anchored by IAE Business School.",
+  "sources": [
+    "https://www.austral.edu.ar/ [Priority 1: Official Portal]",
+    "https://www.austral.edu.ar/wp-content/uploads/2026/05/PPT-INSTITUCIONAL-2026.pdf [Priority 1: Official Institutional Presentation]",
+    "https://www.austral.edu.ar/wp-content/uploads/2026/03/Memoria_Institucional_Austral_2025.pdf [Priority 1: Official Annual Institutional Report]",
+    "https://www.topuniversities.com/universities/universidad-austral [Priority 3: QS World University Rankings]",
+    "https://www.timeshighereducation.com/world-university-rankings/austral-university [Priority 3: Times Higher Education Rankings]",
+    "https://www.usnews.com/education/best-global-universities/austral-university-530407 [Priority 3: US News Best Global Universities]"
+  ],
+  "rankings": {
+    "qs": "=530 (QS World University Rankings 2027); #25 (QS Latin America 2027)",
+    "us_news": "Unranked overall (US News Best Global Universities 2026-2027); #908 in Clinical Medicine",
+    "the": "1201-1500 (THE World University Rankings 2026); #82 (THE Latin America 2026)"
+  }
+}

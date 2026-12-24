@@ -1,0 +1,157 @@
+{
+  "university": "AGSM at UNSW Business School (Australian Graduate School of Management, University of New South Wales)",
+  "country": "Australia",
+  "focus": "Postgraduate",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "total_courses": 11,
+  "courses": [
+    [
+      "Master of Business Administration (Full-Time MBA)",
+      "MBA",
+      "1 year (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 89,280 (total degree fee for 2027; AUD 7,440 per course)",
+      "AUD 89,280 (total degree fee for 2027; AUD 7,440 per course)",
+      "Recognised undergraduate bachelor's degree with academic excellence (or competitive GMAT/GRE score); min. 2 years full-time professional/managerial work experience; CV, personal statements, interview, IELTS 7.0 overall (min. 6.0 in each sub-test) or equivalent",
+      "https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/full-time-mba"
+    ],
+    [
+      "Master of Business Administration (Extension)",
+      "MBA",
+      "2 years (120 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 58,200/yr (AUD 116,400 total program fee for 2027: Year 1 AUD 89,280 + Extension Year AUD 27,120)",
+      "AUD 58,200/yr (AUD 116,400 total program fee for 2027: Year 1 AUD 89,280 + Extension Year AUD 27,120)",
+      "Completion of core units of AGSM Full-Time MBA with strong academic standing; min. 2 years professional work experience; IELTS 7.0 overall (min. 6.0 in each sub-test)",
+      "https://www.unsw.edu.au/study/postgraduate/agsm-mba-master-of-business-administration-extension"
+    ],
+    [
+      "Master of Business Administration (Executive)",
+      "MBA",
+      "2 to 4 years part-time (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 22,140 - 44,280/yr (total program fee AUD 88,560 + AUD 4,254 Executive Year residential fees; AUD 1,035/UOC starter/core/electives, AUD 1,815/UOC Executive Year)",
+      "AUD 22,140 - 44,280/yr (total program fee AUD 88,560 + AUD 4,254 Executive Year residential fees; open to onshore visa holders with study entitlements)",
+      "Recognised Bachelor's degree with min. 5 years relevant professional work experience (or min. 5 years professional plus 5 years managerial experience without a degree); detailed CV, referee reports, admissions interview",
+      "https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/mba-executive"
+    ],
+    [
+      "Master of Business Administration Online (MBAX General)",
+      "MBA",
+      "2 to 6 years part-time online (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520 - 86,220 depending on elective course choices)",
+      "Strong undergraduate degree and min. 2 years professional/managerial work experience (or min. 6 years professional work experience without a degree); CV, English language proficiency",
+      "https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/online-mba"
+    ],
+    [
+      "Master of Business Administration Online - Change (MBAX Change)",
+      "MBA",
+      "2 to 6 years part-time online (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "Strong undergraduate degree and min. 2 years professional/managerial work experience (or min. 6 years professional work experience without a degree); CV, English language proficiency",
+      "https://www.unsw.edu.au/study/postgraduate/agsm-mbax-master-of-business-administration-online-change"
+    ],
+    [
+      "Master of Business Administration Online - Technology (MBAX Technology)",
+      "MBA",
+      "2 to 6 years part-time online (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "Strong undergraduate degree and min. 2 years professional/managerial work experience (or min. 6 years professional work experience without a degree); CV, English language proficiency",
+      "https://www.unsw.edu.au/study/postgraduate/agsm-mbax-master-of-business-administration-online-technology"
+    ],
+    [
+      "Master of Business Administration Online - Finance (MBAX Finance)",
+      "MBA",
+      "2 to 6 years part-time online (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "Strong undergraduate degree and min. 2 years professional/managerial work experience (or min. 6 years professional work experience without a degree); CV, English language proficiency",
+      "https://www.unsw.edu.au/study/postgraduate/agsm-mbax-master-of-business-administration-online-finance"
+    ],
+    [
+      "Master of Business Administration Online - Sustainable and Inclusive Business (MBAX Sustainable & Inclusive Business)",
+      "MBA",
+      "2 to 6 years part-time online (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "Strong undergraduate degree and min. 2 years professional/managerial work experience (or min. 6 years professional work experience without a degree); CV, English language proficiency",
+      "https://www.unsw.edu.au/study/postgraduate/agsm-mbax-master-of-business-administration-online-sustainable-and-inclusive-business"
+    ],
+    [
+      "Master of Business Administration Online - Managing the Global Energy Transition (MBAX Managing Global Energy Transition)",
+      "MBA",
+      "2 to 6 years part-time online (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "AUD 12,420 - 37,260/yr (total program fee AUD 74,520; AUD 6,210 per course for 12 courses)",
+      "Strong undergraduate degree and min. 2 years professional/managerial work experience (or min. 6 years professional work experience without a degree); CV, English language proficiency",
+      "https://www.unsw.edu.au/study/postgraduate/agsm-mbax-managing-global-energy-transition"
+    ],
+    [
+      "Master of Business Administration Online - Social Impact (MBAX Social Impact)",
+      "MBA",
+      "2 to 6 years part-time online (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 11,700 - 35,100/yr (total program fee AUD 70,200; 6 core courses at AUD 6,210 + 6 Social Impact courses at AUD 5,490)",
+      "AUD 14,370 - 43,110/yr (total program fee AUD 86,220; 6 core courses at AUD 6,210 + 6 Social Impact courses at AUD 8,160)",
+      "Strong undergraduate degree and min. 2 years professional/managerial work experience (or min. 6 years professional work experience without a degree); CV, English language proficiency",
+      "https://www.unsw.edu.au/study/postgraduate/agsm-mbax-master-of-business-administration-online-social-impact"
+    ],
+    [
+      "Master of Business Administration Online - Cyber Security Leadership (MBAX Cyber Security Leadership)",
+      "MBA",
+      "2 to 6 years part-time online (72 UOC)",
+      "AGSM at UNSW Business School",
+      "AUD 11,580 - 35,580/yr (total program fee AUD 69,720 - 71,160; 6 core courses at AUD 6,210 + 6 specialised courses at AUD 5,370 - 6,210)",
+      "AUD 13,600 - 42,750/yr (total program fee AUD 81,600 - 85,500; 6 core courses at AUD 6,210 + 6 specialised courses at AUD 6,210 - 8,160)",
+      "Strong undergraduate degree and min. 2 years professional/managerial work experience (or min. 6 years professional work experience without a degree); CV, English language proficiency",
+      "https://www.unsw.edu.au/study/postgraduate/agsm-mbax-master-of-business-administration-online-cyber-security-leadership"
+    ]
+  ],
+  "special_options_overview": [
+    "Yale Master of Advanced Management (MAM) Dual-Degree Pathway: AGSM MBA graduates receive priority access to round 1 applications for the 9-month residential Yale MAM program at the Yale School of Management.",
+    "Extension Year Work-Integrated Learning (WIL) & Research: The 2-year MBA (Extension) incorporates Industry-partnered Learning (internships in the Australian corporate market) and faculty-mentored Extension Research Projects.",
+    "International Exchange & Partnerships: Global Network for Advanced Management (GNAM) membership, PIM Network, and term-length exchange partnerships across 30+ top global business schools.",
+    "Comprehensive Scholarship Portfolio: Over AUD 2 million awarded annually, including AGSM Global Reach, National Reach, Women in Leadership, Academic Excellence, Leadership Excellence, and Indigenous Leaders Scholarships (offering up to 100% full tuition waivers).",
+    "Stackable Pathways: Direct articulation from AGSM Graduate Certificates (4 courses / 24 UOC) and Graduate Diploma in Management (8 courses / 48 UOC) with full credit transfer into MBAX and MBA programs."
+  ],
+  "sources": [
+    "[Tier 1 - Official] AGSM at UNSW Business School Portal: https://www.unsw.edu.au/business/agsm",
+    "[Tier 1 - Official] AGSM Program Overview & Delivery Options: https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs",
+    "[Tier 1 - Official] AGSM Program Fees Schedule 2027: https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/program-fees",
+    "[Tier 1 - Official] AGSM Full-Time MBA Program Details & Entry Criteria: https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/full-time-mba",
+    "[Tier 1 - Official] UNSW Study Finder - AGSM Full-Time MBA (Program Code 8351): https://www.unsw.edu.au/study/postgraduate/agsm-mba-master-of-business-administration",
+    "[Tier 1 - Official] UNSW Study Finder - AGSM MBA Extension (Program Code 8359): https://www.unsw.edu.au/study/postgraduate/agsm-mba-master-of-business-administration-extension",
+    "[Tier 1 - Official] AGSM MBA (Executive) Program Details (Program Code 8356): https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/mba-executive",
+    "[Tier 1 - Official] AGSM Online MBAs (MBAX Specialisations): https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/online-mba",
+    "[Tier 1 - Official] AGSM Graduate Certificates and Articulation Routes: https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/graduate-certificates",
+    "[Tier 1 - Official] AGSM MBA Admissions & Entry Requirements: https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/entry-requirements",
+    "[Tier 3 - Ranking] Financial Times Global MBA Rankings 2026 (#1 in Australia): https://www.ft.com/",
+    "[Tier 3 - Ranking] QS Online MBA Rankings 2026 (#1 in Australia, #4 Globally): https://www.topuniversities.com/online-mba-rankings"
+  ],
+  "rankings": {
+    "qs": "#1 Online MBA in Australia / #4 Globally (QS Online MBA Rankings 2026); UNSW Parent Institution: #19 globally (QS World University Rankings 2026/2027)",
+    "us_news": "Parent Institution (UNSW): #36 (Best Global Universities)",
+    "the": "Financial Times Global MBA Ranking: #1 in Australia; Parent Institution (UNSW): #84 (Times Higher Education World University Rankings)"
+  }
+}

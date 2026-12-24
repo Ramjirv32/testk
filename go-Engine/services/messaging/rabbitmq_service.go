@@ -28,6 +28,13 @@ type RabbitMQService struct {
 
 var rabbitMQService *RabbitMQService
 
+// RabbitMQConnected reports whether the shared connection is usable. Used by
+// the health endpoint so a dead broker is visible instead of silently losing
+// cache-invalidation events.
+func RabbitMQConnected() bool {
+	return rabbitMQService != nil && rabbitMQService.conn != nil && !rabbitMQService.conn.IsClosed()
+}
+
 func InitRabbitMQ() error {
 	url := os.Getenv("RABBITMQ_URL")
 	if url == "" {

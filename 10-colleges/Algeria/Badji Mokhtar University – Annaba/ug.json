@@ -1,0 +1,815 @@
+{
+  "university": "Badji Mokhtar University – Annaba",
+  "country": "Algeria",
+  "focus": "Undergraduate",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "total_courses": 77,
+  "courses": [
+    [
+      "Architecture",
+      "Licence (BArch / Bachelor)",
+      "3 years",
+      "Faculty of Earth Sciences / Department of Architecture",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Political and Administrative Organization",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Law and Political Science / Department of Political Science",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "International Relations",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Law and Political Science / Department of Political Science",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Public Law",
+      "Licence (LLB / Bachelor of Laws)",
+      "3 years",
+      "Faculty of Law and Political Science / Department of Law",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Private Law",
+      "Licence (LLB / Bachelor of Laws)",
+      "3 years",
+      "Faculty of Law and Political Science / Department of Law",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Computer Systems",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Computer Science",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Mathematics",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Mathematics",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Analytical Chemistry",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Chemistry",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Physical Chemistry",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Chemistry",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Materials Chemistry",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Chemistry",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Fundamental Chemistry",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Chemistry",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Fundamental Physics",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Physics",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Pharmaceutical Chemistry",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Chemistry",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Materials Physics",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Physics",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Ecology and Environment",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Biology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Animal Biology and Physiology",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Biology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Toxicology",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Biology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Plant Biology and Physiology",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Biology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Biochemistry",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Biochemistry",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Biology and Ecology of Aquatic Environments",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Marine Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Microbiology",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Biology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Plant Biotechnology and Plant Breeding",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Biology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Applied Geology",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Earth Sciences / Department of Geology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Fundamental Geology",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Earth Sciences / Department of Geology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Geology and Environment",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Earth Sciences / Department of Geology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Mathematical Technique) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Regional Planning and Territorial Development",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Earth Sciences / Department of Geography and Spatial Planning",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Mining Engineering and Exploitation",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Earth Sciences / Department of Mining Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Management Sciences",
+      "Licence (BBA / BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Management",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Marketing",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Commercial Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Banking and Insurance Finance",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Financial Sciences and Accounting",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Corporate Finance",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Financial Sciences and Accounting",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "International Economics",
+      "Licence (BSc / BA)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Economic Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "State Budget Management",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Financial Sciences and Accounting",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Services Marketing",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Commercial Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Accounting and Auditing",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Financial Sciences and Accounting",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Budget Management",
+      "Licence (BBA / BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Management",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Business Economics and Management",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Economic Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Monetary and Banking Economics",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Economic Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Financial Management",
+      "Licence (BBA / BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Management",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Business Management (Management)",
+      "Licence (BBA / BSc)",
+      "3 years",
+      "Faculty of Economics, Commercial and Management Sciences / Department of Management",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Management and Economics, Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Automatic Control",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Electronics",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Energetics (Energy Engineering)",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Mechanical Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Mechanical Design and Construction",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Mechanical Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Process Engineering",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Process Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Electromechanics",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Electromechanical Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Industrial Engineering",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Industrial Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Materials Engineering",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Mechanical Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Electronics",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Electronics",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Civil Engineering",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Civil Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Refining and Petrochemistry",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Petrochemical and Process Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Electrotechnics (Electrical Engineering)",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Electrotechnical Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Telecommunications",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Electronics and Telecommunications",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Industrial Maintenance",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Electromechanical Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Industrial Hygiene and Safety",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Industrial Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Metallurgy",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Metallurgy and Materials Engineering",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Hydraulic Engineering",
+      "Licence (BEng / BSc)",
+      "3 years",
+      "Faculty of Technology / Department of Hydraulics",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Mathematical, Mathematical Technique, or Experimental Science) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Sociology",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Sociology and Demography",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Literary, Philosophy, Foreign Languages, or Scientific streams) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Population Sciences (Demography)",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Sociology and Demography",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Speech Therapy (Orthophonie)",
+      "Licence (BSc / BA)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Psychology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Experimental Science, Mathematical, or Literary) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "General History",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of History",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "General Philosophy",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Philosophy",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Philosophy and Literature, or other streams) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Clinical Psychology",
+      "Licence (BA / BSc)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Psychology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Library and Information Science",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Information and Communication Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Educational Psychology",
+      "Licence (BA / BSc)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Educational Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Information (Journalism and Media)",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Information and Communication Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Work and Organizational Psychology",
+      "Licence (BA / BSc)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Psychology",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Communication",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Humanities and Social Sciences / Department of Information and Communication Sciences",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Competitive Sports Training",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Physical and Sports Education (STAPS)",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate plus medical aptitude test or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Physical Education and Motor Skills",
+      "Licence (BSc)",
+      "3 years",
+      "Faculty of Sciences / Department of Physical and Sports Education (STAPS)",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate plus medical aptitude test or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "General Linguistics",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Letters and Languages / Department of Arabic Language and Literature",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Literary, Philosophy, Foreign Languages, or Scientific streams) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Applied Linguistics",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Letters and Languages / Department of Arabic Language and Literature",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Literary, Philosophy, Foreign Languages, or Scientific streams) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Arabic Literature",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Letters and Languages / Department of Arabic Language and Literature",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Literary, Philosophy, Foreign Languages, or Scientific streams) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Literary Studies and Criticism",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Letters and Languages / Department of Arabic Language and Literature",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Literary, Philosophy, Foreign Languages, or Scientific streams) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Translation and Interpretation",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Letters and Languages / Department of Foreign Languages",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate (Foreign Languages, Literature and Philosophy, or Scientific streams) or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "French Language and Literature",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Letters and Languages / Department of French Language",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate with French subject requirement or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "English Language and Literature",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Letters and Languages / Department of English Language",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate with English subject requirement or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ],
+    [
+      "Italian Language and Literature",
+      "Licence (BA)",
+      "3 years",
+      "Faculty of Letters and Languages / Department of Foreign Languages",
+      "200 DZD",
+      "200 DZD",
+      "Algerian Baccalaureate or recognized equivalent",
+      "https://www.univ-annaba.dz/formation/offres-de-formation-licence/"
+    ]
+  ],
+  "special_options_overview": [
+    "LMD System (Licence, Master, Doctorat) structure with national standardized accreditation",
+    "Double Degree Pathways (Formation en Double Diplôme), e.g., Licence in Computer Science + Automatic Control",
+    "Distance Learning (Formation à Distance / E-Learning), e.g., Distance Licence in Automatic Control",
+    "5-Year State Engineer Track (Formation Ingénieur d'État) offered concurrently in Computer Science and Technology departments",
+    "Erasmus+ and International Credit Mobility exchange agreements with partner European universities"
+  ],
+  "sources": [
+    "[Tier 1 - Official] https://www.univ-annaba.dz/formation/offres-de-formation-licence/ (Official Undergraduate Licence Training Offers Catalog)",
+    "[Tier 1 - Official] https://www.univ-annaba.dz/formation/offres-de-formation/ (Official Academic Programs Directory)",
+    "[Tier 1 - Official] https://www.univ-annaba.dz/formation/inscription-nouveaux-bacheliers/ (Official Admission and Registration Regulations)",
+    "[Tier 1 - Official] https://factec.univ-annaba.dz/ (Faculty of Technology Official Portal)",
+    "[Tier 1 - Official] https://facsc.univ-annaba.dz/ (Faculty of Sciences Official Portal)",
+    "[Tier 1 - Official] https://facll.univ-annaba.dz/ (Faculty of Letters and Languages Official Portal)",
+    "[Tier 2 - National Higher Education Portal] https://www.mesrs.dz/ (Algerian Ministry of Higher Education and Scientific Research - MESRS)",
+    "[Tier 3 - Ranking] https://www.timeshighereducation.com/world-university-rankings/badji-mokhtar-university-annaba",
+    "[Tier 3 - Ranking] https://www.topuniversities.com/universities/badji-mokhtar-annaba-university",
+    "[Tier 3 - Ranking] https://www.usnews.com/education/best-global-universities/universite-badji-mokhtar-annaba-529722"
+  ],
+  "rankings": {
+    "qs": "#110 (QS Arab Region University Rankings 2026/2027); Unranked globally in QS World University Rankings",
+    "us_news": "#1960 in Best Global Universities (2025/2026)",
+    "the": "#1601–1800 (Times Higher Education World University Rankings 2026/2027)"
+  }
+}

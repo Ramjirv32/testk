@@ -24,7 +24,7 @@ export default function RankingSection() {
           </div>
           <div className="col-lg-6 col-md-6 col-sm-12" data-aos="fade-up" data-aos-easing="ease" data-aos-delay="300">
             <div className="section5_img">
-              <img src="/images/home-img2.png" alt="Home Image 2" />
+              <img src="/images/home-img2.webp" alt="Home Image 2" width={500} height={434} loading="lazy" decoding="async" />
             </div>
           </div>
         </div>

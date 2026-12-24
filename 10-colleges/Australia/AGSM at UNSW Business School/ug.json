@@ -1,0 +1,36 @@
+{
+  "university": "AGSM at UNSW Business School",
+  "country": "Australia",
+  "focus": "Undergraduate",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "total_courses": 0,
+  "courses": [],
+  "special_options_overview": [
+    "AGSM (Australian Graduate School of Management) is strictly a postgraduate/graduate business school within UNSW Business School and does not offer undergraduate (bachelor's) degree programs.",
+    "Undergraduate business programs at the University of New South Wales (e.g., Bachelor of Commerce, Bachelor of Economics, Bachelor of Actuarial Studies, Bachelor of Information Systems) are administered directly by UNSW Business School across its seven disciplinary schools (Accounting, Banking & Finance, Economics, Information Systems & Technology Management, Management & Governance, Marketing, and Risk & Actuarial Studies), not under the AGSM brand.",
+    "AGSM offerings are exclusively postgraduate coursework (Full-time MBA, MBA Executive, Online MBAX streams, Master of Management), Graduate Certificates, and Executive Education short courses."
+  ],
+  "sources": [
+    "Tier 1 (Official): https://www.unsw.edu.au/business/our-schools/agsm",
+    "Tier 1 (Official): https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs",
+    "Tier 1 (Official): https://www.unsw.edu.au/business/our-schools",
+    "Tier 1 (Official): https://www.unsw.edu.au/business/about-us/rankings-reputation"
+  ],
+  "rankings": {
+    "qs": "Parent institution (UNSW Sydney): #19 globally (QS World University Rankings 2024/2025/2026); AGSM MBA: #2 in Australia / #33 globally (QS Global MBA Rankings 2025), #1 in Australia / #4 globally (QS Online MBA Rankings 2024/2026)",
+    "us_news": "Parent institution (UNSW Sydney): #36 Best Global Universities",
+    "the": "Parent institution (UNSW Sydney): #84 Times Higher Education World University Rankings"
+  }
+}

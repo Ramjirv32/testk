@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Image from "next/image";
 import styles from "./contact.module.css";
+import { API_URL } from "@/lib/config";
 
 const contactCards = [
   {
@@ -31,16 +32,53 @@ const contactCards = [
   },
 ];
 
+type Outcome = 'idle' | 'sent' | 'error';
+
 export default function ContactClient() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [outcome, setOutcome] = useState<Outcome>('idle');
+  const [feedback, setFeedback] = useState('');
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  // Submits to the real backend endpoint. Success is shown only after the
+  // server confirms the message was stored — never on a timer.
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
     setIsSubmitting(true);
-    setTimeout(() => {
-      alert("Form submitted successfully!");
+    setOutcome('idle');
+    setFeedback('');
+    try {
+      const response = await fetch(`${API_URL}/api/public/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({
+          name: (form.elements.namedItem('name') as HTMLInputElement).value,
+          phone: (form.elements.namedItem('phone') as HTMLInputElement).value,
+          email: (form.elements.namedItem('email') as HTMLInputElement).value,
+          message: (form.elements.namedItem('message') as HTMLTextAreaElement).value,
+          subject: 'contact',
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setOutcome('error');
+        setFeedback(typeof data?.error === 'string' && data.error
+          ? data.error
+          : 'We couldn\'t send your message right now. Please email info@tru.360degweb.com instead.');
+        return;
+      }
+      setOutcome('sent');
+      setFeedback(typeof data?.message === 'string' && data.message
+        ? data.message
+        : 'Thanks — your message has been sent. Our team will get back to you shortly.');
+      form.reset();
+    } catch {
+      setOutcome('error');
+      setFeedback('We couldn\'t reach the service. Please check your connection, or email info@tru.360degweb.com instead.');
+    } finally {
       setIsSubmitting(false);
-    }, 1200);
+    }
   };
 
   return (
@@ -117,6 +155,7 @@ export default function ContactClient() {
                   <label htmlFor="name">Name:</label>
                   <input
                     id="name"
+                    name="name"
                     className={styles.formControl}
                     placeholder="Enter your name"
                     required
@@ -126,6 +165,7 @@ export default function ContactClient() {
                   <label htmlFor="phone">Phone No:</label>
                   <input
                     id="phone"
+                    name="phone"
                     className={styles.formControl}
                     placeholder="Enter your phone number"
                     pattern="[0-9]{10}"
@@ -136,6 +176,7 @@ export default function ContactClient() {
                   <label htmlFor="email">Email address:</label>
                   <input
                     id="email"
+                    name="email"
                     type="email"
                     className={styles.formControl}
                     placeholder="Enter your email"
@@ -146,12 +187,19 @@ export default function ContactClient() {
                   <label htmlFor="message">Message:</label>
                   <textarea
                     id="message"
+                    name="message"
                     className={styles.formControl}
                     rows={3}
                     placeholder="Your message"
                     required
                   />
                 </div>
+                {outcome === 'sent' && (
+                  <p role="status" style={{ background: '#ecfdf5', color: '#065f46', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem' }}>{feedback}</p>
+                )}
+                {outcome === 'error' && (
+                  <p role="alert" style={{ background: '#fef2f2', color: '#b91c1c', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem' }}>{feedback}</p>
+                )}
                 <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
                   {isSubmitting ? "Submitting..." : "Submit"}
                 </button>

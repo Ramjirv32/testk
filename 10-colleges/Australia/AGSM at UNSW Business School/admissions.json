@@ -1,0 +1,198 @@
+{
+  "admissions": {
+    "acceptance_rate": null,
+    "accepted_exams": [
+      "GMAT",
+      "GRE",
+      "IELTS Academic",
+      "TOEFL iBT (TOEFL for Australia version, incl. Home Edition)",
+      "PTE Academic",
+      "Cambridge C1 Advanced",
+      "Cambridge C2 Proficiency",
+      "LanguageCert Academic (from Term 1, 2027)",
+      "Michigan English Test (MET) (from Term 1, 2027)",
+      "UNSW College University English Entry Course (UEEC)"
+    ],
+    "admission_steps": [
+      {
+        "description": "Review AGSM entry requirements; optionally email your CV to admissions@agsm.edu.au for a pre-assessment of eligibility.",
+        "step": 1,
+        "title": "Check eligibility / pre-assessment"
+      },
+      {
+        "description": "Complete and submit the online application via the UNSW Applicant Portal (apply.unsw.edu.au) using the relevant program code (e.g., 8351 for MBA Full-Time) before the round/session deadline.",
+        "step": 2,
+        "title": "Apply online"
+      },
+      {
+        "description": "Upload CV, academic transcripts/degree certificates (with certified English translations if needed; Indian degree holders must submit semester mark sheets), two AGSM referee reports, three personal statement essays, GMAT/GRE score (if used to demonstrate academic excellence), proof of identity (passport photo page and visa if applicable), and English test results.",
+        "step": 3,
+        "title": "Submit supporting documentation"
+      },
+      {
+        "description": "Shortlisted Full-Time MBA applicants complete a short video interview; a link is emailed after application review.",
+        "step": 4,
+        "title": "Video interview (Full-Time MBA, if shortlisted)"
+      },
+      {
+        "description": "The AGSM MBA Admissions Selection Committee reviews the completed application and may request a ~30-minute admissions interview (video conference or face-to-face), which is a formal assessable component.",
+        "step": 5,
+        "title": "Selection committee review and interview"
+      },
+      {
+        "description": "Applicants are advised of the outcome by email; successful applicants must accept the offer by the specified deadline. International students should apply early and arrange their student visa promptly after accepting.",
+        "step": 6,
+        "title": "Outcome and offer acceptance"
+      }
+    ],
+    "application_fee": "AUD 150 non-refundable online application fee for international applicants",
+    "application_portal": "https://apply.unsw.edu.au/",
+    "counselling_code": "UNSW program codes: MBA Full-Time 8351; MBA (Executive) 8356; MBAX 8625; Graduate Diploma in Management 5950; Graduate Certificates 7314-7318, 7416-7418, 7459",
+    "data_sources": [
+      {
+        "title": "AGSM Entry Requirements",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/entry-requirements"
+      },
+      {
+        "title": "AGSM How to Apply",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/how-to-apply"
+      },
+      {
+        "title": "UNSW English Language Requirements",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/study/how-to-apply/english-language-requirements"
+      },
+      {
+        "title": "UNSW Applicant Portal",
+        "type": "official",
+        "url": "https://apply.unsw.edu.au/"
+      }
+    ],
+    "documents_required": [
+      "Detailed CV/resume (education, employment history, achievements, memberships, personal details)",
+      "Academic transcripts and proof of degree completion (certified English translation if not in English; semester mark sheets for Indian degrees)",
+      "GMAT or GRE score report (if used to demonstrate academic excellence; valid 5 years)",
+      "Two completed AGSM referee report forms (professional referees only)",
+      "Three personal statement essays (~250 words each)",
+      "Proof of identity (passport photo page; visa copy for permanent residents/visa holders; all passports for multiple citizenships)",
+      "English language test results (IELTS/TOEFL iBT/PTE/Cambridge) if applicable",
+      "Video interview (shortlisted Full-Time MBA applicants)"
+    ],
+    "eligibility_criteria": "MBA Full-Time: undergraduate degree (or equivalent) plus at least 2 years full-time professional work experience; candidates must demonstrate academic excellence either through strong academic results from an Australian or world top-ranked university OR a strong GMAT/GRE score. MBA (Executive): Bachelor's degree plus at least 5 years relevant professional experience, OR at least 5 years relevant professional experience plus minimum 5 years managerial experience for those without a degree (average student has ~11 years experience). MBAX/Graduate Diploma/Graduate Certificates: strong undergraduate degree plus minimum 2 years professional/managerial experience, OR at least 6 years professional work experience without a degree. All applicants must meet UNSW English language requirements regardless of nationality or residency. Meeting entry requirements does not guarantee an offer; the Full-Time MBA takes approximately 60 students and competition is fierce.",
+    "english_proficiency": "UNSW Business School postgraduate coursework minimums: IELTS Academic 7.0 overall (min 6.0 each subtest); TOEFL iBT 94 overall (min 25 writing, 23 reading/listening/speaking); PTE Academic 65 overall (min 54 each); C1 Advanced 185 (min 169 each); C2 Proficiency 185 (min 180 each); UNSW College UEEC overall B with C in writing. Tests must be taken within 2 years of intended start. English waiver based on work experience and residency applies to nominated English-speaking countries.",
+    "english_proficiency_requirements": [
+      {
+        "minimum_overall_score": "7.0",
+        "minimum_section_scores": {
+          "listening": "6.0",
+          "reading": "6.0",
+          "speaking": "6.0",
+          "writing": "6.0"
+        },
+        "notes": "Business school postgraduate coursework standard; IELTS One Skill Retake and IELTS UKVI accepted; online version not accepted",
+        "test_name": "IELTS Academic"
+      },
+      {
+        "minimum_overall_score": "94",
+        "minimum_section_scores": {
+          "listening": "23",
+          "reading": "23",
+          "speaking": "23",
+          "writing": "25"
+        },
+        "notes": "TOEFL for Australia version only, including Home Edition; MyBest scores not accepted",
+        "test_name": "TOEFL iBT"
+      },
+      {
+        "minimum_overall_score": "65",
+        "minimum_section_scores": {
+          "listening": "54",
+          "reading": "54",
+          "speaking": "54",
+          "writing": "54"
+        },
+        "notes": null,
+        "test_name": "PTE Academic"
+      },
+      {
+        "minimum_overall_score": "185",
+        "minimum_section_scores": {
+          "each_subtest": "169"
+        },
+        "notes": null,
+        "test_name": "Cambridge C1 Advanced"
+      },
+      {
+        "minimum_overall_score": "185",
+        "minimum_section_scores": {
+          "each_subtest": "180"
+        },
+        "notes": null,
+        "test_name": "Cambridge C2 Proficiency"
+      }
+    ],
+    "important_dates": [
+      {
+        "date_range": "1 June 2026 (offers by 30 June, acceptance by 30 July)",
+        "event": "MBA Full-Time May 2027 intake - Round 1 deadline"
+      },
+      {
+        "date_range": "1 July, 1 August, 1 September, 1 October 2026",
+        "event": "MBA Full-Time - Rounds 2-5 deadlines"
+      },
+      {
+        "date_range": "1 November 2026",
+        "event": "MBA Full-Time - Round 6 deadline (recommended last round for international applicants)"
+      },
+      {
+        "date_range": "1 December 2026, 1 February 2027",
+        "event": "MBA Full-Time - Rounds 7-8 deadlines"
+      },
+      {
+        "date_range": "1 March 2027",
+        "event": "MBA Full-Time - Round 9 (domestic only) deadline"
+      },
+      {
+        "date_range": "Applications open 14 September 2026; deadline 14 December 2026; classes 15 February - 9 May 2027",
+        "event": "MBA (Executive)/MBAX/Grad Cert AGSM Term 1 2027"
+      },
+      {
+        "date_range": "Applications open 15 February 2027; deadline 12 April 2027; classes 31 May - 22 August 2027",
+        "event": "AGSM Term 2 2027"
+      },
+      {
+        "date_range": "Applications open 31 May 2027; deadline 26 July 2027; classes 13 September - 5 December 2027",
+        "event": "AGSM Term 3 2027"
+      }
+    ],
+    "merit_selection_criteria": {
+      "doctoral": {
+        "criteria": null,
+        "entrance_exam": null,
+        "interview_required": null
+      },
+      "postgraduate": {
+        "criteria": "Holistic selection by the AGSM MBA Admissions Selection Committee assessing: academic excellence (strong prior tertiary results OR strong GMAT/GRE), professional and managerial work experience (min 2 years FT MBA / 5 years Executive), written communication, business management, leadership and leadership potential, adaptability to change, influence and decision making, referee reports, personal statement essays, video interview and selection committee interview.",
+        "entrance_exam": "GMAT or GRE (optional route to demonstrate academic excellence; scores valid 5 years)",
+        "interview_required": true,
+        "weightings": {
+          "academic_excellence": null,
+          "essays": null,
+          "interview": null,
+          "referee_reports": null,
+          "work_experience": null
+        }
+      },
+      "undergraduate": {
+        "criteria": null,
+        "entrance_exam": null,
+        "interview_required": null
+      }
+    }
+  },
+  "college_name": "Australian Graduate School of Management (AGSM), UNSW Business School",
+  "country": "Australia",
+  "total": 13
+}

@@ -1,0 +1,294 @@
+{
+  "university": "Azerbaijan State University of Economics",
+  "country": "Azerbaijan",
+  "focus": "Departments & Faculties",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "unit_fields": [
+      "unit_name",
+      "unit_type",
+      "parent_unit",
+      "unit_link"
+    ]
+  },
+  "total_units": 35,
+  "organization": [
+    [
+      "International School of Economics (ISE)",
+      "school",
+      null,
+      "https://ise.unec.edu.az"
+    ],
+    [
+      "Faculty of Finance and Accounting",
+      "faculty",
+      null,
+      "https://mm.unec.edu.az"
+    ],
+    [
+      "Faculty of Digital Economics",
+      "faculty",
+      null,
+      "https://regemsal.unec.edu.az"
+    ],
+    [
+      "Faculty of Engineering",
+      "faculty",
+      null,
+      "https://muhendislik.unec.edu.az"
+    ],
+    [
+      "UNEC Design School",
+      "school",
+      null,
+      "https://design.unec.edu.az"
+    ],
+    [
+      "Faculty of Business and Management",
+      "faculty",
+      null,
+      "https://bm.unec.edu.az"
+    ],
+    [
+      "Russian School of Economics",
+      "school",
+      null,
+      "https://rusigtisad.unec.edu.az"
+    ],
+    [
+      "Faculty of Economics and Management",
+      "faculty",
+      null,
+      "https://ecom.unec.edu.az"
+    ],
+    [
+      "Faculty of Economics of the Turkic World",
+      "faculty",
+      null,
+      "https://turkdunyasi.unec.edu.az"
+    ],
+    [
+      "SABAH Center",
+      "center",
+      null,
+      "https://sabah.unec.edu.az"
+    ],
+    [
+      "Distance and Additional Education Center",
+      "center",
+      null,
+      "https://absentia.unec.edu.az"
+    ],
+    [
+      "School of Master's Studies",
+      "school",
+      null,
+      "https://doktorantura.unec.edu.az"
+    ],
+    [
+      "UNEC Business School (MBA)",
+      "school",
+      null,
+      "https://mba.unec.edu.az"
+    ],
+    [
+      "Finance and Economics College",
+      "college",
+      null,
+      "https://unec.edu.az/en/kollec/maliyye-iqtisad-kollec"
+    ],
+    [
+      "Food Industry College",
+      "college",
+      null,
+      "https://unec.edu.az/en/kollec/qida-senayesi-kollec"
+    ],
+    [
+      "Social and Economic College",
+      "college",
+      null,
+      "https://unec.edu.az/en/kollec/sosial-iqtisad-kollec"
+    ],
+    [
+      "International Economics and Business",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/beynelxalq-iqtisadiyyat-ve-biznes"
+    ],
+    [
+      "Economics",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/iqtisadiyyat"
+    ],
+    [
+      "Finance and Audit",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/maliyye-ve-audit"
+    ],
+    [
+      "Applied Economics",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/tetbiqi-iqtisadiyyat"
+    ],
+    [
+      "Digital Technologies and Applied Informatics",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/reqemsal-texnologiyalar-ve-tetbiqi-informatika"
+    ],
+    [
+      "Economic and Technological Sciences",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/iqtisadi-ve-texnoloji-elmler"
+    ],
+    [
+      "Business and Logistics",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/biznes-ve-logistika"
+    ],
+    [
+      "Public Administration and Social Innovations",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/ictimai-idareetme-ve-sosial-innovasiyalar"
+    ],
+    [
+      "Career Planning and Development",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/karyera-planlasdirilmasi-ve-inkisafi"
+    ],
+    [
+      "Humanities",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/humanitar-fenler11"
+    ],
+    [
+      "Foreign Language Teaching Center",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/xarici-dillerin-tedrisi-merkezi"
+    ],
+    [
+      "Design",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/dizayn"
+    ],
+    [
+      "Azerbaijani Language",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/azerbaycan-dili"
+    ],
+    [
+      "Business Administration",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/biznesin-idare-edilmesi"
+    ],
+    [
+      "Economy and Business Administration",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/iqtisadiyyat-ve-isletme"
+    ],
+    [
+      "Engineering and Applied Sciences",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/muhendislik-ve-tetbiqi-elmler"
+    ],
+    [
+      "Mathematics and Statistics",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/riyaziyyat-ve-statistika"
+    ],
+    [
+      "Department of Organization of Teaching of General Subjects",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/teetee"
+    ],
+    [
+      "Department of Foreign Languages",
+      "department",
+      null,
+      "https://unec.edu.az/en/kafedra/xarici-diller-departamenti"
+    ]
+  ],
+  "research_institutes": [
+    "Scientific-Research Institute of Economic Studies",
+    "UNEC Institute of Artificial Intelligence",
+    "Multiculturalism Research Center",
+    "Aziz Sanjar Food Safety Laboratory",
+    "Women Researchers Council Research Center",
+    "Economic Clinic Research Center",
+    "Nizami Ganjavi Research Center for Sustainable Development and Green Economy",
+    "UNEC Research Center for Monetary Economics and Financial Technologies",
+    "UNEC Field Research and Competition Analysis (SART) Research Center",
+    "Islamic Economics and Finance Research Center",
+    "Cognitive Economics Research Center",
+    "Digital Economics Research Center",
+    "UNEC Health Economics Research Center",
+    "Education Technologies Center",
+    "UNEC Eurasian Economics International Scientific-Research Center",
+    "UNEC Turkic World Economic Research Center",
+    "UNEC Empirical Research Center",
+    "Small and Medium Business Development Research Center",
+    "UNEC Regional Economics Research Center",
+    "UNEC Research Methods Application Center",
+    "Shadow Economy Research Center",
+    "Composite Materials Scientific-Research Center",
+    "Innovative Management Research Center",
+    "UNEC Social Work and Social Innovations Research Center",
+    "Development Economics Research Center",
+    "UNEC World Trade Organization International Research Center",
+    "UNEC Accounting and Finance Research Center",
+    "Labor Market Monitoring Research Center",
+    "Armenia Economy Research Center",
+    "Energy Economics Center",
+    "UNEC Research Center for Global Environmental Problems",
+    "Popularization of Science Research Center",
+    "UNEC Mathematical Modeling and Optimization Research Center",
+    "Applied Artificial Intelligence Research Center",
+    "Econophysics Research Center",
+    "International Nanotechnology and Biochemical Toxicology Research Center",
+    "UNEC One Belt One Road Research Center",
+    "Digital Design of Materials and Advanced Computing Technologies Research Center",
+    "UNEC Karabakh Economic Research Center",
+    "Knowledge Economy Research Center",
+    "Advanced Functional Materials Research Center",
+    "Industrial Data Analytics and Decision Support Systems Research Center",
+    "Resource-Saving Technologies in Production, Transportation and Processing of Hydrocarbons Research Center",
+    "Analytical-Information Resources Research Center",
+    "Climate Change and Greenhouse Gas Management Center",
+    "Marketing, Consumer Behavior and Branding Research Center",
+    "UNEC European Economics Research Center",
+    "German-Azerbaijani UNEC Scientific-Research and Education Center on Energy",
+    "Electronic Commerce and Electronic Export Research Center",
+    "UNEC Insurance School"
+  ],
+  "notes": "UNEC's academic structure is organized into 13 top-level teaching units (faculties, schools, and centers), 3 colleges that operate under UNEC in Baku, and 17 departments plus 2 departments/units (19 total: 17 chairs 'kafedra' and 2 'departament'). The institution also hosts 2 standalone institutes (Scientific-Research Institute of Economic Studies; UNEC Institute of Artificial Intelligence) and 48 research centers (all listed above, translated from Azerbaijani). UNEC has two branches outside Baku: UNEC Derbent Branch and UNEC Zagatala Branch. Sources used are official (Tier 1); the university's site provides AZ, EN, RU, ZH, AR and TR versions, and the English pages were used where available. Entry year 2027 reflects the 2026/2027 academic admission cycle referenced on the official site. Department names were translated to English where the official English page matched the Azerbaijani page's 'kafedra' (chair/department) listings.",
+  "sources": [
+    "Tier 1 (official): https://unec.edu.az/en/ — main site and navigation (Faculties, Departments, Colleges, Research)",
+    "Tier 1 (official): https://unec.edu.az/en/fakulteler — Faculties page (13 top-level teaching units)",
+    "Tier 1 (official): https://unec.edu.az/en/kafedralar — Departments page (English)",
+    "Tier 1 (official): https://unec.edu.az/az/kafedralar — Departments page (Azerbaijani; states 17 kafedra + 2 departament)",
+    "Tier 1 (official): https://unec.edu.az/en/kollecler — Colleges page (3 colleges under UNEC)",
+    "Tier 1 (official): https://unec.edu.az/en/tedqiqat-merkezleri — Research Centers page (48 centers)",
+    "Tier 1 (official): https://unec.edu.az/en/unec-reytinqlerde — UNEC in Rankings page"
+  ],
+  "rankings": {
+    "qs": "QS World University Rankings 2027 — 634 worldwide; QS WUR by Subject 2026: Economics and Econometrics 201-250, Business and Management 301-350; QS Europe 2026 — 271 (1st in Azerbaijan)",
+    "us_news": null,
+    "the": "THE World University Rankings 2027 — 701-800 globally (1st in Azerbaijan and South Caucasus); THE by Subject 2026: Business and Economics 501-600, Social Sciences 501-600, Engineering 801-1000"
+  }
+}

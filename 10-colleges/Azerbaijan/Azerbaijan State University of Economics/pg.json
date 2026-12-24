@@ -1,0 +1,770 @@
+{
+  "country": "Azerbaijan",
+  "courses": [
+    [
+      "Graphic Design",
+      "MA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Interior Design",
+      "MA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Clothing Design",
+      "MA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Logistics Operations Management",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "International Trade Policy",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, English, Turkish.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "International Logistics",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Business Analytics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, English.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Business Organization",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian, English, Turkish.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "E-commerce",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, English.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Public Administration",
+      "MPA",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Regional Management",
+      "MPA",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Economic Theory",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Behavioral Economics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Economics of Education",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "International Economics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Tourism Economics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Economic Policy",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, English, Turkish.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Econometrics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Agrarian Economics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Economic Regulation",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Property Valuation",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Banking",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Tax and Taxation",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Insurance and Risk Management",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Financial Control and Audit",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, English.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Financial Management",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian, English, Turkish.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Financial Markets",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Public Finance",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Agromarketing",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      "AZN 2,200 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Services Marketing",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      "AZN 2,200 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian, English, Turkish.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Digital Marketing and Analytics",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      "AZN 2,200 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, English, Turkish.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Brand Management",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      "AZN 2,200 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Strategic Management",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian, English.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Education Management",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Tourism Management",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Risk Management",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Human Resource Management",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Project Management",
+      "MSc",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,300 (2025/26)",
+      "AZN 2,300 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Financial Accounting",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian, English, Turkish.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Audit",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,500 (2025/26)",
+      "AZN 2,500 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Ecological Expertise",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,000 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Ecological Monitoring and Environmental Modeling",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,000 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Mathematical Methods of Optimal Management in Economics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Intelligent Systems",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Applied Statistics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,000 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Statistical Analysis in Economics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,000 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Data Analysis",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      null,
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, English.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Information Systems in Management",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      null,
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Intellectual Technologies in Economics",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      null,
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Software Security of Management Systems",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      null,
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Applied Cryptography",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      null,
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Cybersecurity",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      null,
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian, English.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Food Safety and Risk Management",
+      "MSc",
+      "2 years (120 ECTS)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,000 (2025/26)",
+      "AZN 2,000 (2024/25)",
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani, Russian.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Organization of Social Protection",
+      "MA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      null,
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "Organization of Social Services",
+      "MA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC School of Graduate Studies",
+      "AZN 2,200 (2025/26)",
+      null,
+      "Bachelor's degree; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters. Language: Azerbaijani.",
+      "https://unec.edu.az/en/education/training-programs"
+    ],
+    [
+      "MBA Finance",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, Russian, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA International Business",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Marketing",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA General Management",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, Russian, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Human Resource Management",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, Russian, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Accounting",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Healthcare Management",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,500 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Sports Management",
+      "MBA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,000",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Tourism and Hospitality Management",
+      "MBA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,000",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, Russian, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Project Management",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Business Analytics",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Risk Management",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Logistics and Supply Chain Management",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,700 (2 years) / AZN 3,000 (1.5 years)",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Digital Marketing",
+      "MBA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 3,000",
+      "AZN 3,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Digital Business",
+      "MBA",
+      "1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 5,000",
+      "AZN 5,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Blockchain Technology Management",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 5,000 (2 years) / AZN 5,000 (1.5 years)",
+      "AZN 5,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ],
+    [
+      "MBA Artificial Intelligence in Business",
+      "MBA",
+      "2 years (120 ECTS) or 1.5 years (90 ECTS, no thesis)",
+      "UNEC Business School",
+      "AZN 5,000 (2 years) / AZN 5,000 (1.5 years)",
+      "AZN 5,000 (2024/25)",
+      "Bachelor's degree in any field; SEC master's exam (logic, IT, foreign language) for Azerbaijani citizens; international applicants apply via portal.edu.az with apostilled diploma, transcript and 2 recommendation letters; no GMAT/GRE published. Language: Azerbaijani, English.",
+      "https://unec.edu.az/mba-proqramlari"
+    ]
+  ],
+  "focus": "Postgraduate",
+  "notes": "Official unec.edu.az pages and PDFs are behind Cloudflare and could not be fetched directly; data were extracted from the university's official 2025/2026 master's admission plan, 2026 teaching catalogue and 2024/2025 international fee schedule as indexed. Entry year 2027/28 catalogue is not yet published, so 2025/26 is the latest complete official plan. Rows are (specialization x school): 55 master's specializations at UNEC School of Graduate Studies plus 17 MBA specializations at UNEC Business School = 72. MBA 1.5-year and 2-year modes are merged into one row each and noted. UNEC awards the Azerbaijani state 'magistr' degree; MSc/MA/MPA are used as international equivalents. No standalone postgraduate diplomas or certificates (PGDip/PGCert) are offered. Domestic fees are official 2025/26 annual fees; international fees are the latest official 2024/25 rates (2027/28 not yet published, marked TBC in notes). Language of instruction is taken per specialization from the 2026 teaching catalogue. No IELTS/TOEFL or GMAT/GRE requirement is published for master's admission; international applicants are admitted on documents plus interview if required.",
+  "rankings": {
+    "qs": "#=634 (QS World University Rankings 2027)",
+    "the": "#701-800 (THE World University Rankings 2027)",
+    "us_news": null
+  },
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "sources": [
+    "https://unec.edu.az/application/uploads/2025/06/Q%C9%99bul-Plani-Magistratura-2025-Elan-ucun-1.pdf",
+    "https://unec.edu.az/application/uploads/2025/06/SON-Q%C9%99bul-Plani-Magistratura-2025.pdf",
+    "https://unec.edu.az/storage/pdfPDFs/01KZXF6W9GRVPS1MKV6FWTDF8T.pdf",
+    "https://unec.edu.az/en/education/training-programs",
+    "https://unec.edu.az/mba-proqramlari",
+    "https://unec.edu.az/application/uploads/2024/07/2024-2025-t%C9%99hsil-haqqi-Magistratura-eng.pdf",
+    "https://unec.edu.az/en/admission/international-students",
+    "https://unec.edu.az/application/uploads/2025/02/UNEC-Alternative-Admission-Policy-for-International-Students-merged.pdf",
+    "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec",
+    "https://www.timeshighereducation.com/world-university-rankings/azerbaijan-state-university-economics"
+  ],
+  "special_options_overview": [
+    "UNEC Business School MBA is offered in 2-year (120 ECTS) and 1.5-year (90 ECTS, no thesis, no PhD progression) variants; 17 MBA specializations in 2025/26.",
+    "UNEC School of Graduate Studies offers 55 specializations across 17 master's specialties in 2025/26, taught in Azerbaijani, Russian, English and Turkish according to the official teaching catalogue.",
+    "FIBAA (Germany) accredited 3 master's programmes and 10 specializations: Economics, Finance and Business Management.",
+    "MBA is ACCA-accredited and a CFA Institute partner; UNEC is ranked 65th globally in the QS International Trade Ranking - Masters and MBA 2026.",
+    "Dual/joint degree options include University of Montpellier (France), University of Western Macedonia (Greece), Lincoln University (USA, MBA), Tashkent State University of Economics (Uzbekistan: Finance and Business and Data Analytics MBA), Mykolas Romeris University (Lithuania), Suleyman Demirel University (Turkey) and International Vision University (North Macedonia).",
+    "SABAH master's groups: Finance (Azerbaijani/English), Information Security (Azerbaijani) and Information Technology (Azerbaijani).",
+    "Four campuses in Baku plus a Zagatala branch and a Derbent branch in the Russian Federation; about 72 exchange programmes and 92 bilateral agreements.",
+    "Scholarships include state-funded places, the Heydar Aliyev International Education Grant, and UNEC entrant scholarships (AZN 150-300 per month for high SEC scores) plus TOP-15 academic scholarships."
+  ],
+  "total_courses": 72,
+  "university": "Azerbaijan State University of Economics",
+  "verification_date": "2026-11-29",
+  "total": 72
+}

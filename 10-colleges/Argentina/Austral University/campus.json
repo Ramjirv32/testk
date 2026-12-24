@@ -1,0 +1,439 @@
+{
+  "college_name": "Universidad Austral (Austral University)",
+  "country": "Argentina",
+  "campus": {
+    "campus_overview": {
+      "campus_area": "Main campus at Mariano Acosta 1611, Pilar, Buenos Aires Province (B1629WWA); additional sites: Sede Buenos Aires (Cerrito 1250, CABA) and Sede Rosario (Paraguay 1950/1978, Santa Fe). The Pilar campus hosts the undergraduate faculties, IAE Business School, Hospital Universitario Austral, and the Parque Austral scientific-technological-business park.",
+      "campus_setting": "Suburban green campus located in Pilar, ~50 km north of Buenos Aires city, integrated with the Hospital Universitario Austral, IAE Business School, and Parque Austral business park; an adjacent sports field (Campo Deportivo, opened 2006) is accessed from Av. Perón.",
+      "green_cover_percent": null,
+      "facilities_summary": "The Pilar campus integrates undergraduate teaching buildings (including the Edificio de Grado, inaugurated 2015), the Austral Library System (Sede Pilar library in Edificio Olivo), the Hospital Universitario Austral with its own FCB library, the IAE Business School, the Parque Austral business park, and the Instituto de Investigaciones en Medicina Traslacional (IIMT, CONICET-Austral). Dining is provided by a comedor and the Deli & Café confitería (operated by Chef Gourmet / Grupo L). Residential facilities include the Residencia Universitaria Altamira (40 beds) and the Centro de Formación Arboleda. Sports are offered at the Universidad Austral sports field (football, hockey, tennis, volleyball, functional training, running). The university operates across three physical sites (Pilar, Buenos Aires/CABA, Rosario) plus online programs."
+    },
+    "key_metrics": {
+      "total_area": null,
+      "library_volumes": null,
+      "residential_beds": "40 (Residencia Universitaria Altamira, on the Pilar campus)",
+      "specialized_labs": "Engineering labs incl. LIDTUA, BioLab, Laboratorio R&D, Laboratorio de Metrología, Laboratorio de Mecatrónica, Centro de Transformación Digital (ex Industria 4.0); Clinical Simulation Center (INACSL-endorsed) of the Facultad de Ciencias Biomédicas; IIMT translational medicine lab (CONICET); Communication faculty TV/studio labs; Instituto de Energía",
+      "bus_fleet": null
+    },
+    "academic_and_labs": [
+      {
+        "name": "LIDTUA (Laboratorio de Investigación y Desarrollo en Tecnología de la Universidad Austral)",
+        "department": "Facultad de Ingeniería",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "BioLab",
+        "department": "Facultad de Ingeniería",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Laboratorio R&D",
+        "department": "Facultad de Ingeniería",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Laboratorio de Mecatrónica",
+        "department": "Facultad de Ingeniería",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Laboratorio de Metrología",
+        "department": "Facultad de Ingeniería",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Centro de Transformación Digital (ex Industria 4.0)",
+        "department": "Facultad de Ingeniería",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Centro de Simulación Clínica (INACSL endorsed)",
+        "department": "Facultad de Ciencias Biomédicas",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": "INACSL"
+      },
+      {
+        "name": "Instituto de Investigaciones en Medicina Traslacional (IIMT)",
+        "department": "Facultad de Ciencias Biomédicas",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": "CONICET"
+      },
+      {
+        "name": "Laboratorio de Innovación Pública",
+        "department": "Facultad de Derecho",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Laboratorios de la Facultad de Comunicación (incl. estudio de televisión)",
+        "department": "Facultad de Comunicación",
+        "equipment": [
+          "television studio",
+          "media production equipment"
+        ],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Instituto de Energía",
+        "department": "Facultad de Ingeniería",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      }
+    ],
+    "digital_library": {
+      "name": "Sistema de Bibliotecas Austral (Biblioteca Sede Pilar, Edificio Olivo)",
+      "print_volumes": 0,
+      "e_journals_subscriptions": [
+        "MyLoft Austral electronic resources platform",
+        "RIU Austral institutional repository",
+        "Ex Libris Primo discovery system (Pilar, Baires, Hospital-FCB, Rosario, IAE)"
+      ],
+      "seating_capacity": 0,
+      "timings": "Biblioteca Sede Pilar (Mariano Acosta 1611, Edificio Olivo): ground floor Mon–Fri 8:30–17:00 (sala parlante); upstairs Mon–Fri 8:00–17:00 (sala silenciosa) and Mon–Fri 17:00–21:00 and Sat 8:00–13:00 (sala semiparlante). Sede Baires (Cerrito 1250): Mon–Fri 9:00–20:00. Biblioteca Hospital–FCB (J.D. Perón 1500): Mon–Fri 8:30–17:30. Sede Rosario (Paraguay 1978): Mon–Fri 8:00–20:00.",
+      "features": [
+        "Sala parlante",
+        "Sala silenciosa",
+        "Sala semiparlante",
+        "MyLoft electronic resources platform with mobile app",
+        "Ex Libris Primo discovery",
+        "RIU Austral institutional open-access repository",
+        "Five distributed library units across sites",
+        "Weekend opening hours (Saturday mornings at Pilar)"
+      ]
+    },
+    "hostels_and_accommodation": {
+      "total_capacity": 40,
+      "blocks": [
+        {
+          "name": "Residencia Universitaria Altamira",
+          "room_types": [
+            "Individual room with en-suite bathroom"
+          ],
+          "ac_available": true,
+          "fee_range_per_year": "",
+          "amenities": [
+            "WiFi in common areas",
+            "Cleaning and maintenance",
+            "Air conditioning/heating in rooms",
+            "Laundry with washing machines and dryers",
+            "Barbecue (parrilla)",
+            "Fully equipped kitchen (refrigerators, stovetops, electric oven, microwave)",
+            "Three study rooms with whiteboards",
+            "Multi-purpose room",
+            "Located within Campus Pilar, facing the sports area",
+            "Capacity for 40 female students"
+          ]
+        },
+        {
+          "name": "Centro de Formación Arboleda",
+          "room_types": [
+            "Fully equipped rooms for professors"
+          ],
+          "ac_available": null,
+          "fee_range_per_year": "",
+          "amenities": [
+            "Study room",
+            "Two large meeting rooms",
+            "Fully equipped multi-purpose hall",
+            "Football pitch",
+            "Located within Parque Empresarial Austral"
+          ]
+        }
+      ],
+      "dining_mess": {
+        "type": "Comedor (university dining hall) plus the Deli & Café confitería, operated by Chef Gourmet (Grupo L); services available at all sedes",
+        "menu_system": "Daily rotating main menu with a healthy menu option; salad bar with seasonal fresh vegetables; sandwiches, tartas and empanadas; special menus for celiac, vegetarian and other dietary restrictions (on request). Comedor hours Mon–Fri 12:00–15:00; Deli & Café Mon–Fri 7:30–19:30."
+      }
+    },
+    "sports_and_fitness": [
+      {
+        "facility": "Universidad Austral Sports Field (Campo Deportivo, Pilar)",
+        "type": "Outdoor sports complex",
+        "specifications": "Opened in 2006; located adjacent to Campus Pilar and accessed via Av. Perón, opposite the Residencia Universitaria Altamira",
+        "amenities": [
+          "Football pitches (men's and women's)",
+          "Hockey field",
+          "Volleyball",
+          "Tennis",
+          "Functional training area",
+          "Running"
+        ]
+      }
+    ],
+    "transport_and_connectivity": {
+      "fleet_count": null,
+      "coverage": "Campus Pilar is located at Mariano Acosta 1611, Pilar, ~50 km north of Buenos Aires city, accessed via Av. Perón. The Pilar campus hosts on-site accommodation (Residencia Altamira) so residents can walk to academic and sports buildings. Additional university sites are in CABA (Cerrito 1250) and Rosario (Paraguay 1950/1978). No official institutional shuttle-bus fleet is disclosed on the university website.",
+      "nearest_transit": [
+        {
+          "hub": "Campus Pilar (Mariano Acosta 1611, Pilar)",
+          "distance": "Main campus address"
+        },
+        {
+          "hub": "Hospital Universitario Austral (J.D. Perón 1500, Pilar)",
+          "distance": "Adjacent to Campus Pilar"
+        },
+        {
+          "hub": "Sede Buenos Aires (Cerrito 1250, CABA)",
+          "distance": "~50 km from Pilar campus"
+        },
+        {
+          "hub": "Sede Rosario (Paraguay 1950/1978, Santa Fe)",
+          "distance": "Separate city site, ~300 km from Pilar"
+        }
+      ]
+    },
+    "health_and_sustainability": {
+      "medical_center": "Hospital Universitario Austral (J.D. Perón 1500, Pilar) — a Joint Commission International-accredited academic hospital (first in Argentina to earn the maximum 'Academic Hospital' certification) located on the Pilar campus; includes the Facultad de Ciencias Biomédicas Hospital library.",
+      "emergency": "Hospital Universitario Austral provides emergency and intensive-care services on site; the university also runs the Posta Sanitaria Las Lilas community health project (since 2007) and the FCB Clinical Simulation Center (INACSL-endorsed).",
+      "green_initiatives": [
+        {
+          "title": "Sustainability / ESG Plan (Plan de Sostenibilidad)",
+          "metric": "Carbon-neutral commitment: zero emissions by 2050 under the UN 'Race to Zero' initiative"
+        },
+        {
+          "title": "Annual Sustainability Report (Reporte de Sostenibilidad)",
+          "metric": "Published annually (2024 and 2025 reports available); reports environmental, social, academic and governance progress"
+        },
+        {
+          "title": "Laudato Si' Platform certification",
+          "metric": "Certified member of the Laudato Si' Action Platform and the Laudato Si' Movement"
+        },
+        {
+          "title": "Reduction targets for carbon, waste, energy, supply chain and water",
+          "metric": "Reduce carbon footprint associated with waste, energy, supply chain/value chain and water consumption"
+        },
+        {
+          "title": "Red de Graduados por la Sostenibilidad (Sustainability Alumni Network)",
+          "metric": "Formed May; supports SDG fulfilment through alumni engagement"
+        }
+      ]
+    },
+    "facilities": [
+      {
+        "facility_id": null,
+        "name": "Edificio de Grado (Campus Pilar)",
+        "category": "Academic building",
+        "opening_hours": null,
+        "campus_location": "Campus Pilar, Mariano Acosta 1611, Pilar",
+        "description": "Main undergraduate teaching building of the Pilar campus; construction began 2013, classes moved in 2014, formally inaugurated 2015. Houses the Faculties of Law, Communication and Business Sciences, the School of Education, and the Institutes of Philosophy and Family Sciences after they relocated to Pilar.",
+        "services": [
+          "Undergraduate teaching",
+          "Faculty offices"
+        ],
+        "equipment": [],
+        "source_url": "https://www.austral.edu.ar/quienes-somos/"
+      },
+      {
+        "facility_id": null,
+        "name": "Edificio Olivo — Biblioteca Sede Pilar",
+        "category": "Library",
+        "opening_hours": "Mon–Fri 08:00–21:00; Sat 08:00–13:00 (see digital_library.timings for details)",
+        "campus_location": "Mariano Acosta 1611, Edificio Olivo, Pilar",
+        "description": "Main Pilar campus library unit of the Sistema de Bibliotecas Austral, with sala parlante, silenciosa and semiparlante study areas.",
+        "services": [
+          "Lending",
+          "Reference",
+          "Study rooms",
+          "Print and electronic collections"
+        ],
+        "equipment": [],
+        "source_url": "https://www.austral.edu.ar/biblioteca/"
+      },
+      {
+        "facility_id": null,
+        "name": "Biblioteca Hospital – FCB",
+        "category": "Library",
+        "opening_hours": "Mon–Fri 08:30–17:30",
+        "campus_location": "Hospital Universitario Austral, J.D. Perón 1500, Pilar",
+        "description": "Library unit serving the Facultad de Ciencias Biomédicas and the Hospital Universitario Austral.",
+        "services": [
+          "Health sciences library services"
+        ],
+        "equipment": [],
+        "source_url": "https://www.austral.edu.ar/biblioteca/"
+      },
+      {
+        "facility_id": null,
+        "name": "Hospital Universitario Austral",
+        "category": "Healthcare / teaching hospital",
+        "opening_hours": "24 hours (emergency)",
+        "campus_location": "J.D. Perón 1500, Pilar (adjacent to Campus Pilar)",
+        "description": "JCI-accredited academic hospital opened 2000, on the Pilar campus; the first hospital in Argentina and one of the first worldwide to obtain the maximum 'Academic Hospital' certification from Joint Commission International.",
+        "services": [
+          "Emergency care",
+          "Intensive care",
+          "Clinical teaching",
+          "Medical research"
+        ],
+        "equipment": [],
+        "source_url": "https://www.hospitalaustral.edu.ar/"
+      },
+      {
+        "facility_id": null,
+        "name": "Comedor Campus Pilar",
+        "category": "Dining",
+        "opening_hours": "Mon–Fri 12:00–15:00",
+        "campus_location": "Campus Pilar, Mariano Acosta 1611, Pilar",
+        "description": "University dining hall operated by Chef Gourmet (Grupo L), serving the student, faculty and staff community with daily, healthy, and special-diet menus.",
+        "services": [
+          "Daily menu",
+          "Healthy menu",
+          "Salad bar",
+          "Special diets (celiac, vegetarian, allergies/intolerances)",
+          "Cash, Mercado Pago, debit/credit payment"
+        ],
+        "equipment": [],
+        "source_url": "https://www.austral.edu.ar/comedor-y-cafeteria-campus-pilar/"
+      },
+      {
+        "facility_id": null,
+        "name": "Confitería Deli & Café",
+        "category": "Cafeteria",
+        "opening_hours": "Mon–Fri 07:30–19:30",
+        "campus_location": "Campus Pilar, Mariano Acosta 1611, Pilar",
+        "description": "Campus café offering breakfasts, snacks, fast meals and celiac-friendly options.",
+        "services": [
+          "Breakfast and snacks",
+          "Fast meals",
+          "Gluten-free options",
+          "Beverages"
+        ],
+        "equipment": [],
+        "source_url": "https://www.austral.edu.ar/comedor-y-cafeteria-campus-pilar/"
+      },
+      {
+        "facility_id": null,
+        "name": "Parque Austral, Científico, Tecnológico y Empresarial",
+        "category": "Business/science park",
+        "opening_hours": null,
+        "campus_location": "Campus Pilar, Pilar",
+        "description": "Science, technology and business park on the Pilar campus; its Tech Room was inaugurated in 2008 and its emblematic 'Insignia' building completed to host the first company in 2011.",
+        "services": [
+          "Business incubation",
+          "Technology transfer",
+          "Corporate offices"
+        ],
+        "equipment": [],
+        "source_url": "https://www.parqueaustral.org/"
+      },
+      {
+        "facility_id": null,
+        "name": "Sede Buenos Aires (Baires)",
+        "category": "City campus / postgraduate site",
+        "opening_hours": null,
+        "campus_location": "Cerrito 1250, CABA",
+        "description": "Buenos Aires city site hosting postgraduate programs of Law, Communication and the School of Government, plus some Engineering and IAE offerings; replaced the former Juan de Garay building in 2014.",
+        "services": [
+          "Postgraduate teaching",
+          "Library (Baires unit)"
+        ],
+        "equipment": [],
+        "source_url": "https://www.austral.edu.ar/sede-caba"
+      },
+      {
+        "facility_id": null,
+        "name": "Sede Rosario",
+        "category": "Regional campus",
+        "opening_hours": null,
+        "campus_location": "Paraguay 1950/1978, Rosario, Santa Fe",
+        "description": "Regional site founded 1991 (Facultad de Ciencias Empresariales began in Rosario); includes the Centro de Agronegocios (CEAg) and the Centro del Deporte.",
+        "services": [
+          "Business sciences teaching",
+          "Library (Rosario unit)",
+          "Sports"
+        ],
+        "equipment": [],
+        "source_url": "https://www.austral.edu.ar/rosario/"
+      }
+    ],
+    "data_sources": [
+      {
+        "title": "Universidad Austral — Campus (official)",
+        "url": "https://www.austral.edu.ar/en/university/campus/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Sistema de Bibliotecas Austral (official)",
+        "url": "https://www.austral.edu.ar/biblioteca/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Residencias (official)",
+        "url": "https://www.austral.edu.ar/residencias-y-centro-de-formacion/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Acerca de la universidad / Historia (official)",
+        "url": "https://www.austral.edu.ar/quienes-somos/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Servicios de comedor y cafetería (official)",
+        "url": "https://www.austral.edu.ar/comedor-y-cafeteria-campus-pilar/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Deportes (official)",
+        "url": "https://www.austral.edu.ar/vidauniversitaria/deportes/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Laboratorios, Institutos y Centros (official)",
+        "url": "https://www.austral.edu.ar/investigacion/laboratorios/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Sostenibilidad (official)",
+        "url": "https://www.austral.edu.ar/sostenibilidad/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Contacto (official)",
+        "url": "https://www.austral.edu.ar/contacto/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Sede CABA (official)",
+        "url": "https://www.austral.edu.ar/sede-caba",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Facultad de Ingeniería, Laboratorios (official)",
+        "url": "https://www.austral.edu.ar/ingenieria/laboratorios/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral — Facultad de Ciencias Biomédicas (official)",
+        "url": "https://www.austral.edu.ar/cienciasbiomedicas/",
+        "type": "official"
+      },
+      {
+        "title": "Hospital Universitario Austral (official)",
+        "url": "https://www.hospitalaustral.edu.ar/",
+        "type": "official"
+      },
+      {
+        "title": "Parque Austral, Científico, Tecnológico y Empresarial (official)",
+        "url": "https://www.parqueaustral.org/",
+        "type": "official"
+      }
+    ]
+  }
+}

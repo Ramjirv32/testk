@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 	"time"
 
@@ -17,11 +16,15 @@ import (
 )
 
 func ImportDefaultDirectory(ctx context.Context) (int, error) {
-	root, err := findProjectRoot()
+	moduleDir, err := FindQSModuleDir()
 	if err != nil {
 		return 0, err
 	}
-	return ImportDirectoryFile(ctx, filepath.Join(root, "browseros_academic", "results", "portals", "qs", "all_universities.json"))
+	path := latestQSArtifactPath(moduleDir, "qs-directory.json")
+	if path == "" {
+		return 0, fmt.Errorf("no qs-directory.json artifact found under %s/<year>/", moduleDir)
+	}
+	return ImportDirectoryFile(ctx, path)
 }
 
 func ImportDirectoryFile(ctx context.Context, path string) (int, error) {

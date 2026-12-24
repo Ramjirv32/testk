@@ -1,0 +1,83 @@
+{
+  "country": "Austria",
+  "courses": [
+    [
+      "Culture, Politics and Society",
+      "BA (Austrian-accredited after 3 years; dual US BA + Austrian BA after 4 years)",
+      "3 years (180 ECTS, Austria) / 4 years (120 US credits, US + Austria)",
+      "School of Undergraduate Studies (interdepartmental: History, Sociology, International Relations, Legal Studies, Gender Studies, Political Science, Environmental Sciences and Policy)",
+      "EUR 8,000 tuition + EUR 200 enrollment fee + EUR 52.40 Austrian Student Union fee (approx. EUR 8,252 total per year)",
+      "EUR 8,000 tuition + EUR 200 enrollment fee + EUR 52.40 Austrian Student Union fee (approx. EUR 8,252 total per year); no separate international rate",
+      "Completed secondary school diploma (Matura/Abitur/A-levels/IB or equivalent); English proficiency: IELTS Academic 6.5, TOEFL iBT 88, PTE Academic 59, Cambridge C1 Advanced/C2 Proficiency 180, or Duolingo 120 (exemptions for English-first-language, IB English 5+, SAT EBRW 650+, ACT 27+ English and Reading, or 2+ years taught in English); motivation letter (max 300 words), 500-word application essay, 1 recommendation, CV, transcripts; interview if preselected; no specific school subjects required",
+      "https://www.ceu.edu/academics/degrees/ba-culture-politics-society"
+    ],
+    [
+      "Philosophy, Politics and Economics",
+      "BA (Austrian-accredited after 3 years; dual US BA + Austrian BA after 4 years)",
+      "3 years (180 ECTS, Austria) / 4 years (120 US credits, US + Austria)",
+      "School of Undergraduate Studies (Philosophy, Economics, Political Science)",
+      "EUR 8,000 tuition + EUR 200 enrollment fee + EUR 52.40 Austrian Student Union fee (approx. EUR 8,252 total per year)",
+      "EUR 8,000 tuition + EUR 200 enrollment fee + EUR 52.40 Austrian Student Union fee (approx. EUR 8,252 total per year); no separate international rate",
+      "Completed secondary school diploma or equivalent; mathematics in final year strongly recommended; English proficiency: IELTS Academic 6.5, TOEFL iBT 88, PTE Academic 59, Cambridge 180, or Duolingo 120 (same exemption rules as other CEU bachelors); motivation letter, 500-word application essay on a philosophy/politics/economics question, 1 recommendation, CV; interview if preselected",
+      "https://www.ceu.edu/academics/degrees/ba-philosophy-politics-economics"
+    ],
+    [
+      "Data Science and Society",
+      "BA/BS dual degree (Austrian BSc after 3 years; US BA + Austrian BSc after 4 years)",
+      "3 years (180 ECTS, Austria) / 4 years (9-12 terms, 120 US credits, US + Austria)",
+      "School of Undergraduate Studies (Economics, Political Science, Cognitive Science, Network and Data Science)",
+      "EUR 8,000 tuition + EUR 200 enrollment fee + EUR 52.40 Austrian Student Union fee (approx. EUR 8,252 total per year)",
+      "EUR 8,000 tuition + EUR 200 enrollment fee + EUR 52.40 Austrian Student Union fee (approx. EUR 8,252 total per year); no separate international rate",
+      "Completed secondary school diploma or equivalent; demonstrated sustained achievement in high-school mathematics (transcripts) and encouraged standardized maths test - competitive reference scores: SAT Math/Physics 650, ACT 27, AP Calculus 4, A-Level Maths B, IB Math HL 5 or SL 6; English proficiency: IELTS Academic 6.5, TOEFL iBT 88, PTE Academic 59, Cambridge 180, or Duolingo 120; motivation letter, 500-word data-science essay, 1 recommendation (preferably quantitative subject teacher), CV; interview if preselected",
+      "https://www.ceu.edu/academics/degrees/ba-data-science-society"
+    ]
+  ],
+  "focus": "Undergraduate",
+  "notes": "Complete undergraduate list: CEU's School of Undergraduate Studies offers exactly three bachelor's degrees, all taught in English on the Vienna campus (confirmed on the official degree overview, the School of Undergraduate Studies page and the 2026/27 undergraduate brochure). Sub-degree awards are excluded: CEU's undergraduate diplomas/certificates (e.g., Certificate in Visual Theory and Practice) are not standalone undergraduate awards open to applicants, and Advanced Certificates are postgraduate. No branch campuses or separate joint-institute undergraduate catalogues exist; all three programs are single entries. Entry year 2027 refers to academic year 2027/28: applications open 1 September 2026, with rounds closing 15 October 2026, 2 February 2027, 15 April 2027 and 15 July 2027 (CEU institutional financial aid only in rounds 1-2). CEU is a private university, so domestic (EU/EEA/Austrian) and international students pay the same tuition of EUR 8,000 per year; a one-time EUR 500 registration fee is credited toward the first tuition installment, and the EUR 30 application fee is separate. The official ceu.edu site was returning HTTP 503 (scheduled maintenance) during verification, so official pages were read from Internet Archive snapshots dated February-October 2026 and cross-checked against live third-party sources; official site content is in English. US News publishes no current profile for CEU (official page returns 404), so that ranking is null.",
+  "rankings": {
+    "qs": "#239 (QS World University Rankings 2027)",
+    "the": "=269 (THE World University Rankings 2027)",
+    "us_news": null
+  },
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "sources": [
+    "https://www.ceu.edu/academics/degrees",
+    "https://www.ceu.edu/departments/undergraduate-studies",
+    "https://www.ceu.edu/academics/degrees/ba-culture-politics-society",
+    "https://www.ceu.edu/academics/degrees/ba-philosophy-politics-economics",
+    "https://www.ceu.edu/academics/degrees/ba-data-science-society",
+    "https://www.ceu.edu/admissions/bachelor",
+    "https://www.ceu.edu/admissions/tuition-fees",
+    "https://ceu.edu/sites/default/files/media/document/2026-08/brochureundergraduate20262027.pdf",
+    "https://www.topuniversities.com/universities/central-european-university",
+    "https://www.timeshighereducation.com/world-university-rankings/central-european-university",
+    "https://www.usnews.com/education/best-global-universities/central-european-university",
+    "https://www.bachelorsportal.com/universities/79/central-european-university.html"
+  ],
+  "special_options_overview": [
+    "Dual accreditation: every bachelor's degree can be completed in 3 years for an Austrian-accredited degree or 4 years for both an Austrian and a US-accredited degree (registered with NYSED, accredited by AQ Austria and MSCHE).",
+    "CPS specializations (choose one, optional double major): Cultural and Historical Studies; Political, Legal and Governmental Studies; Social and Environmental Studies. Minors: Cultural Heritage, Environmental Studies, Gender Studies, History, Human Rights, International Relations, Nationalism, Philosophy, Political Science, Sociology and Social Anthropology, Visual Theory and Practice.",
+    "PPE specialization tracks (choose two of three in year 2): Economics and Politics; Philosophy and Economics; Politics and Philosophy. Year 4 allows one or two PPE majors plus optional capstone project.",
+    "DSS specialization tracks: Economics; Politics and Policy; Social Cognitive Science. Year 3-4 electives include master's-level courses; optional capstone project.",
+    "Study abroad in year 3 at partner universities in Europe or the US (Erasmus+ and CEU academic partnerships).",
+    "Experiential learning: internships, faculty research assistantship, or civic engagement projects (PPE/CPS); data science seminar series and real-world projects (DSS).",
+    "Undergraduate Certificate in Visual Theory and Practice (8 ECTS / 4 US credits) open only to enrolled CEU bachelor's students - not a standalone award.",
+    "Four-year graduates may apply to CEU's one-year master's programs; research/thesis tracks in years 3-4 provide a pathway to PhD study (the PhD itself is not an undergraduate course).",
+    "Merit-based scholarships and partial tuition waivers; 20% alumni discount for children of CEU graduates and 20% sibling discount."
+  ],
+  "total_courses": 3,
+  "university": "Central European University",
+  "verification_date": "2026-11-29",
+  "total": 3
+}

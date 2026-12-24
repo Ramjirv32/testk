@@ -41,7 +41,7 @@ export default function EnrollmentAreaChart({ data, animate }: Props) {
     if (!canvasRef.current || !shouldRender || data.length === 0) return;
     if (chartRef.current) chartRef.current.destroy();
 
-    const sorted = [...data].sort((a, b) => a.year - b.year);
+    const sorted = [...data].sort((a, b) => String(a.year).localeCompare(String(b.year)));
     const labels = sorted.map((d) => String(d.year));
 
     const ctx = canvasRef.current.getContext('2d')!;

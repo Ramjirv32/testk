@@ -25,20 +25,93 @@ interface College {
         phd_yearly_min: number;
         phd_yearly_max: number;
     };
-    scholarships: string[];
     student_gender_ratio: {
         male_percentage: number;
         female_percentage: number;
     };
     faculty_staff: number;
     international_students: number;
-    global_ranking: string;
+    global_ranking: string | Record<string, unknown> | null;
     departments: string[];
-    student_statistics: Array<{ category: string; value: any }>;
-    additional_details: Array<{ category: string; value: any }>;
+    // The pipeline stores this as an object keyed by category; older imports
+    // used an array. Both shapes are normalised in the UI.
+    student_statistics: Array<{ category: string; value: any }> | Record<string, any>;
+    additional_details: Array<{ category: string; value: any }> | Record<string, any>;
+    scholarships_detail?: unknown[];
     sources: string[];
     approval_status: string;
     created_at: string;
+}
+
+// global_ranking is a plain string for imported colleges but a structured
+// object for scraper-published ones ({ qs_world, the_world, arwu, ... }).
+// Rendering that object directly crashes React, so always flatten to text.
+const RANKING_LABELS: Record<string, string> = {
+    qs_world: 'QS World',
+    the_world: 'THE World',
+    us_news_global: 'US News',
+    arwu: 'ARWU',
+    webometrics: 'Webometrics',
+    qs_asia: 'QS Asia',
+    nirf_rank: 'NIRF',
+    national_rank: 'National',
+    state_rank: 'State',
+};
+
+function formatRanking(value: unknown): string {
+    if (value === null || value === undefined || value === '') return 'N/A';
+    if (typeof value === 'string' || typeof value === 'number') return String(value);
+    if (Array.isArray(value)) {
+        const parts = value.map(formatRanking).filter((v) => v !== 'N/A');
+        return parts.length ? parts.join(' · ') : 'N/A';
+    }
+    if (typeof value === 'object') {
+        const parts = Object.entries(value as Record<string, unknown>)
+            .filter(([, v]) => v !== null && v !== undefined && v !== '')
+            .map(([k, v]) => {
+                const label = RANKING_LABELS[k] || k.replace(/_/g, ' ');
+                const text = typeof v === 'object' ? formatRanking(v) : String(v);
+                return `${label}: ${text}`;
+            });
+        return parts.length ? parts.join(' · ') : 'N/A';
+    }
+    return String(value);
+}
+
+type StatEntry = { category: string; value: any };
+
+// Normalise the two shapes the backend can return for statistics-like fields:
+// [{category, value}] (legacy) or { category: value } (pipeline).
+function statEntries(value: unknown): StatEntry[] {
+    if (Array.isArray(value)) {
+        return value
+            .filter((v): v is Record<string, unknown> => !!v && typeof v === 'object')
+            .map((v) => ({ category: String(v.category ?? ''), value: v.value }));
+    }
+    if (value && typeof value === 'object') {
+        return Object.entries(value as Record<string, unknown>).map(([category, val]) => ({ category, value: val }));
+    }
+    return [];
+}
+
+function statObject(entries: StatEntry[]): Record<string, unknown> {
+    const out: Record<string, unknown> = {};
+    for (const e of entries) {
+        if (e.category.trim()) out[e.category.trim()] = e.value;
+    }
+    return out;
+}
+
+function scholarshipLabel(item: unknown): string {
+    if (item === null || item === undefined) return '';
+    if (typeof item === 'string' || typeof item === 'number') return String(item);
+    if (typeof item === 'object') {
+        const o = item as Record<string, unknown>;
+        const name = String(o.name ?? o.title ?? '').trim();
+        const amount = o.amount !== undefined && o.amount !== null && o.amount !== '' ? ` — ${String(o.amount)}` : '';
+        return (name || String(o.description ?? '')).trim() + amount;
+    }
+    return String(item);
 }
 
 interface Toast {
@@ -70,6 +143,7 @@ export default function PendingCollegesPage() {
     }, []);
 
     useAdminWebSocket({
+        token,
         onCollegeApproved: (data) => {
             showToast(`${data.college_name} was approved by ${data.approved_by}`, 'info');
 
@@ -109,9 +183,10 @@ export default function PendingCollegesPage() {
         let filtered = colleges;
 
         if (searchQuery) {
+            const q = searchQuery.toLowerCase();
             filtered = filtered.filter(college =>
-                college.college_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                college.location.toLowerCase().includes(searchQuery.toLowerCase())
+                (college.college_name || '').toLowerCase().includes(q) ||
+                (college.location || '').toLowerCase().includes(q)
             );
         }
 
@@ -131,9 +206,8 @@ export default function PendingCollegesPage() {
         setLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/pending-colleges`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                credentials: 'include',
+                headers: {},
             });
 
             if (!response.ok) {
@@ -156,33 +230,36 @@ export default function PendingCollegesPage() {
     };
 
     const handleApprove = async (collegeName: string) => {
+        if (!confirm(`Approve ${collegeName}? It will become publicly visible.`)) return;
         setActionLoading(collegeName);
 
         try {
             const response = await fetch(`${API_URL}/api/admin/approve/${encodeURIComponent(collegeName)}`, {
+                credentials: 'include',
                 method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {
                 showToast(` ${collegeName} approved successfully!`, 'success');
-                
+
 
                 setExpandedRow(null);
                 setEditingCollege(null);
                 setEditFormData(null);
-                
+
 
                 setTimeout(() => fetchPendingColleges(), 500);
-                window.location.reload();
             } else {
-                showToast(safeApiErrorMessage(response.status), 'error');
+                const body = await response.json().catch(() => null);
+                showToast(body?.error || safeApiErrorMessage(response.status), 'error');
             }
         } catch {
             showToast('Could not approve this college. Please check your connection and try again.', 'error');
-        } 
+        } finally {
+            // Without this the row spinner never stops on any failure path.
+            setActionLoading(null);
+        }
     };
 
     const handleReject = async (collegeName: string) => {
@@ -192,10 +269,9 @@ export default function PendingCollegesPage() {
 
         try {
             const response = await fetch(`${API_URL}/api/admin/reject/${encodeURIComponent(collegeName)}`, {
+                credentials: 'include',
                 method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {
@@ -208,9 +284,9 @@ export default function PendingCollegesPage() {
                 
 
                 setTimeout(() => fetchPendingColleges(), 500);
-                window.location.reload();
             } else {
-                showToast(safeApiErrorMessage(response.status), 'error');
+                const body = await response.json().catch(() => null);
+                showToast(body?.error || safeApiErrorMessage(response.status), 'error');
             }
         } catch {
             showToast('Could not reject this college. Please check your connection and try again.', 'error');
@@ -232,7 +308,8 @@ export default function PendingCollegesPage() {
 
     const handleEdit = (college: College) => {
         setEditingCollege(college.college_name);
-        setEditFormData({ ...college });
+        // The editor always works on the array shape, whatever the API returned.
+        setEditFormData({ ...college, student_statistics: statEntries(college.student_statistics) });
     };
 
     const handleCancelEdit = () => {
@@ -246,12 +323,15 @@ export default function PendingCollegesPage() {
         setSaveLoading(true);
         try {
             const response = await fetch(`${API_URL}/api/admin/update-college`, {
+                credentials: 'include',
                 method: 'PUT',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(editFormData),
+                body: JSON.stringify({
+                    ...editFormData,
+                    student_statistics: statObject(statEntries(editFormData.student_statistics)),
+                }),
             });
 
             if (response.ok) {
@@ -274,7 +354,6 @@ export default function PendingCollegesPage() {
 
                 setTimeout(() => {
                     fetchPendingColleges();
-                    window.location.reload();
                 }, 1000);
             } else {
                 showToast(safeApiErrorMessage(response.status), 'error');
@@ -329,19 +408,11 @@ export default function PendingCollegesPage() {
         setEditFormData({ ...editFormData, [field]: newArray });
     };
 
-    const handleViewFullDetails = async (collegeName: string) => {
-        setFullDetailsLoading(true);
-        try {
-
-            const college = colleges.find(c => c.college_name === collegeName);
-            if (college) {
-                setViewingFullDetails(college);
-            }
-        } catch (error) {
-            console.error('Failed to load full details:', error);
-            showToast('Failed to load full details', 'error');
-        } finally {
-            setFullDetailsLoading(false);
+    const handleViewFullDetails = (collegeName: string) => {
+        // Rows are already fully loaded — no fake async needed.
+        const college = colleges.find(c => c.college_name === collegeName);
+        if (college) {
+            setViewingFullDetails(college);
         }
     };
 
@@ -351,20 +422,37 @@ export default function PendingCollegesPage() {
             college.college_name,
             college.country,
             college.location,
-            new Date(college.created_at).toLocaleDateString(),
+            Number.isNaN(new Date(college.created_at).getTime()) ? '' : new Date(college.created_at).toLocaleDateString(),
             college.approval_status
         ]);
 
-        const csvContent = [headers, ...rows].map(row => row.join(',')).join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv' });
+        // Quote every cell (commas/quotes/newlines break columns otherwise) and
+        // neutralise formula-leading characters (= + - @) so a crafted college
+        // name can't execute as an Excel formula when the CSV is opened.
+        const cell = (value: unknown) => {
+            let v = String(value ?? '');
+            if (/^[=+\-@\t]/.test(v)) v = "'" + v;
+            return '"' + v.replace(/"/g, '""') + '"';
+        };
+        const csvContent = [headers, ...rows]
+            .map(row => row.map(cell).join(','))
+            .join('\r\n');
+        const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
         link.download = `pending-colleges-${new Date().toISOString().split('T')[0]}.csv`;
         link.click();
+        URL.revokeObjectURL(url);
     };
 
     const uniqueCountries = ['All', ...Array.from(new Set(colleges.map(c => c.country)))];
+
+    const fullDetailsStats: StatEntry[] = viewingFullDetails ? statEntries(viewingFullDetails.student_statistics) : [];
+    const fullDetailsAdditional: StatEntry[] = viewingFullDetails ? statEntries(viewingFullDetails.additional_details) : [];
+    const fullDetailsScholarships: string[] = viewingFullDetails && Array.isArray(viewingFullDetails.scholarships_detail)
+        ? viewingFullDetails.scholarships_detail.map(scholarshipLabel).filter(Boolean)
+        : [];
 
     if (loading) {
         return (
@@ -395,6 +483,7 @@ export default function PendingCollegesPage() {
                     </div>
                     <button
                         onClick={exportToCSV}
+                        disabled={loading || filteredColleges.length === 0}
                         className="btn btn-sm"
                         style={{
                             backgroundColor: '#10b981',
@@ -686,7 +775,15 @@ export default function PendingCollegesPage() {
                                                                     </div>
                                                                     <div className="col-md-3">
                                                                         <label style={{ fontSize: '12px', fontWeight: '600', color: '#374151', marginBottom: '6px' }}>Global Ranking</label>
-                                                                        <input type="text" className="form-control" value={editFormData.global_ranking} onChange={(e) => updateFormField('global_ranking', e.target.value)} style={{ fontSize: '13px' }} />
+                                                                        <input
+                                                                            type="text"
+                                                                            className="form-control"
+                                                                            value={formatRanking(editFormData.global_ranking)}
+                                                                            onChange={(e) => updateFormField('global_ranking', e.target.value)}
+                                                                            disabled={typeof editFormData.global_ranking === 'object' && editFormData.global_ranking !== null}
+                                                                            title={typeof editFormData.global_ranking === 'object' && editFormData.global_ranking !== null ? 'Structured ranking from the scraper; edit on the college details page instead.' : undefined}
+                                                                            style={{ fontSize: '13px' }}
+                                                                        />
                                                                     </div>
                                                                     <div className="col-md-3">
                                                                         <label style={{ fontSize: '12px', fontWeight: '600', color: '#374151', marginBottom: '6px' }}>Gender Ratio (M/F %)</label>
@@ -769,21 +866,7 @@ export default function PendingCollegesPage() {
                                                                     </div>
 
                                                                     {}
-                                                                    <div className="col-md-6 mt-4">
-                                                                        <div className="d-flex justify-content-between align-items-center mb-2">
-                                                                            <h6 style={{ fontSize: '12px', fontWeight: '700', color: '#070642', margin: 0 }}>Scholarships</h6>
-                                                                            <button type="button" onClick={() => addArrayItem('scholarships', '')} className="btn btn-sm btn-outline-primary" style={{ padding: '2px 8px', fontSize: '10px' }}>+ Add</button>
-                                                                        </div>
-                                                                        <div style={{ maxHeight: '150px', overflowY: 'auto', border: '1px solid #e5e7eb', borderRadius: '4px', padding: '8px' }}>
-                                                                            {editFormData.scholarships?.map((item, idx) => (
-                                                                                <div key={idx} className="d-flex gap-1 mb-1">
-                                                                                    <input type="text" className="form-control form-control-sm" value={item} onChange={(e) => updateArrayItem('scholarships', idx, e.target.value)} style={{ fontSize: '12px' }} />
-                                                                                    <button type="button" onClick={() => removeArrayItem('scholarships', idx)} className="btn btn-sm btn-outline-danger" style={{ padding: '0 6px' }}>&times;</button>
-                                                                                </div>
-                                                                            ))}
-                                                                        </div>
-                                                                    </div>
-                                                                    <div className="col-md-6 mt-4">
+                                                                    <div className="col-md-12 mt-4">
                                                                         <div className="d-flex justify-content-between align-items-center mb-2">
                                                                             <h6 style={{ fontSize: '12px', fontWeight: '700', color: '#070642', margin: 0 }}>Departments</h6>
                                                                             <button type="button" onClick={() => addArrayItem('departments', '')} className="btn btn-sm btn-outline-primary" style={{ padding: '2px 8px', fontSize: '10px' }}>+ Add</button>
@@ -807,15 +890,15 @@ export default function PendingCollegesPage() {
                                                                                     <button type="button" onClick={() => addArrayItem('student_statistics', { category: '', value: '' })} className="btn btn-sm btn-outline-primary" style={{ padding: '2px 8px', fontSize: '10px' }}>+ Add</button>
                                                                                 </div>
                                                                                 <div style={{ maxHeight: '200px', overflowY: 'auto', border: '1px solid #e5e7eb', borderRadius: '4px', padding: '8px' }}>
-                                                                                    {editFormData.student_statistics?.map((stat, idx) => (
+                                                                                    {statEntries(editFormData.student_statistics).map((stat, idx) => (
                                                                                         <div key={idx} className="d-flex gap-1 mb-2">
                                                                                             <input type="text" className="form-control form-control-sm" placeholder="Category" value={stat.category} onChange={(e) => {
-                                                                                                const newStats = [...editFormData.student_statistics];
+                                                                                                const newStats = statEntries(editFormData.student_statistics);
                                                                                                 newStats[idx].category = e.target.value;
                                                                                                 updateFormField('student_statistics', newStats);
                                                                                             }} style={{ fontSize: '12px' }} />
                                                                                             <input type="text" className="form-control form-control-sm" placeholder="Value" value={stat.value} onChange={(e) => {
-                                                                                                const newStats = [...editFormData.student_statistics];
+                                                                                                const newStats = statEntries(editFormData.student_statistics);
                                                                                                 newStats[idx].value = e.target.value;
                                                                                                 updateFormField('student_statistics', newStats);
                                                                                             }} style={{ fontSize: '12px' }} />
@@ -830,15 +913,15 @@ export default function PendingCollegesPage() {
                                                                                     <button type="button" onClick={() => addArrayItem('additional_details', { category: '', value: '' })} className="btn btn-sm btn-outline-primary" style={{ padding: '2px 8px', fontSize: '10px' }}>+ Add</button>
                                                                                 </div>
                                                                                 <div style={{ maxHeight: '200px', overflowY: 'auto', border: '1px solid #e5e7eb', borderRadius: '4px', padding: '8px' }}>
-                                                                                    {editFormData.additional_details?.map((detail, idx) => (
+                                                                                    {statEntries(editFormData.additional_details).map((detail, idx) => (
                                                                                         <div key={idx} className="d-flex gap-1 mb-2">
                                                                                             <input type="text" className="form-control form-control-sm" placeholder="Category" value={detail.category} onChange={(e) => {
-                                                                                                const newDetails = [...editFormData.additional_details];
+                                                                                                const newDetails = statEntries(editFormData.additional_details);
                                                                                                 newDetails[idx].category = e.target.value;
                                                                                                 updateFormField('additional_details', newDetails);
                                                                                             }} style={{ fontSize: '12px' }} />
                                                                                             <input type="text" className="form-control form-control-sm" placeholder="Value" value={detail.value} onChange={(e) => {
-                                                                                                const newDetails = [...editFormData.additional_details];
+                                                                                                const newDetails = statEntries(editFormData.additional_details);
                                                                                                 newDetails[idx].value = e.target.value;
                                                                                                 updateFormField('additional_details', newDetails);
                                                                                             }} style={{ fontSize: '12px' }} />
@@ -921,7 +1004,7 @@ export default function PendingCollegesPage() {
                                                                     <div className="col-md-4">
                                                                         <div style={{ backgroundColor: '#ffffff', padding: '16px', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
                                                                             <h6 style={{ fontSize: '12px', fontWeight: '600', color: '#6b7280', marginBottom: '4px' }}>Global Ranking</h6>
-                                                                            <p style={{ fontSize: '18px', fontWeight: '700', color: '#070642', margin: 0 }}>{college.global_ranking || 'N/A'}</p>
+                                                                            <p style={{ fontSize: '18px', fontWeight: '700', color: '#070642', margin: 0 }}>{formatRanking(college.global_ranking)}</p>
                                                                         </div>
                                                                     </div>
                                                                     {college.departments && college.departments.length > 0 && (
@@ -1076,7 +1159,7 @@ export default function PendingCollegesPage() {
                                     <div style={{ backgroundColor: '#fef3c7', padding: '16px', borderRadius: '8px', textAlign: 'center' }}>
                                         <i className="fas fa-trophy" style={{ fontSize: '24px', color: '#f59e0b', marginBottom: '8px' }}></i>
                                         <h3 style={{ color: '#070642', fontWeight: '700', margin: '8px 0 4px 0' }}>
-                                            {viewingFullDetails.global_ranking || 'N/A'}
+                                            {formatRanking(viewingFullDetails.global_ranking)}
                                         </h3>
                                         <p style={{ color: '#6b7280', fontSize: '13px', margin: 0 }}>Global Ranking</p>
                                     </div>
@@ -1158,14 +1241,14 @@ export default function PendingCollegesPage() {
                                 )}
 
                                 {}
-                                {viewingFullDetails.scholarships && viewingFullDetails.scholarships.length > 0 && (
+                                {fullDetailsScholarships.length > 0 && (
                                     <div className="col-md-6">
                                         <div style={{ backgroundColor: '#f9fafb', padding: '16px', borderRadius: '8px' }}>
                                             <h6 style={{ color: '#070642', fontWeight: '600', marginBottom: '12px' }}>
                                                 <i className="fas fa-award me-2"></i>Scholarships
                                             </h6>
                                             <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13px', color: '#374151' }}>
-                                                {viewingFullDetails.scholarships.map((scholarship, idx) => (
+                                                {fullDetailsScholarships.map((scholarship, idx) => (
                                                     <li key={idx}>{scholarship}</li>
                                                 ))}
                                             </ul>
@@ -1199,14 +1282,14 @@ export default function PendingCollegesPage() {
                                 )}
 
                                 {}
-                                {viewingFullDetails.student_statistics && viewingFullDetails.student_statistics.length > 0 && (
+                                {fullDetailsStats.length > 0 && (
                                     <div className="col-12">
                                         <div style={{ backgroundColor: '#f9fafb', padding: '16px', borderRadius: '8px' }}>
                                             <h6 style={{ color: '#070642', fontWeight: '600', marginBottom: '12px' }}>
                                                 <i className="fas fa-chart-bar me-2"></i>Student Statistics
                                             </h6>
                                             <div className="row g-3">
-                                                {viewingFullDetails.student_statistics.map((stat, idx) => (
+                                                {fullDetailsStats.map((stat, idx) => (
                                                     <div key={idx} className="col-md-3">
                                                         <p style={{ fontSize: '12px', color: '#6b7280', margin: '0 0 4px 0' }}>{stat.category}</p>
                                                         <p style={{ fontSize: '16px', color: '#070642', fontWeight: '600', margin: 0 }}>
@@ -1220,14 +1303,14 @@ export default function PendingCollegesPage() {
                                 )}
 
                                 {}
-                                {viewingFullDetails.additional_details && viewingFullDetails.additional_details.length > 0 && (
+                                {fullDetailsAdditional.length > 0 && (
                                     <div className="col-12">
                                         <div style={{ backgroundColor: '#f9fafb', padding: '16px', borderRadius: '8px' }}>
                                             <h6 style={{ color: '#070642', fontWeight: '600', marginBottom: '12px' }}>
                                                 <i className="fas fa-list me-2"></i>Additional Details
                                             </h6>
                                             <div className="row g-3">
-                                                {viewingFullDetails.additional_details.map((detail, idx) => (
+                                                {fullDetailsAdditional.map((detail, idx) => (
                                                     <div key={idx} className="col-md-4">
                                                         <p style={{ fontSize: '12px', color: '#6b7280', margin: '0 0 4px 0' }}>{detail.category}</p>
                                                         <p style={{ fontSize: '14px', color: '#070642', fontWeight: '600', margin: 0 }}>

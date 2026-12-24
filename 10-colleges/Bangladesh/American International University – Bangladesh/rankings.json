@@ -1,0 +1,157 @@
+{
+  "college_name": "American International University-Bangladesh",
+  "country": "Bangladesh",
+  "iso_alpha_2": "BD",
+  "iso_alpha_3": "BGD",
+  "rankings": {
+    "academic_reputation_score": null,
+    "arwu_shanghai_rank": null,
+    "country_specific": {
+      "BD": {
+        "government_recognition": "University Grants Commission of Bangladesh",
+        "qs_stars_rating": "4 stars since 2024",
+        "qs_world_2027_rank_among_all_universities": "6th",
+        "qs_world_2027_rank_among_private_universities": "4th"
+      }
+    },
+    "data_sources": [
+      {
+        "title": "American International University-Bangladesh (AIUB) university profile, QS TopUniversities",
+        "type": "ranking",
+        "url": "https://www.topuniversities.com/universities/american-international-university-bangladesh-aiub"
+      },
+      {
+        "title": "American International University – Bangladesh institution profile, Times Higher Education",
+        "type": "ranking",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/american-international-university-bangladesh"
+      },
+      {
+        "title": "AIUB Ranked 4th Among Private and 6th Among All Universities in Bangladesh in QS World University Rankings 2027",
+        "type": "official",
+        "url": "http://aiub.edu/aiub-ranked-4th-among-private-and-6th-among-all-universities-in-bangladesh-in-qs-world-university-rankings-2027"
+      },
+      {
+        "title": "AIUB IQAC Accreditations",
+        "type": "official",
+        "url": "https://www.aiub.edu/iqac/accreditations"
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "Computer Science",
+        "rank": "801-1000",
+        "ranking_body": "THE",
+        "year": 2026
+      },
+      {
+        "department": "Engineering",
+        "rank": "801-1000",
+        "ranking_body": "THE",
+        "year": 2026
+      }
+    ],
+    "employer_reputation_score": null,
+    "five_year_ranking_path": [
+      {
+        "badge_type": null,
+        "category": "World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "1401+",
+        "ranking_body": "QS World",
+        "score": null,
+        "year": 2027
+      },
+      {
+        "badge_type": null,
+        "category": "World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "801-1000",
+        "ranking_body": "THE",
+        "score": null,
+        "year": 2027
+      }
+    ],
+    "latest_year": 2027,
+    "national_accreditations": [
+      {
+        "body": "University Grants Commission of Bangladesh (UGC)",
+        "country_scope": "BD",
+        "grade_or_status": "Government recognized and approved; all academic programs approved by UGC",
+        "year": null
+      },
+      {
+        "body": "Philippine Accrediting Association of Schools, Colleges and Universities (PAASCU)",
+        "country_scope": "BD",
+        "grade_or_status": "Full Accreditation Status (MBA/EMBA 2011, BBA 2013, CSE 2014)",
+        "year": 2014
+      },
+      {
+        "body": "Board of Accreditation for Engineering and Technical Education / Institution of Engineers, Bangladesh (BAETE-IEB)",
+        "country_scope": "BD",
+        "grade_or_status": "Accreditation (EEE 2009; renewals 2013 and 2018; CSE 2019; EEE 2023)",
+        "year": 2023
+      },
+      {
+        "body": "Institute of Architects Bangladesh (IAB)",
+        "country_scope": "BD",
+        "grade_or_status": "Accreditation (Bachelor of Architecture; renewed 2022)",
+        "year": 2022
+      },
+      {
+        "body": "ISO 9001:2008 (SGS-UKAS)",
+        "country_scope": "BD",
+        "grade_or_status": "Certified for Quality Management Operation System for the University",
+        "year": 2014
+      },
+      {
+        "body": "Asia Pacific Quality Network (APQN)",
+        "country_scope": "BD",
+        "grade_or_status": "Best/Model Internal QA Award",
+        "year": 2016
+      },
+      {
+        "body": "AACSB",
+        "country_scope": "BD",
+        "grade_or_status": "Educational Member",
+        "year": null
+      },
+      {
+        "body": "ACBSP",
+        "country_scope": "BD",
+        "grade_or_status": "Member",
+        "year": null
+      },
+      {
+        "body": "CHEA International Quality Group (CHEA-CIQG)",
+        "country_scope": "BD",
+        "grade_or_status": "Member",
+        "year": null
+      },
+      {
+        "body": "QS Stars",
+        "country_scope": "BD",
+        "grade_or_status": "4 stars",
+        "year": 2024
+      }
+    ],
+    "national_rank": "6th in Bangladesh (QS World University Rankings 2027); 4th among private universities in Bangladesh (QS 2027)",
+    "qs_regional_rank": null,
+    "qs_world_rank": "1401+ (QS World University Rankings 2027)",
+    "ranking_applicability": {
+      "arwu": false,
+      "naac": false,
+      "nirf": false,
+      "other_national": false,
+      "qs_world": true,
+      "tef": false,
+      "the_world": true,
+      "us_news": false
+    },
+    "ranking_summary": "AIUB is ranked 1401+ in the QS World University Rankings 2027 and in the 801-1000 band in the THE World University Rankings 2027. Its own 2027 QS announcement places it 6th among all universities and 4th among private universities in Bangladesh. THE's 2026 subject tables place Computer Science and Engineering in the 801-1000 band. Bangladesh has no government-published national league table, and no ARWU or U.S. News global rank was found on those bodies' own pages; both are therefore null. The QS profile also lists subject, sustainability and Southern Asia bands without a stated edition year, so those are not reported.",
+    "state_rank": null,
+    "the_world_rank": "801-1000 (THE World University Rankings 2027)",
+    "us_news_global_rank": null
+  },
+  "short_name": "AIUB",
+  "total": 17
+}

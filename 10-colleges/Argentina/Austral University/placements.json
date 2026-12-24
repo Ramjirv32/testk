@@ -1,0 +1,506 @@
+{
+  "institution_name": "Universidad Austral (Austral University, Argentina)",
+  "institution_type": "Private non-profit university",
+  "country": "Argentina",
+  "state": "Buenos Aires (Pilar campus); City of Buenos Aires; Santa Fe (Rosario)",
+  "reporting_batch_or_year": "2025/2026",
+  "placement_season": "Annual (Job Fair and Professional Development cycles)",
+  "data_as_of": "2026-11-24",
+  "primary_source": "https://www.austral.edu.ar/en/graduates/",
+  "latest_year": 2026,
+  "placement_rate_percent": null,
+  "employment_rate_percent": null,
+  "highest_package": null,
+  "average_package": null,
+  "median_package": null,
+  "lowest_package": null,
+  "average_starting_salary": null,
+  "median_starting_salary": null,
+  "salary_currency": "ARS",
+  "total_offers": null,
+  "total_students_placed": null,
+  "total_registered_students": null,
+  "total_eligible_students": null,
+  "total_graduating_students": null,
+  "graduates_surveyed": null,
+  "graduates_employed": null,
+  "students_opted_out": null,
+  "students_higher_studies": null,
+  "students_entrepreneurship": null,
+  "ug_students": null,
+  "pg_students": null,
+  "phd_students": null,
+  "companies_visited": 55,
+  "new_recruiters": null,
+  "top_recruiters": [
+    "Globant",
+    "Amazon",
+    "Randstad",
+    "Tecpetrol",
+    "storecloud",
+    "Hospital Austral",
+    "IAE Business School",
+    "Parque Austral",
+    "Mercado Libre",
+    "Techint",
+    "YPF",
+    "Banco Santander",
+    "BBVA",
+    "Deloitte",
+    "PwC",
+    "KPMG",
+    "EY",
+    "Accenture",
+    "Nestlé",
+    "Monsanto/Bayer",
+    "Cargill",
+    "Clarín",
+    "La Nación",
+    "Telefónica",
+    "Naranja X"
+  ],
+  "top_employers": [
+    "Amazon (Engineering Manager, Vancouver) — Kevin Stessens",
+    "storecloud (Country Manager Argentina) — Franco Radavero",
+    "Globant (Global Chief Brand Officer & Executive Director Argentina) — Wanda Weigert",
+    "Hospital Austral",
+    "IAE Business School"
+  ],
+  "career_destinations": [
+    {
+      "year": 2026,
+      "sector": "Technology / Software",
+      "key_companies": "Globant, Amazon, storecloud",
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null
+    },
+    {
+      "year": 2026,
+      "sector": "Banking / Financial Services",
+      "key_companies": "Banco Santander, BBVA",
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null
+    },
+    {
+      "year": 2026,
+      "sector": "Professional Services / Consulting",
+      "key_companies": "Deloitte, PwC, KPMG, EY, Accenture",
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null
+    },
+    {
+      "year": 2026,
+      "sector": "Energy / Oil & Gas",
+      "key_companies": "YPF, Tecpetrol",
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null
+    },
+    {
+      "year": 2026,
+      "sector": "Healthcare / Medicine",
+      "key_companies": "Hospital Austral",
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null
+    }
+  ],
+  "sector_breakdown": [
+    {
+      "year": 2026,
+      "sector": "Technology / Software & IT",
+      "key_companies": "Globant, Amazon, storecloud",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": 2026,
+      "sector": "Banking / Financial Services",
+      "key_companies": "Banco Santander, BBVA",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": 2026,
+      "sector": "Professional Services / Consulting",
+      "key_companies": "Deloitte, PwC, KPMG, EY, Accenture",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": 2026,
+      "sector": "Energy / Oil & Gas",
+      "key_companies": "YPF, Tecpetrol",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    },
+    {
+      "year": 2026,
+      "sector": "Healthcare / Medicine",
+      "key_companies": "Hospital Austral",
+      "companies": null,
+      "companies_count": null,
+      "students_count": null,
+      "percentage": null,
+      "percent": null
+    }
+  ],
+  "branch_or_program_breakdown": [
+    {
+      "year": 2026,
+      "program": "Business Administration / Business Sciences",
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/ranking/"
+    },
+    {
+      "year": 2026,
+      "program": "Engineering (Industrial, Civil, Chemical, Mechanical, Electrical)",
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/engineering/"
+    },
+    {
+      "year": 2026,
+      "program": "Law",
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/right/"
+    },
+    {
+      "year": 2026,
+      "program": "Biomedical Sciences / Medicine",
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/biomedical-sciences/"
+    },
+    {
+      "year": 2026,
+      "program": "Communication",
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/communication/"
+    }
+  ],
+  "ug_pg_breakdown": [],
+  "placement_statistics_3year": [
+    {
+      "year": 2026,
+      "academic_year": "2025/2026",
+      "placed_students": null,
+      "students_placed": null,
+      "students_registered": null,
+      "companies_count": 55,
+      "placement_rate_percent": null,
+      "employment_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/",
+      "mode": "mixed (on-campus Job Fair + internship framework agreements)"
+    },
+    {
+      "year": 2025,
+      "academic_year": "2024/2025",
+      "placed_students": null,
+      "students_placed": null,
+      "students_registered": null,
+      "companies_count": 55,
+      "placement_rate_percent": null,
+      "employment_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/",
+      "mode": "mixed"
+    },
+    {
+      "year": 2024,
+      "academic_year": "2023/2024",
+      "placed_students": null,
+      "students_placed": null,
+      "students_registered": null,
+      "companies_count": 55,
+      "placement_rate_percent": null,
+      "employment_rate_percent": null,
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/",
+      "mode": "mixed"
+    }
+  ],
+  "employment_statistics_3year": [
+    {
+      "year": 2026,
+      "academic_year": "2025/2026",
+      "employment_rate_percent": null,
+      "placed_students": null,
+      "companies_count": 55,
+      "source_url": "https://www.austral.edu.ar/en/ranking/",
+      "mode": "mixed"
+    },
+    {
+      "year": 2025,
+      "academic_year": "2024/2025",
+      "employment_rate_percent": null,
+      "companies_count": 55,
+      "source_url": "https://www.austral.edu.ar/en/ranking/",
+      "mode": "mixed"
+    },
+    {
+      "year": 2024,
+      "academic_year": "2023/2024",
+      "employment_rate_percent": null,
+      "companies_count": 55,
+      "source_url": "https://www.austral.edu.ar/en/ranking/",
+      "mode": "mixed"
+    }
+  ],
+  "salary_comparison": [],
+  "multi_year_history": [
+    {
+      "year": 2026,
+      "academic_year": "2025/2026",
+      "companies_count": 55,
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/"
+    },
+    {
+      "year": 2025,
+      "academic_year": "2024/2025",
+      "companies_count": 55,
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/"
+    },
+    {
+      "year": 2024,
+      "academic_year": "2023/2024",
+      "companies_count": 55,
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/"
+    },
+    {
+      "year": 2023,
+      "academic_year": "2022/2023",
+      "companies_count": null,
+      "placement_rate_percent": null,
+      "average_package": null,
+      "source_url": "https://www.austral.edu.ar/en/ranking/"
+    }
+  ],
+  "internship_data": {
+    "framework_agreements": "Internship Framework Agreements offered to companies via the Graduate and Professional Development Department",
+    "recent_agreement": "Internship/exchange agreement signed with the Senate of the Nation (2026)",
+    "source_url": "https://www.austral.edu.ar/en/graduates/framework-agreement-for-internships/"
+  },
+  "salary_definition": "Universidad Austral does not publicly publish salary figures for graduates; salary_currency set to ARS as the institution's national reporting currency.",
+  "placement_definition": "No official numeric placement rate is published. The institution reports career/employability outcomes qualitatively and via the annual Job Fair, which attracts more than 55 employers plus thousands of students and graduates each year.",
+  "conflicts": [
+    "No official numeric placement rate, salary, or students-placed data is published by Universidad Austral; verification limited to qualitative and ranking-based information.",
+    "Third-party salary figures for Argentina are unreliable/volatile due to high inflation and are not attributable to Austral specifically."
+  ],
+  "highlights_summary": "Universidad Austral is Argentina's #1 university in the Times Higher Education World University Rankings 2026 (2nd consecutive year) and #1 private university in Argentina for Employer Reputation (2nd consecutive year). It hosts an annual Job Fair (10+ years) attracting 55+ employers and thousands of students/graduates, supported by internship framework agreements and a Graduate & Professional Development Department. Alumni hold roles at Globant, Amazon, storecloud and other leading firms.",
+  "data_sources": [
+    {
+      "title": "Graduates and Professional Development (Career Services)",
+      "url": "https://www.austral.edu.ar/en/graduates/",
+      "type": "official"
+    },
+    {
+      "title": "Austral Job Fair (55+ employers)",
+      "url": "https://www.austral.edu.ar/en/graduates/job-fair/",
+      "type": "official"
+    },
+    {
+      "title": "Internship Framework Agreements",
+      "url": "https://www.austral.edu.ar/en/graduates/framework-agreement-for-internships/",
+      "type": "official"
+    },
+    {
+      "title": "Austral in Rankings (THE WUR 2026, Employer Reputation)",
+      "url": "https://www.austral.edu.ar/en/ranking/",
+      "type": "official"
+    },
+    {
+      "title": "Universidad Austral (Wikipedia)",
+      "url": "https://es.wikipedia.org/wiki/Universidad_Austral_(Argentina)",
+      "type": "third-party"
+    },
+    {
+      "title": "LinkedIn – Universidad Austral Argentina alumni",
+      "url": "https://ar.linkedin.com/school/universidad-austral-argentina/",
+      "type": "third-party"
+    }
+  ],
+  "gender_based_placements": [
+    {
+      "year": 2026,
+      "male_placed": null,
+      "female_placed": null,
+      "total_placed": null,
+      "male_percent": null,
+      "female_percent": null,
+      "source_url": "https://www.austral.edu.ar/en/graduates/"
+    }
+  ],
+  "notable_achievements_callout": "Ranked #1 university in Argentina (THE World University Rankings 2026) and #1 private university in Argentina for Employer Reputation for the 2nd consecutive year.",
+  "placements": {
+    "latest_year": 2026,
+    "highest_package": null,
+    "average_package": null,
+    "median_package": null,
+    "placement_rate_percent": null,
+    "employment_rate_percent": null,
+    "median_starting_salary": null,
+    "average_starting_salary": null,
+    "salary_currency": "ARS",
+    "total_students_placed": null,
+    "total_registered_students": null,
+    "graduates_surveyed": null,
+    "graduates_employed": null,
+    "companies_visited": 55,
+    "total_offers": null,
+    "top_recruiters": [
+      "Globant",
+      "Amazon",
+      "Randstad",
+      "Tecpetrol",
+      "storecloud",
+      "Hospital Austral",
+      "IAE Business School",
+      "Mercado Libre",
+      "Techint",
+      "YPF",
+      "Banco Santander",
+      "BBVA",
+      "Deloitte",
+      "PwC",
+      "KPMG",
+      "EY",
+      "Accenture",
+      "Nestlé",
+      "Cargill",
+      "Telefónica",
+      "Naranja X"
+    ],
+    "top_employers": [
+      "Amazon",
+      "storecloud",
+      "Globant",
+      "Hospital Austral",
+      "IAE Business School"
+    ],
+    "career_destinations": [],
+    "placement_statistics_3year": [
+      {
+        "year": 2026,
+        "academic_year": "2025/2026",
+        "companies_count": 55,
+        "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/"
+      },
+      {
+        "year": 2025,
+        "academic_year": "2024/2025",
+        "companies_count": 55,
+        "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/"
+      },
+      {
+        "year": 2024,
+        "academic_year": "2023/2024",
+        "companies_count": 55,
+        "source_url": "https://www.austral.edu.ar/en/graduates/job-fair/"
+      }
+    ],
+    "employment_statistics_3year": [],
+    "salary_comparison": [],
+    "sector_breakdown": [
+      {
+        "year": 2026,
+        "sector": "Technology / Software & IT",
+        "key_companies": "Globant, Amazon, storecloud"
+      },
+      {
+        "year": 2026,
+        "sector": "Banking / Financial Services",
+        "key_companies": "Banco Santander, BBVA"
+      },
+      {
+        "year": 2026,
+        "sector": "Professional Services / Consulting",
+        "key_companies": "Deloitte, PwC, KPMG, EY, Accenture"
+      },
+      {
+        "year": 2026,
+        "sector": "Energy / Oil & Gas",
+        "key_companies": "YPF, Tecpetrol"
+      },
+      {
+        "year": 2026,
+        "sector": "Healthcare / Medicine",
+        "key_companies": "Hospital Austral"
+      }
+    ],
+    "branch_or_program_breakdown": [
+      {
+        "year": 2026,
+        "program": "Business Administration / Business Sciences"
+      },
+      {
+        "year": 2026,
+        "program": "Engineering"
+      },
+      {
+        "year": 2026,
+        "program": "Law"
+      },
+      {
+        "year": 2026,
+        "program": "Biomedical Sciences / Medicine"
+      },
+      {
+        "year": 2026,
+        "program": "Communication"
+      }
+    ],
+    "gender_based_placements": [],
+    "multi_year_history": [
+      {
+        "year": 2026,
+        "companies_count": 55
+      },
+      {
+        "year": 2025,
+        "companies_count": 55
+      },
+      {
+        "year": 2024,
+        "companies_count": 55
+      }
+    ],
+    "highlights_summary": "Argentina's #1 university (THE WUR 2026); #1 private for Employer Reputation; annual Job Fair with 55+ employers. No numeric placement rate or salary data officially published.",
+    "data_sources": [
+      "https://www.austral.edu.ar/en/graduates/",
+      "https://www.austral.edu.ar/en/graduates/job-fair/",
+      "https://www.austral.edu.ar/en/ranking/"
+    ]
+  }
+}

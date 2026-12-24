@@ -1,0 +1,77 @@
+{
+  "admissions": {
+    "acceptance_rate": null,
+    "accepted_exams": [
+      "Unified Entrance Examinations (national exams administered via dimord.am, e.g. Mathematics, Armenian language, foreign language depending on specialty)",
+      "ASUE internal entrance exams for Master's and PhD programs",
+      "Virtual interview for international applicants"
+    ],
+    "admission_steps": [
+      {
+        "description": "Select a Bachelor's, Master's, or PhD program at ASUE (faculties: Management, Economics, Applied Finance, Marketing and Business Administration, Accounting and Auditing, Information Technologies and Data Science).",
+        "step": 1,
+        "title": "Choose program"
+      },
+      {
+        "description": "Domestic applicants: apply through the national admission system via dimord.am after Unified Entrance Exams. International applicants: register on emis.am, select Armenian State University of Economics, fill out the application and upload required documents.",
+        "step": 2,
+        "title": "Apply"
+      },
+      {
+        "description": "Domestic applicants are ranked on Unified Entrance Examination scores. International applicants complete a virtual interview with the International Student Service Coordinator.",
+        "step": 3,
+        "title": "Entrance exams / interview"
+      },
+      {
+        "description": "Admitted applicants complete enrollment at ASUE (128 Nalbandyan St., Yerevan) and international students finalize visa/residence formalities if applicable.",
+        "step": 4,
+        "title": "Enrollment"
+      }
+    ],
+    "application_fee": null,
+    "application_portal": "https://asue.am/en/applicant (international applicants apply via https://emis.am)",
+    "counselling_code": null,
+    "data_sources": [
+      "https://asue.am/en/applicant",
+      "https://asue.am/en/applicant/asue-admission-2026-2027",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree",
+      "https://asue.am/en/international-programs/-international-students",
+      "https://asue.am/upload/files/international-relations/Bachelor-Guide.pdf"
+    ],
+    "documents_required": [
+      "Photo of the applicant",
+      "Passport photocopy",
+      "Graduation certificate with grades (translated and apostilled for international applicants)",
+      "Notarized/apostilled translation of graduation certificate",
+      "Medical certificate / insurance",
+      "Curriculum Vitae (CV)",
+      "Unified Examination Certificate (domestic applicants)",
+      "Birth or baptismal certificate for Diaspora Armenians (notarized)",
+      "Document on military service (for applicable male applicants)"
+    ],
+    "eligibility_criteria": "Bachelor's admission for Armenian citizens is through the national centralized system (dimord.am) based on Unified Entrance Examination results; applicants must hold a secondary (high school) graduation certificate. International applicants apply online via the emis.am platform, must submit a translated and apostilled graduation certificate, and pass a virtual interview with the ASUE International Relations Office. Master's applicants require a bachelor's degree; PhD applicants require a master's degree and follow ASUE postgraduate admission rules.",
+    "english_proficiency": null,
+    "english_proficiency_requirements": [],
+    "important_dates": [],
+    "merit_selection_criteria": {
+      "doctoral": {
+        "criteria": "Master's degree plus postgraduate admission exams per ASUE postgraduate education rules.",
+        "entrance_exam": "ASUE PhD entrance exams",
+        "interview_required": null
+      },
+      "postgraduate": {
+        "criteria": "Bachelor's degree plus ASUE entrance examinations in the chosen specialty.",
+        "entrance_exam": "ASUE internal entrance exams",
+        "interview_required": null
+      },
+      "undergraduate": {
+        "criteria": "Ranking based on Unified Entrance Examination scores through Armenia's centralized admission system; international applicants assessed via document review and virtual interview.",
+        "entrance_exam": "Unified Entrance Examinations (national); virtual interview for international students",
+        "interview_required": true
+      }
+    }
+  },
+  "college_name": "Armenian State University of Economics (ASUE)",
+  "country": "Armenia",
+  "total": 13
+}

@@ -1,0 +1,191 @@
+{
+  "university": "Armenian State University of Economics",
+  "country": "Armenia",
+  "focus": "Undergraduate",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "total_courses": 15,
+  "courses": [
+    [
+      "Economics",
+      "BSc",
+      "4 years",
+      "Faculty of Economics",
+      "AMD 700,000 (Full-time) / AMD 350,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/economics"
+    ],
+    [
+      "Accounting and Taxation",
+      "BSc",
+      "4 years",
+      "Faculty of Accounting and Auditing",
+      "AMD 750,000 (Full-time) / AMD 400,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/accounting"
+    ],
+    [
+      "Finance",
+      "BSc",
+      "4 years",
+      "Faculty of Applied Finance",
+      "AMD 800,000 (Full-time) / AMD 400,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/finance"
+    ],
+    [
+      "Management",
+      "BSc / Bachelor of Management (BM)",
+      "4 years",
+      "Faculty of Management",
+      "AMD 800,000 (Full-time) / AMD 400,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score; For International English track: secondary school completion certificate/apostille, CV, and virtual interview",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/management"
+    ],
+    [
+      "Marketing",
+      "BSc",
+      "4 years",
+      "Faculty of Marketing and Business Administration",
+      "AMD 750,000 (Full-time) / AMD 400,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/marketing"
+    ],
+    [
+      "Applied Statistics and Data Science",
+      "BSc",
+      "4 years",
+      "Faculty of Information Technologies and Data Science",
+      "AMD 650,000 (Full-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Foreign Language (written/competitive) or Physics (written/competitive), plus Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/statistics"
+    ],
+    [
+      "Ecology and Nature Management",
+      "BSc",
+      "4 years",
+      "Faculty of Economics",
+      "AMD 600,000 (Full-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Physics (written/competitive) or Foreign Language (written/competitive), plus Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/environment"
+    ],
+    [
+      "Actuarial and Financial Mathematics",
+      "BSc",
+      "4 years",
+      "Faculty of Information Technologies and Data Science",
+      "AMD 650,000 (Full-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Foreign Language (written/competitive) or Physics (written/competitive), plus Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/actuarial"
+    ],
+    [
+      "Information Systems",
+      "BSc",
+      "4 years",
+      "Faculty of Information Technologies and Data Science",
+      "AMD 650,000 (Full-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Physics (written/competitive) or English (written/competitive), plus Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/it-in-business"
+    ],
+    [
+      "Tourism",
+      "BSc / BA",
+      "4 years",
+      "Faculty of Marketing and Business Administration",
+      "AMD 600,000 (Full-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Armenian Language (written/competitive), Foreign Language (written/competitive) or Mathematics (written/competitive)",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/tourism"
+    ],
+    [
+      "Service",
+      "BSc / BA",
+      "4 years",
+      "Faculty of Management",
+      "AMD 600,000 (Full-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Armenian Language (written/competitive), Foreign Language (written/competitive) or History (written/competitive)",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/programs/service"
+    ],
+    [
+      "Accounting and Taxation (Gyumri Branch)",
+      "BSc",
+      "4 years",
+      "Gyumri Branch",
+      "AMD 500,000 (Full-time) / AMD 250,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/gyumri-branch"
+    ],
+    [
+      "Finance (Gyumri Branch)",
+      "BSc",
+      "4 years",
+      "Gyumri Branch",
+      "AMD 500,000 (Full-time) / AMD 250,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/gyumri-branch"
+    ],
+    [
+      "Management (Gyumri Branch)",
+      "BSc",
+      "4 years",
+      "Gyumri Branch",
+      "AMD 500,000 (Full-time) / AMD 250,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/gyumri-branch"
+    ],
+    [
+      "Marketing (Gyumri Branch)",
+      "BSc",
+      "4 years",
+      "Gyumri Branch",
+      "AMD 500,000 (Full-time) / AMD 250,000 (Part-time)",
+      "AMD 1,050,000",
+      "Unified entrance exams: Mathematics (written/competitive), Armenian Language (written/competitive) or Foreign Language (written/competitive), plus Foreign Language (written) or Armenian Language (written) non-competitive certificate score",
+      "https://asue.am/en/admission/2026-2027/bachelors-degree/gyumri-branch"
+    ]
+  ],
+  "special_options_overview": [
+    "Erasmus+ student mobility and international academic exchange programs",
+    "Undergraduate research internships and involvement at AMBERD Research Center (official scientific advisor to the National Assembly Standing Committee on Economic Affairs)",
+    "Incubation and startup support at S2I2 Social STEM Innovators Incubator (established with Florida State University)",
+    "English-taught Bachelor of Management degree track for international and domestic students",
+    "Merit-based tuition discounts, state free-tuition places (state-funded quotas), and academic excellence scholarships",
+    "Part-time / distance learning mode available for select specialties"
+  ],
+  "sources": [
+    "Tier 1 (Official): https://asue.am/en/admission/2026-2027/bachelors-degree/programs",
+    "Tier 1 (Official PDF): https://asue.am/upload/files/dimord-2026-2027/%D5%84%D5%A1%D5%BD%D5%B6%D5%A1%D5%A3%D5%AB%D5%BF%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6%D5%B6%D5%A5%D6%80.pdf",
+    "Tier 1 (Official PDF): https://asue.am/upload/files/international-relations/BM.pdf",
+    "Tier 1 (Official): https://asue.am/en/international-programs/-international-students/-bachelor-s",
+    "Tier 1 (Official): https://asue.am/en/international-programs/-international-ranking/-qs-world-university-rankings"
+  ],
+  "rankings": {
+    "qs": "241-250 (QS EECA University Rankings 2022); Unranked in QS World University Rankings 2026",
+    "us_news": null,
+    "the": "Ranked in THE Impact Rankings (2021); Unranked in THE World University Rankings"
+  }
+}

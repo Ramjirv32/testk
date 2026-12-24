@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { API_URL } from '@/lib/config';
+import { fetchUpstream, forwardUpstreamError, upstreamUnreachable } from '@/lib/server-proxy';
 
-const GO_API_URL = process.env.NEXT_PUBLIC_GO_API_URL || 'https://api.cloudlab.works';
 
 export async function GET() {
     try {
-        const response = await fetch(`${GO_API_URL}/api/dontsettle/locations`, {
+        const response = await fetchUpstream(`${API_URL}/api/dontsettle/locations`, {
+                credentials: 'include',
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -20,10 +22,6 @@ export async function GET() {
         const data = await response.json();
         return NextResponse.json(data);
     } catch (error) {
-        console.error('Error fetching locations:', error);
-        return NextResponse.json(
-            { error: 'Failed to fetch locations' },
-            { status: 500 }
-        );
+        return upstreamUnreachable("dontsettle locations", error);
     }
 }

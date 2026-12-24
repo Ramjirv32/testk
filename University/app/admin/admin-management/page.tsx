@@ -7,14 +7,14 @@ import { useAuth } from '@/contexts/AuthContext';
 import { API_URL } from '@/lib/config';
 import { Plus, Pencil, Trash2, Mail, X, ShieldCheck, RefreshCw } from 'lucide-react';
 
-type AdminType = 'super_admin' | 'gre_training_admin' | 'test_training_admin';
+type AdminType = 'super_admin' | 'test_training_admin';
 
 type AdminRecord = {
     id: string;
     name: string;
     email: string;
     adminType: AdminType;
-    platformAccess?: { gre?: boolean; testTraining?: boolean };
+    platformAccess?: { testTraining?: boolean };
 
     isActive?: boolean;
     created_at?: string;
@@ -25,15 +25,15 @@ type AdminForm = {
     name: string;
     email: string;
     adminType: AdminType;
-    platformAccess: { gre: boolean; testTraining: boolean };
+    platformAccess: { testTraining: boolean };
 };
 
 const ADMINS_ENDPOINT = `${API_URL}/api/admin-management/admins`;
 const emptyForm: AdminForm = {
     name: '',
     email: '',
-    adminType: 'gre_training_admin',
-    platformAccess: { gre: true, testTraining: false },
+    adminType: 'test_training_admin',
+    platformAccess: { testTraining: true },
 };
 
 function normalizeAdmin(value: unknown): AdminRecord {
@@ -42,9 +42,9 @@ function normalizeAdmin(value: unknown): AdminRecord {
         id: String(admin.id ?? admin._id ?? ''),
         name: typeof admin.name === 'string' ? admin.name : '',
         email: typeof admin.email === 'string' ? admin.email : '',
-        adminType: (admin.adminType as AdminType | undefined) ?? 'gre_training_admin',
+        adminType: (admin.adminType as AdminType | undefined) ?? 'test_training_admin',
         platformAccess: admin.platformAccess as AdminRecord['platformAccess'],
-        isActive: typeof admin.isActive === 'boolean' ? admin.isActive : false,
+        isActive: typeof admin.isActive === 'boolean' ? admin.isActive : true,
         created_at: typeof admin.created_at === 'string' ? admin.created_at : undefined,
         createdAt: typeof admin.createdAt === 'string' ? admin.createdAt : undefined,
     };
@@ -61,6 +61,7 @@ export default function AdminManagementPage() {
     const router = useRouter();
     const isSuperAdmin = user?.role === 'admin' && user.adminType === 'super_admin';
     const [admins, setAdmins] = useState<AdminRecord[]>([]);
+    const [search, setSearch] = useState('');
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [busyAdminId, setBusyAdminId] = useState<string | null>(null);
@@ -74,10 +75,10 @@ export default function AdminManagementPage() {
         let response: Response;
         try {
             response = await fetch(url, {
+                credentials: 'include',
                 ...init,
                 headers: {
                     ...(init.body ? { 'Content-Type': 'application/json' } : {}),
-                    Authorization: `Bearer ${token}`,
                     ...init.headers,
                 },
             });
@@ -86,13 +87,16 @@ export default function AdminManagementPage() {
         }
         const body = await response.json().catch(() => ({}));
         if (!response.ok) {
-            const safeMessage = response.status === 403
+            // The backend explains the real failure (e.g. "registration already
+            // approved") — prefer it over the canned status strings.
+            const serverMessage = typeof body?.error === 'string' && body.error.trim() ? body.error : '';
+            const safeMessage = serverMessage || (response.status === 403
                 ? 'You do not have permission to access this page.'
                 : response.status === 409
                     ? 'This account conflicts with an existing administrator.'
                     : response.status >= 500
                         ? 'The service is temporarily unavailable. Please try again.'
-                        : 'Please review the request and try again.';
+                        : 'Please review the request and try again.');
             throw new Error(safeMessage);
         }
         return body;
@@ -142,7 +146,6 @@ export default function AdminManagementPage() {
             email: admin.email ?? '',
             adminType: admin.adminType,
             platformAccess: {
-                gre: Boolean(admin.platformAccess?.gre),
                 testTraining: Boolean(admin.platformAccess?.testTraining),
             },
         });
@@ -239,6 +242,12 @@ export default function AdminManagementPage() {
         return <div className="min-h-screen flex items-center justify-center text-slate-500">Checking administrator access…</div>;
     }
 
+    const filteredAdmins = admins.filter((a) => {
+        const q = search.trim().toLowerCase();
+        if (!q) return true;
+        return (a.name || '').toLowerCase().includes(q) || (a.email || '').toLowerCase().includes(q);
+    });
+
     return (
         <AdminLayout>
             <section className="space-y-6">
@@ -252,6 +261,12 @@ export default function AdminManagementPage() {
                         <p className="mt-1 text-sm text-slate-500">Manage administrator access across University platforms.</p>
                     </div>
                     <div className="flex gap-2">
+                        <input
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search name or email…"
+                            className="rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
+                        />
                         <button onClick={() => void loadAdmins()} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50" disabled={loading}>
                             <RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Refresh
                         </button>
@@ -282,12 +297,13 @@ export default function AdminManagementPage() {
                             <tbody className="divide-y divide-slate-100">
                                 {loading ? (
                                     <tr><td colSpan={7} className="px-5 py-12 text-center text-slate-500">Loading administrators…</td></tr>
-                                ) : admins.length === 0 ? (
+                                ) : filteredAdmins.length === 0 ? (
                                     <tr><td colSpan={7} className="px-5 py-12 text-center text-slate-500">No administrators found.</td></tr>
-                                ) : admins.map((admin) => {
+                                ) : filteredAdmins.map((admin) => {
                                     const busy = busyAdminId === admin.id;
-                                    const protectedSuperAdmin = admin.adminType === 'super_admin';
-                                    const platforms = [admin.platformAccess?.gre && 'GRE', admin.platformAccess?.testTraining && 'Test Training'].filter(Boolean);
+                                    const isSelf = user?.email?.toLowerCase() === admin.email.toLowerCase();
+                                    const protectedSuperAdmin = isSelf;
+                                    const platforms = [admin.platformAccess?.testTraining && 'Test Training'].filter(Boolean);
                                     const typeLabel = admin.adminType.replaceAll('_', ' ');
                                     return (
                                         <tr key={admin.id || admin.email} className="text-slate-700 hover:bg-slate-50/70">
@@ -342,14 +358,12 @@ export default function AdminManagementPage() {
                             </div>
                             <label className="block text-sm font-medium text-slate-700">Admin type
                                 <select value={form.adminType} onChange={(event) => setForm({ ...form, adminType: event.target.value as AdminType })} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 capitalize outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100">
-                                    <option value="gre_training_admin">GRE Training Admin</option>
                                     <option value="test_training_admin">Test Training Admin</option>
                                 </select>
                             </label>
                             <fieldset>
                                 <legend className="mb-2 text-sm font-semibold text-slate-700">Platform access</legend>
                                 <div className="flex flex-wrap gap-4">
-                                    <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={form.platformAccess.gre} onChange={(event) => setForm({ ...form, platformAccess: { ...form.platformAccess, gre: event.target.checked } })} className="accent-violet-700" /> GRE</label>
                                     <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={form.platformAccess.testTraining} onChange={(event) => setForm({ ...form, platformAccess: { ...form.platformAccess, testTraining: event.target.checked } })} className="accent-violet-700" /> Test Training</label>
                                 </div>
                             </fieldset>

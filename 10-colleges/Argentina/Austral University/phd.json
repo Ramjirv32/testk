@@ -1,0 +1,129 @@
+{
+  "university": "Austral University (Universidad Austral)",
+  "country": "Argentina",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 9,
+  "programs": [
+    [
+      "Doctorate in Engineering (Doctorado en Ingeniería)",
+      "PhD (Doctorado)",
+      "Engineering Sciences & Technology",
+      "4-5 years",
+      "Faculty of Engineering (Facultad de Ingeniería)",
+      "Tuition-paying private university program (registration fee and monthly installments). Doctoral students are eligible to apply for CONICET co-funded doctoral fellowships (Becas cofinanciadas CONICET - Universidad Austral: 60-month stipend) or FONCyT/ANPCyT project scholarships.",
+      "Recognized undergraduate degree (5-year minimum curriculum) in Engineering or related technical field; submission of preliminary research thesis topic and methodology; acceptance by an approved thesis director; personal interview with the Doctoral Committee",
+      "https://www.austral.edu.ar/ingenieria-posgrados/doctorados/doctorado-en-ingenieria/"
+    ],
+    [
+      "Doctorate in Political Sciences (Doctorado en Ciencias Políticas)",
+      "PhD (Doctorado)",
+      "Political Science, International Relations & Public Policy",
+      "2 years of coursework + thesis completion",
+      "School of Government (Escuela de Gobierno)",
+      "Tuition fees apply (matriculation plus monthly installments). Tuition waivers and institutional partial scholarships available based on academic merit; eligible for CONICET doctoral fellowships.",
+      "University degree in Political Science, International Relations, Law, Economics, Sociology, or related disciplines; research project proposal in Political Theory, International Relations, or Public Policy; CV and admissions interview",
+      "https://www.austral.edu.ar/escueladegobierno/posgrados/politicas-publicas/doctorado-en-ciencias-politicas/"
+    ],
+    [
+      "Doctorate in Law (Doctorado en Derecho)",
+      "PhD (Doctorado)",
+      "Law & Legal Sciences",
+      "2 years of coursework + thesis defense",
+      "Faculty of Law (Facultad de Derecho)",
+      "Tuition-paying program (matriculation fee + installment plan). Academic discounts, alumni benefits, and CONICET co-funded fellowship eligibility.",
+      "Law degree (Abogado or equivalent law graduate degree of 5+ years) with strong academic/research track record; research outline; interview with the Doctoral Board",
+      "https://www.austral.edu.ar/derecho/posgrados/facultad-de-derecho/doctorado-en-derecho/"
+    ],
+    [
+      "Doctorate in Biomedical Sciences (Doctorado en Ciencias Biomédicas)",
+      "PhD (Doctorado)",
+      "Biomedical Sciences & Medicine",
+      "3-5 years",
+      "Faculty of Biomedical Sciences (Facultad de Ciencias Biomédicas / Academic Health Center)",
+      "Tuition fees apply. Candidates frequently integrated into research labs funded by CONICET-Austral co-funded doctoral fellowships (5-year full stipend) or FONCyT research project grants.",
+      "Medical degree (Médico) or 5-year degree in related life/biomedical sciences (Biology, Biotechnology, Biochemistry, etc.); English proficiency equivalent to Cambridge First Certificate; evaluation of academic background and personal interview",
+      "https://www.austral.edu.ar/productos-austral/ciencias-biomedicas/doctorado-ciencias-biomedicas/"
+    ],
+    [
+      "Doctorate in Business Administration (Doctorado en Dirección de Empresas / PhD in Management)",
+      "PhD (Doctorado)",
+      "Business Administration & Management",
+      "3 years",
+      "IAE Business School",
+      "Full-time program with tuition schedule; scholarships and fellowship assistance available through IAE Business School research endowments for high-potential academic candidates.",
+      "Master's degree in Administration/Management or related discipline; demonstrated research capability; competitive GMAT score (preferably >640) and TOEFL (preferably >105); three letters of recommendation; research monograph proposal; admissions interview",
+      "https://www.iae.edu.ar/programas/phd/"
+    ],
+    [
+      "Doctorate in Social Communication (Doctorado en Comunicación Social)",
+      "PhD (Doctorado)",
+      "Communication Studies & Media",
+      "2 years of coursework + 36 months for thesis",
+      "Faculty of Communication (Facultad de Comunicación)",
+      "Tuition fees payable in monthly installments. Institutional tuition assistance discounts and CONICET fellowship eligibility.",
+      "Undergraduate university degree and Master's degree in Social Sciences or Humanities; demonstrated research experience/publications; thesis topic proposal; English reading comprehension; interview with program director",
+      "https://www.austral.edu.ar/posgrados-comunicacion/doctorado/"
+    ],
+    [
+      "Doctorate in Education (Doctorado en Educación)",
+      "PhD (Doctorado)",
+      "Education Sciences & Educational Policy",
+      "4 years",
+      "School of Education (Escuela de Educación)",
+      "Tuition fees apply (matriculation and monthly fees). Eligible for institutional financial aid discounts and national research fellowships.",
+      "University degree in Education, Humanities, Social Sciences, or leadership in education; CV, preliminary statement of research interest, and personal admissions interview",
+      "https://www.austral.edu.ar/educacion/educacion-posgrados/eedu-doctorado/doctorado-en-educacion/"
+    ],
+    [
+      "Doctorate in Higher University Education (Doctorado en Educación Superior Universitaria - DESU)",
+      "PhD (Doctorado Interinstitucional)",
+      "Higher Education, University Governance & Policy",
+      "3 years",
+      "School of Education (joint inter-institutional degree with Universidad Abierta Interamericana and Universidad Nacional de Río Negro)",
+      "Tuition fees divided among inter-institutional consortium terms. Payment plans and organizational discounts available.",
+      "University degree (preference given to holders of a Master's degree) in Education, Social Sciences, or University Management; evaluation of academic/professional background and interview",
+      "https://www.austral.edu.ar/educacion/educacion-posgrados/eedu-doctorado/doctorado-en-educacion-superior/"
+    ],
+    [
+      "Doctorate in Applied and Computational Mathematics (Doctorado en Matemática Aplicada y Computacional)",
+      "PhD (Doctorado)",
+      "Applied Mathematics & Computational Science",
+      "3-5 years",
+      "Faculty of Business Sciences Rosario & Department of Mathematics (Rosario Campus)",
+      "Tuition-paying doctoral program. Doctoral candidates are eligible to compete for CONICET doctoral fellowships (60-month living stipends) and PICT research grants.",
+      "University undergraduate degree in Mathematics, Physics, Engineering, Economics, Computer Science, or related disciplines; research interests aligned with department lines (differential equations, numerical analysis, mathematical finance, biomathematics); admissions interview",
+      "https://www.austral.edu.ar/rosario/posgrados/matematica/mdac/"
+    ]
+  ],
+  "funding_overview": [
+    "Universidad Austral is a private tuition-charging university accredited by CONEAU in Argentina; tuition for doctoral programs generally consists of an annual enrollment/matriculation fee plus monthly tuition installments.",
+    "Austral maintains a formal institutional co-funding agreement with CONICET (Becas cofinanciadas Universidad Austral - CONICET), providing competitive 5-year full doctoral fellowships (60 months) covering living stipends and research support for PhD students in scientific, engineering, and biomedical fields.",
+    "Doctoral researchers can also participate in projects funded by FONCyT (Agencia I+D+i / ANPCyT) through PICT research grants, receive tuition discount schemes based on academic merit, or secure university-specific grants (such as the Austral-Templeton fellowship in Philosophy and Science)."
+  ],
+  "sources": [
+    "Tier 1 (Official University Portal - Doctoral Programs): https://www.austral.edu.ar/ingenieria-posgrados/doctorados/doctorado-en-ingenieria/, https://www.austral.edu.ar/escueladegobierno/posgrados/politicas-publicas/doctorado-en-ciencias-politicas/, https://www.austral.edu.ar/derecho/posgrados/facultad-de-derecho/doctorado-en-derecho/, https://www.austral.edu.ar/productos-austral/ciencias-biomedicas/doctorado-ciencias-biomedicas/, https://www.austral.edu.ar/posgrados-comunicacion/doctorado/, https://www.austral.edu.ar/educacion/educacion-posgrados/eedu-doctorado/doctorado-en-educacion/, https://www.austral.edu.ar/educacion/educacion-posgrados/eedu-doctorado/doctorado-en-educacion-superior/, https://www.austral.edu.ar/rosario/posgrados/matematica/mdac/",
+    "Tier 1 (Official Business School Portal): https://www.iae.edu.ar/programas/phd/ (IAE Business School PhD in Management / Doctorado en Dirección de Empresas)",
+    "Tier 1 (Official University Research & Funding Guidelines): https://www.austral.edu.ar/wp-content/uploads/2023/09/Guia-de-presentacion-a-becas-CONICET-UA.pdf, https://www.austral.edu.ar/wp-content/uploads/2023/09/Proceso-Becas-cofinanciadas-UA-CONICET.pdf (Becas cofinanciadas CONICET - Universidad Austral)",
+    "Tier 3 (Ranking Portals): https://www.topuniversities.com/universities/universidad-austral (QS World University Rankings 2027: #=530 globally, #25 in Latin America & Caribbean 2027, #1 private university in Argentina)",
+    "Tier 3 (Ranking Portals): https://www.timeshighereducation.com/world-university-rankings/universidad-austral (THE World University Rankings 2026: #1201-1500 globally, #1 ranked university in Argentina)",
+    "Tier 3 (Ranking Portals): https://www.usnews.com/education/best-global-universities/argentina (US News Best Global Universities: Unranked overall; ranked in Clinical Medicine #539 in 2026)"
+  ],
+  "rankings": {
+    "qs": "#=530 (QS World University Rankings 2027); #25 (QS Latin America & Caribbean 2027)",
+    "us_news": "Unranked globally (ranked #539 in Clinical Medicine subject ranking 2026)",
+    "the": "#1201-1500 (THE World University Rankings 2026); #1 in Argentina"
+  }
+}

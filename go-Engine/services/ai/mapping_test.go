@@ -6,13 +6,13 @@ import (
 
 func TestNormalizeAndValidateFinancial(t *testing.T) {
 	tests := []struct {
-		name           string
-		country        string
-		val            interface{}
-		cur            string
-		expectedVal    float64
-		expectedCur    string
-		hasWarning     bool
+		name        string
+		country     string
+		val         interface{}
+		cur         string
+		expectedVal float64
+		expectedCur string
+		hasWarning  bool
 	}{
 		{
 			name:        "AED simple normal package",

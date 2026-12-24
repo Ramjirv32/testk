@@ -1,0 +1,83 @@
+{
+  "university": "Arabian Gulf University",
+  "country": "Bahrain",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 4,
+  "programs": [
+    [
+      "Doctor of Philosophy in Innovation Management",
+      "PhD",
+      "Innovation Management / Technology & Innovation Policy",
+      "4 years",
+      "College of Education, Administrative and Technical Sciences",
+      "Self-funded; tuition BHD 8,500/year with 40% discounted tuition for self-sponsored students; scholarship and training regulations available (scholarships may cover tuition)",
+      "Bachelor's and master's degrees from an AGU-recognized university with grade of at least 'Very Good' in both; IELTS >= 6.0 or TOEFL iBT 67-80; relevant disciplines: Business Administration, Information Technology/Computer Science, Engineering; two recommendation letters and updated CV; equivalency certificate for foreign degrees; pass personal interview",
+      "https://www.agu.edu.bh/en/phd-in-innovation-technology/"
+    ],
+    [
+      "Doctor of Philosophy in Learning and Developmental Disabilities",
+      "PhD",
+      "Special Education (tracks: Learning Disabilities, Intellectual Disability, Autism Spectrum Disorder)",
+      "4 years",
+      "College of Education, Administrative and Technical Sciences",
+      "Self-funded; tuition BHD 8,500/year with 40% discounted tuition for self-sponsored students",
+      "Master's degree from a recognized university with minimum GPA of 'Very Good'; master's must include a thesis option; IELTS >= 5.0 or TOEFL iBT 37-50; initial PhD research proposal; official transcripts of bachelor's and master's; pass interview and entrance examinations",
+      "https://www.agu.edu.bh/en/doctor-of-philosophy-in-learning-and-developmental-disabilities/"
+    ],
+    [
+      "Doctor of Philosophy in Gifted Education",
+      "PhD",
+      "Gifted Education / Giftedness and Talent Management",
+      "4 years",
+      "College of Education, Administrative and Technical Sciences",
+      "Self-funded; tuition BHD 8,500/year with 40% discounted tuition for self-sponsored students; flexible evening study option",
+      "Master of Science from a recognized university with minimum GPA of 'Very Good' (3.0/4.00); master's degree under thesis option; IELTS >= 5.0 or TOEFL iBT 37-50; initial research proposal; transcripts of bachelor's and master's; pass personal interview and entrance exams",
+      "https://www.agu.edu.bh/en/phd-in-gifted-education/"
+    ],
+    [
+      "Doctor of Philosophy in Molecular Medicine",
+      "PhD",
+      "Molecular Medicine (molecular, genetic, biochemical, immunological and cellular disease mechanisms; omics and lab technologies)",
+      "3-4 years",
+      "College of Medicine & Health Sciences",
+      "Self-funded; tuition BHD 8,500/year with 40% discounted tuition for self-sponsored students",
+      "Master of Science degree from an AGU-recognized university; evidence of adequate English proficiency (minimum TOEFL 450 or IELTS 5.0); final acceptance after passing a personal interview",
+      "https://www.agu.edu.bh/en/phd-in-molecular-medicine/"
+    ]
+  ],
+  "funding_overview": [
+    "Arabian Gulf University publishes Scholarship and Training Regulations governing scholarships and training programs, including eligibility criteria and implementation procedures.",
+    "Doctoral programs are self-funded with tuition of BHD 8,500 per year (except MBA which differs); a 40% discounted tuition is offered to self-sponsored students across the PhD programs listed.",
+    "AGU hosts endowed academic chairs (e.g., King Hamad Chair in Digital Education) that provide scholarships in specific fields; the Master of Science in Digital Education is fully funded by the King Hamad Chair in partnership with Bahrain's Ministry of Education, but this applies to the master's program, not the PhDs.",
+    "No fixed institutional stipend is published for PhD candidates; students are generally expected to be sponsored by their employers, ministries, or national scholarship bodies (e.g., GCC government scholarships), or to self-fund."
+  ],
+  "notes": "AGU lists doctoral degrees under two colleges: the College of Education, Administrative and Technical Sciences (CEATS) and the College of Medicine & Health Sciences (CHMS). AGU uses named PhD programs rather than faculty-level 'PhD by research' entry routes; four doctoral (PhD) programs are offered, all confirmed on the official Graduate Admission and College postgraduate pages. Tuition is published as BHD 8,500/year for all four PhDs with a 40% discount for self-sponsored students. The remaining postgraduate offerings are master's degrees (MBA, MSc Digital Education, MSc Molecular Medicine, MSc Laboratory Medicine, MSc Natural Resources and Environment, MSc Next-Generation Computing, MSc Innovation and Technology Management, Master in Gifted Education, Master in Learning and Developmental Disabilities, Clinical Master in Family Medicine) and postgraduate diplomas (Clinical Research, Gerontological Nursing) plus a Professional Fellowship in Healthcare Simulation — these are taught postgraduate programs and are excluded per scope. Entry year 2027: applications were listed as 'Admission Closed' at time of verification, consistent with the 2026-2027 academic calendar cycle. All programs are offered full-time/part-time unless noted. No EngD, DPhil, MD-PhD, or Integrated PhD routes were found. Official site content was available in English.",
+  "sources": [
+    "https://www.agu.edu.bh/en/graduate-admission/",
+    "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/postgraduate-programs-ceats/",
+    "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/post-graduate-cmhs/",
+    "https://www.agu.edu.bh/en/graduate-studies/",
+    "https://www.agu.edu.bh/en/phd-in-innovation-technology/",
+    "https://www.agu.edu.bh/en/doctor-of-philosophy-in-learning-and-developmental-disabilities/",
+    "https://www.agu.edu.bh/en/phd-in-gifted-education/",
+    "https://www.agu.edu.bh/en/phd-in-molecular-medicine/"
+  ],
+  "rankings": {
+    "qs": null,
+    "us_news": null,
+    "the": "401-450 (THE World University Rankings 2027, per AGU official site)"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "college_name": "American International University-Bangladesh (AIUB)",
+  "country": "Bangladesh",
+  "data_sources": [
+    {
+      "title": "AIUB — Tuition Fee (official tuition and other fee structure, effective Fall 2026-27)",
+      "type": "official",
+      "url": "https://aiub.edu/tuition-fee"
+    },
+    {
+      "title": "AIUB — Admission, Scholarship and Tuition Fees",
+      "type": "official",
+      "url": "https://www.aiub.edu/future-students/admission-scholarship-and-tuition-fees"
+    },
+    {
+      "title": "AIUB — Academic Regulations (academic load / credit hours per semester)",
+      "type": "official",
+      "url": "https://www.aiub.edu/academic-regulations"
+    },
+    {
+      "title": "AIUB — BBA Course Outline, Fall 2024-2025 onwards (140 credit hours)",
+      "type": "official",
+      "url": "https://aiub.edu/Files/Uploads/bba-course-list---fall-2024-2025-onwards.pdf"
+    },
+    {
+      "title": "AIUB — MBA Course Curriculum (60 credit hours)",
+      "type": "official",
+      "url": "https://www.aiub.edu/Files/Uploads/mba(2).pdf"
+    },
+    {
+      "title": "AIUB — Low-income Student Support (Super Hostel MoU for accommodation)",
+      "type": "official",
+      "url": "https://arc.aiub.edu/sustainability/sdg1/initiative/low-income-student-support"
+    },
+    {
+      "title": "AIUB — International Students (Super Hostel partnership and discount)",
+      "type": "official",
+      "url": "https://aiub.edu/admission/international-students"
+    },
+    {
+      "title": "TheUniReview — American International University Bangladesh program fees and credit hours",
+      "type": "portal",
+      "url": "https://theunireview.com/en/university/aiub"
+    },
+    {
+      "title": "UniversityAdmissionBD — AIUB Tuition Fees 2027 (cross-check of per-credit rates)",
+      "type": "portal",
+      "url": "https://universityadmissionbd.com/aiub-admission"
+    }
+  ],
+  "fees": {
+    "PG": {
+      "breakdown": [
+        {
+          "amount": "BDT 4,500 – 6,000",
+          "category": "Tuition fee per credit hour (range across PG programs)"
+        },
+        {
+          "amount": "BDT 25,000",
+          "category": "Admission fee (one time)"
+        },
+        {
+          "amount": "BDT 2,000",
+          "category": "Verification fee (one time)"
+        },
+        {
+          "amount": "BDT 12,500",
+          "category": "Student Activities and Facilities Fee (per semester)"
+        },
+        {
+          "amount": "BDT 2,500",
+          "category": "Computer/Language Lab Fee (as per curriculum)"
+        },
+        {
+          "amount": "BDT 2,000 – 3,000",
+          "category": "Science/Health Sciences Lab Fee (as per curriculum)"
+        }
+      ],
+      "currency": "BDT",
+      "domestic_per_year": "BDT 135,000 – 180,000 (based on ~30 credit hours/year)",
+      "international_per_year": "BDT 135,000 – 180,000 (same per-credit tuition as domestic students)",
+      "per_year": "BDT 135,000 – 180,000 (based on ~30 credit hours/year)",
+      "total_course": "BDT 180,000 – 360,000 (tuition only, 36–60 credits depending on program)"
+    },
+    "PhD": {
+      "breakdown": [],
+      "currency": "BDT",
+      "domestic_per_year": null,
+      "international_per_year": null,
+      "per_year": null,
+      "total_course": null
+    },
+    "UG": {
+      "breakdown": [
+        {
+          "amount": "BDT 5,000 – 8,500",
+          "category": "Tuition fee per credit hour (range across UG programs)"
+        },
+        {
+          "amount": "BDT 25,000",
+          "category": "Admission fee (one time)"
+        },
+        {
+          "amount": "BDT 2,000",
+          "category": "Verification fee (one time)"
+        },
+        {
+          "amount": "BDT 12,500",
+          "category": "Student Activities and Facilities Fee (per semester)"
+        },
+        {
+          "amount": "BDT 2,500",
+          "category": "Computer/Language Lab Fee (as per curriculum)"
+        },
+        {
+          "amount": "BDT 2,000",
+          "category": "Science Lab Fee (as per curriculum)"
+        },
+        {
+          "amount": "BDT 3,000",
+          "category": "Health Sciences Lab Fee (as per curriculum)"
+        },
+        {
+          "amount": "BDT 2,000",
+          "category": "Studio Fee (as per curriculum)"
+        }
+      ],
+      "currency": "BDT",
+      "domestic_per_year": "BDT 150,000 – 255,000 (based on ~30 credit hours/year)",
+      "international_per_year": "BDT 150,000 – 255,000 (same per-credit tuition as domestic students)",
+      "per_year": "BDT 150,000 – 255,000 (based on ~30 credit hours/year)",
+      "total_course": "BDT 700,000 – 1,360,000 (tuition only, 140–177 credits depending on program)"
+    },
+    "hostel_per_year": "No AIUB-owned hostel; off-campus partner Super Hostel (MoU) approximately BDT 96,000 – 144,000/year (BDT 8,000 – 12,000/month)",
+    "pg_yearly_max": 180000,
+    "pg_yearly_min": 135000,
+    "ug_yearly_max": 255000,
+    "ug_yearly_min": 150000
+  },
+  "fees_by_year": [
+    {
+      "currency": "BDT",
+      "hostel_per_year_local": "BDT 96,000 – 144,000 (off-campus Super Hostel partner)",
+      "per_year_local": "BDT 150,000 – 255,000",
+      "program_type": "UG",
+      "total_course_local": "BDT 700,000 – 1,360,000",
+      "year": 2026
+    },
+    {
+      "currency": "BDT",
+      "hostel_per_year_local": "BDT 96,000 – 144,000 (off-campus Super Hostel partner)",
+      "per_year_local": "BDT 135,000 – 180,000",
+      "program_type": "PG",
+      "total_course_local": "BDT 180,000 – 360,000",
+      "year": 2026
+    },
+    {
+      "currency": "BDT",
+      "hostel_per_year_local": null,
+      "per_year_local": null,
+      "program_type": "PhD",
+      "total_course_local": null,
+      "year": 2026
+    }
+  ],
+  "fees_note": "Fees effective from the Fall 2026-27 semester for incoming freshmen/transferees/readmission (LL.B and B.Pharm from Spring 2026-27). AIUB charges tuition per credit hour, not a flat annual fee: UG rates are BDT 5,000–8,500/credit (e.g. BBA 8,000; CSE/DS/CNCS 8,500; EEE/ME 7,500; B.Arch/BA English/IPE 6,500; COE 6,000; LL.B/B.Pharm 8,500) and PG rates are BDT 4,500–6,000/credit (MBA/EMBA 6,000; others 4,500). Annual and total figures above are computed as per-credit rate × typical annual load (~30 credits) or total program credits (BBA 140; CSE/DS/CNCS/EEE/IPE/ME/COE 148; B.Arch 177; MBA 60; EMBA 36; MPH 51; LL.M 42; other master's ~40), and exclude one-time admission/verification fees and per-semester activity/lab fees. AIUB runs Spring, Summer and Fall semesters. International students pay the same published per-credit tuition. AIUB does not currently offer PhD or MPhil programs, so no doctoral fees exist. AIUB has no university-owned dormitory; accommodation is via an MoU with Super Hostel (separate male/female facilities, student discount) at market rates of roughly BDT 8,000–12,000 per month. All fees are subject to change without prior notice.",
+  "total": 3
+}

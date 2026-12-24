@@ -1,0 +1,330 @@
+{
+  "campus": {
+    "academic_and_labs": [
+      {
+        "capacity": 0,
+        "department": "Faculty of Information Technologies and Data Science",
+        "equipment": [
+          "Computers",
+          "Internet access",
+          "E-learning systems"
+        ],
+        "industry_partner": null,
+        "name": "Computer laboratories / computer auditoriums"
+      },
+      {
+        "capacity": 0,
+        "department": "Science / Research division",
+        "equipment": [
+          "Research information system"
+        ],
+        "industry_partner": null,
+        "name": "Amberd research center"
+      },
+      {
+        "capacity": 0,
+        "department": "University-wide innovation center",
+        "equipment": [
+          "Incubator workspaces"
+        ],
+        "industry_partner": "Florida State University / U.S. Department of State",
+        "name": "S2I2 - Social STEM Innovator's Incubator"
+      }
+    ],
+    "campus_overview": {
+      "campus_area": null,
+      "campus_setting": "Urban",
+      "facilities_summary": "ASUE is an urban state university in central Yerevan (128 Nalbandyan St.) housed in a multi-building campus: the main building (opened 1995), Building 5 (library), and a Faculty of Information Technologies and Data Science extension at 77 Paruyr Sevak St. in the Kanaker-Zeytun district. Facilities include a central library with ~193,969 items and KOHA electronic catalog with QR-coded access, computer laboratories, 4 sports halls plus a rifle range, a student reading room network, the Amberd research center, an S2I2 incubator (with Florida State University), and the 'Tntesaget' sport-health resort on the Bldan river in Dilijan with pool, volleyball/basketball courts, football stadium, canteen, bath and club. Branch campuses operate in Gyumri (est. 1997, ~500 students) and Yeghegnadzor (est. 2007) with their own computer labs, internet access and a library.",
+      "green_cover_percent": null
+    },
+    "data_sources": [
+      {
+        "title": "ASUE official website (English)",
+        "type": "official",
+        "url": "https://asue.am/en"
+      },
+      {
+        "title": "About ASUE Library (official)",
+        "type": "official",
+        "url": "https://asue.am/en/library/-about-asue-library"
+      },
+      {
+        "title": "ASUE gyms and Rifle Range (official)",
+        "type": "official",
+        "url": "https://asue.am/en/student/hall"
+      },
+      {
+        "title": "TNTESAGET sport-health resort (official)",
+        "type": "official",
+        "url": "https://asue.am/en/student/tntesagetsportscenter"
+      },
+      {
+        "title": "Wikipedia - Armenian State University of Economics",
+        "type": "third-party",
+        "url": "https://en.wikipedia.org/wiki/Armenian_State_University_of_Economics"
+      }
+    ],
+    "digital_library": {
+      "e_journals_subscriptions": [
+        "ASUE e-Library",
+        "ASUE institutional repository",
+        "KOHA electronic catalog"
+      ],
+      "features": [
+        "Founded October 1975; relocated to Building 5 in January 2008",
+        "KOHA integrated library system since 2013",
+        "QR-coded access service for electronic educational materials (since 2016)",
+        "Student reading room in Building 5",
+        "Dedicated reading room at Faculty of IT and Data Science extension (77 Paruyr Sevak St., Kanaker-Zeytun)",
+        "Electronic resources and collections provided by international organizations",
+        "Online ordering of library materials and new-books service"
+      ],
+      "name": "ASUE Library",
+      "print_volumes": 193969,
+      "seating_capacity": 0,
+      "timings": "Not published; library located on 5th floor, Building 5, 128 Nalbandyan St., Yerevan"
+    },
+    "facilities": [
+      {
+        "campus_location": "Kentron district, Yerevan",
+        "category": "Academic/Administrative",
+        "description": "Primary university building in use since 1995; houses administration, faculties, auditoriums and student services.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Main Building, 128 Nalbandyan St.",
+        "opening_hours": null,
+        "services": [
+          "Classrooms",
+          "Administrative offices",
+          "Student services"
+        ],
+        "source_url": "https://asue.am/en"
+      },
+      {
+        "campus_location": "5th floor, Building 5, 128 Nalbandyan St., Yerevan",
+        "category": "Library",
+        "description": "Central library founded 1975; collection of ~193,969 items with reading room, KOHA e-catalog and QR-coded e-access.",
+        "equipment": [
+          "KOHA ILS",
+          "QR-code access system"
+        ],
+        "facility_id": null,
+        "name": "Building 5 - ASUE Library",
+        "opening_hours": null,
+        "services": [
+          "Lending",
+          "Reading room",
+          "E-library",
+          "Repository",
+          "Material ordering"
+        ],
+        "source_url": "https://asue.am/en/library/-about-asue-library"
+      },
+      {
+        "campus_location": "77 Paruyr Sevak St., Kanaker-Zeytun district, Yerevan",
+        "category": "Academic",
+        "description": "Faculty extension building with computer auditoriums and a dedicated library reading room.",
+        "equipment": [
+          "Computers",
+          "Internet access"
+        ],
+        "facility_id": null,
+        "name": "Faculty of IT and Data Science Extension",
+        "opening_hours": null,
+        "services": [
+          "Computer labs",
+          "Reading room"
+        ],
+        "source_url": "https://asue.am/en/faculty/inf"
+      },
+      {
+        "campus_location": "Main campus, Yerevan",
+        "category": "Sports",
+        "description": "4 sports halls (large games hall with balcony, table tennis hall, power training hall) and a rifle range opened in 2015.",
+        "equipment": [
+          "Sports halls",
+          "Rifle range"
+        ],
+        "facility_id": null,
+        "name": "ASUE Gyms and Rifle Range",
+        "opening_hours": null,
+        "services": [
+          "Physical education classes",
+          "Sectional training",
+          "Shooting tournaments"
+        ],
+        "source_url": "https://asue.am/en/student/hall"
+      },
+      {
+        "campus_location": "Bldan river shore, Dilijan, Armenia",
+        "category": "Recreation/Accommodation",
+        "description": "University-owned sport-health resort (resort status since 2012) with two-storey stone houses, pool, sports courts, football stadium, canteen, bath and club.",
+        "equipment": [
+          "Swimming pool",
+          "Volleyball/basketball courts",
+          "Football stadium"
+        ],
+        "facility_id": null,
+        "name": "Tntesaget Sport-Health Resort",
+        "opening_hours": "Summer season",
+        "services": [
+          "Student recreation camps",
+          "Sports events",
+          "Cultural events"
+        ],
+        "source_url": "https://asue.am/en/student/tntesagetsportscenter"
+      },
+      {
+        "campus_location": "Leningradyan St., Gyumri",
+        "category": "Branch campus",
+        "description": "Branch established 1997; ~500 students; auditoriums, computer laboratories and internet access.",
+        "equipment": [
+          "Computer laboratories"
+        ],
+        "facility_id": null,
+        "name": "Gyumri Branch",
+        "opening_hours": null,
+        "services": [
+          "Bachelor's and master's programs",
+          "Computer labs",
+          "Internet access"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Armenian_State_University_of_Economics"
+      },
+      {
+        "campus_location": "Yeghegnadzor, Vayots Dzor",
+        "category": "Branch campus",
+        "description": "Branch established 2007; has a library and computer auditorium; Center of Youth Initiatives.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Yeghegnadzor Branch",
+        "opening_hours": null,
+        "services": [
+          "Bachelor's programs",
+          "Library",
+          "Student center"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Armenian_State_University_of_Economics"
+      },
+      {
+        "campus_location": "Main campus, Yerevan",
+        "category": "Student services",
+        "description": "Career development and employment support center for students and graduates.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "ASUE Career Center",
+        "opening_hours": null,
+        "services": [
+          "Career counseling",
+          "Job placement support",
+          "Short-term trainings"
+        ],
+        "source_url": "https://asue.am/en/asue/asue-structure/asue-career-center-1"
+      }
+    ],
+    "health_and_sustainability": {
+      "emergency": "Students rely on Yerevan municipal emergency services (112); university security and administration handle on-campus incidents.",
+      "green_initiatives": [
+        {
+          "metric": "Annual renovation and landscaping works at the Dilijan resort campus",
+          "title": "Tntesaget resort annual repair and environmental improvement"
+        },
+        {
+          "metric": "KOHA e-catalog and QR-coded e-access to educational materials since 2016",
+          "title": "Library digitization reducing paper use"
+        }
+      ],
+      "medical_center": "First-aid point on campus; Tntesaget sport-health resort (Dilijan) functions as the university's health and recreation base; no standalone university hospital documented."
+    },
+    "hostels_and_accommodation": {
+      "blocks": [],
+      "dining_mess": {
+        "menu_system": null,
+        "type": "On-campus student canteen/cafeteria; canteen also at Tntesaget Dilijan resort"
+      },
+      "total_capacity": 0
+    },
+    "key_metrics": {
+      "bus_fleet": null,
+      "library_volumes": "~193,969 items (official ASUE library page)",
+      "residential_beds": null,
+      "specialized_labs": "Computer laboratories at main campus and Gyumri/Yeghegnadzor branches; Amberd research center; S2I2 Social STEM Innovator's Incubator",
+      "total_area": null
+    },
+    "sports_and_fitness": [
+      {
+        "amenities": [
+          "Volleyball",
+          "Basketball",
+          "Futsal",
+          "Handball",
+          "Spectator balcony"
+        ],
+        "facility": "Big gym (main sports hall)",
+        "specifications": "Put into operation in 2007; designed for team sports with audience balcony",
+        "type": "Indoor sports hall"
+      },
+      {
+        "amenities": [
+          "Table tennis tables"
+        ],
+        "facility": "Table tennis hall",
+        "specifications": "Dedicated hall for table tennis training and competitions",
+        "type": "Indoor sports hall"
+      },
+      {
+        "amenities": [
+          "Weight and fitness equipment"
+        ],
+        "facility": "Power training (fitness) hall",
+        "specifications": "Dedicated hall for strength and conditioning",
+        "type": "Gym / weight training"
+      },
+      {
+        "amenities": [
+          "Shooting lanes",
+          "Hosts student shooting tournaments"
+        ],
+        "facility": "ASUE Rifle Range",
+        "specifications": "Opened September 2015 with support of RA Ministry of Defence and Youth Foundation of Armenia",
+        "type": "Shooting range"
+      },
+      {
+        "amenities": [
+          "Swimming pool",
+          "Volleyball court",
+          "Basketball court",
+          "Football stadium",
+          "Canteen building",
+          "Bathhouse",
+          "Club house",
+          "Two-storey stone accommodation houses"
+        ],
+        "facility": "Tntesaget sport-health resort, Dilijan",
+        "specifications": "On the shore of Bldan river; sport resort status since January 2012; operates in summer for students and staff",
+        "type": "Outdoor sport-health resort"
+      }
+    ],
+    "transport_and_connectivity": {
+      "coverage": "No dedicated university bus fleet documented; campus at 128 Nalbandyan St. is centrally located in Yerevan's Kentron district and served by city buses, minibuses and metro.",
+      "fleet_count": null,
+      "nearest_transit": [
+        {
+          "distance": "~1 km",
+          "hub": "Republic Square (Hanrapetutyan Hraparak) metro station"
+        },
+        {
+          "distance": "~12 km",
+          "hub": "Zvartnots International Airport"
+        },
+        {
+          "distance": "~4 km",
+          "hub": "Yerevan Central Railway Station"
+        }
+      ]
+    }
+  },
+  "college_name": "Armenian State University of Economics (ASUE)",
+  "country": "Armenia",
+  "total": 10
+}

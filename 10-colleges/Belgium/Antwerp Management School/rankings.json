@@ -1,0 +1,203 @@
+{
+  "college_name": "Antwerp Management School",
+  "country": "Belgium",
+  "iso_alpha_2": "BE",
+  "iso_alpha_3": "BEL",
+  "rankings": {
+    "academic_reputation_score": null,
+    "arwu_shanghai_rank": null,
+    "data_sources": [
+      {
+        "title": "Antwerp Management School - Accreditations \u0026 Rankings (official institution page)",
+        "type": "official",
+        "url": "https://www.antwerpmanagementschool.be/en/about-ams/accreditations-rankings"
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "Master in Management",
+        "rank": "69",
+        "ranking_body": "QS Rankings 2027",
+        "year": 2027
+      },
+      {
+        "department": "Master in Finance",
+        "rank": "96",
+        "ranking_body": "QS Rankings 2027",
+        "year": 2027
+      },
+      {
+        "department": "Master in Global Supply Chain Management",
+        "rank": "42",
+        "ranking_body": "QS Rankings 2027",
+        "year": 2027
+      },
+      {
+        "department": "Masters in Management",
+        "rank": "64",
+        "ranking_body": "Financial Times 2026",
+        "year": 2026
+      },
+      {
+        "department": "Executive MBA",
+        "rank": "61",
+        "ranking_body": "Financial Times 2026",
+        "year": 2026
+      },
+      {
+        "department": "Executive Education - Customized Programs",
+        "rank": "89",
+        "ranking_body": "Financial Times 2026",
+        "year": 2026
+      },
+      {
+        "department": "Executive Education - Open Executive Programs",
+        "rank": "90",
+        "ranking_body": "Financial Times 2026",
+        "year": 2026
+      },
+      {
+        "department": "Master in Sustainable Innovation \u0026 Entrepreneurship (Entrepreneurship)",
+        "rank": "7",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Master in Finance \u0026 Investments (Financial Markets)",
+        "rank": "10",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Master in People and Change Management (Human Resources Management)",
+        "rank": "6",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Master in Global Supply Chain Management (Supply Chain and Logistics)",
+        "rank": "5",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Master in Management (General Management)",
+        "rank": "28",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Master in Global Management (Leadership)",
+        "rank": "7",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Master in Maritime and Air Transport Management (Maritime Management)",
+        "rank": "14",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Executive Master in Real Estate Management (Real Estate / Wealth Management)",
+        "rank": "10",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Executive Master in Public Governance \u0026 Leadership (Public Administration / Management)",
+        "rank": "7",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Executive Master in Digital Leadership \u0026 Transformation (Information Systems Management)",
+        "rank": "13",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      },
+      {
+        "department": "Executive MBA (Executive MBA)",
+        "rank": "25",
+        "ranking_body": "Eduniversal Best Masters Ranking 2025",
+        "year": 2025
+      }
+    ],
+    "employer_reputation_score": null,
+    "five_year_ranking_path": [
+      {
+        "badge_type": null,
+        "category": "Master in Management (QS Rankings 2027)",
+        "naac_grade": null,
+        "rank_or_band": "69",
+        "ranking_body": "QS Subject",
+        "score": null,
+        "year": 2027
+      },
+      {
+        "badge_type": null,
+        "category": "Financial Times Masters in Management 2026",
+        "naac_grade": null,
+        "rank_or_band": "64",
+        "ranking_body": "Other",
+        "score": null,
+        "year": 2026
+      },
+      {
+        "badge_type": null,
+        "category": "Financial Times European Business Schools 2025",
+        "naac_grade": null,
+        "rank_or_band": "55",
+        "ranking_body": "Other",
+        "score": null,
+        "year": 2025
+      }
+    ],
+    "latest_year": 2027,
+    "national_accreditations": [
+      {
+        "body": "AACSB (Association to Advance Collegiate Schools of Business)",
+        "country_scope": null,
+        "grade_or_status": "Accredited",
+        "year": 2005
+      },
+      {
+        "body": "AMBA (Association of MBAs)",
+        "country_scope": null,
+        "grade_or_status": "Accredited - Executive MBA",
+        "year": 2015
+      },
+      {
+        "body": "EQUIS (EFMD) - held via University of Antwerp Faculty of Business and Economics",
+        "country_scope": null,
+        "grade_or_status": "Accredited",
+        "year": 2023
+      },
+      {
+        "body": "NVAO (Dutch-Flemish Accreditation Organization)",
+        "country_scope": "BE",
+        "grade_or_status": "Accredited - all full-time and executive master's programs",
+        "year": null
+      }
+    ],
+    "national_rank": null,
+    "qs_regional_rank": null,
+    "qs_world_rank": null,
+    "ranking_applicability": {
+      "arwu": false,
+      "naac": false,
+      "nirf": false,
+      "other_national": false,
+      "qs_world": false,
+      "tef": false,
+      "the_world": false,
+      "us_news": false
+    },
+    "ranking_summary": "No Belgian national league table ranks Antwerp Management School, and no state or provincial rank applies, so national_rank and state_rank are null. The school is a specialized postgraduate business school and is not listed in the QS World University Rankings overall table, the Times Higher Education World University Rankings, ARWU/Shanghai Ranking, or the U.S. News global universities table; the QS master's-ranking table page was unreachable (HTTP 403), so those figures are taken from the institution's own official rankings page. Verified positions on that page: QS Rankings 2027 master's programs (Master in Management 69, Master in Finance 96, Master in Global Supply Chain Management 42); Financial Times 2026 program rankings (Masters in Management 64, Executive MBA 61, Executive Education Customized Programs 89, Executive Education Open Executive Programs 90); Financial Times European Business Schools 2025 (55); and Eduniversal Best Masters Ranking 2025 across multiple programs. Accreditation-wise the school is triple-crown accredited (AACSB, AMBA, EQUIS) and its master's programs are accredited by NVAO.",
+    "state_rank": null,
+    "the_world_rank": null,
+    "us_news_global_rank": null
+  },
+  "short_name": "AMS",
+  "total": 16
+}

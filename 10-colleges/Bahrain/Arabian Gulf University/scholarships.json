@@ -1,0 +1,76 @@
+{
+  "university": "Arabian Gulf University",
+  "country": "Bahrain",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 4,
+  "scholarships": [
+    [
+      "GCC Government Ministry of Education / Higher Education Full Sponsorship Quota",
+      "all levels",
+      "government",
+      "Full tuition waiver, monthly stipend, accommodation, and medical insurance",
+      "Must be a citizen of a GCC member state (Bahrain, Saudi Arabia, Kuwait, Oman, Qatar, UAE) nominated through their respective Ministry of Education / Ministry of Higher Education scholarship allocation; meet minimum academic thresholds (e.g. 95% in science for MD, 85% for Nursing/EMS, or 'Very Good' for PG); direct application through national scholarship bodies",
+      null,
+      "specific country",
+      "https://www.agu.edu.bh/en/admissions-undergraduate-programs/"
+    ],
+    [
+      "His Majesty King Hamad Chair in Digital Learning Scholarship",
+      "PG",
+      "merit",
+      "Full tuition fees for four semesters",
+      "Open to qualified applicants admitted to the Master of Science in Digital Education program in partnership with the Ministry of Education in Bahrain; requires a relevant bachelor's degree with minimum GPA of 'Very Good' and successful interview",
+      null,
+      "domestic",
+      "https://www.agu.edu.bh/en/graduate-admission/"
+    ],
+    [
+      "Self-Sponsored Graduate Tuition Benefit - College of Education, Administrative and Technical Sciences (CEATS)",
+      "PG",
+      "fee waiver",
+      "40% tuition fee reduction",
+      "Auto-considered for admitted self-funding/self-sponsored master's and doctoral students enrolled in programs under CEATS (including PhD in Innovation Management, PhD in Gifted Education, PhD in Learning Disabilities, MSc in Innovation and Technology Management, MSc in Next-Generation Computing, MSc in Natural Resources and Environment)",
+      "rolling",
+      "all",
+      "https://www.agu.edu.bh/en/graduate-admission/"
+    ],
+    [
+      "Self-Sponsored Graduate Tuition Benefit - College of Medicine and Health Sciences (CMHS)",
+      "PG",
+      "fee waiver",
+      "20% tuition fee reduction",
+      "Auto-considered for admitted self-funding/self-sponsored postgraduate students in CMHS programs (including PhD in Molecular Medicine, MSc in Molecular Medicine, MSc in Laboratory Medicine, and Clinical Master in Family Medicine)",
+      "rolling",
+      "all",
+      "https://www.agu.edu.bh/en/graduate-admission/"
+    ]
+  ],
+  "government_scholarships": [
+    "GCC State Government Scholarships (Saudi Arabia MOE/MOH Quota, Kuwait MOHE/Civil Service Commission Scholarships, Bahrain MOE Scholarships, Oman MHERI Scholarships, UAE MOE Scholarships, Qatar MOEHE Scholarships)"
+  ],
+  "notes": "Arabian Gulf University (AGU) is a regional intergovernmental university established by the Gulf Cooperation Council (GCC) member states. Undergraduate admissions (notably Doctor of Medicine) are predominantly allocated via official government scholarship quotas from member countries' Ministries of Education/Higher Education. For non-quota/self-funded postgraduate and doctoral students, AGU provides institutional tuition fee waivers/discounts (40% discount across CEATS and 20% discount across CMHS graduate programs). Additionally, specialized endowed chairs (e.g. HM King Hamad Chair) fund targeted postgraduate tracks.",
+  "sources": [
+    "Tier 1: https://www.agu.edu.bh/en/",
+    "Tier 1: https://www.agu.edu.bh/en/admissions-undergraduate-programs/",
+    "Tier 1: https://www.agu.edu.bh/en/graduate-admission/",
+    "Tier 1: https://www.agu.edu.bh/en/about/accreditation-rankings/"
+  ],
+  "rankings": {
+    "qs": null,
+    "us_news": null,
+    "the": "401-450 (World 2027)"
+  }
+}

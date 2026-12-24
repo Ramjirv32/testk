@@ -1,0 +1,104 @@
+{
+  "university": "Badji Mokhtar University – Annaba",
+  "country": "Algeria",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 6,
+  "scholarships": [
+    [
+      "ONOU National University Student Grant (Bourse d'Études Universitaire)",
+      "UG",
+      "need-based",
+      "4,050 DZD, 3,600 DZD, or 2,700 DZD per quarter depending on parental income brackets, plus heavily subsidized student housing, transport, and dining",
+      "Enrolled regular undergraduate students in Algerian public higher education; awarded based on family/parental global annual income threshold verified by tax records",
+      "Annually around October / November (start of academic year)",
+      "domestic",
+      "https://univ-annaba.dz/hebergement-restauration"
+    ],
+    [
+      "ONOU Postgraduate & Master Student Allowance (Allocation d'Études Master/Magister)",
+      "PG",
+      "need-based",
+      "Quarterly living allowance up to 5,850 DZD to 7,200 DZD per quarter depending on tier and family revenue, alongside campus board and accommodation subsidies",
+      "Enrolled Algerian Master (Cycle 2 / Master 1 & 2) or Magister students at Badji Mokhtar University – Annaba complying with national higher education attendance criteria",
+      "Annually around October / November",
+      "domestic",
+      "https://univ-annaba.dz/en/cooperation-2/regulations"
+    ],
+    [
+      "MESRS Algerian Doctoral Research Fellowship (Allocation de Recherche Doctorale)",
+      "PhD",
+      "PhD stipend",
+      "Monthly research stipend of 12,000 DZD (approx. 36,000 DZD per quarter) plus on-campus university housing and research laboratory access",
+      "Students successfully admitted via the national competitive entrance exam (Concours d'accès au doctorat de 3ème cycle LMD) registered full-time at UBMA doctoral schools",
+      "Aligned with doctoral registration timeline (typically November / December annually)",
+      "domestic",
+      "https://univ-annaba.dz/en/cooperation-2/regulations"
+    ],
+    [
+      "Algerian Government Bilateral & Cultural Exchange Scholarships for Foreign Students",
+      "all levels",
+      "government",
+      "Full tuition waiver, free or highly subsidized student room in university residences, university restaurant access, and quarterly national stipend allowance (equivalent to domestic student aid)",
+      "International students admitted under bilateral intergovernmental cultural agreements (predominantly Sub-Saharan African and Arab league partner nations) nominated by their home government and Algerian Ministry of Foreign Affairs/MESRS",
+      "Coordinated via home country diplomatic channels, typically May – August prior to entry",
+      "international",
+      "https://univ-annaba.dz"
+    ],
+    [
+      "Erasmus+ International Credit Mobility (ICM / KA171) Grants",
+      "all levels",
+      "merit",
+      "Monthly subsistence allowance (approx. 800 - 850 EUR/month for incoming/outgoing mobility) plus standard round-trip international travel contribution",
+      "UBMA registered students (UG, Master, or PhD) or incoming partner university students nominated under active inter-institutional agreements (e.g., European and Turkish partner universities)",
+      "Varies by semester call (typically October/November for Spring and April/May for Fall)",
+      "all",
+      "https://univ-annaba.dz/en/appel-a-candidature-mobilites-erasmus-ka171-doctorants-pour-le-1-er-semestre-de-lannee-fall-semester-de-lannee-2026-2027"
+    ],
+    [
+      "Algerian National Exceptional Program / Outbound Research Grants (PNE / Profas B+ / BEC)",
+      "PhD",
+      "merit",
+      "Full international travel, monthly foreign living allowance, health insurance, and benchmark laboratory research fee coverage for short/long study stays abroad",
+      "Top-ranking UBMA doctoral researchers, majors de promotion, and faculty researchers under national training programs (PNE, Bourse d'Échange de Courte Durée - BEC, Profas B+)",
+      "Periodic ministerial calls announced annually via the UBMA external relations vice-rectorate",
+      "domestic",
+      "https://univ-annaba.dz/en/cooperation-2/regulations"
+    ]
+  ],
+  "government_scholarships": [
+    "Algerian Ministry of Higher Education and Scientific Research (MESRS) / ONOU National Scholarship System",
+    "Algerian Bilateral Intergovernmental Cooperation Program for International Students (Coopération Bilatérale MESRS / MAEC)",
+    "Erasmus+ Key Action 171 International Credit Mobility",
+    "Stipendium Hungaricum (bilateral quota via MESRS)",
+    "Chinese Government Scholarship (CSC / bilateral quota via MESRS)",
+    "Russian Government Bilateral Scholarship Scheme"
+  ],
+  "notes": "As an Algerian public university, tuition at Badji Mokhtar University – Annaba is virtually free (statutory symbolic registration fee of ~200 DZD/year). Consequently, institutional financial aid is administered through the national Office National des Œuvres Universitaires (ONOU) providing living stipends, subsidized dormitories, meals, and transport. International students studying on campus are almost entirely financed through official bilateral state-to-state exchange agreements between Algeria and partner countries.",
+  "sources": [
+    "https://univ-annaba.dz/hebergement-restauration (Tier 1: Official University Website)",
+    "https://univ-annaba.dz/en/cooperation-2/regulations (Tier 1: Official University Website)",
+    "https://univ-annaba.dz/en/appel-a-candidature-mobilites-erasmus-ka171-doctorants-pour-le-1-er-semestre-de-lannee-fall-semester-de-lannee-2026-2027 (Tier 1: Official University Website)",
+    "https://erasmusplus.dz/news/erasmus-infoday-at-annaba-university (Tier 2: National Portal Source)",
+    "https://www.topuniversities.com/arab-region-university-rankings (Tier 3: Aggregator / Ranking Source)",
+    "https://www.timeshighereducation.com/world-university-rankings/badji-mokhtar-university-annaba (Tier 3: Ranking Source)",
+    "https://usnews.com/education/best-global-universities/universite-badji-mokhtar-annaba-529722 (Tier 3: Ranking Source)"
+  ],
+  "rankings": {
+    "qs": "110 (QS Arab Region 2027) / 109 (QS Arab Region 2026)",
+    "us_news": "#1960 (Best Global Universities 2026/2027)",
+    "the": "1601–1800 (THE World University Rankings 2027)"
+  }
+}

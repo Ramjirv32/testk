@@ -1,0 +1,585 @@
+{
+  "average_package": null,
+  "average_starting_salary": null,
+  "branch_or_program_breakdown": [
+    {
+      "employed": 1350,
+      "employment_rate_percent": 61.3,
+      "graduates": 2201,
+      "period": "2018-2022",
+      "program": "Economics (full-time)"
+    },
+    {
+      "employed": 669,
+      "employment_rate_percent": 59.3,
+      "graduates": 1127,
+      "period": "2018-2022",
+      "program": "World Economy"
+    },
+    {
+      "employed": 741,
+      "employment_rate_percent": 69.4,
+      "graduates": 1068,
+      "period": "2018-2022",
+      "program": "Accounting and Audit"
+    },
+    {
+      "employed": 616,
+      "employment_rate_percent": 66,
+      "graduates": 933,
+      "period": "2018-2022",
+      "program": "Management"
+    },
+    {
+      "employed": 538,
+      "employment_rate_percent": 60.5,
+      "graduates": 889,
+      "period": "2018-2022",
+      "program": "Business Management"
+    }
+  ],
+  "career_destinations": [
+    {
+      "percentage": null,
+      "sector": "Central Bank activities",
+      "students_count": 1199,
+      "year": "2018-2022"
+    },
+    {
+      "percentage": null,
+      "sector": "Retail sale of various goods in non-specialized stores",
+      "students_count": 387,
+      "year": "2018-2022"
+    },
+    {
+      "percentage": null,
+      "sector": "Non-specialized wholesale trade",
+      "students_count": 374,
+      "year": "2018-2022"
+    },
+    {
+      "percentage": null,
+      "sector": "Restaurants and food delivery services",
+      "students_count": 287,
+      "year": "2018-2022"
+    },
+    {
+      "percentage": null,
+      "sector": "Retail sale of food products in non-specialized stores",
+      "students_count": 224,
+      "year": "2018-2022"
+    }
+  ],
+  "companies_visited": 105,
+  "conflicts": [
+    "Two different employment rates appear in credible sources: 73.5% of the 2023 graduating cohort were employed according to the State Employment Agency Graduate Employment Ranking, while 89.5% is reported as a graduate-outcomes metric in the QS International Trade Rankings MBA/Masters 2026. The two figures use different cohorts and definitions and are not directly comparable.",
+    "No official UNEC annual placement report with cohort-level data for 2024, 2025 or 2026 was found in the sources consulted; the official institution website returned HTTP 403 in this session. Year-specific 3-year placement fields are therefore null.",
+    "An exhaustive official list of recruiters (15-20 companies) was not published in the consulted sources; only the four named 2023 employers are reported."
+  ],
+  "country": "Azerbaijan",
+  "data_as_of": "2026-11-30",
+  "data_sources": [
+    {
+      "title": "68% of UNEC graduates earn less than 500 manats (State Employment Agency Graduate Employment Ranking, 2023 cohort)",
+      "type": "third-party news citing government agency data",
+      "url": "https://yeniavaz.com/en/news/263971/68-of-unec-graduates-earn-less-than-500-manats"
+    },
+    {
+      "title": "UNEC-in mezunlari Azerbaycanda harada is tapa bilir? - ARASTIRMA (State Employment Agency data, 2018-2022)",
+      "type": "third-party research citing government agency data",
+      "url": "https://fed.az/az/tehsil-ve-elm/unec-in-mezunlari-azerbaycanda-harada-is-tapa-bilir-arasdirma-235560"
+    },
+    {
+      "title": "UNEC was first in the South Caucasus (QS International Trade Rankings MBA/Masters 2026: 82.8 graduate outcomes points, 89.5% employment rate)",
+      "type": "education portal",
+      "url": "https://azedu.az/en/news/98528/unec-was-first-in-the-south-caucasus-but-it-did-not-become-an-educational-event-in-azerbaijan"
+    },
+    {
+      "title": "16th Career Fair held at UNEC",
+      "type": "news agency",
+      "url": "https://en.trend.az/azerbaijan/society/4041107.html"
+    },
+    {
+      "title": "Azerbaijan State University of Economics - QS Insights Magazine 27",
+      "type": "ranking publisher interview",
+      "url": "https://magazine.qs.com/qs-insights-magazine-27/azerbaijan-state-university-of-economics"
+    },
+    {
+      "title": "State Employment Agency of the Republic of Azerbaijan",
+      "type": "government",
+      "url": "https://dma.gov.az/"
+    },
+    {
+      "title": "UNEC official website (inaccessible with HTTP 403 in this session)",
+      "type": "official",
+      "url": "https://unec.edu.az/"
+    },
+    {
+      "title": "QS TopUniversities - Azerbaijan State University of Economics (UNEC) profile",
+      "type": "ranking",
+      "url": "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec"
+    }
+  ],
+  "employment_rate_percent": 89.5,
+  "employment_statistics_3year": [
+    {
+      "employment_rate_percent": null,
+      "graduates_employed": null,
+      "year": 2026
+    },
+    {
+      "employment_rate_percent": null,
+      "graduates_employed": null,
+      "year": 2025
+    },
+    {
+      "employment_rate_percent": null,
+      "graduates_employed": null,
+      "year": 2024
+    }
+  ],
+  "gender_based_placements": [
+    {
+      "female_percent": 43.2,
+      "female_placed": null,
+      "male_percent": 56.8,
+      "male_placed": null,
+      "source_url": "https://yeniavaz.com/en/news/263971/68-of-unec-graduates-earn-less-than-500-manats",
+      "total_placed": 1505,
+      "year": 2023
+    }
+  ],
+  "graduates_employed": 1505,
+  "graduates_surveyed": null,
+  "highest_package": null,
+  "highlights_summary": "The most recent cohort-level employment figures available were published by Azerbaijan's State Employment Agency in its Graduate Employment Ranking: of 2,049 UNEC graduates in 2023, 1,505 (73.5%) were employed, with 43.2% of employed graduates women and 56.8% men. Across 2018-2022, 9,128 of 14,292 UNEC graduates (about 63.9%) found employment in their field; 86.6% of those employed worked in the private sector and 13.4% in the public sector. For the 2023 cohort, 783 employed graduates (52%) earned below 400 AZN per month and 235 (15.6%) earned 401-500 AZN, while only 4 (0.3%) earned 1,401-1,550 AZN. Named employers include Kapital Bank (37), Araz Supermarket (26), McDonald's (17) and AZZA (11). In May 2025, the 16th Career Fair with the State Employment Agency presented more than 1,050 vacancies from 105 companies.",
+  "institution_name": "Azerbaijan State University of Economics",
+  "institution_type": "Public university",
+  "internship_data": {
+    "description": "UNEC Career Center provides job market preparation through courses, industry meetings and official internships with government and private institutions; the university maintains strong ties with the banking, retail and insurance sectors."
+  },
+  "latest_year": 2023,
+  "lowest_package": null,
+  "median_package": null,
+  "median_starting_salary": null,
+  "multi_year_history": [
+    {
+      "mode": "Employment in field of specialty tracked by the State Employment Agency",
+      "placed_students": 9128,
+      "placement_rate_percent": 63.9,
+      "source_url": "https://fed.az/az/tehsil-ve-elm/unec-in-mezunlari-azerbaycanda-harada-is-tapa-bilir-arasdirma-235560",
+      "students_registered": 14292,
+      "year": "2018-2022"
+    },
+    {
+      "mode": "Employment in field of specialty tracked by the State Employment Agency",
+      "placed_students": 1505,
+      "placement_rate_percent": 73.5,
+      "source_url": "https://yeniavaz.com/en/news/263971/68-of-unec-graduates-earn-less-than-500-manats",
+      "students_registered": 2049,
+      "year": 2023
+    }
+  ],
+  "new_recruiters": null,
+  "notable_achievements_callout": "UNEC ranked first in Azerbaijan and the South Caucasus and 56th worldwide in the QS International Trade Rankings MBA/Masters 2026, with a graduate-outcomes score of 82.8 points and a reported graduate employment rate of 89.5%.",
+  "pg_students": null,
+  "phd_students": null,
+  "placement_definition": "Graduates employed in a field matching their specialty, as recorded by the State Employment Agency of the Republic of Azerbaijan",
+  "placement_rate_percent": 73.5,
+  "placement_season": "No on-campus placement season is published; graduate employment is tracked by the State Employment Agency of Azerbaijan through its Graduate Employment Ranking platform",
+  "placement_statistics_3year": [
+    {
+      "average_package": null,
+      "employment_rate_percent": null,
+      "highest_package": null,
+      "mode": null,
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "source_url": null,
+      "students_placed": null,
+      "year": 2026
+    },
+    {
+      "average_package": null,
+      "employment_rate_percent": null,
+      "highest_package": null,
+      "mode": null,
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "source_url": null,
+      "students_placed": null,
+      "year": 2025
+    },
+    {
+      "average_package": null,
+      "employment_rate_percent": null,
+      "highest_package": null,
+      "mode": null,
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "source_url": null,
+      "students_placed": null,
+      "year": 2024
+    }
+  ],
+  "placements": {
+    "average_package": null,
+    "average_starting_salary": null,
+    "branch_or_program_breakdown": [
+      {
+        "employed": 1350,
+        "employment_rate_percent": 61.3,
+        "graduates": 2201,
+        "period": "2018-2022",
+        "program": "Economics (full-time)"
+      },
+      {
+        "employed": 669,
+        "employment_rate_percent": 59.3,
+        "graduates": 1127,
+        "period": "2018-2022",
+        "program": "World Economy"
+      },
+      {
+        "employed": 741,
+        "employment_rate_percent": 69.4,
+        "graduates": 1068,
+        "period": "2018-2022",
+        "program": "Accounting and Audit"
+      },
+      {
+        "employed": 616,
+        "employment_rate_percent": 66,
+        "graduates": 933,
+        "period": "2018-2022",
+        "program": "Management"
+      },
+      {
+        "employed": 538,
+        "employment_rate_percent": 60.5,
+        "graduates": 889,
+        "period": "2018-2022",
+        "program": "Business Management"
+      }
+    ],
+    "career_destinations": [
+      {
+        "percentage": null,
+        "sector": "Central Bank activities",
+        "students_count": 1199,
+        "year": "2018-2022"
+      },
+      {
+        "percentage": null,
+        "sector": "Retail sale of various goods in non-specialized stores",
+        "students_count": 387,
+        "year": "2018-2022"
+      },
+      {
+        "percentage": null,
+        "sector": "Non-specialized wholesale trade",
+        "students_count": 374,
+        "year": "2018-2022"
+      },
+      {
+        "percentage": null,
+        "sector": "Restaurants and food delivery services",
+        "students_count": 287,
+        "year": "2018-2022"
+      },
+      {
+        "percentage": null,
+        "sector": "Retail sale of food products in non-specialized stores",
+        "students_count": 224,
+        "year": "2018-2022"
+      }
+    ],
+    "companies_visited": 105,
+    "data_sources": [
+      {
+        "title": "68% of UNEC graduates earn less than 500 manats (reporting State Employment Agency Graduate Employment Ranking data for 2023)",
+        "type": "third-party news citing government agency data",
+        "url": "https://yeniavaz.com/en/news/263971/68-of-unec-graduates-earn-less-than-500-manats"
+      },
+      {
+        "title": "UNEC-in mezunlari Azerbaycanda harada is tapa bilir? - ARASTIRMA (State Employment Agency Graduate Employment Ranking, 2018-2022)",
+        "type": "third-party research citing government agency data",
+        "url": "https://fed.az/az/tehsil-ve-elm/unec-in-mezunlari-azerbaycanda-harada-is-tapa-bilir-arasdirma-235560"
+      },
+      {
+        "title": "UNEC was first in the South Caucasus, but it did not become an educational event in Azerbaijan (QS International Trade Rankings MBA/Masters 2026 graduate outcomes and 89.5% employment rate)",
+        "type": "education portal",
+        "url": "https://azedu.az/en/news/98528/unec-was-first-in-the-south-caucasus-but-it-did-not-become-an-educational-event-in-azerbaijan"
+      },
+      {
+        "title": "16th Career Fair held at UNEC (105 companies, more than 1,050 vacancies)",
+        "type": "news agency",
+        "url": "https://en.trend.az/azerbaijan/society/4041107.html"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - QS Insights Magazine 27 (UNEC Career Center, internships, banking/retail/insurance ties)",
+        "type": "ranking publisher interview",
+        "url": "https://magazine.qs.com/qs-insights-magazine-27/azerbaijan-state-university-of-economics"
+      },
+      {
+        "title": "State Employment Agency of the Republic of Azerbaijan (originating agency of the Graduate Employment Ranking)",
+        "type": "government",
+        "url": "https://dma.gov.az/"
+      },
+      {
+        "title": "UNEC official website (career services and disclosures; inaccessible with HTTP 403 in this session)",
+        "type": "official",
+        "url": "https://unec.edu.az/"
+      },
+      {
+        "title": "QS TopUniversities - Azerbaijan State University of Economics (UNEC) profile",
+        "type": "ranking",
+        "url": "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec"
+      }
+    ],
+    "employment_rate_percent": 89.5,
+    "employment_statistics_3year": [
+      {
+        "employment_rate_percent": null,
+        "graduates_employed": null,
+        "source_url": null,
+        "year": 2026
+      },
+      {
+        "employment_rate_percent": null,
+        "graduates_employed": null,
+        "source_url": null,
+        "year": 2025
+      },
+      {
+        "employment_rate_percent": null,
+        "graduates_employed": null,
+        "source_url": null,
+        "year": 2024
+      }
+    ],
+    "gender_based_placements": [
+      {
+        "female_percent": 43.2,
+        "female_placed": null,
+        "male_percent": 56.8,
+        "male_placed": null,
+        "source_url": "https://yeniavaz.com/en/news/263971/68-of-unec-graduates-earn-less-than-500-manats",
+        "total_placed": 1505,
+        "year": 2023
+      }
+    ],
+    "graduates_employed": 1505,
+    "graduates_surveyed": null,
+    "highest_package": null,
+    "highlights_summary": "The most recent cohort-level employment figures available were published by Azerbaijan's State Employment Agency in its Graduate Employment Ranking: of 2,049 UNEC graduates in 2023, 1,505 (73.5%) were employed, with 43.2% of employed graduates women and 56.8% men. Across 2018-2022, 9,128 of 14,292 UNEC graduates (about 63.9%) found employment in their field; 86.6% of those employed worked in the private sector and 13.4% in the public sector. Salary reporting for the 2023 cohort shows 783 employed graduates (52%) earned below 400 AZN per month and 235 (15.6%) earned 401-500 AZN, while only 4 (0.3%) earned 1,401-1,550 AZN. Named employers for the 2023 cohort include Kapital Bank (37 graduates), Araz Supermarket (26), McDonald's (17) and AZZA (11). In May 2025, UNEC and the State Employment Agency held the 16th Career Fair with more than 1,050 vacancies from 105 companies. QS International Trade Rankings MBA/Masters 2026 reported a graduate-outcomes score of 82.8 points and a graduate employment rate of 89.5% for UNEC.",
+    "latest_year": 2023,
+    "median_package": null,
+    "median_starting_salary": null,
+    "multi_year_history": [
+      {
+        "mode": "Employment in field of specialty tracked by the State Employment Agency",
+        "placed_students": 9128,
+        "placement_rate_percent": 63.9,
+        "source_url": "https://fed.az/az/tehsil-ve-elm/unec-in-mezunlari-azerbaycanda-harada-is-tapa-bilir-arasdirma-235560",
+        "students_registered": 14292,
+        "year": "2018-2022"
+      },
+      {
+        "mode": "Employment in field of specialty tracked by the State Employment Agency",
+        "placed_students": 1505,
+        "placement_rate_percent": 73.5,
+        "source_url": "https://yeniavaz.com/en/news/263971/68-of-unec-graduates-earn-less-than-500-manats",
+        "students_registered": 2049,
+        "year": 2023
+      }
+    ],
+    "placement_rate_percent": 73.5,
+    "placement_statistics_3year": [
+      {
+        "average_package": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": null,
+        "students_placed": null,
+        "year": 2026
+      },
+      {
+        "average_package": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": null,
+        "students_placed": null,
+        "year": 2025
+      },
+      {
+        "average_package": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": null,
+        "students_placed": null,
+        "year": 2024
+      }
+    ],
+    "public_private_split": {
+      "private_sector_percent": 86.6,
+      "public_sector_percent": 13.4,
+      "year": "2018-2022"
+    },
+    "salary_comparison": [
+      {
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "source_url": "https://yeniavaz.com/en/news/263971/68-of-unec-graduates-earn-less-than-500-manats",
+        "year": 2023
+      }
+    ],
+    "salary_currency": "AZN",
+    "salary_distribution": [
+      {
+        "band": "Below 400 AZN per month",
+        "graduates": 783,
+        "percent_of_employed": 52,
+        "year": 2023
+      },
+      {
+        "band": "401-500 AZN per month",
+        "graduates": 235,
+        "percent_of_employed": 15.6,
+        "year": 2023
+      },
+      {
+        "band": "1,401-1,550 AZN per month",
+        "graduates": 4,
+        "percent_of_employed": 0.3,
+        "year": 2023
+      }
+    ],
+    "sector_breakdown": [
+      {
+        "percentage": null,
+        "sector": "Central Bank activities",
+        "students_count": 1199,
+        "year": "2018-2022"
+      },
+      {
+        "percentage": null,
+        "sector": "Retail sale of various goods in non-specialized stores",
+        "students_count": 387,
+        "year": "2018-2022"
+      },
+      {
+        "percentage": null,
+        "sector": "Non-specialized wholesale trade",
+        "students_count": 374,
+        "year": "2018-2022"
+      },
+      {
+        "percentage": null,
+        "sector": "Restaurants and food delivery services",
+        "students_count": 287,
+        "year": "2018-2022"
+      },
+      {
+        "percentage": null,
+        "sector": "Retail sale of food products in non-specialized stores",
+        "students_count": 224,
+        "year": "2018-2022"
+      }
+    ],
+    "top_employers": [
+      "Kapital Bank",
+      "Araz Supermarket",
+      "McDonald's",
+      "AZZA"
+    ],
+    "top_recruiters": [
+      "Kapital Bank",
+      "Araz Supermarket",
+      "McDonald's",
+      "AZZA"
+    ],
+    "total_offers": null,
+    "total_registered_students": null,
+    "total_students_placed": 1505
+  },
+  "primary_source": "State Employment Agency of the Republic of Azerbaijan, Graduate Employment Ranking, as reported by Fed.az and Yeniavaz.com",
+  "reporting_batch_or_year": "2023 graduating cohort (latest cohort with a published State Employment Agency employment figure); 2018-2022 aggregate also reported",
+  "salary_comparison": [
+    {
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "source_url": "https://yeniavaz.com/en/news/263971/68-of-unec-graduates-earn-less-than-500-manats",
+      "year": 2023
+    }
+  ],
+  "salary_currency": "AZN",
+  "salary_definition": "Monthly salary in Azerbaijani manats (AZN) reported for employed graduates in the State Employment Agency Graduate Employment Ranking",
+  "sector_breakdown": [
+    {
+      "percentage": null,
+      "sector": "Central Bank activities",
+      "students_count": 1199,
+      "year": "2018-2022"
+    },
+    {
+      "percentage": null,
+      "sector": "Retail sale of various goods in non-specialized stores",
+      "students_count": 387,
+      "year": "2018-2022"
+    },
+    {
+      "percentage": null,
+      "sector": "Non-specialized wholesale trade",
+      "students_count": 374,
+      "year": "2018-2022"
+    },
+    {
+      "percentage": null,
+      "sector": "Restaurants and food delivery services",
+      "students_count": 287,
+      "year": "2018-2022"
+    },
+    {
+      "percentage": null,
+      "sector": "Retail sale of food products in non-specialized stores",
+      "students_count": 224,
+      "year": "2018-2022"
+    }
+  ],
+  "state": "Baku",
+  "students_entrepreneurship": null,
+  "students_higher_studies": null,
+  "students_opted_out": null,
+  "top_employers": [
+    "Kapital Bank",
+    "Araz Supermarket",
+    "McDonald's",
+    "AZZA"
+  ],
+  "top_recruiters": [
+    "Kapital Bank",
+    "Araz Supermarket",
+    "McDonald's",
+    "AZZA"
+  ],
+  "total_eligible_students": null,
+  "total_graduating_students": 2049,
+  "total_offers": null,
+  "total_registered_students": null,
+  "total_students_placed": 1505,
+  "ug_pg_breakdown": [],
+  "ug_students": null,
+  "total": 3
+}

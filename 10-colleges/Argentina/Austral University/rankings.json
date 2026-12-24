@@ -1,0 +1,394 @@
+{
+  "college_name": "Universidad Austral",
+  "short_name": "Austral",
+  "country": "Argentina",
+  "iso_alpha_2": "AR",
+  "iso_alpha_3": "ARG",
+  "rankings": {
+    "latest_year": 2025,
+    "national_rank": "1st in Argentina (THE World University Rankings 2026)",
+    "state_rank": null,
+    "qs_world_rank": "=530 (QS World University Rankings 2027)",
+    "qs_regional_rank": "25th in Latin America & Caribbean (QS 2027)",
+    "the_world_rank": "1201-1500 (THE World University Rankings 2026)",
+    "arwu_shanghai_rank": null,
+    "us_news_global_rank": null,
+    "academic_reputation_score": null,
+    "employer_reputation_score": null,
+    "ranking_applicability": {
+      "qs_world": true,
+      "the_world": true,
+      "arwu": false,
+      "us_news": false,
+      "nirf": false,
+      "naac": false,
+      "tef": false,
+      "other_national": true
+    },
+    "national_accreditations": [
+      {
+        "body": "Ministerio de Educación de la Nación (Argentina)",
+        "grade_or_status": "Accredited",
+        "year": null,
+        "country_scope": "AR"
+      },
+      {
+        "body": "CONEAU (Comisión Nacional de Evaluación y Acreditación Universitaria)",
+        "grade_or_status": "Institutional accreditation",
+        "year": null,
+        "country_scope": "AR"
+      },
+      {
+        "body": "Joint Commission International",
+        "grade_or_status": "Accredited (Hospital Universitario Austral - Academic Hospital category)",
+        "year": null,
+        "country_scope": "AR"
+      },
+      {
+        "body": "EQUIS (EFMD Quality Improvement System)",
+        "grade_or_status": "Accredited (IAE Business School)",
+        "year": null,
+        "country_scope": "AR"
+      },
+      {
+        "body": "AACSB (Association to Advance Collegiate Schools of Business)",
+        "grade_or_status": "Accredited (IAE Business School)",
+        "year": null,
+        "country_scope": "AR"
+      },
+      {
+        "body": "AMBA (Association of MBAs)",
+        "grade_or_status": "Accredited (IAE Business School)",
+        "year": null,
+        "country_scope": "AR"
+      }
+    ],
+    "ranking_summary": "Universidad Austral is Argentina's top-ranked university in the Times Higher Education World University Rankings 2026 (1201-1500 band, #1 nationally for the 2nd consecutive year). In QS World University Rankings 2027 it ranks #=530 globally and #25 in Latin America. The university holds the #1 private university position in Argentina across multiple QS subject rankings (Law, Medicine, Business & Management, Philosophy) for 3-8 consecutive years. Its IAE Business School holds the 'Triple Crown' (EQUIS, AACSB, AMBA) held by only 1% of business schools worldwide. The Maestría en Agronegocios ranks #2 globally (Eduniversal, 7th consecutive year). The Hospital Universitario Austral is Argentina's first JCI-accredited academic hospital. QS Sustainability 2027 places it at #1101-1150 globally and #1 private in Argentina for environmental sustainability.",
+    "five_year_ranking_path": [
+      {
+        "year": 2021,
+        "ranking_body": "QS World",
+        "category": "Overall",
+        "rank_or_band": "443",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2022,
+        "ranking_body": "QS World",
+        "category": "Overall",
+        "rank_or_band": "=400",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2023,
+        "ranking_body": "QS World",
+        "category": "Overall",
+        "rank_or_band": "432",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2024,
+        "ranking_body": "QS World",
+        "category": "Overall",
+        "rank_or_band": "=520",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2025,
+        "ranking_body": "QS World",
+        "category": "Overall",
+        "rank_or_band": "=524",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "QS World",
+        "category": "Overall",
+        "rank_or_band": "=519",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS World",
+        "category": "Overall",
+        "rank_or_band": "=530",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE",
+        "category": "Overall",
+        "rank_or_band": "1201-1500",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE",
+        "category": "Medical and Health",
+        "rank_or_band": "801-1000",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS Regional",
+        "category": "Latin America & Caribbean",
+        "rank_or_band": "25",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS Subject",
+        "category": "Overall Subject Ranking",
+        "rank_or_band": "101-150",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS Subject",
+        "category": "Law",
+        "rank_or_band": "#1 private in Argentina (8th consecutive year)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS Subject",
+        "category": "Medicine",
+        "rank_or_band": "#1 private in Argentina (8th consecutive year)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS Subject",
+        "category": "Business & Management",
+        "rank_or_band": "#1 private in Argentina (5th consecutive year)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS Subject",
+        "category": "Philosophy",
+        "rank_or_band": "#1 private in Argentina (3rd consecutive year)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS Subject",
+        "category": "Engineering",
+        "rank_or_band": "4 Palmes of Excellence (Eduniversal)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2025,
+        "ranking_body": "Other",
+        "category": "Agribusiness/Food Industry Management",
+        "rank_or_band": "#2 in World, #1 in Latin America (Eduniversal Best Masters Ranking, 7th consecutive year)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2027,
+        "ranking_body": "QS Subject",
+        "category": "Sustainability",
+        "rank_or_band": "1101-1150 globally, #1 private in Argentina (Environmental Impact)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE",
+        "category": "Impact Rankings (SDG)",
+        "rank_or_band": "1501+ overall",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "ARWU",
+        "category": "Management",
+        "rank_or_band": "401-500 (Global Ranking of Academic Subjects)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "IAE Business School",
+        "ranking_body": "Financial Times",
+        "year": 2026,
+        "rank": "#24 Custom Programs, #65 Open Programs",
+        "score": null,
+        "publications": null,
+        "citations": null,
+        "grade": null
+      },
+      {
+        "department": "IAE Business School",
+        "ranking_body": "QS World University Ranking",
+        "year": 2026,
+        "rank": "EMBA #1 Argentina/#7 Latam, MBA FT #3 Latam, MBA Online #1 Argentina/#2 Latam",
+        "score": null,
+        "publications": null,
+        "citations": null,
+        "grade": null
+      },
+      {
+        "department": "IAE Business School",
+        "ranking_body": "CEO Magazine",
+        "year": 2026,
+        "rank": "EMBA #5 Latam, MBA Online #2 Latam, MBA FT Tier 1",
+        "score": null,
+        "publications": null,
+        "citations": null,
+        "grade": null
+      },
+      {
+        "department": "IAE Business School",
+        "ranking_body": "Eduniversal",
+        "year": 2026,
+        "rank": "EMBA #8 Latam, MBA FT #2 General Management Latam, #1 Argentina 4 Palmes",
+        "score": null,
+        "publications": null,
+        "citations": null,
+        "grade": null
+      },
+      {
+        "department": "Faculty of Engineering",
+        "ranking_body": "Eduniversal",
+        "year": 2026,
+        "rank": "4 Palmes of Excellence",
+        "score": null,
+        "publications": null,
+        "citations": null,
+        "grade": null
+      },
+      {
+        "department": "Maestría en Agronegocios",
+        "ranking_body": "Eduniversal Best Masters Ranking",
+        "year": 2025,
+        "rank": "#2 World, #1 Latin America (Agribusiness/Food Industry Management)",
+        "score": null,
+        "publications": null,
+        "citations": null,
+        "grade": null
+      },
+      {
+        "department": "Maestría en Finanzas",
+        "ranking_body": "Eduniversal Best Masters Ranking",
+        "year": 2025,
+        "rank": "#4 Latin America, #1 Argentina",
+        "score": null,
+        "publications": null,
+        "citations": null,
+        "grade": null
+      },
+      {
+        "department": "Maestría en Oil & Gas Management & Trade",
+        "ranking_body": "Eduniversal Best Masters Ranking",
+        "year": 2025,
+        "rank": "#3 World",
+        "score": null,
+        "publications": null,
+        "citations": null,
+        "grade": null
+      }
+    ],
+    "research_citations": {
+      "total_publications": null,
+      "total_citations": null,
+      "h_index": null,
+      "top_departments": [
+        "Management",
+        "Medicine and Dentistry",
+        "Law",
+        "Business and Management",
+        "Engineering"
+      ]
+    },
+    "global_footprint": {
+      "collaborations": [],
+      "international_centers": []
+    },
+    "country_specific": {
+      "AR": {
+        "coneaud_status": "Institutional accreditation by CONEAU",
+        "ministry_education": "Accredited by Ministerio de Educación de la Nación",
+        "private_rank_1_arg": true,
+        "the_national_rank_1": 2026,
+        "qs_sustainability_private_1": 2027,
+        "subject_private_1_law_years": 8,
+        "subject_private_1_medicine_years": 8,
+        "subject_private_1_business_years": 5,
+        "subject_private_1_philosophy_years": 3
+      }
+    },
+    "data_sources": [
+      {
+        "title": "Universidad Austral - Ranking y acreditaciones (Official Website)",
+        "url": "https://www.austral.edu.ar/ranking/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral - Ranking Mundial Times Higher Education (Official Website)",
+        "url": "https://www.austral.edu.ar/ranking-mundial-times-higher-education/",
+        "type": "official"
+      },
+      {
+        "title": "Universidad Austral - QS Sustainability Ranking 2027 (Official Website)",
+        "url": "https://www.austral.edu.ar/la-universidad-austral-es-la-universidad-privada-n-o-1-de-la-argentina-en-el-ranking-qs-de-sostenibilidad/",
+        "type": "official"
+      },
+      {
+        "title": "QS TopUniversities - Universidad Austral Profile",
+        "url": "https://www.topuniversities.com/universities/universidad-austral",
+        "type": "ranking"
+      },
+      {
+        "title": "Times Higher Education - Austral University Profile",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/austral-university",
+        "type": "ranking"
+      },
+      {
+        "title": "ShanghaiRanking - Austral University GRAS 2026",
+        "url": "https://www.shanghairanking.com/institution/universidad-austral",
+        "type": "ranking"
+      }
+    ],
+    "ranking_dimensions": []
+  }
+}

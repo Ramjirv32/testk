@@ -1,0 +1,74 @@
+{
+  "country": "Bahrain",
+  "courses": [
+    [
+      "Doctor of Medicine (MD)",
+      "Bachelor-level professional degree (undergraduate-entry Doctor of Medicine; listed by AGU under undergraduate programs)",
+      "6 years + 1 year internship",
+      "College of Medicine \u0026 Health Sciences",
+      "BD 19,200 per year (increasing 5% annually)",
+      "null (single tuition rate published; admission restricted to GCC nationals)",
+      "High School Science certificate with cumulative GPA \u003e=95% and \u003e=90% in Biology, Chemistry, Physics and Mathematics; or A-Level grade A in Biology plus two of Chemistry/Physics/Mathematics; or IB Biology HL 5 / SL 6 plus two of Chemistry/Physics/Mathematics; or AP Biology 4/5 plus two of Chemistry/Physics/Mathematics; or American Diploma with SAT \u003e=550 English and Mathematics and GPA \u003e=90% (grades 10-12) with \u003e=90% in Biology and two science subjects; IELTS \u003e=6.0 or equivalent TOEFL or pass AGU English test; pass personal interview; good health",
+      "https://www.agu.edu.bh/doctor-in-medicine/"
+    ],
+    [
+      "Bachelor of Science in Nursing (BSN)",
+      "Bachelor of Science",
+      "4 years + 6 months internship",
+      "College of Medicine \u0026 Health Sciences",
+      "BD 4,000 per year",
+      "null (single tuition rate published; admission restricted to GCC nationals)",
+      "High School Science certificate or equivalent with overall average \u003e=85% and \u003e=85% in Biology, Chemistry, Physics and Mathematics; IELTS \u003e=5.5 overall or AGU English Placement Test at B2; pass personal interview; good health",
+      "https://www.agu.edu.bh/bsc-in-nursing/"
+    ],
+    [
+      "Bachelor of Science in Emergency Medical Services (BSc EMS)",
+      "Bachelor of Science",
+      "4 years + 1 year internship",
+      "College of Medicine \u0026 Health Sciences",
+      "BD 6,000 per year",
+      "null (single tuition rate published; admission restricted to GCC nationals)",
+      "High School Science diploma or equivalent with cumulative GPA \u003e=85% and \u003e=85% in each of Biology, Chemistry, Physics and Mathematics; IELTS \u003e=5.5 or equivalent TOEFL or pass AGU English test; pass personal interview; physically fit",
+      "https://www.agu.edu.bh/bachelor-of-science-in-emergency-medical-services/"
+    ]
+  ],
+  "focus": "Undergraduate",
+  "notes": "Official English-language undergraduate admissions page (agu.edu.bh) consulted; it lists exactly three undergraduate programs (MD, BSc Nursing, BSc EMS), so the list is complete rather than partial. Sub-degree awards (professional diplomas, postgraduate diplomas, master's and PhD programs in the College of Education \u0026 Administrative \u0026 Technical Sciences and the College of Graduate Studies) were excluded as they are not undergraduate bachelor's awards. Third-party aggregator entries (Free-Apply.com listing generic 'Bachelor of Business/Economics/Engineering/IT' taught in Arabic) were rejected as unverified and inconsistent with the official catalogue. Fees are the annual tuition published by AGU for 2026/2027 and are not split into domestic/international bands; application fees are separate (BD 100 MD, BD 50 Nursing, BD 50 EMS) and non-refundable. English is the language of instruction for all three programs; Arabic-language instruction is not offered at undergraduate level.",
+  "rankings": {
+    "qs": null,
+    "the": null,
+    "us_news": null
+  },
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "sources": [
+    "https://www.agu.edu.bh/en/admissions-undergraduate-programs",
+    "https://www.agu.edu.bh/en/page/undergraduate-programs",
+    "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/undergraduate-programs-2",
+    "https://www.agu.edu.bh/doctor-in-medicine/",
+    "https://www.agu.edu.bh/bsc-in-nursing/",
+    "https://www.agu.edu.bh/bachelor-of-science-in-emergency-medical-services/"
+  ],
+  "special_options_overview": [
+    "Only three undergraduate programs are offered, all in the College of Medicine \u0026 Health Sciences; no honours, double-degree or combined-degree options are published",
+    "Doctor of Medicine is a direct-entry 6-year undergraduate medical program (problem-based, integrated systems curriculum) with a mandatory 1-year internship and an embedded critical medical research component; graduates receive the MD professional degree rather than a separate PhD",
+    "BSc EMS includes a full internship year and is positioned as a bachelor-level paramedic qualification for the GCC region",
+    "Applicants not meeting English requirements are placed in a one-academic-year foundation program (English plus general subjects) before starting the degree",
+    "Admission is restricted to nationals of GCC member states (other Arab nationals only if vacancies exist); no separate international admissions catalogue is published",
+    "Entry year 2027 corresponds to the 2026/2027 admissions cycle; MD tuition rises 5% annually, so the 2027 intake fee is expected to be approximately BD 20,160 per year"
+  ],
+  "total_courses": 3,
+  "university": "Arabian Gulf University",
+  "verification_date": "2026-11-29",
+  "total": 3
+}

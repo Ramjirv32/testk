@@ -9,7 +9,7 @@ import (
 
 var redisService = cache.NewRedisService()
 
-// ValidateCollegeName handles college name validation via Groq
+// ValidateCollegeName handles college name validation
 // POST /api/college/validate
 func ValidateCollegeName(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {

@@ -1,0 +1,120 @@
+{
+  "college_name": "Central European University",
+  "country": "Austria",
+  "overview": {
+    "about": "Central European University (CEU) is a private research university located in Vienna, Austria. It was established in 1991 by Hungarian-American philanthropist George Soros as a multi-campus university offering graduate-level programs chiefly in the social sciences, law, and the humanities in Prague, Budapest, and later Warsaw. CEU moved its main campus and administration to Vienna in 2019 after the Hungarian government restricted academic freedom. The university brings together students and faculty from over 100 countries, blends the research tradition of American universities with Central European intellectual traditions, and champions the values of an open and democratic society. All programs are taught in English.",
+    "accreditations": [
+      {
+        "body": "Agency for Quality Assurance and Accreditation Austria (AQ Austria)",
+        "grade": null,
+        "year": 2019
+      },
+      {
+        "body": "Middle States Commission on Higher Education (United States)",
+        "grade": null,
+        "year": 0
+      }
+    ],
+    "affiliations": [
+      "CIVICA – The European University of Social Sciences",
+      "Europaeum",
+      "European University Association (EUA)"
+    ],
+    "campus_area": null,
+    "contact_info": {
+      "address": "Quellenstrasse 51, 1100 Vienna, Austria",
+      "email": "admissions@ceu.edu",
+      "phone": "+36 1 252307111"
+    },
+    "course_counts": {
+      "total_courses": 49,
+      "total_departments_count": 14,
+      "total_pg_courses": 35,
+      "total_phd_courses": 11,
+      "total_ug_courses": 3
+    },
+    "data_sources": [
+      "https://www.ceu.edu/about",
+      "https://www.ceu.edu/about/history",
+      "https://www.ceu.edu/about/our-mission",
+      "https://www.ceu.edu/35years",
+      "https://www.ceu.edu/news/2025-11/ceu-re-accredited-private-university-austria",
+      "https://studyinaustria.at/en/study/institutions/private-universities/central-european-university-ceu",
+      "https://www.aq.ac.at/de/akkreditierte-hochschulen-studien/dokumente-entscheidungen-pu/PU016__CEU_PU_EB.pdf",
+      "https://en.wikipedia.org/wiki/Central_European_University"
+    ],
+    "established": 1991,
+    "executive_leadership": {
+      "chancellor_or_chairperson": null,
+      "governing_body_or_trust": "Independent private university founded by George Soros and sustained by private philanthropy (Open Society Foundations).",
+      "key_officials": [
+        {
+          "designation": "President and Rector",
+          "name": "Carsten Q. Schneider"
+        },
+        {
+          "designation": "Pro-Rector for External Relations",
+          "name": "Mathias Moschel"
+        },
+        {
+          "designation": "Founder",
+          "name": "George Soros"
+        }
+      ],
+      "vice_chancellor_or_principal": "Carsten Q. Schneider (President and Rector)"
+    },
+    "faculty_staff_detail": {
+      "phd_faculty_percent": 0,
+      "student_faculty_ratio": 7.1,
+      "total_faculty": 200
+    },
+    "hostel_details": {
+      "available": true,
+      "hostel_names": {
+        "boys": [],
+        "girls": []
+      },
+      "type": "Student residence / university housing in Vienna"
+    },
+    "infrastructure": [
+      {
+        "details": "Main campus and administration located at Quellenstrasse 51, 1100 Vienna, an urban campus serving the university's degree programs.",
+        "facility": "Vienna Campus"
+      },
+      {
+        "details": "Base for CEU's non-degree research and civic-engagement arm: the CEU Democracy Institute, the Institute for Advanced Study, the CEU Summer University, and the Vera and Donald Blinken Open Society Archives (OSA).",
+        "facility": "CEU Budapest Site"
+      }
+    ],
+    "institution_type": "Private research university",
+    "key_highlights": [
+      "Founded in 1991 by George Soros",
+      "Private research university based in Vienna, Austria since 2019",
+      "Dual accreditation in Austria and the United States",
+      "49 degree programs: 3 bachelor's, 35 master's, and 11 doctoral",
+      "Students and faculty from more than 100 countries, all programs taught in English",
+      "2026 marks CEU's 35th anniversary"
+    ],
+    "library_details": {
+      "area_sqft": 0,
+      "e_resources": null,
+      "journals": 0,
+      "total_books": 0
+    },
+    "location": "Quellenstrasse 51, 1100 Vienna, Austria; additional non-degree research and civic-engagement presence in Budapest (Nádor utca 15).",
+    "recognition": "Accredited as a private university in Austria by AQ Austria / the Federal Ministry of Education, and institutionally accredited in the United States (dual accreditation).",
+    "short_name": "CEU",
+    "summary": "CEU is an internationally diverse, English-language private university in Vienna offering bachelor's, master's, and doctoral programs in the social sciences, humanities, law, management, data science, and public policy. It holds dual accreditation in Austria and the United States and is recognized for excellence in political science, international relations, philosophy, history, legal studies, and economics.",
+    "transport_details": {
+      "buses": 0,
+      "routes": null
+    },
+    "vision_mission": {
+      "mission": "Since its founding in 1991 by George Soros, CEU has become the leading anglophone university for the social and behavioral sciences and humanities in Central Europe — independent of government, sustained by private philanthropy, committed to research excellence with a strong social mission, international in outlook and accessible to diverse perspectives and communities. Its mission is to strive to be an inclusive academic community committed to excellence in teaching and research in service of liberal democracy and the values of open society.",
+      "motto_or_vision": "Values of open society and self-reflective critical thinking; pursuit of truth wherever it leads and respect for diversity.",
+      "vision": "To be an inclusive academic community committed to excellence in teaching and research in service of liberal democracy and the values of open society, promoting Karl Popper's idea of an open society."
+    },
+    "website": "https://www.ceu.edu"
+  },
+  "total": 22
+}

@@ -11,6 +11,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 	authsvc "gobackend/services/auth"
 	"gobackend/services/realtime"
 )
@@ -31,6 +32,42 @@ func NewMBTIService() *MBTIService {
 }
 
 type MBTIService struct{}
+
+type mbtiKey struct {
+	dimension       string
+	firstPoleOption int
+}
+
+// mbtiScoringKey maps every question id to the MBTI dimension pair it feeds
+// and which (1-based) answer index counts toward the FIRST letter of the pair
+// (E, S, T or J). This is content-verified against each question's wording —
+// reverse-worded items (21, 23, 24, 26, 55) flip the pole, so a uniform
+// mapping is impossible. Without this table every score was zero and every
+// student received "INFP".
+func mbtiScoringKey() map[int]mbtiKey {
+	key := map[int]mbtiKey{}
+	add := func(dim string, firstPole int, ids ...int) {
+		for _, id := range ids {
+			key[id] = mbtiKey{dim, firstPole}
+		}
+	}
+	// E/I block (1–14): first option is the extraverted choice throughout.
+	add("EI", 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+	// S/N block (15–28): first option is sensing, except the reverse-keyed items.
+	add("SN", 1, 15, 16, 17, 18, 19, 20, 22, 25, 27, 28)
+	add("SN", 2, 21, 23, 24, 26) // Yes/No reversal: first option is intuitive
+	// T/F block (29–42): first option is the thinking choice throughout.
+	add("TF", 1, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42)
+	// J/P block (43–56): first option is judging, except the multitasking item.
+	add("JP", 1, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56)
+	add("JP", 2, 55) // "I like having many projects ongoing at once" — Yes is perceiving
+	// Review items 57–70: dimensions in rotation.
+	add("EI", 1, 57, 61, 65, 68, 69)
+	add("SN", 1, 58, 62, 66, 70)
+	add("TF", 1, 59, 63, 67)
+	add("JP", 1, 60, 64)
+	return key
+}
 
 func (s *MBTIService) GetMBTIQuestions() []models.MBTITestQuestion {
 	return []models.MBTITestQuestion{
@@ -111,17 +148,28 @@ func (s *MBTIService) GetMBTIQuestions() []models.MBTITestQuestion {
 	}
 }
 
+func (s *MBTIService) GetMBTIQuestionsForAttempt(userID, attemptID string) ([]models.MBTITestQuestion, error) {
+	registration, err := s.GetRegistrationByID(userID, attemptID)
+	if err != nil || (registration.Status != "approved" && registration.Status != "in_progress") {
+		return nil, errors.New("approved attempt not found")
+	}
+	return s.GetMBTIQuestions(), nil
+}
+
 func (s *MBTIService) RegisterForTest(userID, email string, req models.MBTITestRegistrationRequest) error {
 	ctx := context.Background()
+
+	// Reconcile stale states first so an expired approval never blocks re-registration.
+	FinalizeExpiredForUser("mbti", userID)
 
 	var existing models.MBTITestRegistration
 	err := mbtiRegistrationCollection.FindOne(ctx, bson.M{
 		"user_id": userID,
-		"status":  bson.M{"$in": []string{"pending", "approved"}},
+		"status":  bson.M{"$in": []string{"pending", "approved", "in_progress"}},
 	}).Decode(&existing)
 
 	if err == nil {
-		return errors.New("you already have a pending or approved registration")
+		return NewUserError("you already have a pending or approved registration")
 	}
 
 	user, err := authsvc.GetUserByID(userID)
@@ -129,7 +177,7 @@ func (s *MBTIService) RegisterForTest(userID, email string, req models.MBTITestR
 		return errors.New("failed to fetch user details")
 	}
 
-	if user.Age < 18 {
+	if authsvc.EffectiveAge(user) < 18 {
 		return errors.New("you must be at least 18 years old to take the MBTI test")
 	}
 
@@ -142,7 +190,7 @@ func (s *MBTIService) RegisterForTest(userID, email string, req models.MBTITestR
 		name = profile.FullName
 	}
 
-	age := user.Age
+	age := authsvc.EffectiveAge(user)
 	studentType := user.StudentType
 
 	if studentType == "" {
@@ -161,23 +209,46 @@ func (s *MBTIService) RegisterForTest(userID, email string, req models.MBTITestR
 		UpdatedAt:   time.Now(),
 	}
 
+	registration.AttemptID = registration.ID
 	_, err = mbtiRegistrationCollection.InsertOne(ctx, registration)
 	return err
 }
 
-func (s *MBTIService) GetUserRegistration(userID string) (*models.MBTITestRegistration, error) {
+func (s *MBTIService) GetUserRegistrationsPaged(userID, status, query string, page, limit int) ([]*models.MBTITestRegistration, int64, error) {
+	FinalizeExpiredForUser("mbti", userID)
+	return FindHistoryPage[models.MBTITestRegistration](mbtiRegistrationCollection, userID, status, query, page, limit)
+}
+
+func (s *MBTIService) GetUserRegistrations(userID string) ([]*models.MBTITestRegistration, error) {
+	FinalizeExpiredForUser("mbti", userID)
 	ctx := context.Background()
-	var registration models.MBTITestRegistration
-
-	err := mbtiRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-	}).Decode(&registration)
-
+	var registrations []*models.MBTITestRegistration
+	cursor, err := mbtiRegistrationCollection.Find(ctx, bson.M{"user_id": userID}, options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &registrations); err != nil {
+		return nil, err
+	}
+	return registrations, nil
+}
 
-	return &registration, nil
+func (s *MBTIService) GetRegistrationByID(userID, attemptID string) (*models.MBTITestRegistration, error) {
+	var registration models.MBTITestRegistration
+	err := mbtiRegistrationCollection.FindOne(context.Background(), bson.M{"user_id": userID, "_id": attemptID}).Decode(&registration)
+	return &registration, err
+}
+
+func (s *MBTIService) GetUserRegistration(userID string) (*models.MBTITestRegistration, error) {
+	registrations, err := s.GetUserRegistrations(userID)
+	if err != nil {
+		return nil, err
+	}
+	if len(registrations) == 0 {
+		return nil, mongo.ErrNoDocuments
+	}
+	return registrations[0], nil
 }
 
 func (s *MBTIService) GetAllRegistrations(status string) ([]models.MBTITestRegistration, error) {
@@ -185,7 +256,9 @@ func (s *MBTIService) GetAllRegistrations(status string) ([]models.MBTITestRegis
 	var registrations []models.MBTITestRegistration
 
 	filter := bson.M{}
-	if status != "" {
+	if status == "approved" {
+		filter["status"] = bson.M{"$in": []string{"approved", "in_progress"}}
+	} else if status != "" {
 		filter["status"] = status
 	}
 
@@ -230,6 +303,7 @@ func (s *MBTIService) ApproveRegistration(registrationID, adminEmail string) err
 
 	realtime.BroadcastMBTIApproval(registration.UserID)
 
+	notifyDecision("mbti_registrations", registrationID, "MBTI Test", true, "")
 	return nil
 }
 
@@ -248,30 +322,44 @@ func (s *MBTIService) RejectRegistration(registrationID, reason string) error {
 		},
 	)
 
+	if err == nil {
+		notifyDecision("mbti_registrations", registrationID, "MBTI Test", false, reason)
+	}
 	return err
+}
+
+// validateMBTICoverage requires every MBTI item to be answered before a type
+// is generated. MBTI is a forced-choice inventory, so 5/70 answers cannot
+// produce a trustworthy four-letter type. The attempt is not claimed when this
+// fails; saved progress remains resumable.
+func validateMBTICoverage(questionIDs []int, key map[int]mbtiKey) error {
+	total := len(key)
+	seen := map[int]bool{}
+	for _, qid := range questionIDs {
+		if _, ok := key[qid]; ok {
+			seen[qid] = true
+		}
+	}
+	if len(seen) < total {
+		return NewUserError(fmt.Sprintf(
+			"answer all %d questions before submitting the MBTI test (%d/%d answered)",
+			total, len(seen), total))
+	}
+	return nil
 }
 
 func (s *MBTIService) SubmitTest(userID, email string, req models.MBTITestSubmitRequest) (*models.MBTITestResult, error) {
 	ctx := context.Background()
 
 	var registration models.MBTITestRegistration
-	err := mbtiRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-		"status":  "approved",
-	}).Decode(&registration)
+	filter := bson.M{"user_id": userID, "status": bson.M{"$in": []string{"approved", "in_progress"}}}
+	if req.AttemptID != "" {
+		filter["_id"] = req.AttemptID
+	}
+	err := mbtiRegistrationCollection.FindOne(ctx, filter, options.FindOne().SetSort(bson.D{{Key: "created_at", Value: -1}})).Decode(&registration)
 
 	if err != nil {
-		return nil, errors.New("you must have an approved registration to take the test")
-	}
-
-	var existing models.MBTITestResult
-	err = mbtiResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&existing)
-
-	if err == nil {
-		return nil, errors.New("you have already completed this test")
+		return nil, NewUserError("you must have an approved registration to take the test")
 	}
 
 	questions := s.GetMBTIQuestions()
@@ -285,11 +373,41 @@ func (s *MBTIService) SubmitTest(userID, email string, req models.MBTITestSubmit
 	tfScore := 0
 	jpScore := 0
 
+	key := mbtiScoringKey()
+
 	var answers []models.MBTITestAnswer
+
+	submitPairs := make([][2]int, 0, len(req.Answers))
+	questionIDs := make([]int, 0, len(req.Answers))
+	for _, a := range req.Answers {
+		submitPairs = append(submitPairs, [2]int{a.QuestionID, a.SelectedOption})
+		questionIDs = append(questionIDs, a.QuestionID)
+	}
+	if err := ValidateSubmitAnswers("mbti", submitPairs); err != nil {
+		return nil, err
+	}
+	// A zero-answer (or dimension-incomplete) submission must never fall back
+	// to the default INFP type. Every dimension needs at least one answer.
+	if !req.AutoSubmit {
+		if err := validateMBTICoverage(questionIDs, key); err != nil {
+			return nil, err
+		}
+	} else if len(questionIDs) == 0 {
+		// A timer auto-submit with nothing recorded cannot produce a type.
+		return nil, NewUserError("no answers were recorded before the timer expired")
+	}
+
+	// Atomically claim the attempt so a concurrent double-submit cannot score twice.
+	if err := claimAttempt(mbtiRegistrationCollection, registration.ID); err != nil {
+		return nil, err
+	}
 
 	for _, ans := range req.Answers {
 		question, exists := questionMap[ans.QuestionID]
 		if !exists {
+			// Release the claim on every post-claim error path, otherwise the
+			// registration stays "submitting" forever and the student is stuck.
+			releaseAttemptClaim(mbtiRegistrationCollection, registration.ID)
 			return nil, fmt.Errorf("invalid question ID: %d", ans.QuestionID)
 		}
 
@@ -297,22 +415,34 @@ func (s *MBTIService) SubmitTest(userID, email string, req models.MBTITestSubmit
 			QuestionID:     ans.QuestionID,
 			Question:       question.Question,
 			SelectedOption: ans.SelectedOption,
+			// MBTI is a personality inventory: no option is "correct". A negative
+			// marker tells the result UI this answer is not graded, so it must not
+			// render a ✓/✗ verdict (previously the zero-value 0 made every answer
+			// look wrong and the report read "0 / N correct").
+			CorrectOption: -1,
+			IsCorrect:     true,
 		})
 
-		score := 1
-		if ans.SelectedOption == 1 {
-			score = -1
-		}
-
-		switch question.Dimension {
-		case "EI":
-			eiScore += score
-		case "SN":
-			snScore += score
-		case "TF":
-			tfScore += score
-		case "JP":
-			jpScore += score
+		// Count toward the first letter of the dimension pair when the student
+		// picked the first-pole option, otherwise toward the second letter.
+		// Untagged question ids (should never happen) are ignored, not
+		// miscounted.
+		k, tagged := key[ans.QuestionID]
+		if tagged {
+			score := 1
+			if ans.SelectedOption != k.firstPoleOption {
+				score = -1
+			}
+			switch k.dimension {
+			case "EI":
+				eiScore += score
+			case "SN":
+				snScore += score
+			case "TF":
+				tfScore += score
+			case "JP":
+				jpScore += score
+			}
 		}
 	}
 
@@ -338,10 +468,15 @@ func (s *MBTIService) SubmitTest(userID, email string, req models.MBTITestSubmit
 
 	personalityType := fmt.Sprintf("%s%s%s%s", e_i, s_n, t_f, j_p)
 	interpretation := s.getMBTIInterpretation(personalityType)
-
+	answeredCount := len(answers)
+	incomplete := answeredCount < len(questions)
+	if incomplete {
+		interpretation = fmt.Sprintf("%s Provisional result: %d/%d questions answered before time expired.", interpretation, answeredCount, len(questions))
+	}
 	result := models.MBTITestResult{
 		ID:                       primitive.NewObjectID().Hex(),
 		UserID:                   userID,
+		AttemptID:                registration.ID,
 		Email:                    email,
 		Name:                     registration.Name,
 		Age:                      registration.Age,
@@ -354,6 +489,8 @@ func (s *MBTIService) SubmitTest(userID, email string, req models.MBTITestSubmit
 		JudgingPerceiving:        jpScore,
 		Interpretation:           interpretation,
 		TotalTimeSpent:           req.TotalTimeSpent,
+		Incomplete:               incomplete,
+		AnsweredCount:            answeredCount,
 		IsCompleted:              true,
 		CompletedAt:              time.Now(),
 		CreatedAt:                time.Now(),
@@ -362,6 +499,12 @@ func (s *MBTIService) SubmitTest(userID, email string, req models.MBTITestSubmit
 
 	_, err = mbtiResultCollection.InsertOne(ctx, result)
 	if err != nil {
+		releaseAttemptClaim(mbtiRegistrationCollection, registration.ID)
+		return nil, err
+	}
+	_, err = mbtiRegistrationCollection.UpdateOne(ctx, bson.M{"_id": registration.ID}, bson.M{"$set": bson.M{"status": "completed", "result_id": result.ID, "updated_at": time.Now()}})
+	if err != nil {
+		releaseAttemptClaim(mbtiRegistrationCollection, registration.ID)
 		return nil, err
 	}
 
@@ -395,20 +538,29 @@ func (s *MBTIService) getMBTIInterpretation(personalityType string) string {
 	return "Your personality type provides unique strengths and perspectives valuable in various aspects of life and career."
 }
 
-func (s *MBTIService) GetUserResult(userID string) (*models.MBTITestResult, error) {
+func (s *MBTIService) GetUserResults(userID string) ([]*models.MBTITestResult, error) {
 	ctx := context.Background()
-	var result models.MBTITestResult
-
-	err := mbtiResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&result)
-
+	var results []*models.MBTITestResult
+	cursor, err := mbtiResultCollection.Find(ctx, bson.M{"user_id": userID, "is_completed": true}, options.Find().SetSort(bson.D{{Key: "completed_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &results); err != nil {
+		return nil, err
+	}
+	return results, nil
+}
 
-	return &result, nil
+// ListAllRegistrationsPaged powers the admin approval table: status filter,
+// identity search and paging all run in MongoDB.
+func (s *MBTIService) ListAllRegistrationsPaged(status, query string, page, limit int) ([]*models.MBTITestRegistration, int64, error) {
+	return FindAdminRegistrationsPage[models.MBTITestRegistration](mbtiRegistrationCollection, status, query, page, limit)
+}
+
+// ListAllResultsPaged powers the admin results table.
+func (s *MBTIService) ListAllResultsPaged(query string, page, limit int) ([]*models.MBTITestResult, int64, error) {
+	return FindAdminResultsPage[models.MBTITestResult](mbtiResultCollection, query, page, limit)
 }
 
 func (s *MBTIService) GetAllResults() ([]models.MBTITestResult, error) {

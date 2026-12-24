@@ -1,0 +1,605 @@
+{
+  "campus": {
+    "academic_and_labs": [
+      {
+        "capacity": 288,
+        "department": "University-wide computing facility",
+        "equipment": [
+          "288-processor parallel cluster installed in 2010"
+        ],
+        "industry_partner": null,
+        "name": "SKIF supercomputer cluster"
+      },
+      {
+        "capacity": 70,
+        "department": "Academic buildings across faculties",
+        "equipment": [
+          "Student computers",
+          "University network access",
+          "Moodle and eLearning platforms"
+        ],
+        "industry_partner": null,
+        "name": "70 computer laboratories"
+      },
+      {
+        "capacity": 4,
+        "department": "Academic buildings across faculties",
+        "equipment": [
+          "Multimedia and audio-visual teaching equipment"
+        ],
+        "industry_partner": null,
+        "name": "4 media rooms"
+      },
+      {
+        "capacity": 41,
+        "department": "Faculties and research institutes of BSU",
+        "equipment": [
+          "More than 40 research and development laboratories",
+          "Student research laboratories",
+          "Faculty research equipment"
+        ],
+        "industry_partner": null,
+        "name": "Faculty research laboratories"
+      },
+      {
+        "capacity": 0,
+        "department": "Fundamental Library",
+        "equipment": [
+          "Over 250,000 original full-text publications",
+          "Electronic catalog with over 1,000,000 bibliographic records",
+          "Electronic Information Resources Hall"
+        ],
+        "industry_partner": null,
+        "name": "BSU Electronic Library (elib.bsu.by)"
+      },
+      {
+        "capacity": 1,
+        "department": "BSU research and innovation units",
+        "equipment": [
+          "Innovative manufacturing enterprises",
+          "Research and production facilities"
+        ],
+        "industry_partner": null,
+        "name": "Research and Technology Park / science and technology park"
+      },
+      {
+        "capacity": 3,
+        "department": "BSU complex",
+        "equipment": [
+          "Scientific experimental stations"
+        ],
+        "industry_partner": null,
+        "name": "Training and experimental stations"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Radiophysics and Computer Technologies / Faculty of Physics",
+        "equipment": [
+          "BSUSat-1 nanosatellite launched in 2018",
+          "Space research and telemetry equipment"
+        ],
+        "industry_partner": null,
+        "name": "Aerospace Education Centre"
+      }
+    ],
+    "campus_overview": {
+      "campus_area": "166 buildings and 9 isolated premises/facilities with a total area of more than 420,000 sq.m; academic buildings and dormitories occupy a significant territory in Minsk",
+      "campus_setting": "Urban - central Minsk; the historic University campus is a complex of buildings and sculptures created from 1925 to the present and is described by the university as a tourist attraction in Minsk; main building at 4 Nezavisimosti Avenue",
+      "facilities_summary": "A large research, educational and industrial conglomerate comprising 16 faculties, 10 educational institutes and establishments, 19 academic buildings, 41-50 research laboratories at faculties, 6 research institutes and centres, 6 innovative manufacturing enterprises, 3 training and experimental stations, 7 museums, 1 Research and Technology Park, 10 dormitories (9 student and 1 staff), 9 dining rooms and 9 buffets, 2 specialized sports and recreation buildings, 70 computer laboratories and 4 media rooms, a Fundamental Library with over 1.6 million volumes, the SKIF 288-processor supercomputer cluster, an educational and sports complex 'University', and a modern sporting facility in the centre of the capital with a swimming pool, stadium, gym, wrestling and weight rooms, game room, physical therapy room, skiing centre, massage room and sauna.",
+      "green_cover_percent": null
+    },
+    "data_sources": [
+      "https://bsu.by/en/",
+      "https://bsu.by/en/bgu-segodnya",
+      "https://bsu.by/en/bgu-segodnya/bgu-v-tsifrakh.php",
+      "https://bsu.by/en/bgu-segodnya/virtualnaya-ekskursiya-po-universitetskomu-gorodku.php",
+      "https://bsu.by/en/studentam/faq/dormitory.php",
+      "https://bsu.by/en/studentam/vneuchebnaya-deyatelnost/dormitories/dormitory-2.php",
+      "https://bsu.by/en/studentam/vneuchebnaya-deyatelnost/dormitories/dormitory-3.php",
+      "https://bsu.by/en/structure/units/direktsiya-studencheskogo-gorodka-d",
+      "https://sb.bsu.by/en/international/accommodation",
+      "https://ums.bsu.by/en/for-applicants/admission-en/registration",
+      "https://library.bsu.by/index.php/en",
+      "https://bsu.by/en/structure/units/fundamentalnaya-biblioteka-d/about",
+      "https://bsu.by/en/e-library.php",
+      "https://ums.bsu.by/images/brochure/BSU(eng).pdf",
+      "https://www.bsu.by/upload/page/548083.pdf",
+      "https://www.unoosa.org/documents/pdf/psa/activities/2013/Belarus/Belarus_BSU_2013_2.pdf",
+      "https://www.mgpu.ru/wp-content/uploads/2023/05/BSU-information-for-exchange-students-2023-1.pdf",
+      "https://justarrived.by/en/blog/student-dormitories-in-minsk",
+      "https://www.belarus.by/en/travel/transport-in-belarus/minsk-metro",
+      "https://www.belarus.by/en/travel/transport-in-belarus"
+    ],
+    "digital_library": {
+      "e_journals_subscriptions": [
+        "eLibrary.ru Scientific Electronic Library",
+        "iBooks.ru",
+        "Znanium",
+        "IVIS Universal Database package",
+        "Lan",
+        "Wiley Online Library",
+        "Yurait educational platform",
+        "LitRes mobile electronic library",
+        "EXPERT legal information system",
+        "Taylor \u0026 Francis Online (open access)",
+        "ScienceDirect / Elsevier (open access)",
+        "OATD - Open Access Theses and Dissertations",
+        "JSTOR / Artstor (open access)",
+        "SpringerLink (open access)"
+      ],
+      "features": [
+        "Founded 23 May 1921 and one of the oldest and largest university libraries in Belarus",
+        "10 home loan departments",
+        "14 information rooms",
+        "Media library",
+        "Reading and printing centre with 639 seats",
+        "Wireless Internet access",
+        "MegaPro automated library system",
+        "Electronic catalog with over 1,000,000 bibliographic records",
+        "BSU Electronic Library with over 250,000 full-text publications and more than 120,000 documents",
+        "Coordinate methodological centre for 49 higher-education library networks in Belarus",
+        "Approximately 15,000 new publications acquired annually and book exchange with more than 30 institutions"
+      ],
+      "name": "Belarusian State University Fundamental Library",
+      "print_volumes": 1600000,
+      "seating_capacity": 639,
+      "timings": "Not specified on the official pages consulted"
+    },
+    "facilities": [
+      {
+        "campus_location": "4 Nezavisimosti Avenue, Minsk 220030",
+        "category": "Administrative / landmark",
+        "description": "Central BSU building and official address of the university; part of the historic campus complex",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Main Building",
+        "opening_hours": "08:30-17:15 (information desk)",
+        "services": [
+          "Information desk",
+          "Admissions office",
+          "University administration"
+        ],
+        "source_url": "https://bsu.by/en/"
+      },
+      {
+        "campus_location": "Minsk city centre, around Nezavisimosti Avenue and Oktyabrskaya Street",
+        "category": "Campus complex",
+        "description": "A complex of university buildings and sculptures created from 1925 onwards and described as a tourist attraction in Minsk",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Historic University Campus",
+        "opening_hours": null,
+        "services": [
+          "Academic buildings",
+          "Campus tours",
+          "Cultural and historical sites"
+        ],
+        "source_url": "https://bsu.by/en/bgu-segodnya/virtualnaya-ekskursiya-po-universitetskomu-gorodku.php"
+      },
+      {
+        "campus_location": "Former K.O. Falcovich gymnasium, Krasnoarmeiskaya Street, Minsk",
+        "category": "Academic building",
+        "description": "Historic building of BSU, originally a boys' gymnasium, dating from the 1870s",
+        "equipment": [],
+        "facility_id": "1",
+        "name": "Academic Building No. 1",
+        "opening_hours": null,
+        "services": [
+          "Teaching",
+          "Faculty offices"
+        ],
+        "source_url": "https://bsu.by/en/bgu-segodnya/virtualnaya-ekskursiya-po-universitetskomu-gorodku.php"
+      },
+      {
+        "campus_location": "4 Nezavisimosti Avenue, Minsk 220030",
+        "category": "Library",
+        "description": "Founded 23 May 1921; over 1.6 million volumes, 10 home loan departments, 14 information rooms, a media library and 639 seats",
+        "equipment": [
+          "MegaPro automated library system",
+          "Electronic catalogue with over 1,000,000 records"
+        ],
+        "facility_id": null,
+        "name": "BSU Fundamental Library",
+        "opening_hours": "Not specified on the official pages consulted",
+        "services": [
+          "Book lending",
+          "Information rooms",
+          "Media library",
+          "Printing centre",
+          "Wireless Internet",
+          "Methodical coordination for 49 Belarusian higher-education libraries"
+        ],
+        "source_url": "https://library.bsu.by/index.php/en"
+      },
+      {
+        "campus_location": "elib.bsu.by",
+        "category": "Digital library / repository",
+        "description": "Informational and analytical portal with more than 120,000 documents and over 250,000 full-text publications in the Fundamental Library electronic collection",
+        "equipment": [
+          "Electronic document repository"
+        ],
+        "facility_id": null,
+        "name": "BSU Electronic Library",
+        "opening_hours": "Online access",
+        "services": [
+          "Open-access metadata",
+          "Corporate and local full-text access",
+          "Electronic Information Resources Hall"
+        ],
+        "source_url": "https://bsu.by/en/e-library.php"
+      },
+      {
+        "campus_location": "Multiple addresses across Minsk, including Oktyabrskaya Street 2 and 4, Oktyabrskaya Street 10/2, Kurchatova Street 6, Sverdlov Street 34 and M. Ciurlionis Street 7",
+        "category": "Student accommodation",
+        "description": "Home to more than 8,000 non-resident students; 9 student dormitories and 1 staff dormitory",
+        "equipment": [
+          "Furniture and bedding",
+          "Audio and video equipment",
+          "Sports equipment",
+          "Cleaning equipment"
+        ],
+        "facility_id": null,
+        "name": "Student Campus BSU (10 dormitories)",
+        "opening_hours": "Check-in and registration service available; 24-hour dormitory reception",
+        "services": [
+          "Accommodation",
+          "Move-in and registration",
+          "Engineering service",
+          "Socio-pedagogical support",
+          "Student self-government",
+          "Self-study rooms",
+          "Laundry",
+          "Canteens and buffets"
+        ],
+        "source_url": "https://bsu.by/en/structure/units/direktsiya-studencheskogo-gorodka-d"
+      },
+      {
+        "campus_location": "Minsk",
+        "category": "Sports and recreation",
+        "description": "Sports complex at the disposal of BSU students",
+        "equipment": [
+          "Swimming pool",
+          "Stadium",
+          "Gyms",
+          "Wrestling and weight rooms"
+        ],
+        "facility_id": null,
+        "name": "Educational and sports complex 'University'",
+        "opening_hours": null,
+        "services": [
+          "Sports training",
+          "Swimming",
+          "Gymnastics",
+          "Recreation"
+        ],
+        "source_url": "https://ums.bsu.by/images/brochure/BSU(eng).pdf"
+      },
+      {
+        "campus_location": "Centre of Minsk",
+        "category": "Sports and recreation",
+        "description": "Modern sporting facility comprising a swimming pool, game room, wrestling and weight rooms, physical therapy room, gym, skiing centre, massage room, sauna and stadium",
+        "equipment": [
+          "Swimming pool",
+          "Stadium",
+          "Skiing centre",
+          "Weight and wrestling equipment"
+        ],
+        "facility_id": null,
+        "name": "Modern sporting facility of BSU",
+        "opening_hours": null,
+        "services": [
+          "Physical education",
+          "Sports training",
+          "Physical therapy",
+          "Massage and sauna"
+        ],
+        "source_url": "https://bsu.by/en/bgu-segodnya"
+      },
+      {
+        "campus_location": "Minsk, BSU campus",
+        "category": "Research computing facility",
+        "description": "Installed in 2010, able to run jobs on 288 processors at a time for BSU teachers, researchers and postgraduates",
+        "equipment": [
+          "288-processor cluster"
+        ],
+        "facility_id": null,
+        "name": "SKIF supercomputer cluster",
+        "opening_hours": null,
+        "services": [
+          "High-performance computing",
+          "Research support",
+          "Grid-network participation"
+        ],
+        "source_url": "https://bsu.by/en/bgu-segodnya"
+      },
+      {
+        "campus_location": "BSU complex, Minsk",
+        "category": "Innovation / research infrastructure",
+        "description": "One research and technology park, alongside 6 innovative manufacturing enterprises and 6 research institutes and centres",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Research and Technology Park",
+        "opening_hours": null,
+        "services": [
+          "Research and development",
+          "Technology transfer",
+          "Innovation support"
+        ],
+        "source_url": "https://bsu.by/en/bgu-segodnya/bgu-v-tsifrakh.php"
+      },
+      {
+        "campus_location": "BSU complex, Minsk",
+        "category": "Cultural facilities",
+        "description": "Seven museums form part of the BSU complex",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Museums of BSU",
+        "opening_hours": null,
+        "services": [
+          "Exhibitions",
+          "Cultural and educational programmes"
+        ],
+        "source_url": "https://bsu.by/en/bgu-segodnya/bgu-v-tsifrakh.php"
+      },
+      {
+        "campus_location": "Across the BSU complex and dormitories",
+        "category": "Food services",
+        "description": "9 dining rooms and 9 buffets in the BSU complex, with canteens and buffets also located in the dormitories",
+        "equipment": [],
+        "facility_id": null,
+        "name": "University dining rooms and buffets",
+        "opening_hours": null,
+        "services": [
+          "Student meals",
+          "Canteen lunches reported at about 3-4 EUR"
+        ],
+        "source_url": "https://bsu.by/en/bgu-segodnya/bgu-v-tsifrakh.php"
+      },
+      {
+        "campus_location": "45/4 Surganova Street, Minsk",
+        "category": "Healthcare",
+        "description": "Clinic where all foreign citizens staying over three months undergo the mandatory full medical examination and obtain the certificate required for dormitory check-in",
+        "equipment": [
+          "Medical diagnostic equipment"
+        ],
+        "facility_id": null,
+        "name": "Student Outpatients Clinic No. 33",
+        "opening_hours": null,
+        "services": [
+          "Medical examination",
+          "Dormitory medical certificate",
+          "Office 613 for foreign citizens"
+        ],
+        "source_url": "https://bsu.by/en/studentam/faq/dormitory.php"
+      },
+      {
+        "campus_location": "BSU complex, Minsk region",
+        "category": "Research infrastructure",
+        "description": "Three training and experimental stations listed in the official BSU complex inventory",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Training and experimental stations",
+        "opening_hours": null,
+        "services": [
+          "Field training",
+          "Experimental research"
+        ],
+        "source_url": "https://bsu.by/en/bgu-segodnya/bgu-v-tsifrakh.php"
+      }
+    ],
+    "health_and_sustainability": {
+      "emergency": "No separate campus emergency service is published on the consulted official pages; the Student Campus unit includes an engineering service and a multi-skilled maintenance crew, and international students are required to hold health insurance of approximately 170 EUR per year",
+      "green_initiatives": [],
+      "medical_center": "Student Outpatients Clinic No. 33 at 45/4 Surganova Street, Minsk - all foreign citizens staying in Belarus more than 3 months undergo a full medical examination there (office 613 for foreign citizens), and it issues the certificate required for moving into a BSU dormitory; a physical therapy room and massage room are part of the university sporting facility"
+    },
+    "hostels_and_accommodation": {
+      "blocks": [
+        {
+          "ac_available": null,
+          "amenities": [
+            "Furnished rooms with bed, chair, desk, closet and bookshelves",
+            "Self-study rooms",
+            "Canteen and buffet",
+            "Laundry services",
+            "Gym and sports hall",
+            "Hairdresser, shop and atelier in modern residential complexes"
+          ],
+          "fee_range_per_year": "40-75 USD per month (about 480-900 USD per academic year)",
+          "name": "Dormitory No. 1 (Sverdlov Street, 34)",
+          "room_types": [
+            "3-4 bed rooms with shared kitchen and bathroom",
+            "Block-type rooms with shared kitchen and bathroom for two rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Conference hall",
+            "Student co-administration room",
+            "Birthday room",
+            "Reading room",
+            "Video room",
+            "Self-study room",
+            "Rooms for active recreation",
+            "Information centre",
+            "Health-improving aerobics section",
+            "Foreign-language studio 'StudyLang'",
+            "Canteen and buffet",
+            "Laundry services"
+          ],
+          "fee_range_per_year": "40-75 USD per month (about 480-900 USD per academic year)",
+          "name": "Dormitory No. 2 (Oktyabrskaya Street, 2)",
+          "room_types": [
+            "3-4 bed rooms with shared kitchen and bathroom",
+            "Block-type rooms with shared kitchen and bathroom for two rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Rooms for active recreation",
+            "Rooms for self-study",
+            "Student council room",
+            "Assembly hall",
+            "Birthday room",
+            "Bicycle parking",
+            "Canteen and buffet",
+            "Laundry services"
+          ],
+          "fee_range_per_year": "40-75 USD per month (about 480-900 USD per academic year)",
+          "name": "Dormitory No. 3 (Kurchatova Street, 6)",
+          "room_types": [
+            "3-4 bed rooms with shared kitchen and bathroom",
+            "Block-type rooms with shared kitchen and bathroom for two rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Recently renovated living conditions",
+            "Self-study rooms",
+            "Gym",
+            "Canteen and buffet",
+            "Laundry services",
+            "Close to metro station and park"
+          ],
+          "fee_range_per_year": "40-75 USD per month (about 480-900 USD per academic year)",
+          "name": "Dormitory No. 4 (M. Ciurlionis Street, 7)",
+          "room_types": [
+            "3-4 bed rooms with shared kitchen and bathroom",
+            "Block-type rooms with shared kitchen and bathroom for two rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Accommodation for international students of the Faculty of Pre-University Education",
+            "Furnished rooms",
+            "Self-study rooms",
+            "Canteen and buffet",
+            "Laundry services"
+          ],
+          "fee_range_per_year": "40-75 USD per month (about 480-900 USD per academic year)",
+          "name": "Dormitory No. 5 (Oktyabrskaya Street, 4)",
+          "room_types": [
+            "3-4 bed rooms with shared kitchen and bathroom",
+            "Block-type rooms with shared kitchen and bathroom for two rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Furnished rooms",
+            "Self-study rooms",
+            "Canteen and buffet",
+            "Laundry services",
+            "Sports and recreation facilities"
+          ],
+          "fee_range_per_year": "40-75 USD per month (about 480-900 USD per academic year)",
+          "name": "Dormitory No. 7 (Oktyabrskaya Street, 10/2)",
+          "room_types": [
+            "3-4 bed rooms with shared kitchen and bathroom",
+            "Block-type rooms with shared kitchen and bathroom for two rooms"
+          ]
+        }
+      ],
+      "dining_mess": {
+        "menu_system": null,
+        "type": "Canteens and buffets located inside the dormitories; the BSU complex has 9 dining rooms and 9 buffets in total"
+      },
+      "total_capacity": 8000
+    },
+    "key_metrics": {
+      "bus_fleet": null,
+      "library_volumes": "more than 1.6 million volumes in the Fundamental Library (about 2 million books per the official BSU brochure); BSU Electronic Library holds over 250,000 full-text publications",
+      "residential_beds": "more than 8,000 non-resident and foreign students housed in 10 dormitories (9 student dormitories and 1 staff dormitory)",
+      "specialized_labs": "41-50 research laboratories at faculties; more than 40 research and development laboratories; 70 computer laboratories and 4 media rooms; SKIF supercomputer cluster with 288 processors",
+      "total_area": "more than 420,000 sq.m (166 buildings plus 9 facilities)"
+    },
+    "sports_and_fitness": [
+      {
+        "amenities": [
+          "Swimming pool",
+          "Stadium",
+          "Game room",
+          "Wrestling rooms",
+          "Weight rooms",
+          "Physical therapy room",
+          "Gym",
+          "Skiing centre",
+          "Massage room",
+          "Sauna"
+        ],
+        "facility": "Modern university sporting facility in the centre of Minsk",
+        "specifications": "Owned by BSU and located in the centre of the capital",
+        "type": "Multi-sport complex"
+      },
+      {
+        "amenities": [
+          "Sports training halls",
+          "Gyms",
+          "Swimming pool",
+          "Sports clubs"
+        ],
+        "facility": "Educational and sports complex 'University'",
+        "specifications": "At the disposal of BSU students; BSU students are prize-winners of World Championships, European Championships and Olympic and Paralympic Games",
+        "type": "Educational and sports complex"
+      },
+      {
+        "amenities": [
+          "Indoor sports facilities"
+        ],
+        "facility": "Two specialized sports and recreation buildings",
+        "specifications": "Listed in the official BSU in Figures inventory of the University complex",
+        "type": "Sports and recreation buildings"
+      },
+      {
+        "amenities": [
+          "Tennis hall",
+          "Billiard room",
+          "Aerobics and Pilates sections",
+          "Volleyball and basketball sections",
+          "Sports and tourist club"
+        ],
+        "facility": "Dormitory sports and recreation facilities",
+        "specifications": "Gyms and sports halls, tennis hall and billiard room in the student campus",
+        "type": "Campus recreation facilities"
+      },
+      {
+        "amenities": [
+          "Football",
+          "Volleyball",
+          "Basketball",
+          "Swimming",
+          "Aerobics",
+          "Skiing",
+          "Hiking trips and excursions"
+        ],
+        "facility": "Student sports clubs and improvement groups",
+        "specifications": "30 sport clubs and over 100 sports improvement groups",
+        "type": "Organized sports programme"
+      }
+    ],
+    "transport_and_connectivity": {
+      "coverage": "Campus buildings are concentrated in central Minsk; the main building at 4 Nezavisimosti Avenue is described in BSU exchange-student information as a 5-minute walk from Minsk Central bus station. Students use the city's public network of metro, buses, trolleybuses, trams and route taxis; a monthly public-transport pass is reported at about 10 EUR (bus only) to 20 EUR (bus, trolleybus and metro).",
+      "fleet_count": null,
+      "nearest_transit": [
+        {
+          "distance": "5-minute walk from the University building",
+          "hub": "Minsk Central bus station (Tsentralny)"
+        },
+        {
+          "distance": "Central Minsk; exact walking distance not published",
+          "hub": "Minsk Metro central stations (Plošča Pieramohi / Kastryčnickaja)"
+        },
+        {
+          "distance": "About 30 minutes by road; regular bus 300E from the central terminal",
+          "hub": "Minsk National Airport"
+        }
+      ]
+    }
+  },
+  "college_name": "Belarusian State University",
+  "country": "Belarus",
+  "total": 10
+}

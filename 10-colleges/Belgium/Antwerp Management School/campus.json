@@ -1,0 +1,344 @@
+{
+  "campus": {
+    "academic_and_labs": [],
+    "campus_overview": {
+      "campus_area": "9,900 m² for the Boogkeers building complex (HUB Architects project data)",
+      "campus_setting": "Single urban city-center campus at Boogkeers 5, 2000 Antwerp, near Mechelseplein in the historic heart of Antwerp; a protected historic building restored to its original state joined to a newly built wing, occupied by AMS since September 2018 (previously campus 't Brantijser).",
+      "facilities_summary": "The Boogkeers campus combines restored historic buildings with a new airy wing: auditoria and high-density teaching spaces in the new build, smaller classrooms and Executive Program rooms in the historic buildings, all linked by a central foyer and a generously dimensioned multifunctional space used for events. The foyer opens onto an inner courtyard and a lush biodiverse roof garden used for lunch, meetings and receptions, supplemented by small pocket gardens. Students have underground bicycle parking with charging stations for electric bicycles (entrance on Vleminckveld street) and a shower; there is no private car parking and the campus lies in a low-emission zone. Campus opening hours: Monday-Thursday 07:00-21:00, Friday 07:00-19:00, Saturday only when classes are held, limited hours during school holidays. Library provision comes through the University of Antwerp library network (City Campus, Prinsstraat 13; business and economics collection on Level 3), seats bookable via 'Take a Seat'. Additional services: career center, on-campus Dutch classes with Linguapolis, housing advice, health and mental-health support, and access to the cross-school MOVE sports network. AMS does not operate its own hostel, sports complex, bus fleet or medical center.",
+      "green_cover_percent": null
+    },
+    "data_sources": [
+      "https://www.antwerpmanagementschool.be/en/about-ams/de-boogkeers",
+      "https://www.antwerpmanagementschool.be/en/about-ams/de-boogkeers/accessibility",
+      "https://www.antwerpmanagementschool.be/en/contact",
+      "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/discover-antwerp",
+      "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/housing-in-antwerp",
+      "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/health-care-belgium",
+      "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students",
+      "https://www.antwerpmanagementschool.be/en/program/full-time-masters-programs",
+      "https://www.hubarchitecten.eu/en/projects/boogkeers",
+      "https://www.uantwerpen.be/en/library/",
+      "https://www.uantwerpen.be/en/library/about-us/opening-hours-locations/stadscampus/",
+      "https://www.uantwerpen.be/en/library/search-help/e-journals/",
+      "https://www.uantwerpen.be/en/about-uantwerp/faculties/institute-of-development-policy/about-iob/library/",
+      "https://www.uantwerpen.be/en/research/phd/facilities-and-support/computer-facilities/",
+      "https://medialibrary.uantwerpen.be/files/52756/1d443c42-7c32-421c-9418-7193745024ba.pdf",
+      "https://www.shiksha.com/studyabroad/belgium/universities/antwerp-management-school/courses/business-and-management-studies-s"
+    ],
+    "digital_library": {
+      "e_journals_subscriptions": [
+        "ACM Digital Library",
+        "BioMed Central",
+        "BioOne",
+        "Directory of Open Access Journals",
+        "EbscoHost",
+        "Elsevier ScienceDirect",
+        "HighWire",
+        "IngentaConnect",
+        "Institute of Physics",
+        "JSTOR",
+        "M.A. Liebert Online",
+        "Project Muse",
+        "Journals@Ovid",
+        "SAGE",
+        "Springer",
+        "Taylor \u0026 Francis",
+        "Wiley Online Library"
+      ],
+      "features": [
+        "17,000 m² of public space at the City Campus library",
+        "Over 800 user working spaces and 200 computers at City Campus",
+        "Network-wide figures (2023): 1,552 individual workspaces, 22 group work rooms, 272 PC workstations, 271.5 opening hours per week",
+        "Network-wide: 45,305 e-books, 148 databases, total electronic collection 68,582",
+        "Over 12,000 electronic journals and more than 100 databases accessible",
+        "Business and economics (TEW) collection on Level 3; development policy and management (DEV) also on Level 3",
+        "Datastream economic database, design software and translator/interpreter software available",
+        "LibKey link-to-full-text service integrated with Web of Science, Scopus and Medline",
+        "Free access for University of Antwerp and Antwerp University Association (AUHA) members; seat reservation via Take a Seat",
+        "Printing available; Bib consult and student PC workstations"
+      ],
+      "name": "University of Antwerp Library - City Campus / Stadscampus (library used by AMS students; AMS publishes no separate collection size)",
+      "print_volumes": 500000,
+      "seating_capacity": 800,
+      "timings": "Exact library hours not captured in the consulted official pages; University of Antwerp library seats can be reserved through the 'Take a Seat' system, and the AMS Boogkeers campus is open Monday-Thursday 07:00-21:00, Friday 07:00-19:00 and Saturday only when classes are held."
+    },
+    "facilities": [
+      {
+        "campus_location": "Boogkeers 5, 2000 Antwerp, Belgium (also Vleminckveld 51 and Lange Gasthuisstraat 32-34)",
+        "category": "Main campus building",
+        "description": "AMS main campus since September 2018: historic buildings restored to their original state plus a new new-build wing, renovated by HUB Architects, 9,900 m², described as sustainable and socially responsible.",
+        "equipment": [
+          "auditoria",
+          "small classrooms",
+          "Executive Program rooms",
+          "central foyer",
+          "multifunctional space"
+        ],
+        "facility_id": null,
+        "name": "Campus De Boogkeers",
+        "opening_hours": "Monday-Thursday 07:00-21:00; Friday 07:00-19:00; Saturday only when classes are held; limited hours during school holidays",
+        "services": [
+          "teaching and executive education",
+          "event space",
+          "student support services"
+        ],
+        "source_url": "https://www.antwerpmanagementschool.be/en/about-ams/de-boogkeers"
+      },
+      {
+        "campus_location": "Inside the Boogkeers block, Antwerp",
+        "category": "Outdoor and green space",
+        "description": "The foyer and multifunctional hall open onto an inner courtyard and a biodiverse roof garden; small pocket gardens bring daylight and exterior space to several locations in the building.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Inner courtyard, roof garden and pocket gardens",
+        "opening_hours": null,
+        "services": [
+          "lunch and meeting space",
+          "receptions",
+          "outdoor break space"
+        ],
+        "source_url": "https://www.hubarchitecten.eu/en/projects/boogkeers"
+      },
+      {
+        "campus_location": "Entrance on Vleminckveld street, Boogkeers campus",
+        "category": "Transport and active-travel amenity",
+        "description": "Underground bicycle parking with charging stations for electric bicycles and a shower for cyclists; AMS has no private car parking.",
+        "equipment": [
+          "bicycle racks",
+          "charging stations"
+        ],
+        "facility_id": null,
+        "name": "Underground bicycle parking and cyclist shower",
+        "opening_hours": null,
+        "services": [
+          "secure bicycle parking",
+          "e-bike charging",
+          "shower"
+        ],
+        "source_url": "https://www.antwerpmanagementschool.be/en/about-ams/de-boogkeers/accessibility"
+      },
+      {
+        "campus_location": "Prinsstraat 13, 2000 Antwerp (near AMS)",
+        "category": "Library and study facilities",
+        "description": "Library of Humanities, Social and Design Sciences, Archive and Heritage: 17,000 m² of public space, over 500,000 volumes in open shelves, over 800 working spaces and 200 computers; Level 3 holds business and economics (TEW) and development policy and management (DEV).",
+        "equipment": [
+          "200 computers",
+          "Datastream economic database",
+          "design and translation software",
+          "group work rooms"
+        ],
+        "facility_id": null,
+        "name": "University of Antwerp City Campus Library",
+        "opening_hours": "Exact hours not captured in the consulted sources; seats reservable via Take a Seat",
+        "services": [
+          "seat reservation (Take a Seat)",
+          "book borrowing",
+          "reference and information skills sessions",
+          "printing",
+          "access to subscribed databases and e-journals"
+        ],
+        "source_url": "https://www.uantwerpen.be/en/library/about-us/opening-hours-locations/stadscampus/"
+      },
+      {
+        "campus_location": "Boogkeers campus, Antwerp",
+        "category": "Student service",
+        "description": "Supports students with career workshops, CV and interview preparation, guest lectures, company visits (for example Accenture and Deloitte), a job fair and networking events.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Career Center",
+        "opening_hours": null,
+        "services": [
+          "career lab skills",
+          "job application workshops",
+          "networking events",
+          "company visits",
+          "job fair"
+        ],
+        "source_url": "https://www.antwerpmanagementschool.be/en/program/full-time-masters-programs"
+      },
+      {
+        "campus_location": "Boogkeers campus, Antwerp",
+        "category": "Language and academic support",
+        "description": "Optional tailor-made on-campus Dutch courses for AMS full-time master's students, organised in collaboration with Linguapolis.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "On-campus Dutch classes (Linguapolis)",
+        "opening_hours": null,
+        "services": [
+          "Dutch language courses for international students"
+        ],
+        "source_url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students"
+      },
+      {
+        "campus_location": "AMS, Boogkeers 5, 2000 Antwerp",
+        "category": "Student service",
+        "description": "AMS provides housing guidance and a list of vetted housing platforms (Kotweb, Qotstudent, Sheltr, Xior, Upkot, STAN and others) because it has no on-campus residences; students can also use a recommended arrival hostel.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Housing and international student support",
+        "opening_hours": null,
+        "services": [
+          "housing search guidance",
+          "visa support",
+          "integration support",
+          "anti-fraud advice for rentals"
+        ],
+        "source_url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/housing-in-antwerp"
+      },
+      {
+        "campus_location": "AMS, Antwerp; city-wide medical providers (ZNA, UZA, ZAS Cadix)",
+        "category": "Student welfare",
+        "description": "Guidance on mandatory health insurance, finding a doctor (Doctena and AUHA GP list), mental-health trusted persons, urgent psychiatric care and sexual-violence aftercare; no medical center on campus.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Health and mental health support",
+        "opening_hours": "Medical emergencies: 112 at any time; psychiatric crisis line 03 217 77 50; Tele-onthaal 106 with chat in the evenings",
+        "services": [
+          "health insurance advice",
+          "doctor referral",
+          "mental health appointments",
+          "emergency and aftercare referral"
+        ],
+        "source_url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/health-care-belgium"
+      },
+      {
+        "campus_location": "City-wide, Antwerp; open to AMS students",
+        "category": "Sports and fitness",
+        "description": "Joint sports network of Antwerp schools; a EUR 35 MOVE-pass gives AMS students access to all activities, complemented by municipal running, cycling, skating and swimming facilities.",
+        "equipment": [],
+        "facility_id": null,
+        "name": "MOVE sports network",
+        "opening_hours": null,
+        "services": [
+          "sports activities",
+          "student sports membership"
+        ],
+        "source_url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/discover-antwerp"
+      }
+    ],
+    "health_and_sustainability": {
+      "emergency": "Dial 112 for an ambulance, fire brigade or police. Nearest hospitals in the Antwerp metropolitan area are ZNA and UZA. The Care Centre after Sexual Violence Antwerp provides day-and-night confidential medical, psychological and forensic care without an appointment; additional support lines are Tele-onthaal 106, Community Help Service (English) and the suicide line 1813.",
+      "green_initiatives": [
+        {
+          "metric": "Boogkeers complex, 9,900 m², restored 2015-2018 by HUB Architects with prefabricated concrete facades providing structure, insulation and finish; AMS describes it as sustainable and socially responsible while respecting historic value",
+          "title": "Sustainable restoration of a historic building"
+        },
+        {
+          "metric": "Lush and biodiverse roof garden connected to the foyer and used for lunch, meetings and receptions",
+          "title": "Biodiverse roof garden"
+        },
+        {
+          "metric": "Courtyard gives daylight and outdoor space to the historic rear facades, auditoria and multifunctional hall; small pocket gardens bring light and space at several points in the building",
+          "title": "Inner courtyard and pocket gardens"
+        },
+        {
+          "metric": "Campus located in Antwerp's low-emission zone with no private car parking, underground bicycle parking, e-bike charging stations and a shower for cyclists",
+          "title": "Low-emission zone and bicycle-first access"
+        }
+      ],
+      "medical_center": "No on-campus medical center. Health insurance is mandatory for the whole stay: European students provide an EHIC and non-European students may choose a provider (AON recommended by AMS). Doctors can be found via Doctena and the Antwerp Universities and Colleges association list of GPs accepting students. Mental health support is available through AMS program managers and appointed trusted persons; urgent psychiatric care is available 24/7 at ZAS Cadix and the psychiatric crisis line is 03 217 77 50."
+    },
+    "hostels_and_accommodation": {
+      "blocks": [
+        {
+          "ac_available": null,
+          "amenities": [
+            "recommended for students arriving before the start of the academic year",
+            "AMS student discount via corporate@numastays.com"
+          ],
+          "fee_range_per_year": "Short-stay hostel rates; no annual AMS hostel fee published",
+          "name": "Numa Opera Antwerp (off-campus arrival hostel recommended by AMS, not owned or operated by AMS; 15 percent discount for AMS students)",
+          "room_types": [
+            "hostel rooms for short stays on arrival"
+          ]
+        }
+      ],
+      "dining_mess": {
+        "menu_system": null,
+        "type": "No on-campus hostel mess or central dining hall; AMS students use city-centre restaurants and cafes, notably around Marnixplaats and the Meir, and campus/event catering in the foyer."
+      },
+      "total_capacity": 0
+    },
+    "key_metrics": {
+      "bus_fleet": "0 (no institution-operated bus fleet; public transport, bicycle and Park \u0026 Ride are used)",
+      "library_volumes": "Over 500,000 volumes in open shelves at the University of Antwerp City Campus library; 1,149,789 printed titles and 1,627,414 printed copies across the UAntwerp library network (2023 annual report)",
+      "residential_beds": "0 AMS-owned beds (no on-campus housing; students rent off-campus rooms, studios or apartments)",
+      "specialized_labs": null,
+      "total_area": "9,900 m² (Boogkeers restoration and new-build, completed 2018)"
+    },
+    "sports_and_fitness": [
+      {
+        "amenities": [
+          "MOVE-pass",
+          "wide range of sports activities",
+          "student-accessible membership"
+        ],
+        "facility": "MOVE student sports network",
+        "specifications": "Antwerp schools joined forces to create a school-wide sport network called MOVE; AMS students are included and a MOVE-pass costing EUR 35 gives access to all activities.",
+        "type": "Cross-school student sports network"
+      },
+      {
+        "amenities": [
+          "river and park routes",
+          "swimming pools",
+          "sports clubs",
+          "running group"
+        ],
+        "facility": "Antwerp city sports and outdoor facilities",
+        "specifications": "Running, cycling and skating along the river Scheldt and through city parks; hiking routes, swimming pools and club information are listed on the City of Antwerp 'sport \u0026 movement' page; the Antwerp running crew is an active student-friendly running group.",
+        "type": "Municipal and club sports infrastructure"
+      },
+      {
+        "amenities": [
+          "underground bicycle parking",
+          "e-bike charging stations",
+          "shower"
+        ],
+        "facility": "Campus cyclist facilities",
+        "specifications": "Underground bicycle parking with charging stations for electric bicycles (entrance on Vleminckveld street) and a shower available on campus.",
+        "type": "On-campus active-travel amenities"
+      }
+    ],
+    "transport_and_connectivity": {
+      "coverage": "The city-center campus is served by De Lijn trams and buses, national rail at Antwerp-Central and Antwerpen-Zuid, the DeWaterbus river service from Hemiksem to het Steen, shared bicycles (Velo, Blue Bike, Cloud Bike), and Park \u0026 Ride sites on the city edge with direct tram links; AMS has no private parking lot and is located in a low-emission zone.",
+      "fleet_count": "0 (no AMS-operated bus or shuttle fleet)",
+      "nearest_transit": [
+        {
+          "distance": "about 20 minutes on foot or 8 minutes by bicycle; alternatively metro Diamant (O2), tram 9 or 15 toward Linkeroever, get off at Meir (O3), about 7 minutes' walk to AMS",
+          "hub": "Antwerp-Central railway station (O1)"
+        },
+        {
+          "distance": "trams 3, 5, 9 and 15; about 7 minutes' walk to campus",
+          "hub": "Meir tram stop (O3)"
+        },
+        {
+          "distance": "trams 4 and 7; close to campus; also reached from Antwerpen-Zuid on tram 4 toward Groenplaats",
+          "hub": "Mechelseplein tram stop (O6)"
+        },
+        {
+          "distance": "trams 1 and 10; close to campus; also reached from Antwerpen-Zuid on tram 10 toward Wijnegem",
+          "hub": "Nationale Bank tram stop (O5)"
+        },
+        {
+          "distance": "connected by tram 4 to Mechelseplein or tram 10 to Nationale Bank",
+          "hub": "Antwerpen-Zuid railway station"
+        },
+        {
+          "distance": "nearest Velo stations; bicycle junction 58 (F1) is also close to campus",
+          "hub": "Velo shared-bike stations 084-Elzenveld (F2) and 073-Maarschalk Gérard (F3)"
+        },
+        {
+          "distance": "DeWaterbus arrival point from Hemiksem",
+          "hub": "Het Steen waterbus stop (O7)"
+        },
+        {
+          "distance": "nearest paid parking options; free Park \u0026 Ride sites (Merksem, Melsele, Linkeroever, Wijnegem, Wommelgem, Boechout, Schoonselhof) connect to Meir or Nationale Bank tram stops",
+          "hub": "Paid public parking Oudaan (A1), Nationale Bank (A2), Arenberg (A3)"
+        }
+      ]
+    }
+  },
+  "college_name": "Antwerp Management School",
+  "country": "Belgium",
+  "total": 10
+}

@@ -1,0 +1,184 @@
+{
+  "university": "Azerbaijan State University of Economics (UNEC)",
+  "country": "Azerbaijan",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 14,
+  "programs": [
+    [
+      "PhD in Electronics (2203.01)",
+      "PhD (Felsefe doktoru)",
+      "Technical sciences - Electronics",
+      "3 years (full-time); part-time (qiyabi) available",
+      "Doctoral Studies Department; Technical sciences block",
+      "State-funded (state order) or tuition-paid places; paid preparation annual fee 3000 AZN; state order candidates receive state PhD stipend; self-funded option available",
+      "Master's degree (thesis defended) or equivalent; doctoral entrance exams in Foreign Language (State Examination Center), Philosophy, and Specialty; list of publications or a referat on chosen specialty; foreign-language test",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Solid State Physics (2211.01)",
+      "PhD (Felsefe doktoru)",
+      "Technical/Physical sciences - Solid state physics",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Physics",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN; state order places funded with stipend",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Semiconductor Physics (2220.01)",
+      "PhD (Felsefe doktoru)",
+      "Technical/Physical sciences - Physics of semiconductors",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Physics",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Food Product Technology (3309.01)",
+      "PhD (Felsefe doktoru)",
+      "Technical sciences - Food product technology",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Food technology",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN; 2026 plan includes quota places for LDU and ATU",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Machinery, Equipment and Processes (3313.02)",
+      "PhD (Felsefe doktoru)",
+      "Technical sciences - Machinery, equipment and processes",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Engineering",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Organization of Production (by sectors) (3333.01)",
+      "PhD (Felsefe doktoru)",
+      "Technical sciences - Organization of production",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Industrial organization",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Internal Fiscal Policy and Public Finance (5301.01)",
+      "PhD (Felsefe doktoru)",
+      "Economic sciences - Fiscal policy and public finance",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Finance",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN; state order stipend available; 2026 plan includes quota place for LDU",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Econometrics and Economic Statistics (5302.01)",
+      "PhD (Felsefe doktoru)",
+      "Economic sciences - Econometrics and economic statistics",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Statistics",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Accounting (5303.01)",
+      "PhD (Felsefe doktoru)",
+      "Economic sciences - Accounting",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Accounting",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Types of Economic Activity (5304.01)",
+      "PhD (Felsefe doktoru)",
+      "Economic sciences - Types of economic activity",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Economics",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Economic Theory (5307.01)",
+      "PhD (Felsefe doktoru)",
+      "Economic sciences - Economic theory",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Economic theory",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in General Economics (5308.01)",
+      "PhD (Felsefe doktoru)",
+      "Economic sciences - General economics",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Economics",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN; 2026 plan includes quota place for UNEC Zagatala branch",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in World Economy (5310.01)",
+      "PhD (Felsefe doktoru)",
+      "Economic sciences - World economy",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; World economy / International economic relations",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ],
+    [
+      "PhD in Sectoral Economy (5312.01)",
+      "PhD (Felsefe doktoru)",
+      "Economic sciences - Sectoral/field economy",
+      "3 years (full-time); part-time available",
+      "Doctoral Studies Department; Sectoral economics",
+      "State-funded or tuition-paid; paid annual preparation fee 3000 AZN; 2026 plan includes quota place for UNEC Zagatala branch and ATU",
+      "Master's degree (thesis defended) or equivalent; entrance exams Foreign Language, Philosophy, Specialty; publications or referat",
+      "https://unec.edu.az/en/idareetme11/branches/doctorate-phd"
+    ]
+  ],
+  "funding_overview": [
+    "Doctoral study at UNEC is offered on both state-funded (state order/dovlet sifarisi) and tuition-paid (odenisli) bases.",
+    "Paid (self-funded) annual preparation fee for the PhD program per the 2026 admission plan is 3000 AZN for all specializations.",
+    "State-order (state-funded) doctoral students receive a state PhD scholarship/stipend (rates set by the Ministry of Science and Education); exact monthly amount not published on the cited pages (null).",
+    "Dissertantura (external dissertation route) for non-UNEC employees is tuition-paid; preparation for institutional employees may be funded by the university budget.",
+    "2026 total admission plan: 50 places across the PhD program (25 full-time eyani + 25 part-time qiyabi), incl. targeted quota places for LDU, ATU and UNEC Zagatala branch.",
+    "Two doctoral tracks available: Felsefe doktoru (PhD, ~3 years) and Elmlere doktoru (Doctor of Sciences, ~5 years); dissertantura (external) is also offered."
+  ],
+  "notes": "Official UNEC site is primarily in Azerbaijani/Russian; an English doctorate page exists but rendered partially. All 14 named doctoral specializations below are taken from the official UNEC 2026 PhD admission plan (Qebul plani 2026) and the UNEC doctorate page. These are specialty-based PhD routes (Azerbaijani classification codes), not separate faculty programs; the Economics block (5301-5312, 10 specializations) corresponds to UNEC's 6 economic-profile scientific majors, and the technical/physical block (2203-3333, 4 specializations) to its non-economic majors. The PhD program is delivered full-time and part-time via the Doctoral Studies Department across 27 departments and the Scientific-Research Institute of Economic Studies. Entry-2027 note: the published 2026 plan is the latest confirmed cycle; 2027 plan expected to mirror it. Deadline noted in the latest announcement: documents submitted via portal.edu.az. No undergraduate or taught-postgraduate programs are listed. The Doctor of Sciences (Elmlere doktoru) and Dissertantura are additional doctoral-level routes but are listed as program variants within the same specializations rather than separately. Requirements for foreign-language demonstrated via DIM exam; TOEFL/IELTS minimum 6.0 noted on a branch site. partial_list: false.",
+  "sources": [
+    "https://unec.edu.az/en/idareetme11/branches/doctorate-phd",
+    "https://unec.edu.az/application/uploads/2026/07/Q%C9%99bul-plani-2026.pdf",
+    "https://unec.edu.az/application/uploads/2025/06/PhD-admission_2025.pdf",
+    "https://news.unec.edu.az/elan/138-gebul/15145-unec-2026-ci-il-uchun-felsefe-doktoru-programi-uzre-doktoranturaya-gebul-elan-edir",
+    "https://www.unec.com.tr/doktorantura",
+    "https://www.timeshighereducation.com/world-university-rankings/azerbaijan-state-university-economics",
+    "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec"
+  ],
+  "rankings": {
+    "qs": "=634 (QS World University Rankings 2027)",
+    "us_news": null,
+    "the": "701-800 (THE World University Rankings 2027)"
+  }
+}

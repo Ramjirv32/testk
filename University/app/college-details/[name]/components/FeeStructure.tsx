@@ -10,8 +10,9 @@ import {
     Tooltip,
     Legend,
 } from 'chart.js';
-import { getCurrencySymbol } from '../types';
+import { getCurrencySymbol, normalizeCurrencyCode } from '../types';
 import { ExternalLink, FileText } from 'lucide-react';
+import { useCurrency } from '@/contexts/CurrencyContext';
 
 Chart.register(
     BarController,
@@ -68,6 +69,24 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
     const columnChartRef = useRef<Chart | null>(null);
     const [columnChartAnimated, setColumnChartAnimated] = useState(false);
     const [selectedFeeCategory, setSelectedFeeCategory] = useState<string>('all');
+
+    // Multi-currency display: numeric amounts convert through the live-rate
+    // context; when the service is unavailable the original value renders.
+    const { convertAmount, selected: selectedCurrency } = useCurrency();
+    const fmt = (val: number, sourceCurrency: string): string => {
+        if (!val || val <= 0) return '-';
+        const source = normalizeCurrencyCode(sourceCurrency || 'INR');
+        const converted = selectedCurrency ? convertAmount(val, source) : null;
+        // Only print the target symbol when the conversion actually happened.
+        // Falling back to the raw amount under the target symbol (e.g. "$200"
+        // for 200 DZD) misstates the fee.
+        const amount = converted ?? val;
+        const target = converted != null && selectedCurrency ? selectedCurrency.name : source;
+        // Round big amounts, keep two decimals for small converted values
+        // (a 200 DZD fee is ~$1.45, not "$1").
+        const shown = amount < 10 ? Math.round(amount * 100) / 100 : Math.round(amount);
+        return `${getCurrencySymbol(target)}${shown.toLocaleString()}`;
+    };
 
     // Resolve the actual fee group info from either root level or nested 'fees' key
     const feeGroup = (fees as any)?.fees || fees || {};
@@ -222,7 +241,7 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                         padding: 12,
                         callbacks: {
                             label: function (context) {
-                                return `${context.dataset.label}: ${formatFee(context.raw as number, currencyVal)}`;
+                                return `${context.dataset.label}: ${fmt(context.raw as number, currencyVal)}`;
                             }
                         }
                     }
@@ -431,10 +450,10 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                             <span style={{ marginRight: '10px', fontSize: '16px' }}></span> Undergraduate (UG)
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(Number(ugData.per_year), ugData.currency)}
+                                            {fmt(Number(ugData.per_year), ugData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(Number(ugData.total_course), ugData.currency)}
+                                            {fmt(Number(ugData.total_course), ugData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb', color: '#6b7280' }}>
                                             {ugData.currency || currencyVal || "-"}
@@ -449,10 +468,10 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                             <span style={{ marginRight: '10px', fontSize: '16px' }}></span> Postgraduate (PG)
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(Number(pgData.per_year), pgData.currency)}
+                                            {fmt(Number(pgData.per_year), pgData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(Number(pgData.total_course), pgData.currency)}
+                                            {fmt(Number(pgData.total_course), pgData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb', color: '#6b7280' }}>
                                             {pgData.currency || currencyVal || "-"}
@@ -467,10 +486,10 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                             <span style={{ marginRight: '10px', fontSize: '16px' }}></span> Doctoral (PhD)
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(Number(phdData.per_year), phdData.currency)}
+                                            {fmt(Number(phdData.per_year), phdData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(Number(phdData.total_course), phdData.currency)}
+                                            {fmt(Number(phdData.total_course), phdData.currency)}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb', color: '#6b7280' }}>
                                             {phdData.currency || currencyVal || "-"}
@@ -485,7 +504,7 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                             <span style={{ marginRight: '10px', fontSize: '16px' }}></span> Hostel
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
-                                            {formatFee(hostelVal, hasRealHostel ? (feeGroup.hostel_currency || currencyVal) : 'INR')}
+                                            {fmt(hostelVal, hasRealHostel ? (feeGroup.hostel_currency || currencyVal) : "INR")}
                                         </td>
                                         <td style={{ padding: '15px 20px', borderBottom: '1px solid #e5e7eb' }}>
                                             -
@@ -538,13 +557,13 @@ export default function FeeStructure({ fees = {}, website, fees_by_year: feesByY
                                                     {yr}
                                                 </td>
                                                 <td style={{ padding: '12px 15px', fontSize: '13px', borderBottom: '1px solid #e5e7eb' }}>
-                                                    {formatFee(ugHistory[idx], currencyVal)}
+                                                    {fmt(ugHistory[idx], currencyVal)}
                                                 </td>
                                                 <td style={{ padding: '12px 15px', fontSize: '13px', borderBottom: '1px solid #e5e7eb' }}>
-                                                    {formatFee(pgHistory[idx], currencyVal)}
+                                                    {fmt(pgHistory[idx], currencyVal)}
                                                 </td>
                                                 <td style={{ padding: '12px 15px', fontSize: '13px', borderBottom: '1px solid #e5e7eb' }}>
-                                                    {formatFee(phdHistory[idx], currencyVal)}
+                                                    {fmt(phdHistory[idx], currencyVal)}
                                                 </td>
                                             </tr>
                                         ))}

@@ -348,6 +348,34 @@ export default function Certificate({
                             </div>
                         ))}
                     </div>
+                ) : testType === 'MVTI' ? (
+                    <div style={{
+                        display: 'flex',
+                        justifyContent: 'center',
+                        gap: '42px',
+                        marginBottom: '28px'
+                    }}>
+                        <div style={{ textAlign: 'center' }}>
+                            <div style={{ fontSize: '10px', color: '#6b7280', marginBottom: '6px' }}>
+                                PERSONALITY TYPE
+                            </div>
+                            <div style={{ fontSize: '25px', fontWeight: 'bold', color: '#070642', letterSpacing: '3px' }}>
+                                {mbtiType || '—'}
+                            </div>
+                        </div>
+                        <div style={{ textAlign: 'center' }}>
+                            <div style={{ fontSize: '10px', color: '#6b7280', marginBottom: '6px' }}>
+                                DATE
+                            </div>
+                            <div style={{ fontSize: '17px', fontWeight: 'bold', color: '#070642' }}>
+                                {new Date(completedDate).toLocaleDateString('en-US', {
+                                    month: 'long',
+                                    day: 'numeric',
+                                    year: 'numeric'
+                                })}
+                            </div>
+                        </div>
+                    </div>
                 ) : (
                     <div style={{
                         display: 'flex',

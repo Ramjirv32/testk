@@ -41,3 +41,8 @@ ok.env
 go-Engine-bin
 gobackend
 main
+
+# Local secret files
+ok.env
+frontend.env
+*.env.bak*

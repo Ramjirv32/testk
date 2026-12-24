@@ -1,19 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
+import { API_URL } from '@/lib/config';
+import { fetchUpstream, forwardUpstreamError, upstreamUnreachable } from '@/lib/server-proxy';
 
-const GO_API_URL = process.env.NEXT_PUBLIC_GO_API_URL || 'http://localhost:7000';
+// The university directory is public and read-mostly; a short revalidate window
+// keeps the sitemap and the directory page from hammering the Go API on every
+// request. It still goes through the shared proxy so it gets the timeout and
+// the consistent error shape.
+const DIRECTORY_CACHE_SECONDS = 300;
 
 export async function GET(request: NextRequest) {
-  const upstream = new URL('/api/all-universities', GO_API_URL);
-  request.nextUrl.searchParams.forEach((value: string, key: string) => upstream.searchParams.set(key, value));
+  const upstream = new URL('/api/all-universities', API_URL);
+  request.nextUrl.searchParams.forEach((value: string, key: string) => {
+    upstream.searchParams.set(key, value);
+  });
+
   try {
-    const response = await fetch(upstream, { cache: 'no-store' });
+    const response = await fetchUpstream(upstream.toString(), {
+      next: { revalidate: DIRECTORY_CACHE_SECONDS },
+    } as RequestInit & { next: { revalidate: number } });
+
     if (!response.ok) {
-      return NextResponse.json({ error: safeApiErrorMessage(response.status) }, { status: response.status });
+      return forwardUpstreamError(response, 'Unable to load the university directory.');
     }
     return NextResponse.json(await response.json());
   } catch (error) {
-    console.error('Unable to load university directory from Go Engine:', error);
-    return NextResponse.json({ error: 'University directory service is unavailable' }, { status: 503 });
+    return upstreamUnreachable('university directory proxy', error);
   }
 }

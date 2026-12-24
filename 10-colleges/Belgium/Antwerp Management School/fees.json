@@ -1,0 +1,197 @@
+{
+  "college_name": "Antwerp Management School",
+  "country": "Belgium",
+  "data_sources": [
+    {
+      "title": "Antwerp Management School – Master in Management: fees and practical information",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/program/master-management"
+    },
+    {
+      "title": "Antwerp Management School – Master in Global Management: fees and practical information",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/program/master-global-management"
+    },
+    {
+      "title": "Antwerp Management School – Master in Finance \u0026 Investments: fees",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/program/master-finance-investments"
+    },
+    {
+      "title": "Antwerp Management School – Executive MBA: fees and funding",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/program/executive-mba/fees-and-funding"
+    },
+    {
+      "title": "Antwerp Management School – PhD Program for Executives: fees, price and funding",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/program/executive-phd-program"
+    },
+    {
+      "title": "Antwerp Management School – PhD Program for Executives: fee invoicing milestones",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/program/executive-phd-program/price"
+    },
+    {
+      "title": "Antwerp Management School – Student housing in Antwerp (rent levels)",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/housing-in-antwerp"
+    },
+    {
+      "title": "Antwerp Management School – Cost of living and funding",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/cost-of-living-funding"
+    },
+    {
+      "title": "Antwerp Management School – Scholarships for full-time master's students",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/scholarships"
+    },
+    {
+      "title": "University of Antwerp – Antwerp Doctoral School: AMS Executive PhD collaboration",
+      "type": "official",
+      "url": "https://www.uantwerpen.be/en/centres/antwerp-doctoral-school/contact/antwerp-management-school"
+    },
+    {
+      "title": "AACSB – University of Antwerp / Antwerp Management School accredited programme tuition listing",
+      "type": "portal",
+      "url": "https://aacsb.edu/accredited/u/university-of-antwerp"
+    }
+  ],
+  "fees": {
+    "PG": {
+      "breakdown": [
+        {
+          "amount": "€20,600",
+          "category": "Tuition – Master in Management (2027–2028, 1 year, VAT exempt)"
+        },
+        {
+          "amount": "€21,600",
+          "category": "Tuition – Master in Global Management (2027–2028, 1 year, VAT exempt)"
+        },
+        {
+          "amount": "€20,600 each",
+          "category": "Tuition – Master in Finance \u0026 Investments / People \u0026 Change Management / Global Supply Chain Management / Air Transport Management / Maritime Transport Management / Sustainable Innovation \u0026 Entrepreneurship (2027–2028, 1 year)"
+        },
+        {
+          "amount": "€50",
+          "category": "Application fee (non-refundable)"
+        },
+        {
+          "amount": "€49,350",
+          "category": "Executive MBA 2026–2028 (2 years, VAT exempt)"
+        },
+        {
+          "amount": "€52,950",
+          "category": "Executive MBA 2026–2028 incl. all international accommodation"
+        },
+        {
+          "amount": "€25,750",
+          "category": "Executive Master in Real Estate Management (2 academic years)"
+        }
+      ],
+      "currency": "EUR",
+      "domestic_per_year": "€20,600–€21,600 (identical rate for EU/EEA and non-EU students)",
+      "international_per_year": "€20,600–€21,600 (identical rate for EU/EEA and non-EU students)",
+      "note": "Full-time MSc fees include welcome pack, campus student facilities, transport to company/site visits, accommodation (twin/triple rooms) and breakfasts during the international study trip, and the Global Leadership workbook. Not included: other teaching materials, visa costs, travel to/from the study-trip destination, living expenses (housing, food, leisure) and campus travel. Fees are VAT exempt and identical for Belgian, EU/EEA and non-EU students.",
+      "per_year": "€20,600 (most full-time MSc programmes, 2027–2028); €21,600 (Master in Global Management, 2027–2028)",
+      "total_course": "€20,600–€21,600 for a 1-year full-time MSc; Executive MBA €49,350 for 2 years (€52,950 incl. all international accommodation); Executive Master in Real Estate Management €25,750 for 2 years"
+    },
+    "PhD": {
+      "breakdown": [
+        {
+          "amount": "€38,500",
+          "category": "Stage 1 (invoiced July 2027 / April 2028)"
+        },
+        {
+          "amount": "€29,450",
+          "category": "Stage 2 (invoiced August 2029 / April 2030)"
+        },
+        {
+          "amount": "€3,000",
+          "category": "Deposit to secure a place (part of Stage 1)"
+        },
+        {
+          "amount": "€6,500",
+          "category": "Additional academic year / programme extension"
+        },
+        {
+          "amount": "€67,950",
+          "category": "Total programme fee (2027–2031 cohort)"
+        }
+      ],
+      "currency": "EUR",
+      "domestic_per_year": "€19,250/year average (Stage 1 €38,500 over years 1–2; Stage 2 €29,450 over years 3–4)",
+      "international_per_year": "€19,250/year average (same rate for all nationalities)",
+      "note": "Executive PhD run with the University of Antwerp; part-time, 4 years, 11 modules. Special conditions may apply for public/social-profit sector candidates and AMS alumni. Standard (non-executive) doctoral study at the University of Antwerp is funded separately and not priced by AMS.",
+      "per_year": "€38,500 Stage 1 (years 1–2, i.e. €19,250/year); €29,450 Stage 2 (years 3–4, i.e. €14,725/year)",
+      "total_course": "€67,950 for the 4-year Executive PhD (VAT exempt); €6,500 per additional academic year/extension"
+    },
+    "UG": {
+      "breakdown": [],
+      "currency": "EUR",
+      "domestic_per_year": null,
+      "international_per_year": null,
+      "note": "Antwerp Management School does not offer undergraduate/bachelor programmes. Its portfolio starts at master's level (full-time MSc, executive master's, MBA and executive PhD), so no UG tuition applies.",
+      "per_year": null,
+      "total_course": null
+    },
+    "hostel_per_year": "No on-campus hostel or dormitory. Private student housing in Antwerp: standard dorm room ~€440/month (~€5,280 per year on the usual 12-month contract); studio dorm ~€550/month (~€6,600/year); apartment €600–€1,500/month. Utilities often excluded; one- to two-month rental deposit required. Estimated total living costs €950–€1,350/month.",
+    "pg_yearly_max": 21600,
+    "pg_yearly_min": 20600,
+    "ug_yearly_max": null,
+    "ug_yearly_min": null
+  },
+  "fees_by_year": [
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": null,
+      "per_year_local": "20600",
+      "program_type": "PG – Full-time MSc: Master in Management, Finance \u0026 Investments, People \u0026 Change Management, Global Supply Chain Management, Air Transport Management, Maritime Transport Management, Sustainable Innovation \u0026 Entrepreneurship (1 year)",
+      "total_course_local": "20600",
+      "year": 2027
+    },
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": null,
+      "per_year_local": "21600",
+      "program_type": "PG – Master in Global Management (MSc, 1 year)",
+      "total_course_local": "21600",
+      "year": 2027
+    },
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": null,
+      "per_year_local": "12875",
+      "program_type": "PG – Executive Master in Real Estate Management (2 academic years)",
+      "total_course_local": "25750",
+      "year": 2027
+    },
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": null,
+      "per_year_local": "24675",
+      "program_type": "PG – Executive MBA 2026–2028 (part-time, 2 years)",
+      "total_course_local": "49350",
+      "year": 2026
+    },
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": null,
+      "per_year_local": "19250 (Stage 1, years 1–2); 14725 (Stage 2, years 3–4)",
+      "program_type": "PhD – Executive PhD 2027–2031 cohort (4 years)",
+      "total_course_local": "67950",
+      "year": 2027
+    },
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": null,
+      "per_year_local": "19250 (Stage 1, years 1–2); 14725 (Stage 2, years 3–4)",
+      "program_type": "PhD – Executive PhD 2025–2029 cohort (4 years)",
+      "total_course_local": "67950",
+      "year": 2025
+    }
+  ],
+  "fees_note": "All figures are official AMS published rates, VAT exempt, for the 2027–2028 intake unless stated otherwise (Executive MBA: 2026–2028 cohort; Executive PhD: 2027–2031 cohort). AMS is a graduate-only business school of the University of Antwerp: there are no bachelor/UG programmes, hence UG fees are null. Tuition is the same for domestic (EU/EEA) and international students; no separate international rate exists. Full-time MSc tuition covers the international study trip accommodation and breakfasts, campus facilities and company-visit transport, but not housing, food, visa, insurance or travel. AMS offers a limited number of partial merit/need scholarships covering 25%–50% of tuition for full-time master's students, plus Prodigy Finance, Brain Capital, WeMakeScholars and Deutsche Bildung loans. Programme fees are typically fixed for the cohort, but AMS reserves the right to index fees for later cohorts; students who defer pay any increase. Hostel figures are market rents for private student housing, as AMS does not operate its own residence.",
+  "total": 6
+}

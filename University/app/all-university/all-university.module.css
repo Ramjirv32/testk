@@ -39,6 +39,7 @@
 .rankPanel { background: #f8eee7; text-align: center; display: flex; flex-direction: column; align-items: center; padding: 25px 12px 0; }
 .rankPanel > span { font-size: 12px; color: #555d67; }
 .rankPanel > strong { font-size: 31px; line-height: 1.15; margin: 3px 0 24px; }
+.rankPanel > strong.rankBand { font-size: 20px; white-space: nowrap; letter-spacing: -.02em; }
 .rankPanel > div { border-top: 1px solid #d8dce0; width: calc(100% + 24px); padding: 17px 8px; display: grid; gap: 3px; }
 .rankPanel small { color: #656d77; }
 .rankPanel b { font-size: 18px; }
@@ -49,6 +50,7 @@
 .identity img { width: 80px; height: 80px; padding: 5px; border: 1px solid #d6dbe0; object-fit: contain; background: #fff; flex: 0 0 auto; }
 .identity h2 { font-size: 20px; line-height: 1.25; margin: 2px 0 6px; }
 .identity p { color: #505863; font-size: 14px; margin: 0 0 7px; }
+.identity p.rankDetail { color: #8a6a7c; font-size: 12px; line-height: 1.35; margin: -2px 0 7px; }
 .cardActions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .identity .cardActions a { display: inline-flex; align-items: center; min-height: 32px; padding: 6px 11px; border: 1px solid #dfb4cc; border-radius: 6px; color: #c81478; background: #fff; font-size: 12px; font-weight: 800; text-decoration: none; }
 .identity .cardActions a:first-child { color: #fff; border-color: #dc1984; background: linear-gradient(90deg, #d71986, #e084cd); }

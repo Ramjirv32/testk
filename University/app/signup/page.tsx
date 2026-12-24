@@ -2,19 +2,37 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { COUNTRIES, CountryData } from '@/lib/countries';
+import { getReturnToFromLocation, stashReturnTo } from '@/lib/crossApp';
+import { isValidEmail } from '@/lib/validateEmail';
+import LoadingScreen from '@/components/LoadingScreen';
 
 export default function SignupPage() {
   const router = useRouter();
-  const { signup } = useAuth();
+  const { signup, user, isLoading: authLoading } = useAuth();
+
+  // TRU Achievable drops users here with ?returnTo=<its signin URL>. Remember
+  // it so the account flow can hand the browser back once login completes.
+  useEffect(() => {
+    const returnTo = getReturnToFromLocation();
+    if (returnTo) stashReturnTo(returnTo);
+  }, []);
+
+  // Already-authenticated users should not reach the signup form.
+  useEffect(() => {
+    if (authLoading || !user) return;
+    router.replace(user.role === 'admin' ? '/admin' : '/student');
+  }, [authLoading, user, router]);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [accountExists, setAccountExists] = useState(false);
   const [success, setSuccess] = useState('');
+  const [agreed, setAgreed] = useState(false);
 
   const [selectedCountry, setSelectedCountry] = useState<string>('India');
   const [selectedDialCode, setSelectedDialCode] = useState<CountryData>(
@@ -30,7 +48,18 @@ export default function SignupPage() {
     dateOfBirth: '',
     ieltsAccess: true,
     greAccess: true,
+    toeflAccess: true,
   });
+
+  // Redirect once signup succeeds; cleanup cancels the timer if the user navigates away.
+  useEffect(() => {
+    if (!success) return;
+    const timer = setTimeout(() => {
+      const returnTo = getReturnToFromLocation();
+      router.replace(returnTo ? `/login?returnTo=${encodeURIComponent(returnTo)}` : '/login');
+    }, 4500);
+    return () => clearTimeout(timer);
+  }, [success, router]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -71,22 +100,31 @@ export default function SignupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!agreed) {
+      setError('Please accept the Terms & Conditions and Privacy Policy to continue.');
+      return;
+    }
     setIsLoading(true);
     setError('');
     setSuccess('');
+    setAccountExists(false);
 
-    // 1. Name validation: at least 3 characters
+    // 1. Name validation: 3-100 characters
     const trimmedName = formData.name.trim();
     if (!trimmedName || trimmedName.length < 3) {
       setError('Full Name must be at least 3 characters long');
       setIsLoading(false);
       return;
     }
+    if (trimmedName.length > 100) {
+      setError('Full Name must be 100 characters or fewer');
+      setIsLoading(false);
+      return;
+    }
 
     // 2. Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const trimmedEmail = formData.email.trim();
-    if (!trimmedEmail || !emailRegex.test(trimmedEmail)) {
+    if (!isValidEmail(trimmedEmail)) {
       setError('Please enter a valid email address (e.g., student@example.com)');
       setIsLoading(false);
       return;
@@ -95,6 +133,28 @@ export default function SignupPage() {
     // 3. Date of birth
     if (!formData.dateOfBirth) {
       setError('Date of birth is required');
+      setIsLoading(false);
+      return;
+    }
+    const dob = new Date(`${formData.dateOfBirth}T00:00:00`);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (Number.isNaN(dob.getTime())) {
+      setError('Please enter a valid date of birth');
+      setIsLoading(false);
+      return;
+    }
+    if (dob > today) {
+      setError('Date of birth cannot be in the future');
+      setIsLoading(false);
+      return;
+    }
+    let age = today.getFullYear() - dob.getFullYear();
+    if (today.getMonth() < dob.getMonth() || (today.getMonth() === dob.getMonth() && today.getDate() < dob.getDate())) {
+      age--;
+    }
+    if (age < 5) {
+      setError('You must be at least 5 years old to create an account');
       setIsLoading(false);
       return;
     }
@@ -117,15 +177,15 @@ export default function SignupPage() {
     const fullPhoneNumber = `${selectedDialCode.dial} ${cleanedPhone}`;
 
     // 6. Test selection
-    if (!formData.ieltsAccess && !formData.greAccess) {
-      setError('Please select at least one test (IELTS or GRE)');
+    if (!formData.ieltsAccess && !formData.greAccess && !formData.toeflAccess) {
+      setError('Please select at least one test (IELTS, GRE or TOEFL)');
       setIsLoading(false);
       return;
     }
 
-    // 7. Password validation: uppercase, lowercase, digit, min 6 characters
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters long');
+    // 7. Password validation: uppercase, lowercase, digit, min 8 characters
+    if (formData.password.length < 8) {
+      setError('Password must be at least 8 characters long');
       setIsLoading(false);
       return;
     }
@@ -164,15 +224,15 @@ export default function SignupPage() {
         selectedCountry,
         fullPhoneNumber,
         formData.greAccess,
-        formData.ieltsAccess
+        formData.ieltsAccess,
+        formData.toeflAccess
       );
-      setSuccess('Account created successfully! Redirecting to login...');
-
-      setTimeout(() => {
-        router.push('/login');
-      }, 2000);
+      setIsLoading(false);
+      setSuccess('Account created. Please check your email (and spam folder) to verify your address, then log in.');
     } catch (err: any) {
-      setError(err.message || 'Signup failed. Please try again.');
+      const message = err.message || 'Signup failed. Please try again.';
+      setError(message);
+      setAccountExists(/already exists|already registered|log in instead/i.test(message));
       setIsLoading(false);
     }
   };
@@ -180,50 +240,8 @@ export default function SignupPage() {
   return (
     <>
       {isLoading && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundColor: '#fff',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 9999
-        }}>
-          <div style={{
-            position: 'relative',
-            width: '200px',
-            height: '200px',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center'
-          }}>
-            <div className="spinner-ring" style={{
-              position: 'absolute',
-              width: '200px',
-              height: '200px',
-              border: '8px solid #f3f3f3',
-              borderTop: '8px solid #070642',
-              borderRadius: '50%'
-            }}></div>
-            <Image
-              src="/images/tru-icon.png"
-              alt="Loading"
-              width={100}
-              height={100}
-              style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                maxWidth: '100px',
-                zIndex: 1
-              }}
-              priority
-            />
-          </div>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundColor: '#fff' }}>
+          <LoadingScreen label="Creating account" />
         </div>
       )}
 
@@ -261,7 +279,7 @@ export default function SignupPage() {
         }
       `}} />
 
-      <div className="min-h-screen relative overflow-hidden" style={{ backgroundImage: 'url(/images/login-bg.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}>
+      <div className="auth-page min-h-screen relative overflow-hidden" style={{ backgroundImage: 'url(/images/login-bg.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}>
         <Link href="/" className="absolute top-5 left-5 z-20 border-2 border-white rounded-full p-3 hover:bg-white/10 transition">
           <Image
             src="/images/back-to-home.png"
@@ -291,13 +309,18 @@ export default function SignupPage() {
 
                   {error && (
                     <div className="alert alert-danger mb-4" role="alert" style={{ borderRadius: '12px', fontSize: '0.9rem', fontWeight: 500 }}>
-                      ⚠️ {error}
+                      {error}
+                      {accountExists && (
+                        <div className="mt-2">
+                          <Link href="/login" style={{ fontWeight: 700, textDecoration: 'underline', color: 'inherit' }}>Go to login</Link>
+                        </div>
+                      )}
                     </div>
                   )}
 
                   {success && (
                     <div className="alert alert-success mb-4" role="alert" style={{ borderRadius: '12px', fontSize: '0.9rem', fontWeight: 500 }}>
-                      ✅ {success}
+                      {success}
                     </div>
                   )}
 
@@ -458,6 +481,16 @@ export default function SignupPage() {
                           />
                           GRE
                         </label>
+                        <label className="d-flex align-items-center gap-2 m-0" style={{ cursor: 'pointer', fontSize: '0.95rem', fontWeight: 600, color: '#1e293b' }}>
+                          <input
+                            type="checkbox"
+                            name="toeflAccess"
+                            checked={formData.toeflAccess}
+                            onChange={handleCheckboxChange}
+                            style={{ width: '18px', height: '18px', accentColor: '#0f766e', cursor: 'pointer' }}
+                          />
+                          TOEFL
+                        </label>
                       </div>
                     </div>
 
@@ -466,7 +499,7 @@ export default function SignupPage() {
                       <input
                         type={showPassword ? 'text' : 'password'}
                         name="password"
-                        placeholder="Password (uppercase, lowercase, number)"
+                        placeholder="Password (8+ chars, uppercase, lowercase, number)"
                         value={formData.password}
                         onChange={handleChange}
                         className="form-control rounded-pill px-4 py-3"
@@ -480,8 +513,8 @@ export default function SignupPage() {
                         disabled={isLoading}
                       />
                       <i
-                        className={`fa ${showPassword ? 'fa-eye-slash' : 'fa-lock'} position-absolute`}
-                        style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d', cursor: 'pointer' }}
+                        className={`fa ${showPassword ? 'fa-eye' : 'fa-eye-slash'} password-toggle position-absolute`}
+                        style={{ top: '50%', transform: 'translateY(-50%)', color: '#6c757d', cursor: 'pointer' }}
                         onClick={() => setShowPassword(!showPassword)}
                       ></i>
                     </div>
@@ -505,10 +538,26 @@ export default function SignupPage() {
                         disabled={isLoading}
                       />
                       <i
-                        className={`fa ${showConfirmPassword ? 'fa-eye-slash' : 'fa-lock'} position-absolute`}
-                        style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d', cursor: 'pointer' }}
+                        className={`fa ${showConfirmPassword ? 'fa-eye' : 'fa-eye-slash'} password-toggle position-absolute`}
+                        style={{ top: '50%', transform: 'translateY(-50%)', color: '#6c757d', cursor: 'pointer' }}
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                       ></i>
+                    </div>
+
+                    {/* Consent */}
+                    <div className="form-check mb-3 d-flex align-items-start gap-2">
+                      <input
+                        className="form-check-input mt-1"
+                        type="checkbox"
+                        id="consent"
+                        checked={agreed}
+                        onChange={(e) => setAgreed(e.target.checked)}
+                        required
+                      />
+                      <label className="form-check-label" htmlFor="consent" style={{ fontSize: '0.85rem', color: '#e2e8f0' }}>
+                        I agree to the <Link href="/terms_condition" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'underline' }}>Terms &amp; Conditions</Link> and{' '}
+                        <Link href="/privacy_policy" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'underline' }}>Privacy Policy</Link>, and consent to processing my data for university guidance.
+                      </label>
                     </div>
 
                     {/* Submit Button */}
@@ -524,7 +573,7 @@ export default function SignupPage() {
                       }}
                       disabled={isLoading}
                     >
-                      {isLoading ? 'CREATING ACCOUNT...' : 'SIGN UP'}
+                      {isLoading ? <span className="btn-spinner" role="status" aria-label="Creating account" /> : 'SIGN UP'}
                     </button>
 
                     <div className="text-center">

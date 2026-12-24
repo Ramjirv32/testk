@@ -1,0 +1,94 @@
+{
+  "college_name": "Armenian State University of Economics",
+  "country": "Armenia",
+  "student_statistics": {
+    "canonical_name": "Armenian State University of Economics (ASUE)",
+    "country": "Armenia",
+    "data": {
+      "student_demographics": {
+        "demographics_history_3yr": [
+          {
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "total_students": 7000,
+            "undergraduate_students": null,
+            "year": 2026
+          },
+          {
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "total_students": 7000,
+            "undergraduate_students": null,
+            "year": 2025
+          },
+          {
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "total_students": 7000,
+            "undergraduate_students": null,
+            "year": 2024
+          }
+        ],
+        "full_time_students": null,
+        "gender_breakdown_by_level": {
+          "phd_researchers": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "postgraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "undergraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          }
+        },
+        "gender_ratio": {
+          "female_percent": null,
+          "male_percent": null
+        },
+        "part_time_students": null,
+        "phd_researchers": null,
+        "postgraduate_students": null,
+        "state_diversity": {
+          "in_state": null,
+          "international": null,
+          "out_of_state": null
+        },
+        "total_students": 7000,
+        "undergraduate_students": null
+      }
+    },
+    "data_sources": [
+      {
+        "title": "ASUE Official Website - Main information about ASUE",
+        "type": "official",
+        "url": "https://asue.am/en/asue/about/key-data"
+      },
+      {
+        "title": "Wikipedia - Armenian State University of Economics",
+        "type": "third_party",
+        "url": "https://en.wikipedia.org/wiki/Armenian_State_University_of_Economics"
+      },
+      {
+        "title": "ASUE Official Website",
+        "type": "official",
+        "url": "https://asue.am/en"
+      }
+    ],
+    "official_website": "https://asue.am",
+    "resolution_status": "resolved",
+    "tab": "student_statistics"
+  },
+  "total": 7
+}

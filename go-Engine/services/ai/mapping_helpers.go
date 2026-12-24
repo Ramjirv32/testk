@@ -97,9 +97,12 @@ func GetFloatFromAny(val interface{}) float64 {
 		return v
 	case int:
 		return float64(v)
+	case int64:
+		return float64(v)
 	case string:
-		clean := regexp.MustCompile(`[^\d\.]`).ReplaceAllString(v, "")
-		if f, err := strconv.ParseFloat(clean, 64); err == nil {
+		re := regexp.MustCompile(`([0-9]+(?:\.[0-9]+)?)`)
+		match := re.FindString(v)
+		if f, err := strconv.ParseFloat(match, 64); err == nil {
 			return f
 		}
 	}

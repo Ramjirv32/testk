@@ -1,0 +1,374 @@
+{
+  "university": "Badji Mokhtar University – Annaba",
+  "country": "Algeria",
+  "focus": "Departments & Faculties",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "unit_fields": [
+      "unit_name",
+      "unit_type",
+      "parent_unit",
+      "unit_link"
+    ]
+  },
+  "total_units": 47,
+  "organization": [
+    [
+      "Faculty of Sciences",
+      "faculty",
+      null,
+      "https://facsc.univ-annaba.dz/"
+    ],
+    [
+      "Department of Biochemistry",
+      "department",
+      "Faculty of Sciences",
+      "https://facsc.univ-annaba.dz/departements/biochimie/"
+    ],
+    [
+      "Department of Biology",
+      "department",
+      "Faculty of Sciences",
+      "https://facsc.univ-annaba.dz/departements/biologie/"
+    ],
+    [
+      "Department of Chemistry",
+      "department",
+      "Faculty of Sciences",
+      "https://facsc.univ-annaba.dz/departements/chimie/"
+    ],
+    [
+      "Department of Mathematics",
+      "department",
+      "Faculty of Sciences",
+      "https://facsc.univ-annaba.dz/departements/mathematiques/"
+    ],
+    [
+      "Department of Physics",
+      "department",
+      "Faculty of Sciences",
+      "https://facsc.univ-annaba.dz/departements/physique/"
+    ],
+    [
+      "Department of Marine Sciences",
+      "department",
+      "Faculty of Sciences",
+      "https://facsc.univ-annaba.dz/departements/sciences-de-la-mer/"
+    ],
+    [
+      "Department of Common Core in Matter Sciences",
+      "department",
+      "Faculty of Sciences",
+      "https://facsc.univ-annaba.dz/departements/tronc-commun-sciences-de-la-matiere/"
+    ],
+    [
+      "Department of Common Core in Nature and Life Sciences",
+      "department",
+      "Faculty of Sciences",
+      "https://facsc.univ-annaba.dz/enseignement-commun-en-sciences-de-la-nature-et-la-vie/"
+    ],
+    [
+      "Faculty of Technology",
+      "faculty",
+      null,
+      "https://factec.univ-annaba.dz/"
+    ],
+    [
+      "Department of Electronics",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/electronique/"
+    ],
+    [
+      "Department of Electrotechnics",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/electrotechnique/"
+    ],
+    [
+      "Department of Electromechanics",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/electromecanique/"
+    ],
+    [
+      "Department of Hydraulic Engineering",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/hydraulique/"
+    ],
+    [
+      "Department of Computer Science",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/informatique/"
+    ],
+    [
+      "Department of Civil Engineering",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/genie-civil/"
+    ],
+    [
+      "Department of Metallurgy and Materials Engineering",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/metallurgie-et-genie-des-materiaux/"
+    ],
+    [
+      "Department of Mechanical Engineering",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/genie-mecanique/"
+    ],
+    [
+      "Department of Process Engineering",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/genie-des-procedes/"
+    ],
+    [
+      "Department of Common Core in Science and Technology",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/enseignement-commun-en-sciences-et-technologie/"
+    ],
+    [
+      "Department of Common Core in Engineering Sciences",
+      "department",
+      "Faculty of Technology",
+      "https://factec.univ-annaba.dz/departements/enseignement-commun-en-sciences-de-l-ingenieur/"
+    ],
+    [
+      "Faculty of Earth Sciences",
+      "faculty",
+      null,
+      "https://facsct.univ-annaba.dz/"
+    ],
+    [
+      "Department of Regional Planning and Development",
+      "department",
+      "Faculty of Earth Sciences",
+      "https://facsct.univ-annaba.dz/departements/amenagement-du-territoire/"
+    ],
+    [
+      "Department of Architecture",
+      "department",
+      "Faculty of Earth Sciences",
+      "https://facsct.univ-annaba.dz/departements/architecture/"
+    ],
+    [
+      "Department of Geology",
+      "department",
+      "Faculty of Earth Sciences",
+      "https://facsct.univ-annaba.dz/departements/geologie/"
+    ],
+    [
+      "Department of Mining",
+      "department",
+      "Faculty of Earth Sciences",
+      "https://facsct.univ-annaba.dz/departements/mines/"
+    ],
+    [
+      "Faculty of Medicine",
+      "faculty",
+      null,
+      "https://facscm.univ-annaba.dz/"
+    ],
+    [
+      "Department of Medicine",
+      "department",
+      "Faculty of Medicine",
+      "https://facscm.univ-annaba.dz/departements/medecine/"
+    ],
+    [
+      "Department of Pharmacy",
+      "department",
+      "Faculty of Medicine",
+      "https://facscm.univ-annaba.dz/departements/pharmacie/"
+    ],
+    [
+      "Department of Dental Medicine",
+      "department",
+      "Faculty of Medicine",
+      "https://facscm.univ-annaba.dz/departements/medecine-dentaire/"
+    ],
+    [
+      "Faculty of Letters and Languages",
+      "faculty",
+      null,
+      "https://facll.univ-annaba.dz/"
+    ],
+    [
+      "Department of Arabic Language and Literature",
+      "department",
+      "Faculty of Letters and Languages",
+      "https://facll.univ-annaba.dz/departements/lettres-et-langue-arabe/"
+    ],
+    [
+      "Department of French Letters and Language",
+      "department",
+      "Faculty of Letters and Languages",
+      "https://facll.univ-annaba.dz/departements/lettres-et-langue-francaise/"
+    ],
+    [
+      "Department of English Letters and Language",
+      "department",
+      "Faculty of Letters and Languages",
+      "https://facll.univ-annaba.dz/departements/lettres-et-langue-anglaise/"
+    ],
+    [
+      "Department of Italian Letters and Language",
+      "department",
+      "Faculty of Letters and Languages",
+      "https://facll.univ-annaba.dz/departements/lettres-et-langue-italienne/"
+    ],
+    [
+      "Department of Translation and Interpretation",
+      "department",
+      "Faculty of Letters and Languages",
+      "https://facll.univ-annaba.dz/departements/interpretariat-et-traduction/"
+    ],
+    [
+      "Faculty of Humanities and Social Sciences",
+      "faculty",
+      null,
+      "https://facschs.univ-annaba.dz/"
+    ],
+    [
+      "Department of History and Archaeology",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%aa%d8%a7%d8%b1%d9%8a%d8%ae-%d9%88%d8%b9%d9%84%d9%85-%d8%a7%d9%84%d8%a2%d8%ab%d8%a7%d8%b1/"
+    ],
+    [
+      "Department of Physical and Sports Education",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%aa%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d8%a8%d8%af%d9%86%d9%8a%d8%a9-%d9%88-%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a9/"
+    ],
+    [
+      "Department of Philosophy",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d9%81%d9%84%d8%b3%d9%81%d8%a9/"
+    ],
+    [
+      "Department of Library Science and Documentation",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%b9%d9%84%d9%85-%d8%a7%d9%84%d9%85%d9%83%d8%aa%d8%a8%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d9%88%d8%ab%d9%8a%d9%82/"
+    ],
+    [
+      "Department of Sociology and Demography",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%b9%d9%84%d9%85-%d8%a7%d9%84%d8%a5%d8%ac%d8%aa%d9%85%d8%a7%d8%b9-%d9%88%d8%a7%d9%84%d8%af%d9%8a%d9%85%d9%88%d8%ba%d8%b1%d8%a7%d9%81%d9%8a%d8%a7/"
+    ],
+    [
+      "Department of Psychology and Speech Therapy (Orthophony)",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%b9%d9%84%d9%85-%d8%a7%d9%84%d9%86%d9%81%d8%b3-%d9%88%d8%a7%d9%84%d8%a3%d8%b1%d8%b7%d9%88%d9%81%d9%88%d9%86%d9%8a%d8%a7/"
+    ],
+    [
+      "Department of Information and Communication Sciences",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%b9%d9%84%d9%88%d9%85-%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%85-%d9%88%d8%a7%d9%84%d8%a7%d8%aa%d8%b5%d8%a7%d9%84/"
+    ],
+    [
+      "Department of Common Core in Humanities",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%aa%d8%b9%d9%84%d9%8a%d9%85-%d9%84%d9%84%d8%ac%d8%b0%d8%b9-%d8%a7%d9%84%d9%85%d8%b4%d8%aa%d8%b1%d9%83-%d9%84%d9%84%d8%b9%d9%84%d9%88%d9%85-%d8%a7%d9%84%d8%a7%d9%86/"
+    ],
+    [
+      "Department of Common Core in Social Sciences",
+      "department",
+      "Faculty of Humanities and Social Sciences",
+      "https://facschs.univ-annaba.dz/%d8%a7%d9%84%d8%a3%d9%82%d8%b3%d8%a7%d9%85/%d9%82%d8%b3%d9%85-%d8%a7%d9%84%d8%aa%d8%b9%d9%84%d9%8a%d9%85-%d9%84%d9%84%d8%ac%d8%b0%d8%b9-%d8%a7%d9%84%d9%85%d8%b4%d8%aa%d8%b1%d9%83-%d9%84%d9%84%d8%b9%d9%84%d9%88%d9%85-%d8%a7%d9%84%d8%a7%d8%ac/"
+    ],
+    [
+      "Faculty of Law and Political Science",
+      "faculty",
+      null,
+      "https://facdr.univ-annaba.dz/"
+    ],
+    [
+      "Department of Public Law",
+      "department",
+      "Faculty of Law and Political Science",
+      "https://facdr.univ-annaba.dz/?p=188"
+    ],
+    [
+      "Department of Private Law",
+      "department",
+      "Faculty of Law and Political Science",
+      "https://facdr.univ-annaba.dz/?p=18449"
+    ],
+    [
+      "Department of Political Science",
+      "department",
+      "Faculty of Law and Political Science",
+      "https://facdr.univ-annaba.dz/?p=186"
+    ],
+    [
+      "Faculty of Economic, Commercial and Management Sciences",
+      "faculty",
+      null,
+      "https://facsceg.univ-annaba.dz/"
+    ],
+    [
+      "Department of Economic Sciences",
+      "department",
+      "Faculty of Economic, Commercial and Management Sciences",
+      "https://facsceg.univ-annaba.dz/departements/sciences-economiques/"
+    ],
+    [
+      "Department of Management Sciences",
+      "department",
+      "Faculty of Economic, Commercial and Management Sciences",
+      "https://facsceg.univ-annaba.dz/departements/sciences-de-gestion/"
+    ],
+    [
+      "Department of Financial Sciences",
+      "department",
+      "Faculty of Economic, Commercial and Management Sciences",
+      "https://facsceg.univ-annaba.dz/departements/sciences-financieres/"
+    ],
+    [
+      "Department of Common Core in Economic, Commercial and Management Sciences",
+      "department",
+      "Faculty of Economic, Commercial and Management Sciences",
+      "https://facsceg.univ-annaba.dz/departements/tronc-commun/"
+    ]
+  ],
+  "research_institutes": [
+    "Medical Simulation Center (Centre de Simulation Médicale - Faculty of Medicine)",
+    "Scientific and Technical Research Centre in Welding and Control (Centre de Recherche Scientifique et Technique en Soudage et Contrôle - CSC)",
+    "Scientific and Technical Research Centre in Physico-Chemical Analysis (Centre de Recherche Scientifique & Technique en Analyse Physico-chimique - CRAPC)",
+    "University Business Incubator (L'incubateur de l'UBMA)",
+    "Annaba University Hospital Center (CHU Annaba - affiliated hospital center)"
+  ],
+  "notes": "Badji Mokhtar University – Annaba (UBMA) operates across 8 faculties comprising 39 specialized and foundational common-core (Tronc Commun) departments under Algerian LMD (Licence, Master, Doctorat) regulations. Standalone national research centers (CSC, CRAPC) and higher national schools (ENSTI Annaba, EPSSG Annaba) operate in close institutional partnership on and around the Annaba university sites.",
+  "sources": [
+    "[Priority 1 - Official] Badji Mokhtar University Portal: https://www.univ-annaba.dz/nos-facultes/",
+    "[Priority 1 - Official] UBMA Faculty of Sciences: https://facsc.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Technology: https://factec.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Earth Sciences: https://facsct.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Medicine: https://facscm.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Letters and Languages: https://facll.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Humanities and Social Sciences: https://facschs.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Law and Political Science: https://facdr.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Economic, Commercial and Management Sciences: https://facsceg.univ-annaba.dz/",
+    "[Priority 3 - Ranking] QS Arab Region University Rankings (2026/2027): https://www.topuniversities.com/universities/badji-mokhtar-annaba-university",
+    "[Priority 3 - Ranking] Times Higher Education World University Rankings (2026/2027): https://www.timeshighereducation.com/world-university-rankings/badji-mokhtar-university-annaba",
+    "[Priority 3 - Ranking] US News Best Global Universities (2026/2027): https://www.usnews.com/education/best-global-universities/universite-badji-mokhtar-annaba-529722"
+  ],
+  "rankings": {
+    "qs": "#110 (QS Arab Region Rankings 2026/2027)",
+    "us_news": "#1960 Global / #5 in Algeria (Best Global Universities 2026/2027)",
+    "the": "#1601–1800 (THE World University Rankings 2026/2027)"
+  }
+}

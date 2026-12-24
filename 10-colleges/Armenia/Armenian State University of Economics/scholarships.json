@@ -1,0 +1,114 @@
+{
+  "university": "Armenian State University of Economics",
+  "country": "Armenia",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 7,
+  "scholarships": [
+    [
+      "ASUE Nominal Scholarships (Named Excellence Scholarships)",
+      "UG",
+      "merit",
+      "Monthly stipend awarded per academic semester",
+      "Top undergraduate students (typically 3rd and 4th year across ASUE faculties) with outstanding academic performance (high GPA), research engagement, and active student participation; awarded to 7 top students each semester",
+      "March 01",
+      "domestic",
+      "https://asue.am/en/student/tuition-payment-discounts"
+    ],
+    [
+      "ASUE Institutional Tuition Fee Discounts & Compensation (Social & Academic Categories)",
+      "all levels",
+      "fee waiver",
+      "10% to 100% partial or full tuition compensation",
+      "Paid-system students enrolled at ASUE meeting social disadvantage or high academic merit criteria in accordance with Armenian Higher Education regulations (students from socially vulnerable families, 1st/2nd degree disability, orphaned students, military service veterans, children of fallen soldiers)",
+      "March 06",
+      "domestic",
+      "https://asue.am/en/student/tuition-payment-discounts"
+    ],
+    [
+      "State Funded Free Tuition Places (State Student Benefits System)",
+      "UG",
+      "government",
+      "100% full tuition reimbursement by the Republic of Armenia",
+      "High admission exam/threshold scores on state entrance examinations or highest academic rating/GPA among enrolled cohort across bachelor's faculties",
+      "July 15",
+      "domestic",
+      "https://asue.am/en"
+    ],
+    [
+      "State Funded Master's Degree Tuition Reimbursement",
+      "PG",
+      "government",
+      "100% full tuition reimbursement by the state",
+      "Applicants to full-time master's degree programs admitted to state-funded quota seats based on bachelor's GPA and master's threshold entrance exam performance",
+      "June 20",
+      "domestic",
+      "https://asue.am/en/pages/ma-admission-2024-2025"
+    ],
+    [
+      "State Postgraduate / PhD Stipend & Tuition Coverage (Aspirantura)",
+      "PhD",
+      "PhD stipend",
+      "100% tuition waiver plus monthly state research stipend",
+      "Candidates admitted to full-time state-ordered PhD/Aspirantura places via competitive subject and language examinations administered under Ministry of Education, Science, Culture and Sports (ESCS) guidelines",
+      "July 01",
+      "domestic",
+      "https://asue.am/en"
+    ],
+    [
+      "ASUE CFA Institute Student Scholarships",
+      "UG",
+      "merit",
+      "Reduction of CFA exam registration fee to $600 and full waiver of one-time enrollment fee (~$1,000 benefit)",
+      "Enrolled ASUE bachelor's students in Finance; evaluated on academic standing, motivation statement, and professional career goals",
+      "October 15",
+      "all",
+      "https://asue.am/en"
+    ],
+    [
+      "Student Council Nominal Scholarship",
+      "UG",
+      "merit",
+      "Semester-based monetary award stipend",
+      "Undergraduate students demonstrating strong academic achievement and distinguished leadership/contributions to ASUE student self-governance and community life",
+      "March 01",
+      "domestic",
+      "https://asue.am/en/student/tuition-payment-discounts"
+    ]
+  ],
+  "government_scholarships": [
+    "Republic of Armenia State Academic Scholarships & Social Student Benefits (Ministry of Education, Science, Culture and Sports - RA)",
+    "Fund for Armenian Relief (FAR) Matevosian & Higher Education Scholarship Programs",
+    "Armenian Educational Foundation (AEF) Tuition Scholarships",
+    "Hrayr and Anna Hovnanian Foundation Higher Education Scholarships",
+    "Erasmus+ ICM Mobility Grants for Armenian Higher Education Institutions"
+  ],
+  "notes": "Higher education in Armenia operates on a dual-track system: a merit-based free education track funded directly by the State budget (state order / student benefit system) and a paid education track. For paid track students at ASUE, the university allocates partial tuition discounts (ranging from 10% to 100%) to hundreds of students every semester based on socioeconomic need and GPA thresholds as mandated by the RA Law on Higher Education. International students typically enroll in the paid track and pay distinct foreign student fee rates (approx. $2,500/year) and are generally excluded from state-funded tuition subsidies unless admitted under specific bilateral intergovernmental treaties.",
+  "sources": [
+    "Tier 1: https://asue.am/en/student/tuition-payment-discounts",
+    "Tier 1: https://asue.am/am/student/tuition-payment-discounts",
+    "Tier 1: https://asue.am/en/pages/ma-admission-2024-2025",
+    "Tier 1: https://asue.am/en/admission/admission-2021-2022/-reasons-to-become-asue-student",
+    "Tier 2: https://escs.am/en (Ministry of Education, Science, Culture and Sport of the Republic of Armenia)",
+    "Tier 2: https://farusa.org/ (Fund for Armenian Relief)",
+    "Tier 3: https://www.timeshighereducation.com/world-university-rankings/armenian-state-university-economics",
+    "Tier 3: https://www.topuniversities.com/universities/armenian-state-university-economics"
+  ],
+  "rankings": {
+    "qs": "241-250 (QS EECA)",
+    "us_news": null,
+    "the": "Reporter / Impact 1501+"
+  }
+}

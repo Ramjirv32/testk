@@ -1,0 +1,119 @@
+{
+  "college_name": "Antwerp Management School",
+  "country": "Belgium",
+  "student_statistics": {
+    "canonical_name": "Antwerp Management School",
+    "country": "Belgium",
+    "data": {
+      "student_demographics": {
+        "demographics_history_3yr": [
+          {
+            "phd_researchers": 75,
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_students": 0,
+            "year": 2026
+          },
+          {
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_students": null,
+            "year": 2025
+          },
+          {
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_students": null,
+            "year": 2024
+          }
+        ],
+        "full_time_students": null,
+        "gender_breakdown_by_level": {
+          "phd_researchers": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": 75
+          },
+          "postgraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "undergraduate": {
+            "female": 0,
+            "female_percent": null,
+            "male": 0,
+            "male_percent": null,
+            "total": 0
+          }
+        },
+        "gender_ratio": {
+          "female_percent": null,
+          "male_percent": null
+        },
+        "part_time_students": null,
+        "phd_researchers": 75,
+        "postgraduate_students": null,
+        "state_diversity": {
+          "in_state": 30,
+          "international": 70,
+          "out_of_state": null
+        },
+        "total_students": null,
+        "undergraduate_students": 0
+      }
+    },
+    "data_sources": [
+      {
+        "title": "Antwerp Management School - Official site (About AMS)",
+        "type": "official_institution",
+        "url": "https://www.antwerpmanagementschool.be/en/about-ams"
+      },
+      {
+        "title": "Full-time master's programs overview - official international student share (70% from abroad) and student nationalities",
+        "type": "official_institution",
+        "url": "https://www.antwerpmanagementschool.be/en/overview-ftm"
+      },
+      {
+        "title": "PhD candidates \u0026 their research - official list of 75 current PhD candidates",
+        "type": "official_institution",
+        "url": "https://www.antwerpmanagementschool.be/en/phd-students"
+      },
+      {
+        "title": "Official program catalog (43 programs, postgraduate-only offering)",
+        "type": "official_institution",
+        "url": "https://www.antwerpmanagementschool.be/en/program"
+      },
+      {
+        "title": "History of Antwerp Management School",
+        "type": "official_institution",
+        "url": "https://www.antwerpmanagementschool.be/en/about-ams/history"
+      },
+      {
+        "title": "Programs for Young Potentials (no undergraduate programs offered)",
+        "type": "official_institution",
+        "url": "https://www.antwerpmanagementschool.be/en/program/programs-for-young-potentials"
+      },
+      {
+        "title": "Programs for Experienced Professionals",
+        "type": "official_institution",
+        "url": "https://www.antwerpmanagementschool.be/en/program/programs-for-experienced-professionals"
+      },
+      {
+        "title": "Full-time master's student's guide",
+        "type": "official_institution",
+        "url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students"
+      }
+    ],
+    "official_website": "https://www.antwerpmanagementschool.be/en",
+    "resolution_status": "resolved",
+    "tab": "student_statistics"
+  },
+  "total": 7
+}

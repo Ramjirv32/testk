@@ -2,11 +2,20 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
+import LoadingScreen from '@/components/LoadingScreen'
 
 export default function AdminLoginPage() {
-  const { login } = useAuth()
+  const { login, user, canAccessAdmin, isLoading: authLoading } = useAuth()
+
+  // Panel-eligible admins skip the login form; other roles stay put.
+  useEffect(() => {
+    if (authLoading || !user) return
+    // Full navigation so a stale build can never leave the loader spinning.
+    if (canAccessAdmin()) window.location.replace('/admin')
+    else if (user.role !== 'admin') window.location.replace('/student')
+  }, [authLoading, user, canAccessAdmin])
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
@@ -38,76 +47,17 @@ export default function AdminLoginPage() {
     }
   }
 
+  if (authLoading || (user && canAccessAdmin())) {
+    return <LoadingScreen />;
+  }
+
   return (
     <>
       {isLoading && (
-        <div
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            backgroundColor: '#fff',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            zIndex: 9999,
-          }}
-        >
-          <div
-            style={{
-              position: 'relative',
-              width: '200px',
-              height: '200px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <div
-              className="spinner-ring"
-              style={{
-                position: 'absolute',
-                width: '200px',
-                height: '200px',
-                border: '8px solid #f3f3f3',
-                borderTop: '8px solid #070642',
-                borderRadius: '50%',
-              }}
-            ></div>
-            <Image
-              src="/images/tru-icon.png"
-              alt="Loading"
-              width={100}
-              height={100}
-              style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                maxWidth: '100px',
-                zIndex: 1,
-              }}
-              priority
-            />
-          </div>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, backgroundColor: '#fff' }}>
+          <LoadingScreen label="Logging in" />
         </div>
       )}
-
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-        @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-        .spinner-ring {
-          animation: spin 1s linear infinite;
-        }
-      `,
-        }}
-      />
 
       <div
         className="min-h-screen relative overflow-hidden"

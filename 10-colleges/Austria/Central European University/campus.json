@@ -1,0 +1,318 @@
+{
+  "campus": {
+    "academic_and_labs": [
+      {
+        "capacity": 0,
+        "department": "CEU Library",
+        "equipment": [
+          "Multimedia production workstations",
+          "Video editing and post-production software",
+          "Recording and podcast equipment"
+        ],
+        "industry_partner": null,
+        "name": "Media Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "CEU Library",
+        "equipment": [
+          "Audio recording and mixing equipment",
+          "Sound editing workstations"
+        ],
+        "industry_partner": null,
+        "name": "Audio Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "Campus IT / Library",
+        "equipment": [
+          "Networked PCs with internet access",
+          "Data science and statistical software",
+          "Printers and scanners"
+        ],
+        "industry_partner": null,
+        "name": "Computer Labs"
+      }
+    ],
+    "campus_overview": {
+      "campus_area": "Approx. 21,000 m2 leased six-storey building at Quellenstrasse 51-55, 1100 Vienna (accreditation filings cite 19,516-21,000 m2 of renovated space)",
+      "campus_setting": "Urban; Favoriten, Vienna's multicultural 10th district, near Vienna Central Station (Hauptbahnhof)",
+      "facilities_summary": "CEU's entire Vienna operation is housed in a single refurbished building at Quellenstrasse 51-55. Following a multi-million Euro refurbishment, every classroom has smartboards plus microphones and cameras for hybrid/video-conference teaching. The building contains a 200-seat auditorium, a tiered classroom, 37 classrooms, the CEU Library (with Media Lab and Audio Lab), three computer labs, PhD labs, lounges, a cafe/restaurant (Leonardi by Eurest Austria) on the ground floor, a baby room (1st floor, block C), and central administration. Campus opening hours are 07:00-23:00 on weekdays and 08:00-21:00 at weekends; a staffed front desk and campus security operate from the entrance hall. CEU does not operate its own dormitories in Vienna: students arrange housing through public/private providers or the CEU-contracted student residence (about EUR 500 per month).",
+      "green_cover_percent": null
+    },
+    "data_sources": [
+      {
+        "title": "CEU Campus | Vienna and Budapest",
+        "type": "official",
+        "url": "https://www.ceu.edu/campus"
+      },
+      {
+        "title": "Student Life at Central European University in Vienna",
+        "type": "official",
+        "url": "https://www.ceu.edu/student-life/vienna"
+      },
+      {
+        "title": "CEU Library statistics (2025 calendar year)",
+        "type": "official",
+        "url": "https://library.ceu.edu/about/library-statistics"
+      },
+      {
+        "title": "CEU Library - Places to study",
+        "type": "official",
+        "url": "https://library.ceu.edu/using-library/places-study"
+      },
+      {
+        "title": "CEU Library hours and locations",
+        "type": "official",
+        "url": "https://library.ceu.edu/using-library/hours-and-locations"
+      },
+      {
+        "title": "Accommodation (CEU does not operate its own dormitories)",
+        "type": "official",
+        "url": "https://www.ceu.edu/student-life/arriving/accommodation"
+      },
+      {
+        "title": "Annual Cost of Attendance (contracted student residence)",
+        "type": "official",
+        "url": "https://www.ceu.edu/admission/undergraduate/tuition-fees/cost-of-attendance"
+      },
+      {
+        "title": "Vienna Medical Center (AT)",
+        "type": "official",
+        "url": "https://www.ceu.edu/info-current-students/health-care/medical-services/vienna-medical-center"
+      },
+      {
+        "title": "Psychological Counselling",
+        "type": "official",
+        "url": "https://www.ceu.edu/info-current-students/health-care/medical-services/counseling"
+      },
+      {
+        "title": "Emergency Services",
+        "type": "official",
+        "url": "https://www.ceu.edu/studentlife/onlineorientation/emergency-services"
+      },
+      {
+        "title": "AQ Austria accreditation review report - CEU PU campus size and facilities",
+        "type": "government",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2025-04/pu016ceupuinstaccrreviewreport.pdf"
+      },
+      {
+        "title": "AQ Austria programme accreditation report (21,000 m2, 200-seat auditorium, 37 classrooms)",
+        "type": "government",
+        "url": "https://aq.ac.at/de/akkreditierte-hochschulen-studien/dokumente-entscheidungen-pu/PU16_CEU_PU_CL9_Economics_report_on_outcome.pdf"
+      }
+    ],
+    "digital_library": {
+      "e_journals_subscriptions": [
+        "68,734 online periodicals accessible",
+        "113 databases (82 full-text, 7 indexing/abstract, 24 other)",
+        "24 print journal subscriptions",
+        "240,209 e-books",
+        "20,745 theses (online from 2007)"
+      ],
+      "features": [
+        "2,231 m2 open-access floor with 1,308 shelf metres",
+        "188 reading spaces and 53 networked PCs",
+        "7 printers/scanners and full Wi-Fi coverage",
+        "Bookable Co-Lab collaboration rooms",
+        "Media Lab and Audio Lab on the same floor",
+        "Course reserves and 24/7 off-campus access to e-resources",
+        "Hand-activated doors and accessible entrance",
+        "Open-shelf collections in social sciences, humanities, law and environmental sciences"
+      ],
+      "name": "CEU Library - Vienna (Quellenstrasse 51, 1st floor)",
+      "print_volumes": 175244,
+      "seating_capacity": 188,
+      "timings": "Semester: Monday-Friday 08:30-22:00, Saturday-Sunday 12:00-20:00 (staffed service Monday-Friday 10:00-18:00); reduced hours during semester breaks and summer"
+    },
+    "facilities": [
+      {
+        "campus_location": "Quellenstrasse 51-55, Vienna campus",
+        "category": "Lecture and events venue",
+        "description": "200-seat auditorium created during the campus refurbishment for high-profile lectures, conferences and large events",
+        "equipment": [
+          "Audio-visual and video-conferencing systems"
+        ],
+        "facility_id": "ceu-vie-auditorium",
+        "name": "CEU Auditorium",
+        "opening_hours": "Campus hours: weekdays 07:00-23:00, weekends 08:00-21:00",
+        "services": [
+          "Lectures",
+          "Conferences",
+          "Public events"
+        ],
+        "source_url": "https://www.ceu.edu/student-life/vienna"
+      },
+      {
+        "campus_location": "Quellenstrasse 51-55, Vienna campus",
+        "category": "Teaching space",
+        "description": "37 classrooms, each equipped with smartboards plus microphones and cameras for hybrid teaching, and a tiered classroom for larger lectures",
+        "equipment": [
+          "Smartboards",
+          "Microphones",
+          "Cameras",
+          "Video-conferencing systems"
+        ],
+        "facility_id": "ceu-vie-classrooms",
+        "name": "Classrooms and tiered lecture room",
+        "opening_hours": "Campus hours: weekdays 07:00-23:00, weekends 08:00-21:00",
+        "services": [
+          "Seminars",
+          "Lectures",
+          "Hybrid and video-conference classes"
+        ],
+        "source_url": "https://www.ceu.edu/student-life/vienna"
+      },
+      {
+        "campus_location": "1st floor, Quellenstrasse 51-55, Vienna campus",
+        "category": "Library and study space",
+        "description": "2,231 m2 open-access library with 188 reading spaces, 53 networked PCs, 1,308 shelf metres of print collections, collaboration rooms and multimedia labs",
+        "equipment": [
+          "53 networked PCs",
+          "7 printers/scanners",
+          "Large-screen workstations",
+          "Full Wi-Fi coverage"
+        ],
+        "facility_id": "ceu-vie-library",
+        "name": "CEU Library (Vienna)",
+        "opening_hours": "Mon-Fri 08:30-22:00; Sat-Sun 12:00-20:00 during semester (reduced in breaks)",
+        "services": [
+          "Borrowing and course reserves",
+          "Research help and library training",
+          "Interlibrary loan and document delivery",
+          "Off-campus access to e-resources",
+          "Printing, scanning and copying"
+        ],
+        "source_url": "https://library.ceu.edu/about/library-statistics"
+      },
+      {
+        "campus_location": "Ground floor, Quellenstrasse 51, 1100 Vienna",
+        "category": "Dining",
+        "description": "Campus cafe/restaurant operated by Eurest Austria, the main on-site food and beverage outlet",
+        "equipment": [],
+        "facility_id": "ceu-vie-cafe",
+        "name": "Leonardi by Eurest Austria",
+        "opening_hours": null,
+        "services": [
+          "Coffee and snacks",
+          "Meals"
+        ],
+        "source_url": "https://www.ceu.edu/campus"
+      },
+      {
+        "campus_location": "Baby room: 1st floor, block C, next to washrooms; child-friendly bookable office: 2nd floor",
+        "category": "Family facilities",
+        "description": "Quiet room for nursing and young children, plus a bookable kid-friendly office for community members with children",
+        "equipment": [],
+        "facility_id": "ceu-vie-babyroom",
+        "name": "Baby room and child-friendly office",
+        "opening_hours": "Campus hours",
+        "services": [
+          "Nursing and quiet space",
+          "Bookable child-friendly office"
+        ],
+        "source_url": "https://www.ceu.edu/campus"
+      },
+      {
+        "campus_location": "Entrance hall, Quellenstrasse 51-55",
+        "category": "Campus services and security",
+        "description": "Visitor passes, lost and found, deliveries and 24-hour-style campus security contact point during opening hours; CCTV and access control for non-public areas",
+        "equipment": [
+          "Access-control and CCTV systems"
+        ],
+        "facility_id": "ceu-vie-frontdesk",
+        "name": "Reception / Front Desk and campus security",
+        "opening_hours": "Front desk: weekdays 08:00-20:00; security during campus opening hours",
+        "services": [
+          "Visitor passes",
+          "Campus security",
+          "Information and directions",
+          "Emergency response coordination"
+        ],
+        "source_url": "https://www.ceu.edu/campus"
+      }
+    ],
+    "health_and_sustainability": {
+      "emergency": "European emergency number 112; ambulance 144; fire brigade 122; police 133. CEU Vienna campus security: +43 1 25230 7911 and +43 676 8415 8224 during campus opening hours; front desk +43 1 25230 7111 (08:00-20:00 weekdays).",
+      "green_initiatives": [
+        {
+          "metric": "Approx. 21,000 m2 refurbished campus at Quellenstrasse 51-55",
+          "title": "Adaptive reuse of an existing office building instead of new construction"
+        },
+        {
+          "metric": "Bike parking stands at both the front and back campus entrances, linked to Vienna's 1,400 km cycle network",
+          "title": "Bicycle commuting infrastructure"
+        },
+        {
+          "metric": "240,209 e-books and 68,734 online periodicals available 24/7 remotely",
+          "title": "Paperless/digital access to library collections"
+        }
+      ],
+      "medical_center": "Vienna Medical Center on campus at Quellenstrasse 51; the doctor on duty (Dr. Johanna Kropej) provides regular consultations, examinations and treatment - a valid CEU ID card and Austrian public or private health insurance are required. Psychological Counseling is on the 1st floor, rooms A108/A109, offering free confidential short-term counseling (up to 8 sessions per academic year)."
+    },
+    "hostels_and_accommodation": {
+      "blocks": [],
+      "dining_mess": {
+        "menu_system": null,
+        "type": "Campus cafe/restaurant: Leonardi by Eurest Austria on the ground floor at Quellenstrasse 51, 1100 Vienna; CEU does not operate residential hostels or a mess system, and students in the contracted residence self-cater or use campus/city dining"
+      },
+      "total_capacity": 0
+    },
+    "key_metrics": {
+      "bus_fleet": null,
+      "library_volumes": "175,244 print books; 451,044 total items including 240,209 e-books (2025 statistics)",
+      "residential_beds": "0 university-operated beds; CEU has no own dormitories in Vienna (contracted student residence available at approx. EUR 500/month)",
+      "specialized_labs": "Three computer labs, a media production lab, an audio lab, and PhD labs",
+      "total_area": "Approx. 21,000 m2 (leased campus building, Quellenstrasse 51-55)"
+    },
+    "sports_and_fitness": [
+      {
+        "amenities": [
+          "Yoga",
+          "Dance and aerobics",
+          "Fitness and conditioning classes",
+          "Community sports events (e.g., Autumn Sports Week, annual Sports Day)"
+        ],
+        "facility": "CEU recreational sports programme (Vienna)",
+        "specifications": "Each term CEU invites all Vienna students to register for a selection of sports and movement classes running in the afternoon and evening; classes are organized around the city rather than in a dedicated campus sports hall",
+        "type": "Instructor-led sports and fitness classes"
+      },
+      {
+        "amenities": [
+          "Swimming pools",
+          "Gyms and weight-training studios",
+          "Dance and yoga studios",
+          "1,400 km of city cycle paths"
+        ],
+        "facility": "Municipal and private sports facilities in Vienna",
+        "specifications": "CEU has no dedicated on-campus gym or stadium in Vienna; students use Vienna's extensive public and private gyms, studios and pools, including city indoor pools such as Amalienbad used for CEU well-being events",
+        "type": "City sports infrastructure used by students"
+      }
+    ],
+    "transport_and_connectivity": {
+      "coverage": "No university shuttle bus service; the campus is served by Vienna's public transport network (U-Bahn, trams, S-Bahn and mainline rail). Vienna International Airport is reachable via S-Bahn S7/Railjet to the city centre then U1 to Reumannplatz, via the City Airport Train (CAT), or by the Vienna Airport Bus to Hauptbahnhof followed by tram D. Bicycle parking stands are at the front and back entrances; on-site car parking is reserved for employees, with limited short-term student parking bookable.",
+      "fleet_count": null,
+      "nearest_transit": [
+        {
+          "distance": "Approx. 200 m (short walk)",
+          "hub": "Reumannplatz (U1 metro line)"
+        },
+        {
+          "distance": "Approx. 1 km",
+          "hub": "Absberggasse (tram D)"
+        },
+        {
+          "distance": "Approx. 0.9 km",
+          "hub": "Schrankenberggasse (trams 6 and 11)"
+        },
+        {
+          "distance": "Approx. 1 km",
+          "hub": "Wien Hauptbahnhof (main railway station)"
+        }
+      ]
+    }
+  },
+  "college_name": "Central European University",
+  "country": "Austria",
+  "total": 10
+}

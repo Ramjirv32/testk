@@ -1,0 +1,128 @@
+{
+  "university": "Antwerp Management School",
+  "country": "Belgium",
+  "focus": "Departments & Faculties",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "unit_fields": [
+      "unit_name",
+      "unit_type",
+      "parent_unit",
+      "unit_link"
+    ]
+  },
+  "total_units": 15,
+  "organization": [
+    [
+      "Antwerp Management School",
+      "school",
+      null,
+      "https://www.antwerpmanagementschool.be/en"
+    ],
+    [
+      "Full-Time Master's Programs",
+      "department",
+      "Antwerp Management School",
+      "https://www.antwerpmanagementschool.be/en/program/full-time-masters-programs"
+    ],
+    [
+      "Executive Education & Executive Master's Programs",
+      "department",
+      "Antwerp Management School",
+      "https://www.antwerpmanagementschool.be/en/program/programs-for-experienced-professionals"
+    ],
+    [
+      "Executive PhD Program",
+      "department",
+      "Antwerp Management School",
+      "https://www.antwerpmanagementschool.be/en/program/executive-phd-program"
+    ],
+    [
+      "Customized Programs & Corporate Learning",
+      "department",
+      "Antwerp Management School",
+      "https://www.antwerpmanagementschool.be/en/tailor-made"
+    ],
+    [
+      "Enabling Human Impact",
+      "institute",
+      "Antwerp Management School",
+      "https://www.antwerpmanagementschool.be/en/research/human-impact"
+    ],
+    [
+      "Leading Organizational Transformation",
+      "institute",
+      "Antwerp Management School",
+      "https://www.antwerpmanagementschool.be/en/research/leading-organizational-transformation"
+    ],
+    [
+      "Creating Smart Ecosystems",
+      "institute",
+      "Antwerp Management School",
+      "https://www.antwerpmanagementschool.be/en/research/creating-smart-ecosystems"
+    ],
+    [
+      "Next Generation Work Competence Center",
+      "center",
+      "Enabling Human Impact",
+      "https://www.antwerpmanagementschool.be/en/research/human-impact/future-of-work"
+    ],
+    [
+      "Future Leadership Competence Center",
+      "center",
+      "Enabling Human Impact",
+      "https://www.antwerpmanagementschool.be/en/research/human-impact/future-of-leadership"
+    ],
+    [
+      "Business Design & Innovation Competence Center",
+      "center",
+      "Leading Organizational Transformation",
+      "https://www.antwerpmanagementschool.be/en/research/leading-organizational-transformation/design-innovation"
+    ],
+    [
+      "Digital Innovation Competence Center",
+      "center",
+      "Leading Organizational Transformation",
+      "https://www.antwerpmanagementschool.be/en/research/leading-organizational-transformation/digital-innovation"
+    ],
+    [
+      "Smart Ecosystems & Networks Competence Center",
+      "center",
+      "Creating Smart Ecosystems",
+      "https://www.antwerpmanagementschool.be/en/research/creating-smart-ecosystems"
+    ],
+    [
+      "Faculty of Business and Economics (University of Antwerp)",
+      "faculty",
+      null,
+      "https://www.uantwerpen.be/en/about-uantwerp/faculties/faculty-of-business-and-economics/"
+    ],
+    [
+      "Centre for Maritime and Air Transport Management (C-MAT)",
+      "center",
+      "Antwerp Management School",
+      "https://www.uantwerpen.be/en/centres/c-mat/"
+    ]
+  ],
+  "research_institutes": [
+    "Research Domain Enabling Human Impact",
+    "Research Domain Leading Organizational Transformation",
+    "Research Domain Creating Smart Ecosystems",
+    "Competence Center Next Generation Work",
+    "Centre for Maritime and Air Transport Management (C-MAT)"
+  ],
+  "notes": "Antwerp Management School (AMS) is the autonomous postgraduate business school of the University of Antwerp, founded in 1959 (originally IPO). Together with the University of Antwerp's Faculty of Business and Economics, it forms the integrated UAntwerp Business School holding Triple Crown accreditation (AACSB, AMBA, EQUIS). Rather than traditional discipline-based faculty departments, AMS organizes academically by educational portfolios (Full-time Masters, Executive Masters & MBAs, Executive PhD, Customized Programs) and cross-disciplinary research domains/competence centers.",
+  "sources": [
+    "https://www.antwerpmanagementschool.be/en (Official Website - Tier 1)",
+    "https://www.antwerpmanagementschool.be/en/about-ams (Official Website - Tier 1)",
+    "https://www.antwerpmanagementschool.be/en/research (Official Website - Tier 1)",
+    "https://www.antwerpmanagementschool.be/en/who-is-who (Official Website - Tier 1)",
+    "https://www.antwerpmanagementschool.be/en/about-ams/accreditations-rankings (Official Website - Tier 1)",
+    "https://www.uantwerpen.be/en/about-uantwerp/faculties/faculty-of-business-and-economics/ (Official Partner Institution - Tier 1)"
+  ],
+  "rankings": {
+    "qs": "Master in Management #69, Master in Supply Chain #42, Master in Finance #96 (2027)",
+    "us_news": null,
+    "the": null
+  }
+}

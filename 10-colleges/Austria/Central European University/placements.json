@@ -1,0 +1,790 @@
+{
+  "average_package": null,
+  "average_starting_salary": null,
+  "branch_or_program_breakdown": [
+    {
+      "degree": "Master's",
+      "percent_of_graduates": 13,
+      "program": "Department of Public Policy",
+      "survey_knowledge_rate_percent": 78,
+      "year": 2023
+    },
+    {
+      "degree": "Master's",
+      "percent_of_graduates": 13,
+      "program": "Department of Economics and Business",
+      "survey_knowledge_rate_percent": 72,
+      "year": 2023
+    },
+    {
+      "degree": "Master's",
+      "percent_of_graduates": 11,
+      "program": "Department of Legal Studies",
+      "survey_knowledge_rate_percent": 74,
+      "year": 2023
+    },
+    {
+      "degree": "Master's",
+      "percent_of_graduates": 10,
+      "program": "Department of Environmental Sciences and Policy",
+      "survey_knowledge_rate_percent": 84,
+      "year": 2023
+    },
+    {
+      "degree": "Master's",
+      "percent_of_graduates": 9,
+      "program": "Department of Gender Studies",
+      "survey_knowledge_rate_percent": 61,
+      "year": 2023
+    }
+  ],
+  "career_destinations": [
+    {
+      "percentage": 43,
+      "sector": "Business / Private Sector",
+      "year": 2025
+    },
+    {
+      "percentage": 20,
+      "sector": "Foundations / NGOs / Non-Profit",
+      "year": 2025
+    },
+    {
+      "percentage": 19,
+      "sector": "International / Multilateral Organizations",
+      "year": 2025
+    },
+    {
+      "percentage": 18,
+      "sector": "Government / Public Sector",
+      "year": 2025
+    }
+  ],
+  "companies_visited": null,
+  "conflicts": [
+    "83% employed or continuing studies versus 80% employed among non-continuing graduates in the 2024 report use different denominators and are kept separate.",
+    "Sector percentages for 2025 and 2024 refer to different graduating classes and are not a conflict.",
+    "No Class of 2026 career outcomes report had been published at the time of research."
+  ],
+  "country": "Austria",
+  "data_as_of": "2026-11-29",
+  "data_sources": [
+    "http://careercenter.ceu.edu/career-outcomes-reports",
+    "https://careercenter.ceu.edu/facts-figures/ceu_career_outcomes_reports",
+    "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-masters-careeroutcomesreport-ceu.pdf",
+    "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceumastersfds2023.pdf",
+    "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-undergraduate-careeroutcomesreport-ceu.pdf",
+    "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceudoctoralcareeroutcomesreport2019-2022publicfeb232024.pdf",
+    "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+    "https://www.ceu.edu/sites/default/files/media/document/2026-08/brochureundergraduate20262027.pdf",
+    "https://www.ceu.edu/sites/default/files/media/document/2025-08/brandrefreshbrochuregeneral2025v07rzweb.pdf",
+    "https://www.ceu.edu/sites/default/files/media/document/2025-09/brandrefreshbrochureundergraduate2025a5designav04web.pdf",
+    "https://www.ceu.edu/sites/default/files/media/document/2026-03/ceu-annual-report-2024-25.pdf",
+    "https://careercenter.ceu.edu/students-and-programs-glance",
+    "https://www.ceu.edu/news/2025-06/ceu-celebrates-class-2025-during-its-34th-commencement-ceremony"
+  ],
+  "employment_rate_percent": null,
+  "employment_statistics_3year": [
+    {
+      "academic_year": "Class of 2025 master's graduates",
+      "employment_rate_percent": null,
+      "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+      "year": 2025
+    },
+    {
+      "academic_year": "Class of 2024 master's graduates",
+      "employment_rate_percent": 83,
+      "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-masters-careeroutcomesreport-ceu.pdf",
+      "year": 2024
+    },
+    {
+      "academic_year": "Class of 2023 master's graduates",
+      "employment_rate_percent": 76,
+      "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceumastersfds2023.pdf",
+      "year": 2023
+    }
+  ],
+  "gender_based_placements": [],
+  "graduates_employed": null,
+  "graduates_surveyed": null,
+  "highest_package": null,
+  "highlights_summary": "CEU does not run an India-style campus placement cell and publishes no salary or package data; official career-outcome evidence comes from the Career Services Office First Destination Survey reports. The latest cohort available is the Class of 2025: 43% of 2025 master's graduates work in Business / Private Sector, 20% in Foundations / NGOs / Non-Profit, 19% in International / Multilateral Organizations and 18% in Government / Public Sector. For the Class of 2024, 83% were employed or continuing studies 7-9 months after graduation, 85% of employed graduates said their degree was relevant to their job, and 25% of employed graduates worked in Austria. For the Class of 2023, 76% were employed and 12% pursued further studies. Employed graduates work in nearly 200 organizations across about 58-60 countries. 75% of employed CEU graduates accept an offer within three months of graduating, and alumni work in 153 countries. Among 2025 bachelor's graduates, 66% continued to master's studies.",
+  "institution_name": "Central European University",
+  "institution_type": "Private university",
+  "internship_data": {
+    "note": "CEU First Destination Survey reports do not publish aggregate internship placement counts."
+  },
+  "latest_year": 2025,
+  "lowest_package": null,
+  "median_package": null,
+  "median_starting_salary": null,
+  "multi_year_history": [
+    {
+      "academic_year": "Class of 2025 master's graduates",
+      "employment_rate_percent": null,
+      "notes": "Sector destinations only.",
+      "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+      "year": 2025
+    },
+    {
+      "academic_year": "Class of 2024 master's graduates",
+      "employment_rate_percent": 83,
+      "placement_rate_percent": 80,
+      "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-masters-careeroutcomesreport-ceu.pdf",
+      "year": 2024
+    },
+    {
+      "academic_year": "Class of 2023 master's graduates",
+      "employment_rate_percent": 76,
+      "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceumastersfds2023.pdf",
+      "year": 2023
+    },
+    {
+      "academic_year": "Doctoral graduates 2019-2022",
+      "employment_rate_percent": 91,
+      "placement_rate_percent": 74,
+      "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceudoctoralcareeroutcomesreport2019-2022publicfeb232024.pdf",
+      "year": 2019
+    }
+  ],
+  "new_recruiters": null,
+  "notable_achievements_callout": "75% of employed CEU graduates accept an employment offer within three months of graduating; alumni work in 153 countries.",
+  "notes": {
+    "latest_cohort": "Class of 2025 is the most recent officially reported graduating cohort; no Class of 2026 report existed at research time.",
+    "partial_list": false,
+    "salary_data_unavailable": "CEU publishes no salary, package or offer-count statistics in any of its official career outcomes reports, fact sheets or brochures."
+  },
+  "pg_students": 439,
+  "phd_students": null,
+  "placement_definition": "CEU reports first destinations through its Career Services Office First Destination Survey, seven to nine months after graduation for master's graduates, supplemented by Alumni Relations data, faculty input, direct contact and LinkedIn research. The 2024 placement rate of 80% refers only to graduates who did not continue their studies.",
+  "placement_rate_percent": null,
+  "placement_season": "First Destination Survey, seven to nine months after graduation",
+  "placement_statistics_3year": [
+    {
+      "academic_year": "Class of 2025 master's graduates",
+      "employment_rate_percent": null,
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+      "year": 2025
+    },
+    {
+      "academic_year": "Class of 2024 master's graduates",
+      "employment_rate_percent": 83,
+      "placement_rate_percent": 80,
+      "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-masters-careeroutcomesreport-ceu.pdf",
+      "students_registered": 309,
+      "year": 2024
+    },
+    {
+      "academic_year": "Class of 2023 master's graduates",
+      "employment_rate_percent": 76,
+      "placement_rate_percent": null,
+      "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceumastersfds2023.pdf",
+      "students_registered": 331,
+      "year": 2023
+    }
+  ],
+  "placements": {
+    "branch_or_program_breakdown": [
+      {
+        "degree": "Master's",
+        "percent_of_graduates": 13,
+        "program": "Department of Public Policy",
+        "survey_knowledge_rate_percent": 78,
+        "year": 2023
+      },
+      {
+        "degree": "Master's",
+        "percent_of_graduates": 13,
+        "program": "Department of Economics and Business",
+        "survey_knowledge_rate_percent": 72,
+        "year": 2023
+      },
+      {
+        "degree": "Master's",
+        "percent_of_graduates": 11,
+        "program": "Department of Legal Studies",
+        "survey_knowledge_rate_percent": 74,
+        "year": 2023
+      },
+      {
+        "degree": "Master's",
+        "percent_of_graduates": 10,
+        "program": "Department of Environmental Sciences and Policy",
+        "survey_knowledge_rate_percent": 84,
+        "year": 2023
+      },
+      {
+        "degree": "Master's",
+        "percent_of_graduates": 9,
+        "program": "Department of Gender Studies",
+        "survey_knowledge_rate_percent": 61,
+        "year": 2023
+      }
+    ],
+    "career_destinations": [
+      {
+        "key_companies": "Accenture, Deloitte, Raiffeisen Bank International AG, Samsung",
+        "percentage": 43,
+        "sector": "Business / Private Sector",
+        "year": 2025
+      },
+      {
+        "key_companies": "Caritas Österreich, ERSTE Foundation, Greenpeace International",
+        "percentage": 20,
+        "sector": "Foundations / NGOs / Non-Profit",
+        "year": 2025
+      },
+      {
+        "key_companies": "Council of Europe, International Atomic Energy Agency, The World Bank",
+        "percentage": 19,
+        "sector": "International / Multilateral Organizations",
+        "year": 2025
+      },
+      {
+        "key_companies": "Deutscher Bundestag, Institute of Science and Technology Austria, Wiener Linien",
+        "percentage": 18,
+        "sector": "Government / Public Sector",
+        "year": 2025
+      }
+    ],
+    "conflicts": [
+      "The 2024 report states 83% employed or continuing studies and 80% employed among those not continuing studies; these use different denominators and are recorded separately rather than merged.",
+      "The 2025 master's sector percentages in the CEU 2026-2027 fact sheet (Business 43%, Foundations/NGOs 20%, International/Multilateral 19%, Government/Public 18%) differ from the 2024 report's sector split (37%, 23%, 18%, 22%) because they refer to different graduating classes.",
+      "No class of 2026 placement or career-outcomes report had been published at the time of research; the latest available official cohort is the Class of 2025."
+    ],
+    "data_sources": [
+      {
+        "title": "Career Outcomes Reports | CEU Career Services Office",
+        "type": "official",
+        "url": "http://careercenter.ceu.edu/career-outcomes-reports"
+      },
+      {
+        "title": "Career Outcomes Reports (facts and figures archive) | CEU Career Services Office",
+        "type": "official",
+        "url": "https://careercenter.ceu.edu/facts-figures/ceu_career_outcomes_reports"
+      },
+      {
+        "title": "CEU Career Outcomes Report - Class of 2024 Master's Graduates",
+        "type": "official",
+        "url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-masters-careeroutcomesreport-ceu.pdf"
+      },
+      {
+        "title": "CEU Career Outcomes Report - Class of 2023 Master's Graduates",
+        "type": "official",
+        "url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceumastersfds2023.pdf"
+      },
+      {
+        "title": "CEU Career Outcomes Report - Class of 2024 Undergraduates",
+        "type": "official",
+        "url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-undergraduate-careeroutcomesreport-ceu.pdf"
+      },
+      {
+        "title": "CEU Doctoral Career Outcomes Report 2019-2022",
+        "type": "official",
+        "url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceudoctoralcareeroutcomesreport2019-2022publicfeb232024.pdf"
+      },
+      {
+        "title": "Central European University Fact Sheet 2026-2027",
+        "type": "official",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf"
+      },
+      {
+        "title": "CEU Undergraduate Studies Brochure 2026-2027",
+        "type": "official",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/brochureundergraduate20262027.pdf"
+      },
+      {
+        "title": "CEU General Brochure 2025",
+        "type": "official",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2025-08/brandrefreshbrochuregeneral2025v07rzweb.pdf"
+      },
+      {
+        "title": "CEU Undergraduate Brochure 2025",
+        "type": "official",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2025-09/brandrefreshbrochureundergraduate2025a5designav04web.pdf"
+      },
+      {
+        "title": "Central European University Annual Report 2024-25",
+        "type": "official",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2026-03/ceu-annual-report-2024-25.pdf"
+      },
+      {
+        "title": "Students and programs at a glance | CEU Career Services Office",
+        "type": "official",
+        "url": "https://careercenter.ceu.edu/students-and-programs-glance"
+      },
+      {
+        "title": "CEU Celebrates the Class of 2025 During its 34th Commencement Ceremony",
+        "type": "official",
+        "url": "https://www.ceu.edu/news/2025-06/ceu-celebrates-class-2025-during-its-34th-commencement-ceremony"
+      }
+    ],
+    "employment_rate_percent": null,
+    "employment_statistics_3year": [
+      {
+        "academic_year": "Class of 2025 master's graduates",
+        "employment_rate_percent": null,
+        "notes": "Sector destinations published; employment rate not stated in the fact sheet.",
+        "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+        "year": 2025
+      },
+      {
+        "academic_year": "Class of 2024 master's graduates",
+        "employment_rate_percent": 83,
+        "notes": "83% employed or continuing studies 7-9 months after graduation; 80% of non-continuing graduates employed.",
+        "placement_rate_percent": 80,
+        "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-masters-careeroutcomesreport-ceu.pdf",
+        "year": 2024
+      },
+      {
+        "academic_year": "Class of 2023 master's graduates",
+        "employment_rate_percent": 76,
+        "notes": "76% employed six to nine months after graduation.",
+        "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceumastersfds2023.pdf",
+        "year": 2023
+      }
+    ],
+    "gender_based_placements": [],
+    "highlights_summary": "CEU does not operate an India-style campus placement cell and publishes no placement salary, package or offer-count data; its official career-outcome evidence comes from the Career Services Office First Destination Survey reports. The latest available cohort is the Class of 2025: CEU's 2026-2027 fact sheet shows 43% of 2025 master's graduates working in the Business / Private Sector, 20% in Foundations / NGOs / Non-Profit, 19% in International / Multilateral Organizations and 18% in Government / Public Sector. For the Class of 2024, 83% of master's graduates were employed or continuing their studies 7-9 months after graduation, 85% of employed graduates said their CEU degree was relevant to their job, and 25% of employed graduates were working in Austria, two thirds of them non-EU citizens. For the Class of 2023, 76% were employed 6-9 months after graduation and 12% went into further study. Across cohorts, employed graduates work in nearly 200 organizations in about 58-60 countries. CEU also reports that 75% of employed graduates accept an offer within three months of graduating and that alumni work in 153 countries. Among 2025 bachelor's graduates, 66% went on to master's studies; among 2024 bachelor's graduates, 30% entered the workforce and 63% continued to master's study. Doctoral graduates surveyed for 2019-2022 had a 91% employment rate 6-9 months after graduation, with 77% in education and research.",
+    "internship_data": {
+      "note": "CEU First Destination Survey reports do not publish aggregate internship placement counts. The 2025 undergraduate report states 86% of employed graduates had volunteered during their studies; the doctoral report states 48% of respondents worked outside CEU during their studies."
+    },
+    "latest_year": 2025,
+    "multi_year_history": [
+      {
+        "academic_year": "Class of 2025 master's graduates",
+        "employment_rate_percent": null,
+        "notes": "Sector destinations only: Business 43%, Foundations/NGOs 20%, International/Multilateral 19%, Government/Public 18%.",
+        "placement_rate_percent": null,
+        "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+        "year": 2025
+      },
+      {
+        "academic_year": "Class of 2024 master's graduates",
+        "employment_rate_percent": 83,
+        "notes": "83% employed or continuing studies; 80% of non-continuing graduates employed; knowledge rate 63% (N=309).",
+        "placement_rate_percent": 80,
+        "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-masters-careeroutcomesreport-ceu.pdf",
+        "year": 2024
+      },
+      {
+        "academic_year": "Class of 2023 master's graduates",
+        "employment_rate_percent": 76,
+        "notes": "76% employed; knowledge rate 69% (N=331); 12% continued to further study.",
+        "placement_rate_percent": null,
+        "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceumastersfds2023.pdf",
+        "year": 2023
+      },
+      {
+        "academic_year": "Doctoral graduates 2019-2022 (multi-year report)",
+        "employment_rate_percent": 91,
+        "notes": "91% of respondents employed 6-9 months after graduation; 74% employed within three months; knowledge rate 75% (N=173). 77% worked in education and research.",
+        "placement_rate_percent": 74,
+        "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceudoctoralcareeroutcomesreport2019-2022publicfeb232024.pdf",
+        "year": 2019
+      }
+    ],
+    "notable_achievements_callout": "75% of employed CEU graduates accept an employment offer within three months of graduating, and CEU alumni are working in 153 countries.",
+    "placement_definition": "CEU reports first destinations via its annual First Destination Survey, administered by the Career Services Office seven to nine months after graduation for master's graduates, combined with Alumni Relations data, faculty input, direct contact and LinkedIn research. Employment rate percentage refers to the specific definition stated in each year's report; placement_rate_percent for 2024 is the share employed among graduates who did not continue their studies.",
+    "placement_statistics_3year": [
+      {
+        "academic_year": "Class of 2025 master's graduates",
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": "First Destination Survey, seven to nine months after graduation",
+        "notes": "CEU's 2026-2027 fact sheet reports the 2025 master's graduating cohort's destinations by sector only; no aggregate placement headcount, rate or salary figure is published for this class.",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+        "students_registered": null,
+        "year": 2025
+      },
+      {
+        "academic_year": "Class of 2024 master's graduates",
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": 83,
+        "highest_package": null,
+        "knowledge_rate_percent": 63,
+        "median_package": null,
+        "mode": "First Destination Survey, seven to nine months after graduation",
+        "notes": "Knowledge rate 63% (N=309), survey response rate 45% (N=221). 83% were employed or continuing their studies; 80% of those who did not continue their studies were employed.",
+        "placed_students": null,
+        "placement_rate_percent": 80,
+        "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/948/2024-masters-careeroutcomesreport-ceu.pdf",
+        "students_registered": 309,
+        "survey_respondents": 221,
+        "survey_response_rate_percent": 45,
+        "year": 2024
+      },
+      {
+        "academic_year": "Class of 2023 master's graduates",
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": 76,
+        "highest_package": null,
+        "knowledge_rate_percent": 69,
+        "median_package": null,
+        "mode": "First Destination Survey, six to nine months after graduation",
+        "notes": "Knowledge rate 69% (N=331), survey response rate 46% (N=190). 76% of master's graduates were employed; 12% pursued further studies.",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://careercenter.ceu.edu/sites/careers.ceu.edu/files/attachment/basicpage/895/ceumastersfds2023.pdf",
+        "students_registered": 331,
+        "survey_respondents": 190,
+        "survey_response_rate_percent": 46,
+        "year": 2023
+      }
+    ],
+    "salary_comparison": [
+      {
+        "academic_year": "Class of 2025 master's graduates",
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "notes": "CEU does not publish salary or package figures in its First Destination Survey reports or fact sheet.",
+        "year": 2025
+      },
+      {
+        "academic_year": "Class of 2024 master's graduates",
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "notes": "No salary or package figures published; only employment, sector and employer data.",
+        "year": 2024
+      },
+      {
+        "academic_year": "Class of 2023 master's graduates",
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "notes": "No salary or package figures published; only employment, sector and employer data.",
+        "year": 2023
+      }
+    ],
+    "salary_currency": "EUR",
+    "salary_definition": "No salary, package or starting-salary figures are published in CEU's First Destination Survey reports, fact sheet or brochures. Currency field set to EUR as the institution's reporting currency in Austria; all salary values therefore null.",
+    "sector_breakdown": [
+      {
+        "companies": "Accenture, Deloitte, Samsung, Raiffeisen Bank International AG",
+        "percentage": 43,
+        "sector": "Business / Private Sector",
+        "year": 2025
+      },
+      {
+        "companies": "Caritas Österreich, ERSTE Foundation, Greenpeace International",
+        "percentage": 20,
+        "sector": "Foundations / NGOs / Non-Profit",
+        "year": 2025
+      },
+      {
+        "companies": "Council of Europe, International Atomic Energy Agency, The World Bank",
+        "percentage": 19,
+        "sector": "International / Multilateral Organizations",
+        "year": 2025
+      },
+      {
+        "companies": "Deutscher Bundestag, Institute of Science and Technology Austria, Wiener Linien",
+        "percentage": 18,
+        "sector": "Government / Public Sector",
+        "year": 2025
+      },
+      {
+        "companies": "Accenture, BDI Austria, BlackRock Japan, Deloitte, Samsung",
+        "percentage": 37,
+        "sector": "Business / Private Sector",
+        "year": 2024
+      },
+      {
+        "companies": "Caritas Österreich, ERSTE Foundation, Greenpeace International, Swiss Red Cross",
+        "percentage": 23,
+        "sector": "Foundations / NGOs / Non-Profit",
+        "year": 2024
+      },
+      {
+        "companies": "Deutscher Bundestag, Embassy of Georgia to Austria, Wiener Linien",
+        "percentage": 22,
+        "sector": "Government / Public Sector",
+        "year": 2024
+      },
+      {
+        "companies": "Council of Europe, International Atomic Energy Agency, The World Bank, UNODC",
+        "percentage": 18,
+        "sector": "International / Multilateral Organizations",
+        "year": 2024
+      },
+      {
+        "companies": "BlackRock, Microsoft, Johnson \u0026 Johnson, NielsenIQ, Wizz Air Hungary",
+        "percentage": 36,
+        "sector": "Business / Private Sector",
+        "year": 2023
+      },
+      {
+        "companies": "CEU Democracy Institute, European Roma Institute for Arts and Culture, Meduza",
+        "percentage": 32,
+        "sector": "Foundations / NGOs / Non-Profit",
+        "year": 2023
+      },
+      {
+        "companies": "European Commission, NATO, UNICEF, IAEA, The World Bank",
+        "percentage": 20,
+        "sector": "International / Multilateral Organizations",
+        "year": 2023
+      },
+      {
+        "companies": "Bureau of the Treasury Philippines, Department of Justice Canada, USCIS",
+        "percentage": 12,
+        "sector": "Government / Public Sector",
+        "year": 2023
+      }
+    ],
+    "top_employers": [
+      "European Commission",
+      "United Nations",
+      "Council of Europe",
+      "The World Bank",
+      "UNICEF",
+      "European Union Agency for Fundamental Rights (FRA)",
+      "Amnesty International",
+      "Greenpeace International"
+    ],
+    "top_recruiters": [
+      "Accenture",
+      "Amnesty International",
+      "BDI Austria",
+      "Baker McKenzie Austria",
+      "Bank of China (Hong Kong)",
+      "BlackRock",
+      "Cambridge Econometrics",
+      "Caritas Österreich",
+      "Center for the Study of Democracy",
+      "Council of Europe",
+      "Deloitte",
+      "Deutscher Bundestag (German Parliament)",
+      "Embassy of Georgia to the Republic of Austria",
+      "ERSTE Foundation",
+      "Erste Digital",
+      "European Climate Initiative",
+      "European Commission",
+      "European Space Policy Institute",
+      "European Union Agency for Fundamental Rights (FRA)",
+      "Greenpeace International",
+      "Institute of Science and Technology Austria",
+      "International Atomic Energy Agency",
+      "International Institute for Applied Systems Analysis (IIASA)",
+      "Johnson \u0026 Johnson",
+      "Ministry of Defence (Netherlands)",
+      "NATO",
+      "NielsenIQ",
+      "Power for Democracies",
+      "Public Policy and Management Institute",
+      "Raiffeisen Bank International AG",
+      "Samsung",
+      "Swiss Red Cross",
+      "The World Bank",
+      "Tokyo University of Foreign Studies",
+      "U.S.-Ukraine Business Council (USUBC)",
+      "UNICEF",
+      "United Nations",
+      "United Nations Industrial Development Organization",
+      "United Nations Office on Drugs and Crime",
+      "Wiener Linien (Vienna public transport)",
+      "Wizz Air Hungary"
+    ],
+    "ug_pg_breakdown": [
+      {
+        "degrees_conferred": 67,
+        "level": "Bachelor's",
+        "source_url": "https://www.ceu.edu/news/2025-06/ceu-celebrates-class-2025-during-its-34th-commencement-ceremony",
+        "year": 2025
+      },
+      {
+        "degrees_conferred": 439,
+        "level": "Master's",
+        "source_url": "https://www.ceu.edu/news/2025-06/ceu-celebrates-class-2025-during-its-34th-commencement-ceremony",
+        "year": 2025
+      },
+      {
+        "degrees_conferred": 47,
+        "level": "Doctoral",
+        "source_url": "https://www.ceu.edu/news/2025-06/ceu-celebrates-class-2025-during-its-34th-commencement-ceremony",
+        "year": 2025
+      }
+    ]
+  },
+  "primary_source": "http://careercenter.ceu.edu/career-outcomes-reports",
+  "reporting_batch_or_year": "Class of 2025 master's graduates",
+  "salary_comparison": [
+    {
+      "academic_year": "Class of 2025 master's graduates",
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "year": 2025
+    },
+    {
+      "academic_year": "Class of 2024 master's graduates",
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "year": 2024
+    },
+    {
+      "academic_year": "Class of 2023 master's graduates",
+      "average_package": null,
+      "highest_package": null,
+      "median_package": null,
+      "year": 2023
+    }
+  ],
+  "salary_currency": "EUR",
+  "salary_definition": "No salary, package or starting-salary figures are published by CEU. Currency set to EUR as the institution's reporting currency in Austria; all salary values are null.",
+  "sector_breakdown": [
+    {
+      "percentage": 43,
+      "sector": "Business / Private Sector",
+      "year": 2025
+    },
+    {
+      "percentage": 20,
+      "sector": "Foundations / NGOs / Non-Profit",
+      "year": 2025
+    },
+    {
+      "percentage": 19,
+      "sector": "International / Multilateral Organizations",
+      "year": 2025
+    },
+    {
+      "percentage": 18,
+      "sector": "Government / Public Sector",
+      "year": 2025
+    },
+    {
+      "percentage": 37,
+      "sector": "Business / Private Sector",
+      "year": 2024
+    },
+    {
+      "percentage": 23,
+      "sector": "Foundations / NGOs / Non-Profit",
+      "year": 2024
+    },
+    {
+      "percentage": 22,
+      "sector": "Government / Public Sector",
+      "year": 2024
+    },
+    {
+      "percentage": 18,
+      "sector": "International / Multilateral Organizations",
+      "year": 2024
+    },
+    {
+      "percentage": 36,
+      "sector": "Business / Private Sector",
+      "year": 2023
+    },
+    {
+      "percentage": 32,
+      "sector": "Foundations / NGOs / Non-Profit",
+      "year": 2023
+    },
+    {
+      "percentage": 20,
+      "sector": "International / Multilateral Organizations",
+      "year": 2023
+    },
+    {
+      "percentage": 12,
+      "sector": "Government / Public Sector",
+      "year": 2023
+    }
+  ],
+  "state": "Vienna",
+  "students_entrepreneurship": null,
+  "students_higher_studies": null,
+  "students_opted_out": null,
+  "top_employers": [
+    "European Commission",
+    "United Nations",
+    "Council of Europe",
+    "The World Bank",
+    "UNICEF",
+    "European Union Agency for Fundamental Rights (FRA)",
+    "Amnesty International",
+    "Greenpeace International"
+  ],
+  "top_recruiters": [
+    "Accenture",
+    "Amnesty International",
+    "BDI Austria",
+    "Baker McKenzie Austria",
+    "Bank of China (Hong Kong)",
+    "BlackRock",
+    "Cambridge Econometrics",
+    "Caritas Österreich",
+    "Center for the Study of Democracy",
+    "Council of Europe",
+    "Deloitte",
+    "Deutscher Bundestag (German Parliament)",
+    "Embassy of Georgia to the Republic of Austria",
+    "ERSTE Foundation",
+    "Erste Digital",
+    "European Climate Initiative",
+    "European Commission",
+    "European Space Policy Institute",
+    "European Union Agency for Fundamental Rights (FRA)",
+    "Greenpeace International",
+    "Institute of Science and Technology Austria",
+    "International Atomic Energy Agency",
+    "International Institute for Applied Systems Analysis (IIASA)",
+    "Johnson \u0026 Johnson",
+    "Ministry of Defence (Netherlands)",
+    "NATO",
+    "NielsenIQ",
+    "Power for Democracies",
+    "Public Policy and Management Institute",
+    "Raiffeisen Bank International AG",
+    "Samsung",
+    "Swiss Red Cross",
+    "The World Bank",
+    "Tokyo University of Foreign Studies",
+    "U.S.-Ukraine Business Council (USUBC)",
+    "UNICEF",
+    "United Nations",
+    "United Nations Industrial Development Organization",
+    "United Nations Office on Drugs and Crime",
+    "Wiener Linien (Vienna public transport)",
+    "Wizz Air Hungary"
+  ],
+  "total_eligible_students": null,
+  "total_graduating_students": 439,
+  "total_offers": null,
+  "total_registered_students": null,
+  "total_students_placed": null,
+  "ug_pg_breakdown": [
+    {
+      "degrees_conferred": 67,
+      "level": "Bachelor's",
+      "year": 2025
+    },
+    {
+      "degrees_conferred": 439,
+      "level": "Master's",
+      "year": 2025
+    },
+    {
+      "degrees_conferred": 47,
+      "level": "Doctoral",
+      "year": 2025
+    }
+  ],
+  "ug_students": null,
+  "total": 5
+}

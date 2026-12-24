@@ -1,0 +1,67 @@
+{
+  "university": "Antwerp Management School",
+  "country": "Belgium",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 2,
+  "programs": [
+    [
+      "PhD Program for Executives (Executive PhD in Management)",
+      "PhD (Doctor of Philosophy)",
+      "Management / Business & Management Studies",
+      "4 years (part-time; 11 modules of 3-4 days; Stage 1 ~15 months leading to research proposal, Stage 2 ~33 months supervised research and dissertation defense)",
+      "Antwerp Management School, in collaboration with University of Antwerp (Faculty of Business and Economics; degree awarded by University of Antwerp)",
+      "Paid/tuition-based executive route (NOT stipend-funded): total tuition EUR 67,950 for 2027-2031 cohort (Stage 1 EUR 38,500 + Stage 2 EUR 29,450, VAT exempt), EUR 3,000 deposit on acceptance, additional year EUR 6,500. Subsidies: Flemish SMEs may use the SME portfolio subsidy and Brussels-based SMEs a similar subsidy; special conditions for public/social-profit sector participants and AMS alumni. Candidates are typically sponsored by their employers.",
+      "MBA or master's degree from an accredited institution; extensive managerial experience; excellent written and spoken English (TOEFL may be required for non-native speakers); interview; research topic relevant to AMS/UA research domains; enrollment requires motivation for academic research.",
+      "https://www.antwerpmanagementschool.be/en/program/executive-phd-program"
+    ],
+    [
+      "PhD Program for Executives (Executive PhD in Social Sciences)",
+      "PhD (Doctor of Philosophy)",
+      "Social Sciences (management/social science research fields)",
+      "4 years (part-time; same structure and modules as the Management variant)",
+      "Antwerp Management School, in collaboration with University of Antwerp (Faculty of Social Sciences; degree awarded by University of Antwerp)",
+      "Same tuition-based structure as the Management variant: total EUR 67,950 for 2027-2031 cohort (VAT exempt), EUR 3,000 deposit, additional year EUR 6,500. Not stipend-funded; SME portfolio subsidy available for Flemish/Brussels SMEs; special conditions for public/social-profit and AMS alumni.",
+      "MBA or master's degree from an accredited institution; extensive managerial experience; excellent English proficiency (TOEFL may be required); intake interview; research proposal relevant to an approved social-science field.",
+      "https://www.uantwerpen.be/en/centres/antwerp-doctoral-school/contact/antwerp-management-school/"
+    ]
+  ],
+  "funding_overview": [
+    "Antwerp Management School is the postgraduate business school of the University of Antwerp; its only doctoral offering is the research-based, part-time Executive PhD ('PhD Program for Executives'), in collaboration with the Faculty of Business and Economics and the Faculty of Social Sciences of the University of Antwerp.",
+    "This is a self-funded or employer-funded executive doctorate, NOT a salaried PhD: there is no institute stipend or fellowship. Total tuition for the 2027-2031 cohort is EUR 67,950 (VAT exempt), invoiced in stages (EUR 38,500 Stage 1; EUR 29,450 Stage 2), with a EUR 3,000 deposit and EUR 6,500 per additional year.",
+    "Subsidy options: Flemish SMEs can use the SME portfolio subsidy (KMO-portefeuille) and Brussels-based SMEs a similar subsidy; special conditions exist for candidates from public and social-profit organizations and for AMS alumni.",
+    "The PhD degree is officially conferred by the University of Antwerp as 'PhD' (Doctor of Philosophy); the term 'Executive PhD' describes the programme format and target audience, not the degree title. Candidates may be affiliated with the Antwerp Doctoral School via the relevant UAntwerp faculty.",
+    "For fully funded (stipend) doctoral research in the related fields, candidates would apply directly to the University of Antwerp Faculty of Business and Economics (Doctor of Applied Economics / Doctor of Management) or Faculty of Social Sciences, not to AMS."
+  ],
+  "notes": "AMS is a postgraduate business school, not a full university, so it offers essentially one doctoral route rather than a catalog of named PhDs. The single doctoral programme (Executive PhD / 'PhD Program for Executives') is listed ONCE per award variant because the University of Antwerp officially confers it under two distinct doctoral titles: PhD in Management (Faculty of Business and Economics) and PhD in Social Sciences (Faculty of Social Sciences) — these are de-duplicated by route but split by the awarding faculty/title as they are separate degree titles. Entering students choose a research cluster/track (e.g., strategy, innovation, digital transformation, HR, supply chain, public/social profit) rather than a separately named PhD programme; these are specializations, not distinct doctoral programs. No other PhD, EngD, DPhil, MD-PhD or Integrated PhD is offered by AMS. Entry year 2027 confirmed: next cohort starts 6 October 2027 and ends June 2031. The AMS website is available in English. Note that listed 'Master Class' and executive master's offerings are non-doctoral and were excluded per scope.",
+  "sources": [
+    "https://www.antwerpmanagementschool.be/en/program/executive-phd-program",
+    "https://www.antwerpmanagementschool.be/en/program",
+    "https://www.antwerpmanagementschool.be/en/phd-students",
+    "https://www.uantwerpen.be/en/centres/antwerp-doctoral-school/contact/antwerp-management-school/",
+    "https://www.uantwerpen.be/en/study/programmes/all-programmes/phd-program-for-executives/",
+    "https://www.uantwerpen.be/en/about-uantwerp/faculties/faculty-of-business-and-economics/research-innovation/doctoral-programme/",
+    "https://www.uantwerpen.be/en/about-uantwerp/faculties/faculty-of-business-and-economics/about-fbe/uantwerp-business-school/",
+    "https://www.mci.edu/en/study/doctoral-programs/executive-phd",
+    "https://edbac.org/program-comparison/1018",
+    "https://www.aacsb.edu/accredited/u/university-of-antwerp",
+    "https://study.antwerpmanagementschool.be/download-brochure-executive-phd"
+  ],
+  "rankings": {
+    "qs": null,
+    "us_news": null,
+    "the": null
+  }
+}

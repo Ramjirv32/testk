@@ -1,29 +1,40 @@
 package college
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"net/http"
-	"os"
+	"net/url"
 	"strings"
 	"time"
 
 	"gobackend/config"
 	"gobackend/models"
-	"gobackend/services/ai"
-	"gobackend/services/cache"
 	collegesvc "gobackend/services/college"
-	"gobackend/services/realtime"
 	"gobackend/utils"
 
 	"go.mongodb.org/mongo-driver/bson"
 )
 
+// normalizeIncomingName undoes repeated URL-encoding. Some clients pass a name
+// that was already encoded (e.g. "AGSM%2520at%2520UNSW"), which never matches
+// MongoDB/Redis and used to trigger an unnecessary extraction pipeline.
+func normalizeIncomingName(raw string) string {
+	name := strings.TrimSpace(raw)
+	for i := 0; i < 5; i++ {
+		decoded, err := url.PathUnescape(name)
+		if err != nil || decoded == name {
+			break
+		}
+		name = decoded
+	}
+	return strings.TrimSpace(name)
+}
+
 func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
-	collegeName := strings.TrimSpace(r.URL.Query().Get("college_name"))
+	collegeName := normalizeIncomingName(r.URL.Query().Get("college_name"))
 	country := strings.TrimSpace(r.URL.Query().Get("country"))
 	location := strings.TrimSpace(r.URL.Query().Get("city")) // "city" in UI map to "location" in backend
 
@@ -37,55 +48,85 @@ func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
 	qsCtx, qsCancel := context.WithTimeout(r.Context(), 5*time.Second)
 	defer qsCancel()
 	var qsProfile bson.M
-	qsPattern := collegesvc.GetFlexibleNameRegex(collegeName)
-	qsName := bson.M{"$regex": qsPattern, "$options": "i"}
-	if err := config.QSUniversityProfilesCollection.FindOne(qsCtx, bson.M{"college_name": qsName}).Decode(&qsProfile); err == nil {
-		delete(qsProfile, "_id")
-		delete(qsProfile, "key")
-		profName := fmt.Sprint(qsProfile["college_name"])
-		if profName == "" {
-			profName = collegeName
+	// A full, approved college_details record always wins: the QS profile and
+	// ranking shortcuts only exist for universities that have no enriched
+	// record yet. Serving the profile first hid overview/student-statistics
+	// fields from the details page. Matching is case/accent-insensitive
+	// (public URL slugs are upper-cased and older frontend sluggers dropped
+	// accent letters, e.g. ADA-UNIVERSITY, UNIVERSIDAD-DE-CONCEPCI-N), so
+	// detection goes through the same flexible resolver as the main lookup.
+	hasFullRecord := false
+	if mc, merr := collegesvc.GetCollegeFromCache(collegeName); merr == nil && mc != nil && mc.ApprovalStatus == "approved" {
+		hasFullRecord = true
+	}
+	if !hasFullRecord {
+		// A record exists but is not approved yet: the public page is not
+		// available. Returning the QS "live syncing" lite profile here made
+		// pending colleges look permanently in-progress.
+		if _, rerr := collegesvc.ResolveCollegeDoc(qsCtx, config.CollegeCollection, "college_name", collegeName, bson.M{}); rerr == nil {
+			respondCollegeNotFound(w)
+			return
 		}
-		go collegesvc.TrackCollegeSearch(profName, fmt.Sprint(qsProfile["country"]))
-		utils.RespondJSON(w, http.StatusOK, qsProfile)
-		return
+		if profDoc, perr := collegesvc.ResolveCollegeDoc(qsCtx, config.QSUniversityProfilesCollection, "college_name", collegeName, bson.M{}); perr == nil {
+			qsProfile = profDoc
+			delete(qsProfile, "_id")
+			delete(qsProfile, "key")
+			profName := fmt.Sprint(qsProfile["college_name"])
+			if profName == "" {
+				profName = collegeName
+			}
+			go collegesvc.TrackCollegeSearch(profName, fmt.Sprint(qsProfile["country"]))
+			utils.RespondJSON(w, http.StatusOK, qsProfile)
+			return
+		}
 	}
 	var qsRanking bson.M
-	if err := config.QSRankingsCollection.FindOne(qsCtx, bson.M{"name": qsName}).Decode(&qsRanking); err == nil {
-		cName := fmt.Sprint(qsRanking["name"])
-		if cName == "" {
-			cName = collegeName
+	if !hasFullRecord {
+		if rankDoc, rerr := collegesvc.ResolveCollegeDoc(qsCtx, config.QSRankingsCollection, "name", collegeName, bson.M{}); rerr == nil {
+			qsRanking = rankDoc
+			cName := fmt.Sprint(qsRanking["name"])
+			if cName == "" {
+				cName = collegeName
+			}
+			cCountry := fmt.Sprint(qsRanking["country"])
+			go collegesvc.TrackCollegeSearch(cName, cCountry)
+			go func() {
+				_, _ = collegesvc.EnsureCollegeDetailPipeline(cName, cCountry, cName)
+			}()
+			utils.RespondJSON(w, http.StatusOK, bson.M{
+				"college_name": cName, "country": cCountry,
+				"location": qsRanking["location"], "logo_path": qsRanking["logo_path"],
+				"source": "QS", "source_url": qsRanking["inner_url"], "website": qsRanking["inner_url"],
+				"summary":         "This QS university profile is in the managed scraping queue. Detailed sections will appear automatically when processing completes.",
+				"approval_status": "fetching", "profile_pending": true,
+				"qs_profile": bson.M{"rank": qsRanking["rank"], "score": qsRanking["score"]},
+				"programs":   bson.M{"ug_programs": bson.A{}, "pg_programs": bson.A{}, "phd_programs": bson.A{}, "departments": bson.A{}},
+				"filters":    bson.M{"disciplines": bson.A{}, "formats": bson.A{}, "degrees": bson.A{}, "special_programs": bson.A{}},
+			})
+			return
 		}
-		cCountry := fmt.Sprint(qsRanking["country"])
-		go collegesvc.TrackCollegeSearch(cName, cCountry)
-		go func() {
-			_, _ = collegesvc.EnsureCollegeDetailPipeline(cName, cCountry, cName)
-		}()
-		utils.RespondJSON(w, http.StatusOK, bson.M{
-			"college_name": cName, "country": cCountry,
-			"location": qsRanking["location"], "logo_path": qsRanking["logo_path"],
-			"source": "QS", "source_url": qsRanking["inner_url"], "website": qsRanking["inner_url"],
-			"summary":         "This QS university profile is in the managed scraping queue. Detailed sections will appear automatically when processing completes.",
-			"approval_status": "fetching", "profile_pending": true,
-			"qs_profile": bson.M{"rank": qsRanking["rank"], "score": qsRanking["score"]},
-			"programs":   bson.M{"ug_programs": bson.A{}, "pg_programs": bson.A{}, "phd_programs": bson.A{}, "departments": bson.A{}},
-			"filters":    bson.M{"disciplines": bson.A{}, "formats": bson.A{}, "degrees": bson.A{}, "special_programs": bson.A{}},
-		})
-		return
 	}
 
 	// 1. Check Redis and MongoDB cache first before remote validation
 	if redisCollege, redisErr := redisService.GetCollegeFromRedis(collegeName); redisErr == nil {
+		if !publiclyVisible(redisCollege) {
+			respondCollegeNotFound(w)
+			return
+		}
 		log.Printf(" Redis HIT for: %s (status: %s)", collegeName, redisCollege.ApprovalStatus)
 		go collegesvc.TrackCollegeSearch(redisCollege.CollegeName, redisCollege.Country)
-		utils.RespondJSON(w, http.StatusOK, redisCollege)
+		utils.RespondJSON(w, http.StatusOK, utils.JSONSafe(redisCollege))
 		return
 	}
 	if mongoCollege, mongoErr := collegesvc.GetCollegeFromCache(collegeName); mongoErr == nil && mongoCollege != nil {
+		if !publiclyVisible(mongoCollege) {
+			respondCollegeNotFound(w)
+			return
+		}
 		log.Printf(" MongoDB HIT for: %s (status: %s)", collegeName, mongoCollege.ApprovalStatus)
 		go redisService.SaveCollegeToRedis(mongoCollege)
 		go collegesvc.TrackCollegeSearch(mongoCollege.CollegeName, mongoCollege.Country)
-		utils.RespondJSON(w, http.StatusOK, mongoCollege)
+		utils.RespondJSON(w, http.StatusOK, utils.JSONSafe(mongoCollege))
 		return
 	}
 
@@ -97,9 +138,13 @@ func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
 
 	redisCollege, redisErr := redisService.GetCollegeFromRedis(collegeName)
 	if redisErr == nil {
+		if !publiclyVisible(redisCollege) {
+			respondCollegeNotFound(w)
+			return
+		}
 		log.Printf(" Redis HIT for: %s (status: %s)", collegeName, redisCollege.ApprovalStatus)
 		go collegesvc.TrackCollegeSearch(redisCollege.CollegeName, redisCollege.Country)
-		utils.RespondJSON(w, http.StatusOK, redisCollege)
+		utils.RespondJSON(w, http.StatusOK, utils.JSONSafe(redisCollege))
 		return
 	}
 
@@ -107,7 +152,8 @@ func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
 
 	// TRY EXACT MATCH FIRST (most reliable for IDs/scraped names)
 	err := config.CollegeCollection.FindOne(context.TODO(), bson.M{
-		"college_name": collegeName,
+		"college_name":    collegeName,
+		"approval_status": "approved",
 	}).Decode(&mongoCollege)
 
 	if err != nil {
@@ -122,386 +168,62 @@ func GetCollegeStatistics(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if mongoErr == nil && mongoCollege != nil {
+		if !publiclyVisible(mongoCollege) {
+			respondCollegeNotFound(w)
+			return
+		}
 		log.Printf(" MongoDB HIT for: %s (status: %s)", collegeName, mongoCollege.ApprovalStatus)
 
-		// Sync to Redis immediately (both approved and pending)
 		go redisService.SaveCollegeToRedis(mongoCollege)
 
 		go collegesvc.TrackCollegeSearch(mongoCollege.CollegeName, mongoCollege.Country)
-		utils.RespondJSON(w, http.StatusOK, mongoCollege)
+		utils.RespondJSON(w, http.StatusOK, utils.JSONSafe(mongoCollege))
 		return
 	}
 
-	log.Printf("ℹ️ MongoDB MISS for: %s, auto-triggering Go Orchestrator pipeline...", collegeName)
+	log.Printf("ℹ️ MongoDB MISS for: %s, auto-triggering DeepSeek extraction pipeline...", collegeName)
 
-	go func(cName, cCountry, cLoc string) {
-		orchestratorURL := os.Getenv("ORCHESTRATOR_URL")
-		if orchestratorURL == "" {
-			orchestratorURL = "http://localhost:4300"
+	// The trigger itself is a fast async hand-off (the extraction service returns
+	// 202 immediately), so run it inline: if the service is unreachable we must
+	// not tell the caller scraping started — the frontend would poll forever.
+	targetCountry := country
+	if strings.TrimSpace(targetCountry) == "" {
+		targetCountry = "India"
+	}
+	if err := collegesvc.TriggerDeepSeekExtraction(collegeName, targetCountry, location, false); err != nil {
+		if errors.Is(err, collegesvc.ErrDeepSeekDisabled) {
+			utils.RespondJSON(w, http.StatusNotFound, map[string]string{
+				"error":  "This institution is not in our database yet.",
+				"code":   "not_found",
+				"status": "not_found",
+			})
+			return
 		}
-		targetCountry := cCountry
-		if strings.TrimSpace(targetCountry) == "" {
-			targetCountry = "India"
-		}
-
-		// Also start durable pipeline monitoring in go-engine
-		_, _ = collegesvc.EnsureCollegeDetailPipeline(cName, targetCountry, cName)
-
-		// Primary: trigger full 17-section parallel scraping via check-or-start
-		checkURL := fmt.Sprintf("%s/api/college/check-or-start", strings.TrimSuffix(orchestratorURL, "/"))
-		checkBody, _ := json.Marshal(map[string]interface{}{
-			"college_name": cName,
-			"country":      targetCountry,
-			"immediate":    false,
+		log.Printf(" [DeepSeek] trigger failed for %s: %v", collegeName, err)
+		utils.RespondJSON(w, http.StatusBadGateway, map[string]string{
+			"error":  "This institution is not in our database yet, and the data extraction service is temporarily unavailable. Please try again in a few minutes.",
+			"code":   "service_unavailable",
+			"status": "extraction_unavailable",
 		})
-
-		log.Printf(" Auto-triggering Parallel Scraper for: %s (%s) at %s", cName, targetCountry, checkURL)
-		client := &http.Client{Timeout: 10 * time.Second}
-		resp, err := client.Post(checkURL, "application/json", bytes.NewBuffer(checkBody))
-		if err == nil {
-			defer resp.Body.Close()
-			log.Printf(" Auto-triggered Parallel Scraper for %s. Response status: %d", cName, resp.StatusCode)
-			if resp.StatusCode == http.StatusOK {
-				return
-			}
-		} else {
-			log.Printf(" Warning: Parallel Scraper call failed for %s: %v, trying legacy /api/run...", cName, err)
-		}
-
-		// Fallback: legacy /api/run with all modes
-		runURL := fmt.Sprintf("%s/api/run", strings.TrimSuffix(orchestratorURL, "/"))
-		runBody, _ := json.Marshal(map[string]interface{}{
-			"college_name": cName,
-			"modes":        "all",
-			"country":      targetCountry,
-			"year":         "2026",
-		})
-		if rResp, rErr := client.Post(runURL, "application/json", bytes.NewBuffer(runBody)); rErr == nil {
-			defer rResp.Body.Close()
-			log.Printf(" Legacy /api/run triggered for %s. Response status: %d", cName, rResp.StatusCode)
-		}
-	}(collegeName, country, location)
+		return
+	}
+	log.Printf(" [DeepSeek] extraction started for %s (%s)", collegeName, targetCountry)
 
 	utils.RespondJSON(w, http.StatusAccepted, map[string]string{
-		"error":  "College not found in database. Scraping has been automatically triggered.",
-		"status": "scraping_started",
+		"message":  "This institution is not in our database yet. Data extraction has started — this usually takes a few minutes.",
+		"status":   "scraping_started",
+		"pipeline": "deepseek",
 	})
 }
 
-// IngestCollege receives the raw scraped data from python pipeline, maps it, and saves to DB.
-// POST /api/ingest/college
-func IngestCollege(w http.ResponseWriter, r *http.Request) {
-	expectedApiKey := os.Getenv("INTERNAL_API_KEY")
-	if expectedApiKey == "" {
-		expectedApiKey = "default-internal-key"
-	}
-	clientApiKey := r.Header.Get("X-Internal-API-Key")
-	if clientApiKey != expectedApiKey {
-		log.Printf(" Unauthorized ingestion attempt from IP: %s (Key: %s)", r.RemoteAddr, clientApiKey)
-		utils.RespondJSON(w, http.StatusUnauthorized, map[string]string{"error": "Unauthorized"})
-		return
-	}
-
-	if r.Method != http.MethodPost {
-		utils.RespondJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "Method not allowed"})
-		return
-	}
-
-	var rawData map[string]interface{}
-	if err := json.NewDecoder(r.Body).Decode(&rawData); err != nil {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid JSON payload"})
-		return
-	}
-
-	// 1. Flatten the structured rawData maps to let MapMapToCollegeStats parse it properly
-	flatData := make(map[string]interface{})
-	for k, v := range rawData {
-		flatData[k] = v
-	}
-
-	basicInfo, _ := rawData["basic_info"].(map[string]interface{})
-	programs, _ := rawData["programs"].(map[string]interface{})
-	placements, _ := rawData["placements"].(map[string]interface{})
-	fees, _ := rawData["fees"].(map[string]interface{})
-	infra, _ := rawData["infrastructure"].(map[string]interface{})
-	ranking, _ := rawData["ranking"].(map[string]interface{})
-
-	if basicInfo != nil {
-		if nameVal := ai.GetString(basicInfo, "college_name"); nameVal != "" {
-			flatData["college_name"] = nameVal
-		} else if nameVal := ai.GetString(basicInfo, "name"); nameVal != "" {
-			flatData["college_name"] = nameVal
-		} else if idVal := ai.GetString(basicInfo, "college_id"); idVal != "" {
-			flatData["college_name"] = idVal
-		} else if ai.GetString(rawData, "college_name") != "" {
-			flatData["college_name"] = ai.GetString(rawData, "college_name")
-		} else if idVal := ai.GetString(rawData, "college_id"); idVal != "" {
-			flatData["college_name"] = idVal
-		}
-
-		flatData["location"] = ai.GetString(basicInfo, "location")
-		flatData["country"] = ai.GetString(basicInfo, "country")
-
-		establishedVal := basicInfo["established"]
-		if establishedVal == nil {
-			establishedVal = basicInfo["established_year"]
-		}
-		flatData["established"] = establishedVal
-
-		instTypeVal := ai.GetString(basicInfo, "institution_type")
-		if instTypeVal == "" {
-			instTypeVal = ai.GetString(basicInfo, "type")
-		}
-		flatData["institution_type"] = instTypeVal
-
-		websiteVal := ai.GetString(basicInfo, "website")
-		if websiteVal == "" {
-			websiteVal = ai.GetString(basicInfo, "official_website")
-		}
-		flatData["website"] = websiteVal
-
-		flatData["about"] = ai.GetString(basicInfo, "about")
-
-		summaryVal := ai.GetString(basicInfo, "summary")
-		if summaryVal == "" {
-			summaryVal = ai.GetString(basicInfo, "about")
-		}
-		flatData["summary"] = summaryVal
-
-		flatData["student_statistics_detail"] = basicInfo["student_statistics"]
-		flatData["student_history"] = basicInfo["student_history"]
-		flatData["accreditations"] = basicInfo["accreditations"]
-
-		affiliationsVal := basicInfo["affiliations"]
-		if affiliationsVal == nil {
-			affiliationsVal = basicInfo["approved_by"]
-		}
-		flatData["affiliations"] = affiliationsVal
-
-		flatData["recognition"] = ai.GetString(basicInfo, "recognition")
-		flatData["campus_area"] = ai.GetString(basicInfo, "campus_area")
-
-		if contact, ok := basicInfo["contact_info"].(map[string]interface{}); ok {
-			flatData["contact_info"] = contact
-		}
-
-		if rankingsObj, ok := basicInfo["rankings"].(map[string]interface{}); ok {
-			flatData["rankings"] = rankingsObj
-		}
-	}
-
-	files, _ := rawData["files"].(map[string]interface{})
-
-	if programs != nil {
-		flatData["ug_programs"] = programs["ug_programs"]
-		flatData["pg_programs"] = programs["pg_programs"]
-		flatData["phd_programs"] = programs["phd_programs"]
-		flatData["departments"] = programs["departments"]
-	}
-
-	// Extract placements from placements_statistics.json if available
-	var placementsSource map[string]interface{}
-	if files != nil {
-		if pStats, ok := files["placements_statistics.json"].(map[string]interface{}); ok {
-			placementsSource = pStats
-		}
-	}
-	if placementsSource == nil {
-		placementsSource = placements
-	}
-
-	if placementsSource != nil {
-		flatData["placements"] = placementsSource["placements"]
-		flatData["placement_comparison_last_3_years"] = placementsSource["placement_comparison_last_3_years"]
-		flatData["gender_based_placement_last_3_years"] = placementsSource["gender_based_placement_last_3_years"]
-		flatData["sector_wise_placement_last_3_years"] = placementsSource["sector_wise_placement_last_3_years"]
-		flatData["top_recruiters"] = placementsSource["top_recruiters"]
-		flatData["placement_highlights"] = ai.GetString(placementsSource, "placement_highlights")
-	}
-
-	if fees != nil {
-		flatData["fees"] = fees["fees"]
-		flatData["fees_by_year"] = fees["fees_by_year"]
-		flatData["scholarships_detail"] = fees["scholarships_detail"]
-	}
-
-	// Override scholarships from scholarships.json if available in files
-	if files != nil {
-		if sStats, ok := files["scholarships.json"].(map[string]interface{}); ok {
-			if sData := sStats["data"]; sData != nil {
-				flatData["scholarships_detail"] = sData
-			} else if sData := sStats["scholarships"]; sData != nil {
-				flatData["scholarships_detail"] = sData
-			}
-		}
-	}
-
-	if infra != nil {
-		flatData["infrastructure"] = infra["infrastructure"]
-		flatData["hostel_details"] = infra["hostel_details"]
-		flatData["transport_details"] = infra["transport_details"]
-		flatData["library_details"] = infra["library_details"]
-		if flatData["scholarships_detail"] == nil {
-			flatData["scholarships_detail"] = infra["scholarships"]
-		}
-	}
-
-	// Extract rankings from ranking.json if available
-	var rankingSource map[string]interface{}
-	if files != nil {
-		if rStats, ok := files["ranking.json"].(map[string]interface{}); ok {
-			rankingSource = rStats
-		}
-	}
-	if rankingSource == nil {
-		rankingSource = ranking
-	}
-
-	if rankingSource != nil {
-		if rComp := rankingSource["rankings_comparison_last_3_years"]; rComp != nil {
-			flatData["rankings_history"] = rComp
-		} else if rComp := rankingSource["ranking_comparison_last_3_years"]; rComp != nil {
-			flatData["rankings_history"] = rComp
-		}
-		if rankingsObj, ok := rankingSource["rankings"].(map[string]interface{}); ok {
-			flatData["rankings"] = rankingsObj
-		}
-	}
-
-	collegeName := strings.TrimSpace(ai.GetString(flatData, "college_name"))
-	country := strings.TrimSpace(ai.GetString(flatData, "country"))
-	location := strings.TrimSpace(ai.GetString(flatData, "location")) // Ensure location is set safely
-
-	if collegeName == "" {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{"error": "college_name is required"})
-		return
-	}
-
-	// 2. Map to CollegeStats model
-	stats := ai.MapMapToCollegeStats(flatData)
-	stats.ApprovalStatus = "pending"
-	stats.CreatedAt = time.Now()
-	stats.UpdatedAt = time.Now()
-	if country != "" {
-		stats.Country = country
-	}
-	if location != "" {
-		stats.Location = location
-	}
-	stats.CollegeName = collegeName
-	stats.SerperSections = rawData
-	stats.Files = files
-
-	// 3. Save to MongoDB
-	if err := collegesvc.SaveCollegeToCache(stats); err != nil {
-		log.Printf(" Failed to save ingested college: %v", err)
-		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{"error": "Failed to save to MongoDB"})
-		return
-	}
-
-	// 4. Save to Redis
-	rs := cache.NewRedisService()
-	rs.SaveCollegeToRedis(stats)
-	ai.SaveToCache(stats.CollegeName, stats)
-
-	// 5. Broadcast phase 1 complete
-	realtime.BroadcastCollegeScrapingUpdate(stats.CollegeName, "phase1_complete", stats)
-
-	log.Printf(" College ingested and saved successfully: %s", stats.CollegeName)
-	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
-		"success":      true,
-		"message":      "College ingested successfully",
-		"college_name": stats.CollegeName,
-	})
+// publiclyVisible reports whether a stored college may be served by the public
+// statistics endpoint. Only approved documents are public; pending/rejected
+// documents stay behind the admin API.
+func publiclyVisible(c *models.CollegeStats) bool {
+	return c != nil && c.ApprovalStatus == "approved"
 }
 
-// IngestSection receives a single section's raw scraped data from the python pipeline and persists it.
-// POST /api/ingest/section
-func IngestSection(w http.ResponseWriter, r *http.Request) {
-	expectedApiKey := os.Getenv("INTERNAL_API_KEY")
-	if expectedApiKey == "" {
-		expectedApiKey = "default-internal-key"
-	}
-	clientApiKey := r.Header.Get("X-Internal-API-Key")
-	if clientApiKey != expectedApiKey {
-		log.Printf(" Unauthorized section ingestion attempt from IP: %s", r.RemoteAddr)
-		utils.RespondJSON(w, http.StatusUnauthorized, map[string]string{"error": "Unauthorized"})
-		return
-	}
-
-	if r.Method != http.MethodPost {
-		utils.RespondJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "Method not allowed"})
-		return
-	}
-
-	type SectionIngestRequest struct {
-		CollegeName string                 `json:"college_name"`
-		SearchQuery string                 `json:"search_query"`
-		Section     string                 `json:"section"`
-		Filename    string                 `json:"filename"`
-		Data        map[string]interface{} `json:"data"`
-	}
-
-	var req SectionIngestRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid JSON payload"})
-		return
-	}
-
-	if req.CollegeName == "" || req.Section == "" {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{"error": "college_name and section are required"})
-		return
-	}
-
-	// Persist the section and update the file cache, then trigger WebSocket broadcast
-	collegesvc.UpdateSectionAndFileInCache(req.CollegeName, req.SearchQuery, req.Section, req.Filename, req.Data)
-
-	log.Printf(" Section %s ingested successfully for: %s", req.Section, req.CollegeName)
-	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
-		"success": true,
-		"message": "Section ingested successfully",
-	})
-}
-
-// IngestComplete receives a notification that the scraping pipeline is complete
-// POST /api/ingest/complete
-func IngestComplete(w http.ResponseWriter, r *http.Request) {
-	expectedApiKey := os.Getenv("INTERNAL_API_KEY")
-	if expectedApiKey == "" {
-		expectedApiKey = "default-internal-key"
-	}
-	clientApiKey := r.Header.Get("X-Internal-API-Key")
-	if clientApiKey != expectedApiKey {
-		log.Printf(" Unauthorized complete notification attempt from IP: %s", r.RemoteAddr)
-		utils.RespondJSON(w, http.StatusUnauthorized, map[string]string{"error": "Unauthorized"})
-		return
-	}
-
-	if r.Method != http.MethodPost {
-		utils.RespondJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "Method not allowed"})
-		return
-	}
-
-	type CompleteRequest struct {
-		CollegeName string `json:"college_name"`
-	}
-
-	var req CompleteRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid JSON payload"})
-		return
-	}
-
-	if req.CollegeName == "" {
-		utils.RespondJSON(w, http.StatusBadRequest, map[string]string{"error": "college_name is required"})
-		return
-	}
-
-	collegesvc.NotifyPipelineComplete(req.CollegeName)
-
-	log.Printf(" Pipeline complete notification received and broadcasted for: %s", req.CollegeName)
-	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
-		"success": true,
-		"message": "Pipeline complete notification received",
-	})
+func respondCollegeNotFound(w http.ResponseWriter) {
+	utils.RespondError(w, http.StatusNotFound, utils.CodeNotFound,
+		"We couldn't find that institution in our directory.")
 }

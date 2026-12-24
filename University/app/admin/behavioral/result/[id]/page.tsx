@@ -35,23 +35,23 @@ interface BehavioralResult {
 export default function BehavioralResultDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
-  const { user, token, isLoading } = useAuth();
+  const { user, token, isLoading, canAccessAdmin } = useAuth();
   const [result, setResult] = useState<BehavioralResult | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!isLoading && !user) {
+    if (!isLoading && (!user || !canAccessAdmin())) {
       router.replace('/login');
       return;
     }
-    if (!user || !token || !params.id) return;
+    if (!canAccessAdmin() || !token || !params.id) return;
 
     let active = true;
     const loadResult = async () => {
       setLoading(true);
       try {
         const response = await adminFetch(`${API_URL}/api/admin/behavioral/result/${encodeURIComponent(params.id)}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: {},
         });
 
         const data = await response.json() as { result?: BehavioralResult };
@@ -65,7 +65,7 @@ export default function BehavioralResultDetailPage() {
     };
     void loadResult();
     return () => { active = false; };
-  }, [isLoading, user, token, params.id, router]);
+  }, [isLoading, user, token, canAccessAdmin, params.id, router]);
 
   return (
     <AdminLayout>

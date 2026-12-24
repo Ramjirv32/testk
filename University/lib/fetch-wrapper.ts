@@ -12,6 +12,10 @@ export interface FetchResponse<T = any> {
   status: number;
   data?: T;
   error?: string;
+  /** Machine-readable code from the backend error contract, when present. */
+  code?: string;
+  /** Seconds the server asked us to wait before retrying (429 responses). */
+  retryAfter?: number;
   raw?: Response;
 }
 
@@ -28,13 +32,14 @@ export function safeApiErrorMessage(status: number): string {
   return 'The service is temporarily unavailable. Please try again.';
 }
 
-export function handleAuthenticatedUnauthorized(response: Response, options?: RequestInit): void {
+export function handleAuthenticatedUnauthorized(response: Response, _options?: RequestInit): void {
   if (response.status !== 401 || typeof window === 'undefined') return;
-  const headers = new Headers(options?.headers);
-  if (!headers.has('Authorization')) return;
 
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
+  // The session lives in an HttpOnly cookie, so most requests carry no
+  // Authorization header. Redirecting only when that header exists meant the
+  // cookie-only case never reached the login page.
+  const path = window.location.pathname;
+  if (path.startsWith('/login') || path.startsWith('/signup')) return;
   window.location.assign('/login');
 }
 
@@ -55,15 +60,33 @@ export async function apiFetch<T = any>(
 
   while (attempt <= retries) {
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), timeout);
+      let response: Response;
+      const doFetch = async (init: RequestInit): Promise<Response> => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeout);
+        try {
+          return await fetch(url, {
+            credentials: 'include',
+            ...init,
+            signal: controller.signal,
+          });
+        } finally {
+          // Also runs when fetch throws, so the abort timer is never leaked.
+          clearTimeout(timeoutId);
+        }
+      };
 
-      const response = await fetch(url, {
-        ...fetchOptions,
-        signal: controller.signal,
-      });
+      response = await doFetch(fetchOptions);
+      if (response.status === 401) {
+        // The in-memory Bearer token outlives nothing useful: if it is stale,
+        // favour the HttpOnly cookie session and retry once without it.
+        const headers = new Headers((fetchOptions.headers as HeadersInit | undefined) ?? undefined);
+        if (headers.has('Authorization')) {
+          headers.delete('Authorization');
+          response = await doFetch({ ...fetchOptions, headers });
+        }
+      }
 
-      clearTimeout(timeoutId);
       handleAuthenticatedUnauthorized(response, fetchOptions);
 
       // Handle response
@@ -76,10 +99,32 @@ export async function apiFetch<T = any>(
           return { ok: true, status: response.status, raw: response };
         }
       } else {
+        // Read the backend error body: the contract is {error, code} where
+        // `error` is already a safe user-facing sentence. The status-only
+        // fallback map is the last resort for non-JSON or legacy responses.
+        let serverError = '';
+        let serverCode: string | undefined;
+        try {
+          const body = await response.clone().json();
+          if (body && typeof body === 'object') {
+            if (typeof (body as any).error === 'string' && (body as any).error.trim()) {
+              serverError = (body as any).error;
+            }
+            if (typeof (body as any).code === 'string' && (body as any).code.trim()) {
+              serverCode = (body as any).code;
+            }
+          }
+        } catch {
+          // Non-JSON error body — the status fallback covers it.
+        }
+        const retryAfterHeader = response.headers.get('Retry-After');
+        const retryAfter = retryAfterHeader ? parseInt(retryAfterHeader, 10) || undefined : undefined;
         return {
           ok: false,
           status: response.status,
-          error: safeApiErrorMessage(response.status),
+          error: serverError || safeApiErrorMessage(response.status),
+          code: serverCode,
+          retryAfter,
           raw: response,
         };
       }

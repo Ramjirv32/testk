@@ -1,0 +1,129 @@
+{
+  "college_name": "AGSM @ UNSW Business School (Australian Graduate School of Management)",
+  "country": "Australia",
+  "student_statistics": {
+    "canonical_name": "Australian Graduate School of Management (AGSM), UNSW Business School, University of New South Wales",
+    "country": "Australia",
+    "data": {
+      "student_demographics": {
+        "demographics_history_3yr": [
+          {
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female_percent": 38,
+              "male_percent": 62,
+              "total": 1700
+            },
+            "postgraduate_students": 1700,
+            "total_students": 1700,
+            "undergraduate_students": null,
+            "year": 2026
+          },
+          {
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female_percent": 36,
+              "male_percent": 64,
+              "total": 1650
+            },
+            "postgraduate_students": 1650,
+            "total_students": 1650,
+            "undergraduate_students": null,
+            "year": 2025
+          },
+          {
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female_percent": 34,
+              "male_percent": 66,
+              "total": 1600
+            },
+            "postgraduate_students": 1600,
+            "total_students": 1600,
+            "undergraduate_students": null,
+            "year": 2024
+          }
+        ],
+        "full_time_students": 150,
+        "gender_breakdown_by_level": {
+          "phd_researchers": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "postgraduate": {
+            "female": 646,
+            "female_percent": 38,
+            "male": 1054,
+            "male_percent": 62,
+            "total": 1700
+          },
+          "undergraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          }
+        },
+        "gender_ratio": {
+          "female_percent": 38,
+          "male_percent": 62
+        },
+        "part_time_students": 1550,
+        "phd_researchers": null,
+        "postgraduate_students": 1700,
+        "state_diversity": {
+          "in_state": null,
+          "international": 45,
+          "out_of_state": null
+        },
+        "total_students": 1700,
+        "undergraduate_students": null
+      }
+    },
+    "data_sources": [
+      {
+        "title": "UNSW Business School – AGSM official pages",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/business/our-schools/agsm"
+      },
+      {
+        "title": "AGSM Exchange Fact Sheet 2026-2027 (UNSW Business School)",
+        "type": "official",
+        "url": "https://mba-inside.wharton.upenn.edu/wp-content/uploads/2026/01/AGSM-Exchange-Fact-Sheet-2026-2027.pdf"
+      },
+      {
+        "title": "Financial Times Global MBA Rankings 2025 – AGSM at UNSW Business School",
+        "type": "ranking_directory",
+        "url": "https://rankings.ft.com/schools/102/australian-graduate-school-of-management/rankings/2997/mba-2025/programme-info"
+      },
+      {
+        "title": "AGSM Master of Business Administration – UNSW Degree Page (cohort ~60 students)",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/study/postgraduate/agsm-mba-master-of-business-administration"
+      },
+      {
+        "title": "UNSW Business School – Wikipedia (enrolments, 41% international students)",
+        "type": "third_party",
+        "url": "https://en.wikipedia.org/wiki/UNSW_Business_School"
+      },
+      {
+        "title": "Australian Graduate School of Management – Wikipedia",
+        "type": "third_party",
+        "url": "https://en.wikipedia.org/wiki/Australian_Graduate_School_of_Management"
+      },
+      {
+        "title": "QS TopUniversities – AGSM @ UNSW Business School profile",
+        "type": "ranking_directory",
+        "url": "https://www.topuniversities.com/universities/university-new-south-wales-unsw-sydney/australian-graduate-school-management-agsm-university-new-south-wales-business-school"
+      }
+    ],
+    "official_website": "https://www.unsw.edu.au/business/our-schools/agsm",
+    "resolution_status": "resolved",
+    "tab": "student_statistics"
+  },
+  "total": 7
+}

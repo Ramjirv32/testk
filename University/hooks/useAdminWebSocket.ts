@@ -1,6 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react';
 
-const WS_URL = process.env.NEXT_PUBLIC_GO_API_URL?.replace(/^http/, 'ws') || 'ws://localhost:7000';
+const WS_URL = process.env.NEXT_PUBLIC_GO_API_URL?.replace(/^http/, 'ws') || 'ws://localhost:7500';
 
 interface WebSocketMessage {
     type: string;
@@ -9,6 +9,8 @@ interface WebSocketMessage {
 }
 
 interface UseAdminWebSocketOptions {
+    /** Session JWT from AuthContext. The backend rejects /ws/admin without it. */
+    token?: string | null;
     onCollegeApproved?: (data: { college_name: string; approved_by: string }) => void;
     onCollegeRejected?: (data: { college_name: string }) => void;
     onUserCreated?: (data: { email: string; role: string }) => void;
@@ -25,19 +27,27 @@ export function useAdminWebSocket(options: UseAdminWebSocketOptions = {}) {
     const reconnectTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
     const reconnectAttempts = useRef(0);
     const optionsRef = useRef(options);
+    const tokenRef = useRef<string | null | undefined>(options.token);
     const maxReconnectAttempts = 5;
 
     useEffect(() => {
         optionsRef.current = options;
+        tokenRef.current = options.token;
     }, [options]);
 
     const connect = useCallback(() => {
         if (wsRef.current?.readyState === WebSocket.OPEN) {
             return;
         }
+        // The admin socket authenticates with a query token; connecting before
+        // the session is restored would only 401 and burn reconnect attempts.
+        const token = tokenRef.current;
+        if (!token) {
+            return;
+        }
 
         try {
-            const ws = new WebSocket(`${WS_URL}/ws/admin`);
+            const ws = new WebSocket(`${WS_URL}/ws/admin?token=${encodeURIComponent(token)}`);
 
             ws.onopen = () => {
                 console.log(' Admin WebSocket connected');
@@ -95,7 +105,7 @@ export function useAdminWebSocket(options: UseAdminWebSocketOptions = {}) {
                 optionsRef.current.onDisconnect?.();
                 wsRef.current = null;
 
-                if (reconnectAttempts.current < maxReconnectAttempts) {
+                if (event.code !== 1000 && reconnectAttempts.current < maxReconnectAttempts) {
                     reconnectAttempts.current++;
                     const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000);
                     console.log(`Reconnecting in ${delay}ms (attempt ${reconnectAttempts.current}/${maxReconnectAttempts})`);
@@ -126,12 +136,16 @@ export function useAdminWebSocket(options: UseAdminWebSocketOptions = {}) {
     }, []);
 
     useEffect(() => {
+        if (!options.token) {
+            disconnect();
+            return;
+        }
         connect();
 
         return () => {
             disconnect();
         };
-    }, [connect, disconnect]);
+    }, [connect, disconnect, options.token]);
 
     return {
         isConnected: wsRef.current?.readyState === WebSocket.OPEN,

@@ -1,0 +1,510 @@
+{
+  "campus": {
+    "academic_and_labs": [
+      {
+        "capacity": 0,
+        "department": "Main Academic Building (UNEC Business School, International School of Economics, Sabah Centre, Finance and Accounting)",
+        "equipment": [
+          "General-purpose teaching laboratory equipment",
+          "Computer workstations"
+        ],
+        "industry_partner": null,
+        "name": "Laboratories, Main Academic Building"
+      },
+      {
+        "capacity": 0,
+        "department": "Economics and Management; Russian School of Economics; Faculty of Turkic World of Economics",
+        "equipment": [
+          "General-purpose teaching laboratory equipment"
+        ],
+        "industry_partner": null,
+        "name": "Laboratories, Academic Building No. 2"
+      },
+      {
+        "capacity": 0,
+        "department": "UNEC Zagatala Branch",
+        "equipment": [
+          "Computer workstations",
+          "Examination hall equipment"
+        ],
+        "industry_partner": null,
+        "name": "Computer Laboratory, Zagatala Branch"
+      }
+    ],
+    "campus_overview": {
+      "campus_area": "Multiple sites in Baku plus a 6-hectare training and sports centre in Guba; main academic complex at Istiglaliyyat Street 6 includes a four-storey main building, Student Polyclinic No. 3, a two-storey UNEC Extern Centre and a three-storey 24/7 library building, with Academic Building No. 2 (13,913.1 sq m across two blocks) at 135 Hasan Aliyev Street",
+      "campus_setting": "Urban — historic central Baku (Istiglaliyyat Street 6, Sabail), a second campus in Narimanov district at 135 Hasan Aliyev Street, a branch campus in Zagatala, and the UNEC Educational, Sports and Recreation Centre in Ikindji Nugadi village, Guba region (about 7 km from Guba city centre and 3 km from Chanlibel Lake)",
+      "facilities_summary": "UNEC operates a distributed urban campus in Baku: the Main Academic Building (classrooms 3,853.6 sq m, laboratories 190.6 sq m, library space 598.6 sq m, cafeteria 880.6 sq m, assembly halls 736.6 sq m, on-site polyclinic 178.16 sq m), Academic Building No. 2 (classrooms 5,250.35 sq m, laboratories 127.5 sq m, library 376.68 sq m, cafeteria 533.88 sq m, sports halls 995.52 sq m, medical unit 137.65 sq m, archive 456.51 sq m), additional academic buildings (III and IV) with libraries and reading halls, the UNEC Library and Information Center with a country-first 24/7 library, student houses and dormitories, multiple sports halls and fitness rooms, a chess club, table tennis facilities, a guest house for 14 guests, psychological support services, and the 6-hectare Guba complex with hotel, summer school, swimming pool and 1,500-seat sports arena.",
+      "green_cover_percent": null
+    },
+    "data_sources": [
+      {
+        "title": "UNEC Facilities brochure (official, 2026)",
+        "type": "official",
+        "url": "https://www.unec.edu.az/storage/pdfPDFs/01M6QZTN8GYKS7ASWJREXNSM2B.pdf"
+      },
+      {
+        "title": "UNEC Library Information Center",
+        "type": "official",
+        "url": "https://unec.edu.az/en/idareetme11/centers/library"
+      },
+      {
+        "title": "UNEC 24/7 Library",
+        "type": "official",
+        "url": "https://unec.edu.az/en/unec-7-24-kitabxanasi"
+      },
+      {
+        "title": "UNEC Main Educational Building",
+        "type": "official",
+        "url": "https://unec.edu.az/en/filial/esas-tedris-binasi"
+      },
+      {
+        "title": "UNEC Academic Building No. 2",
+        "type": "official",
+        "url": "https://unec.edu.az/en/filial/ii-tedris-binasi"
+      },
+      {
+        "title": "UNEC Sport",
+        "type": "official",
+        "url": "https://unec.edu.az/en/sport"
+      },
+      {
+        "title": "Guba education, sports and health centre",
+        "type": "official",
+        "url": "http://unec.edu.az/en/sosial-heyat/guba-education-sports-and-health-complex"
+      },
+      {
+        "title": "Inauguration of the Dormitory and Sports Hall at UNEC Zagatala Branch",
+        "type": "official",
+        "url": "http://unec.edu.az/en/unec-in-zaqatala-filialinin-yataqxanasi-ve-idman-zalinin-acilisi-olub"
+      },
+      {
+        "title": "Life in Baku (accommodation and transport costs)",
+        "type": "official",
+        "url": "https://unec.edu.az/en/baki-seherinde-yasam-2"
+      },
+      {
+        "title": "UNEC Leading Forward sustainability report excerpt (sports facilities)",
+        "type": "official",
+        "url": "https://unec.edu.az/storage/pdfPDFs/01M6QZTN832Q799V9Q67WF2XYS.pdf"
+      },
+      {
+        "title": "International Student Affairs FactSheet 2022",
+        "type": "third-party",
+        "url": "https://global.altinbas.edu.tr/wp-content/uploads/2022/03/State-University-of-Economics-Azerbaijan.pdf"
+      },
+      {
+        "title": "Azerbaijan State University of Economics visitor guide",
+        "type": "third-party",
+        "url": "https://audiala.com/en/azerbaijan/baku/azerbaijan-state-university-of-economics"
+      }
+    ],
+    "digital_library": {
+      "e_journals_subscriptions": [
+        "EBSCO",
+        "Web of Science (Thomson Reuters)",
+        "JSTOR",
+        "ECONBIZ",
+        "Oxford University Press resources",
+        "Cambridge University Press resources",
+        "MIT library resources",
+        "Duke University Press",
+        "National Library of Azerbaijan (M.F. Akhundov) electronic database"
+      ],
+      "features": [
+        "Country's first 24-hour university library, housed in a three-storey, 290 sq m building",
+        "Two reading rooms plus a hall with 24 computers for electronic library access",
+        "Reading rooms with special lighting and ventilation systems",
+        "Electronic catalogue and fully automated library processes",
+        "Free high-speed fibre-optic internet, book scanners and printers",
+        "Open-access e-books with copyright protection on the internal network",
+        "Branch libraries and reading halls in academic buildings 1, 2, 3 and 4",
+        "Multilingual collections in Azerbaijani, Russian, Turkish and English",
+        "Outdoor reading corner and high-security systems"
+      ],
+      "name": "UNEC Library and Information Center (including the UNEC 24/7 Library)",
+      "print_volumes": 250000,
+      "seating_capacity": 104,
+      "timings": "24/7 Library open 24 hours a day, 7 days a week (launched December 2017, fully operational March 2018); main library and reading halls open during university hours"
+    },
+    "facilities": [
+      {
+        "campus_location": "Istiglaliyyat Street 6, Sabail, Baku",
+        "category": "Academic building",
+        "description": "Classically styled four-storey building originally constructed for the Baku Real School, now housing university leadership and main administrative units, UNEC Business School, International School of Economics, Sabah Centre and the Faculty of Finance and Accounting. Administrative/academic space 3,832.6 sq m, classrooms 3,853.6 sq m, laboratories 190.6 sq m, library 598.6 sq m, cafeteria 880.6 sq m, assembly halls 736.6 sq m, publishing unit 187 sq m.",
+        "equipment": [
+          "Lecture theatres and classrooms",
+          "Assembly halls",
+          "Cafeteria"
+        ],
+        "facility_id": "UNEC-MAIN",
+        "name": "Main Academic Building (Esas Tedris Binasi)",
+        "opening_hours": "Weekdays approx. 09:00-18:00",
+        "services": [
+          "Student Services Centre",
+          "Career Centre",
+          "UNEC Examination Centre",
+          "Creativity Centre",
+          "UNEC Business Centre",
+          "UNEC Psychological Services Centre",
+          "Digital Education Centre (UNEC Extern)",
+          "Centre for Teaching Methodology and Quality Assurance",
+          "Foreign Languages department"
+        ],
+        "source_url": "https://unec.edu.az/en/filial/esas-tedris-binasi"
+      },
+      {
+        "campus_location": "135 Hasan Aliyev Street, Narimanov district, Baku",
+        "category": "Academic building",
+        "description": "Two academic blocks (five floors, 9,759.5 sq m; seven floors, 4,153.6 sq m) plus a single-storey 778.3 sq m sports hall, opened in 2007. Classrooms 5,250.35 sq m, laboratories 127.5 sq m, library 376.68 sq m, cafeteria 533.88 sq m, sports halls 995.52 sq m, archive 456.51 sq m, assembly hall 493.46 sq m, medical unit 137.65 sq m. Houses the Economics and Management faculty, Russian School of Economics and Faculty of Turkic World of Economics.",
+        "equipment": [
+          "Classrooms",
+          "Volleyball and basketball courts",
+          "Archive"
+        ],
+        "facility_id": "UNEC-B2",
+        "name": "Academic Building No. 2",
+        "opening_hours": "Weekdays approx. 09:00-18:00",
+        "services": [
+          "Library and reading hall",
+          "Cafeteria",
+          "Medical unit",
+          "Assembly halls",
+          "Sports hall",
+          "International Graduate Centre",
+          "Centre for Correspondence and Continuing Education",
+          "Internship Organization Division"
+        ],
+        "source_url": "https://unec.edu.az/en/filial/ii-tedris-binasi"
+      },
+      {
+        "campus_location": "Three-storey building in the Main Academic Building complex, Istiglaliyyat Street 6, Baku; branches in academic buildings 1, 2, 3 and 4 and in the 2nd and 4th campuses",
+        "category": "Library",
+        "description": "Library operating since 1930, reorganised as the Library and Information Center in 2019. Holds about 250,000 books, journals, newspapers, syllabuses, synopses and microfilms. The 24/7 library occupies 290 sq m over three floors with two reading rooms and a 24-computer e-library hall, serving 104 readers simultaneously and up to 500 visitors per day.",
+        "equipment": [
+          "24 Internet-enabled computers",
+          "High-speed book scanners",
+          "Printers",
+          "Special lighting and ventilation systems"
+        ],
+        "facility_id": "UNEC-LIB",
+        "name": "UNEC Library and Information Center / 24/7 Library",
+        "opening_hours": "24 hours a day, 7 days a week (24/7 library); main library during university hours",
+        "services": [
+          "Reading halls",
+          "Electronic catalogue",
+          "E-library access",
+          "Bibliography service",
+          "Acquisition and cataloguing",
+          "24/7 study access",
+          "Free internet, printing and high-speed scanning"
+        ],
+        "source_url": "https://unec.edu.az/en/unec-7-24-kitabxanasi"
+      },
+      {
+        "campus_location": "Main Academic Building complex, Istiglaliyyat Street 6, Baku",
+        "category": "Health facility",
+        "description": "On-campus student polyclinic occupying 178.16 sq m within the main academic complex, providing primary healthcare to students; a separate medical unit of 137.65 sq m operates in Academic Building No. 2.",
+        "equipment": [
+          "Medical examination rooms"
+        ],
+        "facility_id": "UNEC-POLY",
+        "name": "Student Polyclinic No. 3",
+        "opening_hours": null,
+        "services": [
+          "Primary medical care",
+          "Student health consultations"
+        ],
+        "source_url": "https://unec.edu.az/en/filial/esas-tedris-binasi"
+      },
+      {
+        "campus_location": "Ikindji Nugadi village, Guba region (about 7 km from Guba centre, 3 km from Chanlibel Lake)",
+        "category": "Training, sports and residential complex",
+        "description": "Six-hectare complex founded in 1969 with a three-storey 78-room hotel for up to 150 guests, a 350-place summer school with equipped classrooms, a 100-person dining hall, a 205-seat auditorium, seven classrooms, saunas and a 1,500-seat sports and wellness complex with a 960-seat volleyball hall.",
+        "equipment": [
+          "Indoor swimming pool",
+          "Fitness centre",
+          "Outdoor football field",
+          "International-standard volleyball court",
+          "Sauna",
+          "Modern teaching equipment in classrooms"
+        ],
+        "facility_id": "UNEC-GUBA",
+        "name": "UNEC Educational, Sports and Recreation Centre, Guba",
+        "opening_hours": null,
+        "services": [
+          "Summer and winter schools",
+          "Student camps",
+          "Sports competitions",
+          "Hotel accommodation",
+          "Dining hall",
+          "Conference facilities"
+        ],
+        "source_url": "http://unec.edu.az/en/sosial-heyat/guba-education-sports-and-health-complex"
+      },
+      {
+        "campus_location": "Zagatala, Azerbaijan",
+        "category": "Branch campus",
+        "description": "Branch campus whose dormitory was renovated and reopened on 12 April 2025 with capacity increased from 73 to 155 students, plus a new sports hall with six multifunctional rooms, a computer laboratory, examination hall and reading rooms.",
+        "equipment": [
+          "Basketball, volleyball and fitness areas",
+          "Computer workstations",
+          "Smart room technologies",
+          "Laundry equipment",
+          "Kitchen equipment on each floor"
+        ],
+        "facility_id": "UNEC-ZAQ",
+        "name": "UNEC Zagatala Branch academic building and dormitory",
+        "opening_hours": null,
+        "services": [
+          "Dormitory accommodation",
+          "Dining hall",
+          "Reading rooms",
+          "Examination hall",
+          "Computer laboratory",
+          "Sports hall"
+        ],
+        "source_url": "http://unec.edu.az/en/unec-in-zaqatala-filialinin-yataqxanasi-ve-idman-zalinin-acilisi-olub"
+      },
+      {
+        "campus_location": "Baku",
+        "category": "Guest accommodation",
+        "description": "Fully equipped guest house accommodating up to 14 guests, used for visiting academics, international partners and university guests, with single, double, twin and triple rooms, a lounge and a fully equipped kitchen with washing machine.",
+        "equipment": [
+          "Televisions",
+          "Wardrobes",
+          "Washing machine",
+          "Kitchen appliances"
+        ],
+        "facility_id": "UNEC-GH",
+        "name": "UNEC Guest House",
+        "opening_hours": null,
+        "services": [
+          "Short-stay accommodation",
+          "Self-catering kitchen",
+          "Lounge"
+        ],
+        "source_url": "https://www.unec.edu.az/storage/pdfPDFs/01M6QZTN8GYKS7ASWJREXNSM2B.pdf"
+      },
+      {
+        "campus_location": "Main Academic Building, Istiglaliyyat Street 6, Baku",
+        "category": "Student support service",
+        "description": "Centre providing professional psychological counselling and emotional support to students and staff, including stress and anxiety management, mental-health awareness and support for young women.",
+        "equipment": [],
+        "facility_id": "UNEC-PSY",
+        "name": "UNEC Psychological Services Centre",
+        "opening_hours": "Monday-Friday, approx. 09:00-18:00",
+        "services": [
+          "Individual counselling",
+          "Stress and anxiety support",
+          "Mental-health awareness programmes"
+        ],
+        "source_url": "https://www.unec.edu.az/storage/pdfPDFs/01M6QZTN8GYKS7ASWJREXNSM2B.pdf"
+      },
+      {
+        "campus_location": "Istiglaliyyat Street 6, Baku",
+        "category": "Student support service",
+        "description": "Support unit for international students covering application processes, visa and residence guidance, orientation, cultural integration events and accommodation advice.",
+        "equipment": [],
+        "facility_id": "UNEC-ISSC",
+        "name": "International Student Support Centre (ISSC)",
+        "opening_hours": "Monday-Friday, 09:00-18:00",
+        "services": [
+          "Visa and residence guidance",
+          "Orientation",
+          "Accommodation advice",
+          "Cultural exchange events"
+        ],
+        "source_url": "http://unec.edu.az/en/international-support-center"
+      }
+    ],
+    "health_and_sustainability": {
+      "emergency": "24/7 surveillance and security monitoring at residential facilities and campus security personnel on site; national emergency ambulance number 103 and general emergency 112 in Azerbaijan; UNEC switchboard +994 12 492 59 03.",
+      "green_initiatives": [
+        {
+          "metric": "10,000 trees planted",
+          "title": "Yashil Galajak (Green Future) tree-planting project"
+        },
+        {
+          "metric": "Over 6 hectares, with a large fruit orchard, forest strip and landscaped green zones",
+          "title": "Guba centre landscaping and orchard"
+        },
+        {
+          "metric": "Green zones and trees planted around the renovated dormitory, with benches installed",
+          "title": "Zagatala Branch dormitory landscaping"
+        },
+        {
+          "metric": "Published UNEC Facilities sustainability and green-campus programme covering healthy and inclusive dining, well-being and green space",
+          "title": "Sustainable campus and well-being programme"
+        }
+      ],
+      "medical_center": "Student Polyclinic No. 3 within the Main Academic Building complex (178.16 sq m) and a medical unit in Academic Building No. 2 (137.65 sq m); first-aid facility in the Zagatala dormitory; UNEC Psychological Services Centre provides counselling and mental-health support for students and staff."
+    },
+    "hostels_and_accommodation": {
+      "blocks": [
+        {
+          "ac_available": null,
+          "amenities": [
+            "Study area",
+            "Fully equipped shared kitchen",
+            "Laundry",
+            "Living/common space",
+            "24/7 security"
+          ],
+          "fee_range_per_year": "AZN 100-150 (student dormitory rates quoted in the university's Life in Baku guidance)",
+          "name": "UNEC Student Houses",
+          "room_types": [
+            "Twin room",
+            "Single room"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Shared kitchens",
+            "Laundry",
+            "Common areas",
+            "24/7 security"
+          ],
+          "fee_range_per_year": "AZN 100-150 (student dormitory rates quoted in the university's Life in Baku guidance)",
+          "name": "UNEC Student Dormitories (Baku)",
+          "room_types": [
+            "Shared room"
+          ]
+        },
+        {
+          "ac_available": true,
+          "amenities": [
+            "En-suite sanitary facilities and shower cabins in all rooms",
+            "Climate control systems",
+            "Smart room technologies",
+            "High-quality furniture and household appliances",
+            "First-floor student lounge and reading hall",
+            "Modern laundry room",
+            "First-aid facility",
+            "Large dining hall",
+            "Fully equipped kitchens on each floor",
+            "Two rooms designed for students with disabilities",
+            "24/7 surveillance and security monitoring",
+            "Landscaped green zones and seating"
+          ],
+          "fee_range_per_year": null,
+          "name": "Zagatala Branch Dormitory (renovated and reopened April 2025)",
+          "room_types": [
+            "Two-person room",
+            "Three-person room"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Fully equipped kitchen",
+            "Kitchen with washing machine",
+            "Lounge with sofa",
+            "Rooms with wardrobe and TV",
+            "Capacity for up to 14 guests (visiting academics and international partners)"
+          ],
+          "fee_range_per_year": null,
+          "name": "UNEC Guest House",
+          "room_types": [
+            "Single room",
+            "Double room",
+            "Twin room",
+            "Triple room"
+          ]
+        }
+      ],
+      "dining_mess": {
+        "menu_system": null,
+        "type": "University cafeterias/student canteens in the Main Academic Building (880.6 sq m) and Academic Building No. 2 (533.88 sq m), plus a large dining hall and floor kitchens in the Zagatala Branch dormitory and a 100-person dining hall at the Guba centre"
+      },
+      "total_capacity": 0
+    },
+    "key_metrics": {
+      "bus_fleet": null,
+      "library_volumes": "About 250,000 books, leaflets, journals, newspapers, syllabuses, synopses and microfilms in the UNEC Library and Information Center; access to 760,000+ electronic resources",
+      "residential_beds": null,
+      "specialized_labs": "Laboratory space of 190.6 sq m in the Main Academic Building and 127.5 sq m in Academic Building No. 2, plus a computer laboratory, examination hall and reading rooms opened at the Zagatala Branch in 2025",
+      "total_area": "Main Building academic complex: 3,832.6 sq m administrative/academic + 3,853.6 sq m classrooms; Academic Building No. 2: 9,759.5 sq m (5 floors) + 4,153.6 sq m (7 floors) + 778.3 sq m separate sports hall; Guba centre: over 6 hectares"
+    },
+    "sports_and_fitness": [
+      {
+        "amenities": [
+          "Competition-standard volleyball and basketball courts",
+          "Spectator areas",
+          "Changing rooms"
+        ],
+        "facility": "Volleyball and Basketball Hall, Academic Building No. 2",
+        "specifications": "Halls suitable for hosting international and local competitions; sports hall space totals 995.52 sq m in the building complex, including a separate single-storey 778.3 sq m sports hall",
+        "type": "Indoor courts"
+      },
+      {
+        "amenities": [
+          "Gym equipment",
+          "Cardio room",
+          "Strength training room",
+          "Chess club",
+          "Table tennis room"
+        ],
+        "facility": "Indoor Sports Hall and Fitness Centre, Academic Building No. 4",
+        "specifications": "Hand-games sports hall equipped to modern standards, training hall with modern equipment, gym and cardio/strength rooms",
+        "type": "Indoor multi-sport and fitness"
+      },
+      {
+        "amenities": [
+          "Indoor swimming pool",
+          "Volleyball arena",
+          "Basketball and football indoor gym",
+          "Outdoor mini-football/football stadium",
+          "Fitness centre",
+          "Sauna",
+          "Dressing rooms"
+        ],
+        "facility": "UNEC Sports and Wellness Complex, Guba",
+        "specifications": "1,500 spectator seats; volleyball hall with 960 seats that has hosted national volleyball and futsal championships; indoor pool; outdoor football field and international-standard volleyball court; saunas, dressing rooms and VIP cabins",
+        "type": "Sports arena and wellness complex"
+      },
+      {
+        "amenities": [
+          "Team training",
+          "Inter-university competitions"
+        ],
+        "facility": "UNEC Sports Club",
+        "specifications": "Organised student participation across multiple sports with representation in local and international competitions",
+        "type": "Student sports programme"
+      },
+      {
+        "amenities": [
+          "Partner gyms",
+          "Swimming pools",
+          "Spas and studios",
+          "iOS and Android app access"
+        ],
+        "facility": "PUSH30 Corporate Fitness Partnership",
+        "specifications": "Agreement on Provision of Services No. KA/1138 of 29 July 2022 between the UNEC Azerbaijan Trade Unions Committee and PUSH30 LLC, giving app-based access to partner gyms, pools, spas and studios across Azerbaijan",
+        "type": "External gym network access"
+      }
+    ],
+    "transport_and_connectivity": {
+      "coverage": "No university shuttle fleet is published; the Baku campuses are served by the city metro and bus network (metro and bus fare quoted at AZN 0.30), with taxi access. Main campus is in the central Istiglaliyyat Street area, Academic Building No. 2 is on Hasan Aliyev Street in Narimanov district, and the Zagatala Branch and Guba centre are reached by regional road; UNEC runs a lighting and rural road reconstruction programme around the Guba complex.",
+      "fleet_count": null,
+      "nearest_transit": [
+        {
+          "distance": "Approx. 0.5 km walking distance",
+          "hub": "Icherisheher Metro Station (Baku city centre, near Istiglaliyyat Street)"
+        },
+        {
+          "distance": "On the main campus doorstep",
+          "hub": "Bus stops on Istiglaliyyat Avenue / central Baku bus network"
+        },
+        {
+          "distance": "About 7 km",
+          "hub": "Guba city centre (for the UNEC Guba Educational, Sports and Recreation Centre)"
+        }
+      ]
+    }
+  },
+  "college_name": "Azerbaijan State University of Economics (UNEC)",
+  "country": "Azerbaijan",
+  "total": 10
+}

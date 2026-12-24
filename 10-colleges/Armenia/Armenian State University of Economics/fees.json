@@ -1,0 +1,107 @@
+{
+  "college_name": "Armenian State University of Economics",
+  "country": "Armenia",
+  "fees": {
+    "UG": {
+      "per_year": "600,000 - 900,000 AMD",
+      "domestic_per_year": "600,000 - 900,000 AMD",
+      "international_per_year": "900,000 - 1,400,000 AMD",
+      "total_course": "2,400,000 - 3,600,000 AMD",
+      "currency": "AMD",
+      "breakdown": [
+        {
+          "category": "Tuition Fee (Standard UG Specialties)",
+          "amount": "600,000 - 750,000 AMD"
+        },
+        {
+          "category": "Tuition Fee (Finance, Management, IT & Data Science)",
+          "amount": "800,000 - 900,000 AMD"
+        }
+      ]
+    },
+    "PG": {
+      "per_year": "650,000 - 1,000,000 AMD",
+      "domestic_per_year": "650,000 - 1,000,000 AMD",
+      "international_per_year": "1,000,000 - 1,600,000 AMD",
+      "total_course": "1,300,000 - 2,000,000 AMD",
+      "currency": "AMD",
+      "breakdown": [
+        {
+          "category": "Tuition Fee (Standard Master's Programs)",
+          "amount": "650,000 - 850,000 AMD"
+        },
+        {
+          "category": "Tuition Fee (MBA / Applied Finance / Specialized)",
+          "amount": "900,000 - 1,000,000 AMD"
+        }
+      ]
+    },
+    "PhD": {
+      "per_year": "600,000 - 800,000 AMD",
+      "domestic_per_year": "600,000 - 800,000 AMD",
+      "international_per_year": "1,000,000 - 1,500,000 AMD",
+      "total_course": "1,800,000 - 2,400,000 AMD",
+      "currency": "AMD",
+      "breakdown": [
+        {
+          "category": "Tuition Fee (Full-time Postgraduate / Aspirantura)",
+          "amount": "600,000 - 800,000 AMD"
+        }
+      ]
+    },
+    "hostel_per_year": null,
+    "ug_yearly_min": 600000,
+    "ug_yearly_max": 900000,
+    "pg_yearly_min": 650000,
+    "pg_yearly_max": 1000000
+  },
+  "fees_by_year": [
+    {
+      "year": 2024,
+      "program_type": "Undergraduate (Bachelor's Degree)",
+      "per_year_local": "600,000 - 900,000 AMD",
+      "total_course_local": "2,400,000 - 3,600,000 AMD",
+      "hostel_per_year_local": null,
+      "currency": "AMD"
+    },
+    {
+      "year": 2024,
+      "program_type": "Postgraduate (Master's Degree)",
+      "per_year_local": "650,000 - 1,000,000 AMD",
+      "total_course_local": "1,300,000 - 2,000,000 AMD",
+      "hostel_per_year_local": null,
+      "currency": "AMD"
+    },
+    {
+      "year": 2024,
+      "program_type": "Doctoral (PhD / Aspirantura)",
+      "per_year_local": "600,000 - 800,000 AMD",
+      "total_course_local": "1,800,000 - 2,400,000 AMD",
+      "hostel_per_year_local": null,
+      "currency": "AMD"
+    }
+  ],
+  "fees_note": "Tuition fees at Armenian State University of Economics (ASUE) vary by faculty and specialty (e.g., Economics, Management, Finance, Accounting, and Information Technologies). Full-time Bachelor's programs are 4 years (240 ECTS credits), Master's programs are 1.5 to 2 years (90–120 ECTS credits), and PhD programs are 3 years (180 ECTS credits). State-funded free tuition (scholarship seats) and partial-to-full tuition fee discounts are provided based on academic excellence and social categories under Armenian legislation. ASUE does not maintain a traditional on-campus student dormitory in Yerevan; students typically arrange private off-campus accommodation.",
+  "data_sources": [
+    {
+      "title": "Armenian State University of Economics - Official Website",
+      "url": "https://asue.am/en",
+      "type": "official"
+    },
+    {
+      "title": "ASUE Tuition Fees, Discounts and Regulations Portal",
+      "url": "https://asue.am/am/student/tuition-payment-discounts",
+      "type": "official"
+    },
+    {
+      "title": "ASUE International Student Admissions and Degree Programs",
+      "url": "https://asue.am/en/international-programs/-international-students",
+      "type": "official"
+    },
+    {
+      "title": "ASUE Postgraduate Education (PhD / Aspirantura)",
+      "url": "https://asue.am/en/international-programs/-international-students/phd",
+      "type": "official"
+    }
+  ]
+}

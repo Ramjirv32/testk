@@ -258,7 +258,10 @@
     line-height: 14px !important;
 }
 
-.card-body {
+/* Scoped to the institute filter panel. As a global rule this forced every
+   .card-body on the site to 300px with its own scrollbar (student dashboard,
+   enquiries, profile…). */
+.institute_left_side .card-body {
     overflow-y: scroll;
     height: 300px;
 }

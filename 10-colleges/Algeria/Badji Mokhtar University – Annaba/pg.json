@@ -1,0 +1,458 @@
+{
+  "university": "Badji Mokhtar University – Annaba",
+  "country": "Algeria",
+  "focus": "Postgraduate",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "total_courses": 42,
+  "courses": [
+    [
+      "Industrial Maintenance",
+      "Master",
+      "2 years",
+      "Department of Electromechanical Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Electromechanics, Mechanical Engineering, or related field",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-maintenance-industrielle"
+    ],
+    [
+      "Electromechanics",
+      "Master",
+      "2 years",
+      "Department of Electromechanical Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Electromechanical Engineering or Electrical Engineering",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-electromecanique"
+    ],
+    [
+      "Electrical Power Systems (Réseaux Électriques)",
+      "Master",
+      "2 years",
+      "Department of Electrical Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Electrotechnics or Electrical Engineering",
+      "https://factec.univ-annaba.dz/wp-content/uploads/2025/06/Deliberation_M2RE.pdf"
+    ],
+    [
+      "Networks and Multimedia",
+      "Master",
+      "2 years",
+      "Department of Electronics, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Electronics or Telecommunications",
+      "https://univ-annaba.dz/images/OffreFormationST/Master/RESEAUX_ET_MULTIMEDIA.pdf"
+    ],
+    [
+      "Civil Engineering - Structures",
+      "Master",
+      "2 years",
+      "Department of Civil Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Civil Engineering or Public Works",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-structures/"
+    ],
+    [
+      "Civil Engineering Materials",
+      "Master",
+      "2 years",
+      "Department of Civil Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Civil Engineering, Public Works, or Hydraulics",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-materiaux-en-genie-civil/"
+    ],
+    [
+      "Metallic and Composite Constructions",
+      "Master",
+      "2 years",
+      "Department of Civil Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Civil Engineering or Structural Mechanics",
+      "https://factec.univ-annaba.dz/wp-content/uploads/2026/02/offre-de-formation-Constructions-Metalliquee-et-Mixtes.pdf"
+    ],
+    [
+      "Mechanical Construction",
+      "Master",
+      "2 years",
+      "Department of Mechanical Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mechanical Engineering",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-construction-mecanique"
+    ],
+    [
+      "Materials Engineering",
+      "Master",
+      "2 years",
+      "Department of Mechanical Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mechanical Engineering or Materials Science",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/mastergenie-des-materiaux/"
+    ],
+    [
+      "Maintenance Engineering",
+      "Master",
+      "2 years",
+      "Department of Mechanical Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mechanical Engineering",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-ingenierie-de-la-maintenance/"
+    ],
+    [
+      "Energetics (Thermal & Energy Engineering)",
+      "Master",
+      "2 years",
+      "Department of Mechanical Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mechanical Engineering or Energy Engineering",
+      "https://univ-annaba.dz/wp-content/uploads/2023/01/22-GMec-Energetique-M1-M2.pdf"
+    ],
+    [
+      "Chemical Engineering",
+      "Master",
+      "2 years",
+      "Department of Process Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Process Engineering or Chemical Engineering",
+      "https://factec-dev.univ-annaba.dz/wp-content/uploads/2013/07/Deliberation_2023_2024-M2GC.pdf"
+    ],
+    [
+      "Environmental Process Engineering",
+      "Master",
+      "2 years",
+      "Department of Process Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Process Engineering or Environmental Sciences",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies"
+    ],
+    [
+      "Pharmaceutical Engineering",
+      "Master",
+      "2 years",
+      "Department of Process Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Process Engineering, Chemistry, or Pharmaceutical Sciences",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies"
+    ],
+    [
+      "Metal Forming (Mise en forme des métaux)",
+      "Master",
+      "2 years",
+      "Department of Metallurgy and Materials Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Metallurgy or Materials Engineering",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-mise-en-forme-des-metaux/"
+    ],
+    [
+      "Foundry Technology",
+      "Master",
+      "2 years",
+      "Department of Metallurgy and Materials Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Metallurgy or Materials Engineering",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies"
+    ],
+    [
+      "Metallic Surface Engineering",
+      "Master",
+      "2 years",
+      "Department of Metallurgy and Materials Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Metallurgy or Materials Engineering",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies"
+    ],
+    [
+      "Metallurgical Engineering",
+      "Master",
+      "2 years",
+      "Department of Metallurgy and Materials Engineering, Faculty of Technology",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Metallurgy or Materials Engineering",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies"
+    ],
+    [
+      "Mining Operations (Exploitation des mines)",
+      "Master",
+      "2 years",
+      "Department of Mining, Faculty of Earth Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mining Engineering or Geology",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-exploitation-des-mines"
+    ],
+    [
+      "Mineral Resources Upgrading (Valorisation des ressources minérales)",
+      "Master",
+      "2 years",
+      "Department of Mining, Faculty of Earth Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mining Engineering, Geology, or Chemical Engineering",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies/master-valorisation-des-ressources-minerales/"
+    ],
+    [
+      "Architecture",
+      "Master",
+      "2 years",
+      "Department of Architecture, Faculty of Earth Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Architecture",
+      "https://facsct.univ-annaba.dz/wp-content/uploads/2025/12/Syllabus-VRD-Master-1Architectureannee-2025-2026.pdf"
+    ],
+    [
+      "Urban Planning (Aménagement Urbain)",
+      "Master",
+      "2 years",
+      "Department of Regional Planning, Faculty of Earth Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Spatial Planning, Geography, or Urbanism",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-terre-et-de-lunivers/master-amenagement-urbain"
+    ],
+    [
+      "Water and Environment (Eau et Environnement)",
+      "Master",
+      "2 years",
+      "Department of Geology, Faculty of Earth Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Geology, Hydrogeology, or Earth Sciences",
+      "https://univ-annaba.dz/wp-content/uploads/2023/01/Harmonisation-MASTER-EAU-ET-ENVIRONNEMENT.pdf"
+    ],
+    [
+      "Hydrogeology",
+      "Master",
+      "2 years",
+      "Department of Geology, Faculty of Earth Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Geology or Earth Sciences",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-terre-et-de-lunivers/master-hydrogeologie"
+    ],
+    [
+      "Environmental Geology",
+      "Master",
+      "2 years",
+      "Department of Geology, Faculty of Earth Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Geology or Earth Sciences",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-terre-et-de-lunivers/master-geologie-de-lenvironnement"
+    ],
+    [
+      "Sedimentary Basins Geology",
+      "Master",
+      "2 years",
+      "Department of Geology, Faculty of Earth Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Geology or Earth Sciences",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-terre-et-de-lunivers/master-geologie-des-bassins-sedimentaires"
+    ],
+    [
+      "Embedded Systems and Mobility (Systèmes Embarqués et Mobilité)",
+      "Master",
+      "2 years",
+      "Department of Computer Science, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Computer Science or Computer Engineering",
+      "https://univ-annaba.dz/formation/offres-de-formation-master"
+    ],
+    [
+      "Big Data Management and Analytics (Gestion et Analyse des Données Massives)",
+      "Master",
+      "2 years",
+      "Department of Computer Science, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Computer Science or Software Engineering",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-mathematiques-et-informatique/gestion-et-analyse-des-donnees-massives/"
+    ],
+    [
+      "Applied Mathematics",
+      "Master",
+      "2 years",
+      "Department of Mathematics, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mathematics or Applied Mathematics",
+      "https://univ-annaba.dz/wp-content/uploads/2023/04/Canevas-Master-Mathematiques-appliquees.pdf"
+    ],
+    [
+      "Differential Equations and Scientific Computing",
+      "Master",
+      "2 years",
+      "Department of Mathematics, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mathematics",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-mathematiques-et-informatique/master-equations-differentielles-et-calcul-scientifique/"
+    ],
+    [
+      "Probability and Statistics",
+      "Master",
+      "2 years",
+      "Department of Mathematics, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mathematics",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-mathematiques-et-informatique/master-probabilites-statistiques/"
+    ],
+    [
+      "Optimal Control, Theory and Approximation",
+      "Master",
+      "2 years",
+      "Department of Mathematics, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Mathematics",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-mathematiques-et-informatique/master-controle-optimal-theorie-et-approximation/"
+    ],
+    [
+      "Food Biotechnology",
+      "Master",
+      "2 years",
+      "Department of Biology / Biochemistry, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Biology, Biochemistry, or Food Sciences",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-nature-et-de-la-vie/master-biotechnologie-des-aliments"
+    ],
+    [
+      "Biotechnology and Health",
+      "Master",
+      "2 years",
+      "Department of Biology / Biochemistry, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Biology, Biochemistry, or Life Sciences",
+      "https://facsc.univ-annaba.dz/wp-content/uploads/2026/10/Canevas-master-Specialite-Biotechnologie-et-Sante.pdf"
+    ],
+    [
+      "Sustainable Waste Management and Recovery",
+      "Master",
+      "2 years",
+      "Department of Biology / Natural Sciences, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Natural Sciences, Biology, or Environmental Sciences",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-nature-et-de-la-vie/master-gestion-durable-et-valorisation-des-dechets/"
+    ],
+    [
+      "Animal Ecotoxicology",
+      "Master",
+      "2 years",
+      "Department of Biology, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Biology, Ecology, or Animal Biology",
+      "https://univ-annaba.dz/wp-content/uploads/2023/04/PROGRAMME-MASTER-ECOTOXICOLOGIE-ANIMALE.pdf"
+    ],
+    [
+      "Pharmaceutical Chemistry",
+      "Master",
+      "2 years",
+      "Department of Chemistry, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Chemistry or Organic Chemistry",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-matiere/master-chimie-pharmaceutique"
+    ],
+    [
+      "Electrochemistry and Corrosion",
+      "Master",
+      "2 years",
+      "Department of Chemistry, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Chemistry or Physical Chemistry",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-matiere/master-electrochimie-et-corrosion"
+    ],
+    [
+      "Organic Chemistry",
+      "Master",
+      "2 years",
+      "Department of Chemistry, Faculty of Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Chemistry",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-de-la-matiere/master-chimie-organique"
+    ],
+    [
+      "Financial Management",
+      "Master",
+      "2 years",
+      "Faculty of Economics, Commercial and Management Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Finance, Management, or Economics",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-economiques-de-gestion-et-commerciales/master-management-financier/"
+    ],
+    [
+      "Corporate Finance",
+      "Master",
+      "2 years",
+      "Faculty of Economics, Commercial and Management Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Financial Sciences, Accounting, or Management",
+      "https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-economiques-de-gestion-et-commerciales/master-finance-dentreprise"
+    ],
+    [
+      "Business Economics and Management",
+      "Master",
+      "2 years",
+      "Faculty of Economics, Commercial and Management Sciences",
+      "DZD 200/yr",
+      null,
+      "Undergraduate Degree (Licence LMD - 180 ECTS) in Economics or Business Administration",
+      "https://www.univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-economiques-de-gestion-et-commerciales/master-economie-et-gestion-des-entreprises/"
+    ]
+  ],
+  "special_options_overview": [
+    "Admission to Master programs is centralized through the national Algerian higher education platform (PROGRES) managed by the Ministry of Higher Education and Scientific Research (MESRS).",
+    "Under national Algerian public university policy, domestic tuition is fully subsidized with nominal administrative registration fees set at 200 DZD per academic year.",
+    "Bilateral and international exchange opportunities, including the Erasmus+ mobility program, government-to-government scholarship initiatives (e.g., South Korea KOICA, Indonesia, Romania, Azerbaijan), and national study-abroad grants for top-ranking Master graduates."
+  ],
+  "sources": [
+    "Tier 1 (Official University Portal): https://univ-annaba.dz/formation/offres-de-formation-master",
+    "Tier 1 (Official University Faculty & Department Master Offerings): https://univ-annaba.dz/formation/offres-de-formation/formation-lmd/domaine-sciences-et-technologies",
+    "Tier 1 (Official Academic Curriculum Charters & Syllabi): https://univ-annaba.dz/wp-content/uploads/",
+    "Tier 1 (Official Regulations & Master Procedures): https://en.univ-annaba.dz/pedagogie/procedures/inscriptions-en-master-1",
+    "Tier 3 (Ranking Evaluations): Times Higher Education (https://www.timeshighereducation.com/world-university-rankings/badji-mokhtar-university-annaba), US News Best Global Universities, QS Arab Region University Rankings"
+  ],
+  "rankings": {
+    "qs": "109 (QS Arab Region University Rankings 2026 / 110 in 2027 edition; Unranked in QS World 2026)",
+    "us_news": "#1960 (US News Best Global Universities 2026/2027)",
+    "the": "1501+ (THE World University Rankings 2026 / #1601–1800 2027 edition)"
+  }
+}

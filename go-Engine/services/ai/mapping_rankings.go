@@ -31,18 +31,37 @@ func mapRankings(data map[string]interface{}, stats *models.CollegeStats) {
 		nirfRankVal = GetString(rankMap, "nirf_latest")
 	}
 
+	qsWorldVal := rankMap["qs_world"]
+	if qsWorldVal == nil {
+		qsWorldVal = rankMap["qs_world_rank"]
+	}
+
+	qsAsiaVal := rankMap["qs_asia"]
+	if qsAsiaVal == nil {
+		qsAsiaVal = rankMap["qs_asia_rank"]
+	}
+
+	theWorldVal := rankMap["the_world"]
+	if theWorldVal == nil {
+		theWorldVal = rankMap["the_world_rank"]
+	}
+
+	if nirf2025Val == nil {
+		nirf2025Val = rankMap["nirf_rank_or_band"]
+	}
+
 	stats.Rankings = models.CollegeRankings{
 		NIRF2025:     nirf2025Val,
 		NIRF2024:     nirf2024Val,
 		NIRFRank:     nirfRankVal,
-		QSWorld:      rankMap["qs_world"],
-		QSAsia:       rankMap["qs_asia"],
-		THEWorld:     rankMap["the_world"],
+		QSWorld:      qsWorldVal,
+		QSAsia:       qsAsiaVal,
+		THEWorld:     theWorldVal,
 		NationalRank: rankMap["national_rank"],
 		StateRank:    rankMap["state_rank"],
 	}
 
-	// Dynamic fallback for world_rankings as a list (common in Serper)
+	// Dynamic fallback for world_rankings as a list
 	if wr, ok := rankMap["world_rankings"].([]interface{}); ok && len(wr) > 0 {
 		for _, rawR := range wr {
 			if m, ok := rawR.(map[string]interface{}); ok {
@@ -65,7 +84,7 @@ func mapRankings(data map[string]interface{}, stats *models.CollegeStats) {
 		}
 	}
 
-	// Fallback: parse current_rankings list (used by normalized.json from serper)
+	// Fallback: parse current_rankings list from normalized.json
 	// e.g. ranking.current_rankings: [{ranking_body: "QS World...", rank: 298}, ...]
 	if stats.Rankings.QSWorld == nil || stats.Rankings.THEWorld == nil {
 		currentRankingsList := func() []interface{} {
@@ -102,16 +121,25 @@ func mapRankings(data map[string]interface{}, stats *models.CollegeStats) {
 		}
 	}
 
-	// Rankings History — try all known key names including historical_rankings
+	// Rankings History — try all known key names including historical_rankings and five_year_ranking_path
 	rh := GetSlice(data, "rankings_history")
+	if len(rh) == 0 {
+		rh = GetSlice(rankMap, "five_year_ranking_path")
+	}
 	if len(rh) == 0 {
 		rh = GetSlice(rankMap, "ranking_comparison_last_3_years")
 	}
 	if len(rh) == 0 {
-		rMap := GetMap(data, "ranking")
-		rh = GetSlice(rMap, "rankings_comparison_last_3_years")
+		rh = GetSlice(rankMap, "rankings_comparison_last_3_years")
 	}
-	// Fallback: historical_rankings from normalized.json serper format
+	if len(rh) == 0 {
+		rMap := GetMap(data, "ranking")
+		rh = GetSlice(rMap, "five_year_ranking_path")
+		if len(rh) == 0 {
+			rh = GetSlice(rMap, "rankings_comparison_last_3_years")
+		}
+	}
+	// Fallback: historical_rankings from normalized.json format
 	if len(rh) == 0 {
 		if rMap, ok := data["ranking"].(map[string]interface{}); ok {
 			rh = GetSlice(rMap, "historical_rankings")

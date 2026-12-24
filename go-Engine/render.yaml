@@ -9,7 +9,41 @@ services:
         value: 10000
       - key: ENVIRONMENT
         value: production
+      # Every secret/integration URL is provided by the Render dashboard.
+      # sync: false keeps it out of git and refuses to invent a default.
       - key: MONGO_URI
         sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: INTERNAL_API_KEY
+        sync: false
+      - key: PUBLIC_SITE_URL
+        sync: false
       - key: GEMINI_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_EMAIL
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM_NAME
+        sync: false
+      - key: SMTP_REPLY_TO
+        sync: false
+      - key: SCRAPER_URL
+        sync: false
+      - key: AI_SERVER_URL
+        sync: false
+      - key: GRE_BACKEND_URL
+        sync: false
+      - key: GST_EXPORT_ZERO_RATED
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
         sync: false

@@ -1,0 +1,706 @@
+    .analytics-report .card > .card-body {
+        height: auto;
+        overflow: visible;
+    }
+
+    .analytics-report .card-header h5 {
+        color: inherit;
+    }
+
+    .chart-card .table td {
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+
+    .chart-card .table {
+        margin-bottom: 0;
+    }
+
+    .analytics-report {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 16px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard-overview {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+        background-color: #f0f2f5;
+        border-radius: 12px;
+        text-align: left;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-card .icon {
+        font-size: 36px;
+        color: #007bff;
+    }
+
+    .stat-card h3 {
+        margin: 0;
+        font-size: 13px;
+        color: #333;
+    }
+
+    .stat-card p {
+        font-size: 13px;
+        color: #007bff;
+        margin: 0;
+    }
+
+    .charts-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .chart-card {
+        flex: 1 1 45%;
+        background-color: #ffffff;
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .chart-card h4 {
+        margin-bottom: 15px;
+        font-size: 20px;
+        color: #333;
+    }
+
+    .chart-container {
+        width: 100%;
+        height: 300px;
+    }
+
+    .last-survey-card {
+        padding: 15px;
+        /* background-color: #f9f9f9;
+        border: 1px solid #ddd; */
+        border-radius: 8px;
+        /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
+    }
+
+    .last-survey-card p {
+        margin-bottom: 10px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .last-survey-card ul {
+        padding-left: 20px;
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        height: 10px;
+        background-color: #e9ecef;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background-color: #007bff;
+        transition: width 0.3s ease;
+    }
+
+    .progress-bar-label {
+        margin-top: 5px;
+        font-size: 12px;
+        color: #333;
+    }
+
+    .institute_overview h3 {
+        font-size: 20px;
+        color: #070642;
+        margin-bottom: 10px;
+        font-weight: 500;
+    }
+
+    .institute_overview p {
+        font-size: 15px;
+        color: #757575;
+        font-weight: 400;
+        line-height: 26px;
+    }
+
+    .institute_about_ul_li li img {
+        width: 50px;
+        margin-right: 15px;
+    }
+
+    .progress-container {
+        width: 100%;
+        background-color: #e0e0e0;
+        border-radius: 25px;
+        height: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background-color: #36A2EB;
+        /* Default color */
+        border-radius: 25px;
+        transition: width 0.4s ease-in-out;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .progress-text {
+        color: white;
+        font-weight: bold;
+        z-index: 1;
+        /* Ensure text appears on top */
+        white-space: nowrap;
+        /* Prevent text wrapping */
+    }
+
+    .progress-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .chart-card {
+        background: #ffffff;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        /* max-width: 700px; */
+        margin: auto;
+    }
+
+    .survey-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .last-survey-card {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        /* background: #f9f9f9; */
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .survey-info p {
+        margin: 25px 0;
+        font-size: 14px;
+        color: #444;
+    }
+
+    .survey-info p strong {
+        margin-right: 14px;
+    }
+
+    .survey-answers h5 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .answers-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .answers-list>li {
+        margin-bottom: 14px;
+        break-inside: avoid;
+    }
+
+    /* Two columns of priority answers keeps the dashboard from running for
+       screens and screens on desktop; single column again on phones. */
+    @media (min-width: 992px) {
+        .answers-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 18px;
+        }
+        .answers-list > li {
+            margin-bottom: 0;
+        }
+    }
+    .priority-box strong
+    {
+        font-weight: 400;
+    }
+
+    .priority-box {
+       background: #9a3197;
+    color: #fff;
+    padding: 10px;
+    width: fit-content;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex
+;
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .nested-box {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .nested-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    .nested-list li {
+        padding: 6px 8px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .nested-list li:last-child {
+        border-bottom: none;
+    }
+
+    .alert-info {
+        background: #e7f3fe;
+        color: #31708f;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+/* ==========================================================================
+   Student-area shell corrections (Next port of layouts/app2.blade.php)
+   The Laravel app got these from app.css; the Next root layout links the
+   individual includes instead of app.css, so they are restored here.
+   ========================================================================== */
+.sidebar-wrapper {
+    height: 100vh !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: #F7EEDD !important;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebar-wrapper::-webkit-scrollbar,
+.sidebar-wrapper .sidebar-nav::-webkit-scrollbar,
+.sidebar-wrapper .sidebar-nav .metismenu::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.sidebar-wrapper .sidebar-nav,
+.sidebar-wrapper .sidebar-nav .metismenu {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.sidebar-wrapper .sidebar-header {
+    width: 260px;
+    background-color: #F7EEDD !important;
+}
+
+.sidebar-wrapper .sidebar-nav {
+    height: auto;
+    min-height: calc(100vh - 70px);
+    background-color: #F7EEDD !important;
+}
+
+.sidebar-wrapper .sidebar-nav .metismenu {
+    min-height: calc(100vh - 70px);
+    background-color: #F7EEDD !important;
+}
+
+.sidebar-wrapper .sidebar-header .logo-img {
+    display: block;
+    width: 220px !important;
+    max-width: 100%;
+    height: 60px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.sidebar-wrapper .sidebar-header .logo-img[src*="trulogo.png"] {
+    width: 220px !important;
+    height: 54px;
+}
+
+.sidebar-wrapper .sidebar-nav .metismenu #tests-menu {
+    background-color: #fff;
+    padding: 8px 0 8px 18px;
+}
+
+.sidebar-wrapper .sidebar-nav .metismenu #tests-menu a {
+    white-space: normal;
+}
+
+body.tru-student-area {
+    background-color: #f7eedd !important;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* Lock the page itself and scroll only the content pane, so the fixed
+       sidebar can never drift or be dragged out of place while reading a
+       long report, survey or table. */
+    height: 100vh;
+    overflow: hidden !important;
+}
+
+body.tru-student-area .main-wrapper {
+    height: 100vh;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* The fullscreen exam player manages its own viewport; leave it alone. */
+body.tru-student-area:has(.main-wrapper.tru-exam-mode) {
+    height: auto;
+    overflow: auto !important;
+}
+
+body.tru-student-area .main-wrapper.tru-exam-mode {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+@media (max-width: 991.98px) {
+    body.tru-student-area .main-wrapper {
+        height: 100dvh;
+    }
+}
+
+html:has(body.tru-student-area) {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+body.tru-student-area::-webkit-scrollbar,
+html:has(body.tru-student-area)::-webkit-scrollbar,
+body.tru-student-area *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+body.tru-student-area * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.main-wrapper {
+    min-height: 100vh;
+    background-color: transparent;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar-wrapper {
+        height: 100vh !important;
+        overflow-y: auto;
+    }
+    .sidebar-wrapper:not(.sidebar-open) {
+        transform: translateX(-100%);
+    }
+    .sidebar-wrapper.sidebar-open {
+        transform: translateX(0);
+        z-index: 1040;
+    }
+    .main-wrapper {
+        margin-left: 0 !important;
+        padding: 72px 14px 18px !important;
+        width: 100%;
+    }
+    .analytics-report {
+        width: 100%;
+        overflow-x: hidden;
+    }
+    .analytics-report .row > * {
+        min-width: 0;
+    }
+    .dashboard-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .analytics-report .table-responsive {
+        overflow-x: auto;
+    }
+    .main-content.container.py-5 {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+    .main-content.container.py-5 .card {
+        min-width: 0;
+    }
+    .main-content.container.py-5 #heading {
+        font-size: 1.35rem;
+        line-height: 1.3;
+    }
+}
+
+/* The card's 20px top margin collapsed through .main-wrapper in Next
+   (no #app wrapper), so restore the frame with padding instead. */
+.main-wrapper {
+    padding: 20px;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar-wrapper {
+        height: 100dvh !important;
+    }
+    .sidebar-wrapper .sidebar-header {
+        position: sticky;
+        top: 0;
+    }
+}
+
+.analytics-report {
+    margin: 0 auto;
+}
+
+/* The profile editor's global form styles otherwise stretch footer buttons
+   to the height of the form card. Keep the actions compact and content-sized. */
+.profile-editor-actions {
+    min-height: 0 !important;
+    height: auto !important;
+    flex: 0 0 auto;
+    align-items: center !important;
+}
+
+@media (max-width: 575.98px) {
+    .profile-editor-card {
+        height: 92vh !important;
+    }
+    .profile-editor-card .card-body {
+        padding: 16px !important;
+    }
+    .profile-editor-card .row.g-3 {
+        --bs-gutter-y: 0.6rem;
+    }
+}
+
+.profile-editor-actions .profile-editor-action {
+    display: inline-flex !important;
+    width: auto !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    white-space: nowrap;
+    margin: 0 !important;
+}
+
+/* --- survey wizard (#msform) fixes ---------------------------------------
+   survey.css only declares `content: ""` for #account/#personal/#payment/
+   #confirm, so the step circles vanish on any other step id. Declaring it
+   once on the element restores the dotted progress bar.
+   ---------------------------------------------------------------------- */
+#progressbar li:before {
+    content: "";
+}
+
+/* Keep the six-step tracker clear of the first wizard panel.
+   survey.css positions the numbers with a -45px margin, which collapses the
+   list height and lets the 50px circles spill into the form/buttons below.
+   Give each step a real box and place the number over its own circle. */
+.find-fit-wizard-card #progressbar {
+    margin-top: 16px;
+    margin-bottom: 28px;
+    padding-top: 0;
+    overflow: visible;
+    /* flex, not flow-root: the wizard has seven steps and they must stay on
+       one row (flow-root stacked them vertically). */
+    display: flex;
+}
+
+.find-fit-wizard-card #progressbar li {
+    height: 66px;
+    overflow: visible;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.find-fit-wizard-card #progressbar li::before {
+    margin: 0 auto 6px;
+}
+
+.find-fit-wizard-card #progressbar li p,
+.find-fit-wizard-card #progressbar .progress_ptag,
+.find-fit-wizard-card #progressbar .active .progress_ptag {
+    margin: 0 !important;
+    padding: 0;
+    color: #000;
+    text-align: center;
+    line-height: 22px;
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+}
+
+.find-fit-wizard-card #progressbar .active p,
+.find-fit-wizard-card #progressbar .active .progress_ptag {
+    color: #fff !important;
+}
+
+/* Floated Next/Previous buttons must start below the tracker, never inside it. */
+.find-fit-wizard-card #msform fieldset {
+    clear: both;
+}
+
+@media (max-width: 575.98px) {
+    .find-fit-wizard-card #progressbar {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0 0 4px;
+    }
+    .find-fit-wizard-card #progressbar li {
+        flex: 0 0 46px;
+        width: 46px;
+        height: 60px;
+    }
+    .find-fit-wizard-card #progressbar li::before {
+        width: 42px;
+        height: 42px;
+        line-height: 38px;
+        margin: 0 auto;
+    }
+    .find-fit-wizard-card #progressbar li::after {
+        top: 21px;
+    }
+    .find-fit-wizard-card #progressbar li p {
+        top: 12px;
+        line-height: 18px;
+        font-size: 13px;
+    }
+}
+
+#msform .action-button,
+#msform .action-button-previous,
+#msform .submit {
+    color: #fff !important;
+}
+
+#msform .action-button:disabled {
+    opacity: 0.65;
+}
+
+/* Keep the six-step survey progress legible on narrow phones. */
+@media (max-width: 575.98px) {
+    #progressbar {
+        display: flex;
+        overflow-x: auto;
+        padding: 0 0 8px;
+        gap: 8px;
+        scrollbar-width: thin;
+    }
+    #progressbar li {
+        flex: 0 0 44px;
+        width: 44px;
+    }
+    #progressbar li:before {
+        left: 0;
+        right: 0;
+    }
+    .main-content.container.py-5 {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+    .main-content.container.py-5 > .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .main-content.container.py-5 > .row > [class*="col-"] {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+.student-form-page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.student-form-page .card-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+@media (max-width: 575.98px) {
+    .student-form-page {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    .student-form-page .card-body {
+        padding: 1rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   The site's Tailwind-era globals.css styles .form-control for the public
+   forms (25px pill, chevron background, 12/20px padding). Bootstrap's own
+   values are what the Laravel dashboard used, so restore them inside the
+   student area only.
+   -------------------------------------------------------------------------- */
+body.tru-student-area .form-control {
+    border-radius: 0.375rem;
+    background-image: none;
+    padding: 0.375rem 0.75rem !important;
+    padding-right: 0.75rem !important;
+    min-height: auto;
+    height: auto;
+    font-size: 1rem;
+    border: 1px solid #ced4da;
+    background-color: #fff !important;
+}
+
+body.tru-student-area .form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+body.tru-student-area .form-select {
+    border-radius: 0.375rem;
+}

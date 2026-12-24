@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
-const GO_API_URL = process.env.NEXT_PUBLIC_GO_API_URL || 'http://localhost:7000';
+const GO_API_URL = process.env.NEXT_PUBLIC_GO_API_URL || 'http://localhost:7500';
 
 export async function GET(request: NextRequest) {
   const upstream = new URL('/api/qs-rankings', GO_API_URL);

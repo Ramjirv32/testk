@@ -32,7 +32,9 @@ export default function SearchModal({
   const [localQuery, setLocalQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const serviceErrorRef = useRef('');
   const [recentColleges, setRecentColleges] = useState<any[]>([]);
+  const [blogs, setBlogs] = useState<any[]>([]);
   const [loadingRecent, setLoadingRecent] = useState(false);
   const [countries, setCountries] = useState<any[]>([]);
   const [cities, setCities] = useState<string[]>([]);
@@ -81,10 +83,18 @@ export default function SearchModal({
     if (showModal) {
       fetchRecentColleges();
       fetchCountries();
+      fetch(`${API_URL}/api/blogs`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((body) => {
+          const rows = Array.isArray(body?.blogs) ? body.blogs : [];
+          setBlogs(rows.map((b: any) => ({ title: b.title, slug: b.slug, description: b.description || '', date: b.date || b.created_at })));
+        })
+        .catch(() => setBlogs([]));
     } else {
       setLoading(false);
       setLocalQuery('');
       setError('');
+    serviceErrorRef.current = '';
     }
   }, [showModal]);
 
@@ -92,8 +102,28 @@ export default function SearchModal({
     try {
       const resp = await fetch('https://countriesnow.space/api/v0.1/countries/positions');
       const json = await resp.json();
-      if (!json.error) setCountries(json.data.sort((a: any, b: any) => a.name.localeCompare(b.name)));
+      if (!json.error && Array.isArray(json.data) && json.data.length > 0) {
+        setCountries(json.data.sort((a: any, b: any) => a.name.localeCompare(b.name)));
+        return;
+      }
     } catch { }
+
+    try {
+      const resp = await fetch(`${API_URL}/api/countries`);
+      const data = await resp.json();
+      if (Array.isArray(data) && data.length > 0) {
+        setCountries(data.map((c: any) => ({ name: c.name || c.id, iso2: c.id || c.name })));
+        return;
+      }
+    } catch { }
+
+    const defaultList = [
+      "India", "United States", "United Kingdom", "Canada", "Australia",
+      "Germany", "France", "China", "Japan", "Singapore", "Netherlands",
+      "Switzerland", "Sweden", "New Zealand", "South Korea", "Ireland",
+      "Italy", "Spain", "Malaysia", "United Arab Emirates", "Russia", "Brazil"
+    ];
+    setCountries(defaultList.map(name => ({ name, iso2: name })));
   };
 
   const handleCountryChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -151,38 +181,77 @@ export default function SearchModal({
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    // 90s safety timeout
+    // Safety timeout for the whole polling loop
     const timeoutId = setTimeout(() => {
       controller.abort();
-    }, 90000);
+    }, 200000);
 
     setLoading(true);
     setError('');
     setStreamingCollege(localQuery.trim());
 
     try {
-      // 1. Check Redis / DB cache and trigger parallel extraction via Go Engine / SearXNG / OmniRoute
+      // Flow: Redis HIT -> return, Redis MISS -> MongoDB HIT (hydrated to Redis),
+      // both MISS -> Go triggers DeepSeek (fast mode, thinking disabled) and every
+      // finished section is stored in MongoDB + Redis. We poll until the first
+      // usable section lands (student_statistics drives the pie chart).
+      const POLL_INTERVAL_MS = 2500;
+      const FIRST_SECTION_TIMEOUT_MS = 180000;
+
       try {
-        const flowResp = await fetch(`${API_URL}/api/college/search-flow?sync=true`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ college_name: localQuery.trim(), country: selectedCountry || 'India' }),
-          signal: controller.signal,
-        });
+        let flowData: any = null;
+        const pollStart = Date.now();
+
+        while (Date.now() - pollStart < FIRST_SECTION_TIMEOUT_MS) {
+          const flowResp = await fetch(`${API_URL}/api/college/search-flow`, {
+                credentials: 'include',
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              college_name: localQuery.trim(),
+              country: selectedCountry || 'India',
+            }),
+            signal: controller.signal,
+          });
+
+          if (!flowResp.ok) {
+            flowData = null;
+            // Remember the server said something went wrong — distinct from
+            // "the college does not exist".
+            try {
+              const errBody = await flowResp.clone().json().catch(() => null);
+              if (errBody && typeof errBody.error === 'string') serviceErrorRef.current = errBody.error;
+              else serviceErrorRef.current = 'The search service returned an error. Please try again.';
+            } catch { serviceErrorRef.current = 'The search service returned an error. Please try again.'; }
+            break;
+          }
+
+          flowData = await flowResp.json();
+          const isProcessing = Boolean(flowData.in_flight || flowData.status === 'processing');
+          const ssDetail = flowData.data?.student_statistics_detail;
+          const hasPieData = Boolean(
+            ssDetail && (ssDetail.total_enrollment || ssDetail.ug_students || ssDetail.female_percent)
+          );
+
+          // Stop loading as soon as the pie-chart data exists, or when the
+          // backend reports the college is fully resolved.
+          if (!isProcessing || hasPieData) break;
+
+          await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
+        }
 
         clearTimeout(timeoutId);
 
-        if (flowResp.ok) {
-          const flowData = await flowResp.json();
+        if (flowData) {
           const collegeDoc = flowData.data || {};
           const resolvedName = flowData.college_name || collegeDoc.college_name || localQuery.trim();
           const resolvedCountry = flowData.country || collegeDoc.country || selectedCountry || 'India';
 
           const websiteStr = collegeDoc.website || collegeDoc.overview?.website || '';
           const hasOfficialWebsite = Boolean(websiteStr && String(websiteStr).trim().startsWith('http'));
-          
+
           const aboutStr = collegeDoc.about || collegeDoc.summary || collegeDoc.overview?.about || collegeDoc.overview?.summary || '';
-          const isExplicitlyUnverified = aboutStr.toLowerCase().includes('unverified') || 
+          const isExplicitlyUnverified = aboutStr.toLowerCase().includes('unverified') ||
                                          aboutStr.toLowerCase().includes('non-existent') ||
                                          aboutStr.toLowerCase().includes('fake') ||
                                          aboutStr.toLowerCase().includes('not documented');
@@ -219,26 +288,23 @@ export default function SearchModal({
               scrollToPie();
             }, 300);
             return;
-          } else {
-            // College or official website not found - DO NOT navigate, stay on previous page
-            setLoading(false);
-            setStreamingCollege('');
-            setError('No official website found for this college.');
-            return;
           }
-        } else {
-          setLoading(false);
-          setStreamingCollege('');
-          setError('No official website found for this college.');
-          return;
         }
+
+        // Nothing usable came back — stay on the previous page.
+        setLoading(false);
+        setStreamingCollege('');
+        setError(serviceErrorRef.current || 'No official website found for this college.');
+        serviceErrorRef.current = '';
+        return;
       } catch (flowErr: any) {
         clearTimeout(timeoutId);
         if (flowErr.name === 'AbortError') {
           setError('Search timed out or was cancelled. Please try again.');
         } else {
+          // A network/service failure is not proof the college does not exist.
           console.warn('search-flow check error:', flowErr);
-          setError('No official website found for this college.');
+          setError('We could not reach the search service. Please check your connection and try again.');
         }
         setStreamingCollege('');
         setLoading(false);
@@ -431,6 +497,39 @@ export default function SearchModal({
               </button>
             </div>
           )}
+
+          {/* Blog results */}
+          {!loading && !error && (() => {
+            const q = localQuery.trim().toLowerCase();
+            const matched = (q
+              ? blogs.filter((b) => (b.title || '').toLowerCase().includes(q) || (b.description || '').toLowerCase().includes(q))
+              : blogs
+            ).slice(0, 4);
+            if (matched.length === 0) return null;
+            return (
+              <div style={{ marginTop: '20px' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#666', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                  {q ? 'Matching Articles' : 'Latest Articles'}
+                </h4>
+                <div style={{ display: 'grid', gap: '8px' }}>
+                  {matched.map((b) => (
+                    <a
+                      key={b.slug}
+                      href={`/blog/${encodeURIComponent(b.slug)}`}
+                      style={{ display: 'block', padding: '10px 14px', background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, textDecoration: 'none', color: '#111827' }}
+                    >
+                      <div style={{ fontSize: 13, fontWeight: 700 }}>{b.title}</div>
+                      {b.description && (
+                        <div style={{ fontSize: 11.5, color: '#6b7280', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {b.description}
+                        </div>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Recent colleges */}
           {!loading && !error && (

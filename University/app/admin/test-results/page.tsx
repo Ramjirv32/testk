@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { API_URL } from '@/lib/config';
 import { formatAdminDateTime } from '@/lib/admin-time';
 import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
+import AdminPagination from '@/components/admin/AdminPagination';
 
 interface UserAnswer {
     question_id: number;
@@ -15,6 +16,9 @@ interface UserAnswer {
     correct_option: number;
     is_correct: boolean;
 }
+
+type TestType = 'mvti' | 'cognitive' | 'pescio' | 'psychometric' | 'behavioral';
+type RawResult = Partial<TestResult> & { _id?: string; user_email?: string; user_name?: string; [key: string]: unknown };
 
 interface TestResult {
     id: string;
@@ -42,23 +46,45 @@ interface TestResult {
 
 export default function AdminTestResults() {
     const router = useRouter();
-    const { user, token, isLoading, isAdmin } = useAuth();
-    const [testType, setTestType] = useState<'mvti' | 'cognitive' | 'pescio' | 'psychometric'>('mvti');
+    const { user, token, isLoading, canAccessAdmin } = useAuth();
+    const [testType, setTestType] = useState<TestType>('mvti');
     const [results, setResults] = useState<TestResult[]>([]);
     const [loading, setLoading] = useState(true);
     const [loadError, setLoadError] = useState('');
     const [selectedResult, setSelectedResult] = useState<TestResult | null>(null);
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState('');
+    const pageSize = 20;
 
     useEffect(() => {
-        if (!isLoading && (!user || !isAdmin())) {
-            router.push('/admin/login');
+        if (!isLoading && (!user || !canAccessAdmin())) {
+            router.push('/login');
             return;
         }
 
-        if (user && token && isAdmin()) {
+        if (user && token && canAccessAdmin()) {
             fetchResults();
         }
     }, [user, token, isLoading, testType]);
+
+    useEffect(() => { setPage(1); }, [testType, search]);
+
+    const deleteResult = async (result: TestResult) => {
+        if (!confirm(`Delete this ${result.test_type === 'mvti' ? 'MBTI' : result.test_type} result for ${result.email}? The registration will no longer link to it.`)) return;
+        const slug = result.test_type === 'mvti' ? 'mbti' : result.test_type;
+        try {
+            const res = await fetch(`${API_URL}/api/admin/test-results/${encodeURIComponent(slug)}/${encodeURIComponent(result.id)}`, {
+                method: 'DELETE',
+                credentials: 'include',
+            });
+            const body = await res.json().catch(() => null);
+            if (!res.ok) { setLoadError(body?.error || safeApiErrorMessage(res.status)); return; }
+            setLoadError('');
+            await fetchResults();
+        } catch {
+            setLoadError('Could not delete the result.');
+        }
+    };
 
     const fetchResults = async () => {
         setLoading(true);
@@ -70,19 +96,50 @@ export default function AdminTestResults() {
                 endpoint = `${API_URL}/api/admin/pescio/results`;
             } else if (testType === 'psychometric') {
                 endpoint = `${API_URL}/api/admin/psychometric/results`;
+            } else if (testType === 'behavioral') {
+                endpoint = `${API_URL}/api/admin/behavioral/results`;
             }
 
             const response = await fetch(endpoint, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                credentials: 'include',
+                headers: {},
             });
 
             if (response.ok) {
                 const data = await response.json();
-                setResults(data.results || []);
+                const raw = data.results || [];
+                if (testType === 'behavioral') {
+                    // Behavioral results use user_name/user_email and may lack
+                    // a test_type — normalise so every render path works.
+                    setResults(raw.map((r: RawResult) => ({
+                        id: String(r.id ?? r._id ?? ''),
+                        user_id: String(r.user_id ?? ''),
+                        email: String(r.user_email ?? r.email ?? ''),
+                        test_type: 'behavioral',
+                        age: Number(r.age ?? 0),
+                        student_type: String(r.student_type ?? ''),
+                        total_score: Number(r.total_score ?? 0),
+                        max_score: Number(r.max_score ?? 0),
+                        percentage: typeof r.percentage === 'number' ? r.percentage : 0,
+                        interpretation: typeof r.interpretation === 'string' ? r.interpretation : undefined,
+                        answers: r.answers as UserAnswer[] | undefined,
+                        completed_at: String(r.completed_at ?? ''),
+                    })));
+                } else {
+                    setResults(raw.map((r: RawResult) => ({
+                        ...r,
+                        id: String(r.id ?? r._id ?? ''),
+                        // Some feeds omit test_type; derive it from the tab so
+                        // the PESCIO/psychometric detail blocks always render.
+                        test_type: r.test_type || testType,
+                        percentage: typeof r.percentage === 'number' ? r.percentage : 0,
+                    })));
+                }
             } else {
-                setLoadError(safeApiErrorMessage(response.status));
+                const body = await response.json().catch(() => null);
+                setLoadError((body && body.error) || (response.status === 403
+                    ? 'You do not have permission to view test results.'
+                    : safeApiErrorMessage(response.status)));
             }
         } catch {
             setLoadError('Could not load test results. Please check your connection and try again.');
@@ -125,6 +182,26 @@ export default function AdminTestResults() {
         return distribution;
     };
 
+    // Personality tests (MVTI/PESCIO/behavioral) have no pass/fail concept —
+    // showing "Passed/Failed" on them is misleading.
+    // Client-side search + paging: the result set for one test type is already
+    // loaded in full, and the summary stats above must reflect all rows.
+    const filteredResults = results.filter((r) => {
+        const term = search.trim().toLowerCase();
+        if (!term) return true;
+        return [r.email, r.mbti_type, r.top_category, r.student_type]
+            .filter(Boolean)
+            .some((v) => String(v).toLowerCase().includes(term));
+    });
+    const totalPages = Math.max(1, Math.ceil(filteredResults.length / pageSize));
+    // Paging is client-side: after deleting the last row of the last page the
+    // stored page can point past the end. Clamp for display instead of
+    // rendering an empty table with "Page 2 of 1".
+    const currentPage = Math.min(page, totalPages);
+    const pagedResults = filteredResults.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+    const isScoredTest = testType === 'cognitive' || testType === 'psychometric';
+
     const mbtiDistribution = getMBTIDistribution();
     const topMBTITypes = Object.entries(mbtiDistribution)
         .sort((a, b) => b[1] - a[1]);
@@ -154,8 +231,8 @@ export default function AdminTestResults() {
                     result.age,
                     result.student_type,
                     `${result.total_score}/${result.max_score}`,
-                    `${result.percentage.toFixed(1)}%`,
-                    result.percentage >= 50 ? 'Passed' : 'Failed',
+                    `${(Number(result.percentage) || 0).toFixed(1)}%`,
+                    isScoredTest ? ((Number(result.percentage) || 0) >= 50 ? 'Passed' : 'Failed') : (result.mbti_type || result.top_category || '—'),
                     formatAdminDateTime(result.completed_at)
                 ];
             }
@@ -209,14 +286,15 @@ export default function AdminTestResults() {
 
                     <div className="flex flex-wrap gap-2">
                         {[
-                            { id: 'mvti', label: 'MVTI (Age ≥ 18)', color: 'purple' },
-                            { id: 'cognitive', label: 'Cognitive (Age 16-17)', color: 'blue' },
+                            { id: 'mvti', label: 'MBTI (Age ≥ 18)', color: 'purple' },
+                            { id: 'cognitive', label: 'Cognitive (Age < 18)', color: 'blue' },
                             { id: 'pescio', label: 'PESCIO (All Ages)', color: 'orange' },
-                            { id: 'psychometric', label: 'Psychometric (Age ≤ 15)', color: 'pink' }
+                            { id: 'psychometric', label: 'Psychometric (All Ages)', color: 'pink' },
+                            { id: 'behavioral', label: 'Behavioral (Age ≤ 15)', color: 'teal' }
                         ].map((test) => (
                             <button
                                 key={test.id}
-                                onClick={() => setTestType(test.id as any)}
+                                onClick={() => setTestType(test.id as TestType)}
                                 className={`px-4 py-2 rounded-lg font-semibold transition text-sm ${testType === test.id
                                     ? `bg-${test.color}-600 text-white`
                                     : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -244,23 +322,36 @@ export default function AdminTestResults() {
                         <div className="text-sm text-gray-600 mb-1">Average Score</div>
                         <div className="text-3xl font-bold text-blue-600">
                             {results.length > 0
-                                ? (results.reduce((sum, r) => sum + r.percentage, 0) / results.length).toFixed(1)
+                                ? (results.reduce((sum, r) => sum + (Number(r.percentage) || 0), 0) / results.length).toFixed(1)
                                 : 0}%
                         </div>
                     </div>
-                    <div className="bg-white rounded-lg shadow-md p-6">
-                        <div className="text-sm text-gray-600 mb-1">Pass Rate</div>
-                        <div className="text-3xl font-bold text-green-600">
-                            {results.length > 0
-                                ? ((results.filter(r => r.percentage >= 50).length / results.length) * 100).toFixed(1)
-                                : 0}%
+                    {isScoredTest ? (
+                        <div className="bg-white rounded-lg shadow-md p-6">
+                            <div className="text-sm text-gray-600 mb-1">Pass Rate</div>
+                            <div className="text-3xl font-bold text-green-600">
+                                {results.length > 0
+                                    ? ((results.filter(r => (Number(r.percentage) || 0) >= 50).length / results.length) * 100).toFixed(1)
+                                    : 0}%
+                            </div>
                         </div>
-                    </div>
+                    ) : (
+                        <div className="bg-white rounded-lg shadow-md p-6">
+                            <div className="text-sm text-gray-600 mb-1">Most Common Type</div>
+                            <div className="text-3xl font-bold text-purple-600 truncate">
+                                {testType === 'mvti'
+                                    ? (topMBTITypes[0]?.[0] || '—')
+                                    : testType === 'pescio'
+                                        ? (topPESCIOCategories[0]?.[0] || '—')
+                                        : '—'}
+                            </div>
+                        </div>
+                    )}
                     <div className="bg-white rounded-lg shadow-md p-6">
                         <div className="text-sm text-gray-600 mb-1">Highest Score</div>
                         <div className="text-3xl font-bold text-purple-600">
                             {results.length > 0
-                                ? Math.max(...results.map(r => r.percentage)).toFixed(1)
+                                ? Math.max(...results.map(r => Number(r.percentage) || 0)).toFixed(1)
                                 : 0}%
                         </div>
                     </div>
@@ -293,6 +384,14 @@ export default function AdminTestResults() {
 
                 {}
                 <div className="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div className="p-3 border-b">
+                        <input
+                            className="border rounded px-3 py-2 text-sm w-full max-w-xs"
+                            placeholder="Search email, type…"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                    </div>
                     <div className="overflow-x-auto">
                         <table className="min-w-full divide-y divide-gray-200">
                             <thead className="bg-gray-50">
@@ -331,7 +430,7 @@ export default function AdminTestResults() {
                                         </td>
                                     </tr>
                                 ) : (
-                                    results.map((result) => (
+                                    pagedResults.map((result) => (
                                         <tr key={result.id} className="hover:bg-gray-50">
                                             <td className="px-6 py-4 whitespace-nowrap">
                                                 <div className="text-sm font-medium text-gray-900">{result.email}</div>
@@ -359,7 +458,7 @@ export default function AdminTestResults() {
                                                     </div>
                                                 ) : (
                                                     <div className="text-sm font-bold text-gray-900">
-                                                        {result.percentage.toFixed(1)}%
+                                                        {(Number(result.percentage) || 0).toFixed(1)}%
                                                     </div>
                                                 )}
                                             </td>
@@ -372,12 +471,16 @@ export default function AdminTestResults() {
                                                     <span className="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">
                                                         {result.top_category || 'N/A'}
                                                     </span>
+                                                ) : testType === 'behavioral' ? (
+                                                    <span className="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-teal-100 text-teal-800">
+                                                        {result.interpretation ? 'Completed' : 'Completed'}
+                                                    </span>
                                                 ) : (
-                                                    <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${result.percentage >= 50
+                                                    <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${(Number(result.percentage) || 0) >= 50
                                                         ? 'bg-green-100 text-green-800'
                                                         : 'bg-red-100 text-red-800'
                                                         }`}>
-                                                        {result.percentage >= 50 ? 'Passed' : 'Failed'}
+                                                        {(Number(result.percentage) || 0) >= 50 ? 'Passed' : 'Failed'}
                                                     </span>
                                                 )}
                                             </td>
@@ -391,6 +494,15 @@ export default function AdminTestResults() {
                                                 >
                                                     View Details
                                                 </button>
+                                                <Link href={`/admin/students/${encodeURIComponent(result.user_id)}`} className="text-gray-600 hover:text-gray-900 font-medium ml-3">
+                                                    Student
+                                                </Link>
+                                                <button
+                                                    onClick={() => void deleteResult(result)}
+                                                    className="text-red-600 hover:text-red-900 font-medium ml-3"
+                                                >
+                                                    Delete
+                                                </button>
                                             </td>
                                         </tr>
                                     ))
@@ -398,6 +510,7 @@ export default function AdminTestResults() {
                             </tbody>
                         </table>
                     </div>
+                    <AdminPagination page={currentPage} totalPages={totalPages} total={filteredResults.length} onChange={setPage} itemLabel="results" />
                 </div>
             </div>
 
@@ -430,7 +543,9 @@ export default function AdminTestResults() {
                                 </div>
                                 <div className="bg-gray-50 rounded-lg p-4">
                                     <div className="text-sm text-gray-600">Percentage</div>
-                                    <div className="text-2xl font-bold text-blue-600">{selectedResult.percentage.toFixed(1)}%</div>
+                                    <div className="text-2xl font-bold text-blue-600">
+                                        {typeof selectedResult.percentage === 'number' ? `${selectedResult.percentage.toFixed(1)}%` : 'N/A'}
+                                    </div>
                                 </div>
                                 <div className="bg-gray-50 rounded-lg p-4">
                                     <div className="text-sm text-gray-600">Age</div>
@@ -473,6 +588,13 @@ export default function AdminTestResults() {
                                 <div className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
                                     <h3 className="text-xl font-bold mb-2 text-green-800">Assessment Interpretation</h3>
                                     <p className="text-gray-800 italic whitespace-pre-line">{selectedResult.interpretation}</p>
+                                </div>
+                            )}
+
+                            {selectedResult.test_type === 'behavioral' && (
+                                <div className="mb-6 p-4 bg-teal-50 rounded-lg border border-teal-200">
+                                    <h3 className="text-xl font-bold mb-2 text-teal-800">Behavioral Interpretation</h3>
+                                    <p className="text-gray-800 italic whitespace-pre-line">{selectedResult.interpretation || 'No interpretation recorded.'}</p>
                                 </div>
                             )}
 
@@ -554,11 +676,11 @@ export default function AdminTestResults() {
                                                     <td className="border border-gray-300 px-2 py-2 text-center">Type</td>
                                                     <td className="border border-gray-300 px-2 py-2 text-center" colSpan={2}>E / I</td>
                                                     <td className="border border-gray-300 px-2 py-2 text-center" colSpan={2}>S / N</td>
+                                                    <td className="border border-gray-300 px-2 py-2 text-center" colSpan={2}>S / N</td>
                                                     <td className="border border-gray-300 px-2 py-2 text-center" colSpan={2}>T / F</td>
                                                     <td className="border border-gray-300 px-2 py-2 text-center" colSpan={2}>T / F</td>
                                                     <td className="border border-gray-300 px-2 py-2 text-center" colSpan={2}>J / P</td>
                                                     <td className="border border-gray-300 px-2 py-2 text-center" colSpan={2}>J / P</td>
-                                                    <td className="border border-gray-300 px-2 py-2 text-center" colSpan={2}>E / I</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -566,7 +688,7 @@ export default function AdminTestResults() {
                                     <div className="mt-4 p-4 bg-blue-50 rounded-lg">
                                         <h4 className="font-bold mb-2">How to Read:</h4>
                                         <ul className="text-sm space-y-1 list-disc list-inside">
-                                            <li><strong>Highlighted cells</strong> show the student's selected answers</li>
+                                            <li><strong>Highlighted cells</strong> show the student&apos;s selected answers</li>
                                             <li><strong>Column A</strong> represents the first option, <strong>Column B</strong> represents the second option</li>
                                             <li><strong>Totals</strong> show count of A and B selections per column</li>
                                             <li><strong>Type row</strong> shows which personality dimension each column measures</li>
@@ -608,7 +730,7 @@ export default function AdminTestResults() {
                                                     </div>
                                                     <div className="grid grid-cols-2 gap-2 text-sm">
                                                         <div>
-                                                            <span className="text-gray-600">Student's Answer:</span>
+                                                            <span className="text-gray-600">Student&apos;s Answer:</span>
                                                             <span className={`ml-2 font-semibold ${answer.is_correct ? 'text-green-700' : 'text-red-700'}`}>
                                                                 Option {getOptionLabel(answer.selected_option)}
                                                             </span>

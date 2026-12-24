@@ -1,0 +1,140 @@
+{
+  "university": "Antwerp Management School",
+  "country": "Belgium",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 8,
+  "scholarships": [
+    [
+      "Full-Time Master's Partial Scholarship (Merit-based)",
+      "PG",
+      "merit",
+      "25% tuition fee reduction",
+      "Prospective full-time master's students starting 2027-2028 with outstanding academic achievement (final result of 'Great Distinction', minimum 77%, or equivalent) and/or significant extracurricular involvement (leadership, high-level sport, entrepreneurship, sustained volunteering). Requires separate application inside the program application form, motivation letter, and proof of academic performance; scholarship decision communicated within 2 weeks of the applicable round. Recipients must serve as Student Ambassadors.",
+      "2027-04-01 (open to EU and non-EU applicants); 2027-06-30 (EU applicants only); admission interview must be completed before the deadline",
+      "domestic and international",
+      "https://www.antwerpmanagementschool.be/en/scholarships"
+    ],
+    [
+      "Full-Time Master's Partial Scholarship (Need-based)",
+      "PG",
+      "need-based",
+      "50% tuition fee reduction",
+      "Prospective full-time master's students starting 2027-2028 who demonstrate significant financial need that would otherwise prevent or substantially limit participation. Applicants must submit proof of yearly (family) income and/or proof of previously awarded need-based scholarships/grants; misrepresentation may lead to disqualification from scholarship and admission. Separate application inside the program application form. Recipients must serve as Student Ambassadors and pay a EUR 3,000 deposit within two weeks of the scholarship offer.",
+      "2027-04-01 (open to EU and non-EU applicants); 2027-06-30 (EU applicants only); admission interview must be completed before the deadline",
+      "domestic and international",
+      "https://www.antwerpmanagementschool.be/en/scholarships"
+    ],
+    [
+      "Scholarship for University of Antwerp Students",
+      "PG",
+      "merit and need-based",
+      "25% tuition fee reduction (merit) or 50% tuition fee reduction (need) per year",
+      "Open to prospective full-time master's students starting 2027-2028 who are experiencing financial challenges to fund studies at AMS. Academic excellence established for holders of a Bachelor or Master's degree: Merit-based (25%) for outstanding academic achievement and/or significant extracurricular involvement; Need-based (50%) for demonstrated significant financial need. Same application process and rolling/monthly committee review as the main AMS scholarship.",
+      "2027-04-01 (EU and non-EU); 2027-06-30 (EU only)",
+      "domestic and international",
+      "https://www.antwerpmanagementschool.be/en/scholarships-ua"
+    ],
+    [
+      "Scholarships for Master in Maritime and Air Transport Management (Government of Flanders, Foreign Affairs)",
+      "PG",
+      "government",
+      "Partial tuition fee reduction (approx. EUR 9,000 payable instead of the standard EUR 19,500-20,600) plus living expenses for 10 months (approx. EUR 1,000/month); exact amounts pending confirmation. Tuition paid is effectively reimbursed as living expenses.",
+      "Available to a limited number of students (from countries with a bilateral agreement with the Foreign Affairs office of the Government of Flanders) admitted to the Master in Maritime and Air Transport Management. Selection for scholarship students made at the latest in June; priority during admission selection given to candidates who are self-financed or sponsored by their organisations. Applicants should notify C-MAT of intent to apply for external scholarships well in advance.",
+      "Rolling; scholarship selection made at the latest in June (annual)",
+      "specific country / international",
+      "https://www.antwerpmanagementschool.be/en/overview-ftm/funding-your-studies"
+    ],
+    [
+      "Boeing Innovators Grant",
+      "PG",
+      "merit and need-based",
+      "EUR 12,000 grant covering over 60% of the tuition fee (applied exclusively to tuition for the Master in Maritime and Air Transport Management: Air Transport track). Remaining tuition balance of EUR 7,500 must be paid by the student in two installments before the academic year start.",
+      "For the 2026-2027 academic year: applicant must hold a master's degree (or be on track to complete one this academic year), be admitted to the Master in Maritime and Air Transport Management: Air Transport track (edition 2026-2027) with a valid Letter of Admission, demonstrate financial need, and be a Belgian citizen or resident. Funded by Boeing's Global Engagement Program. Requires motivation letter and proof of financial need; awarded by the Admissions and Program teams. Selected student must pay a EUR 3,000 deposit within two weeks of the offer.",
+      "2026-05-11 (grant award date for 2026-2027 edition); applicants must be admitted first",
+      "specific country (Belgium)",
+      "https://www.antwerpmanagementschool.be/en/boeing-scholarship"
+    ],
+    [
+      "Executive MBA Scholarships",
+      "PG",
+      "merit and need-based",
+      "Partial scholarship; amount determined by profile (not published)",
+      "For Executive MBA (2026-2028) candidates. Eligibility determined by academic achievements, professional experience, motivation, and financial needs, reflecting the program's three pillars: Self-awareness, Global Perspective, and Societal Consciousness. Apply by contacting the program (valerie.decoene@ams.ac.be) for eligibility and conditions. German residents may additionally apply for a Deutsche Bildung scholarship.",
+      null,
+      "domestic and international",
+      "https://www.antwerpmanagementschool.be/en/program/executive-mba/fees-and-funding"
+    ],
+    [
+      "Executive PhD Program Funding",
+      "PhD",
+      "PhD stipend",
+      "Partial scholarships / financial assistance available; exact amount not published. Tuition fee approx. EUR 29,450 total (per TopUniversities) or EUR 4,875/year (per Studyportals, unverified).",
+      "For the 4-year Executive PhD Program (start 6 October 2027) for senior executives. Candidates must hold an MBA or master's degree from an accredited institution and have extensive managerial experience; excellent English required (TOEFL may be required for non-native speakers). AMS provides financial assistance in the form of partial scholarships to full-time master's/PhD applicants who excel academically and face financial constraints. AMS also receives Flemish government research funding supporting research capacity.",
+      "2027-10-06 (program start)",
+      "domestic and international",
+      "https://www.antwerpmanagementschool.be/en/program/executive-phd-program"
+    ],
+    [
+      "Study Loans / Financing (not a scholarship)",
+      "all levels",
+      "bursary",
+      "Loan up to 100% of tuition plus living expenses (minus any scholarship) via Prodigy Finance; other providers: Brain Capital, Deutsche Bildung, WeMakeScholars; Belgian bank student loans (KBC, BNP Paribas Fortis, Argenta) for Belgian students. Note: Prodigy Finance temporarily not supporting schools in Belgium for 2027.",
+      "Available to full-time master's and MBA students. International (EU and non-EU) and local students may apply via partner financing houses. Deferred payment schemes possible in specific/exceptional circumstances on request and internal approval (tuition fee increased to cover financing cost).",
+      "rolling",
+      "all",
+      "https://www.antwerpmanagementschool.be/en/overview-ftm/funding-your-studies"
+    ]
+  ],
+  "government_scholarships": [
+    "Master Mind Scholarship (Government of Flanders, Flemish Ministry of Education and Training) — grant of EUR 10,225 per year plus tuition fee waiver for master's programs; open to all nationalities except Russian citizens; apply through the Flemish host institution; under review for 2027-2028 (amounts/process may change). AMS is a Flemish host institution.",
+    "VLIR-UOS ICP Connect Scholarship — covers tuition, travel, insurance and living expenses for the full duration of eligible English-taught master's programs at Flemish institutions; open to nationals of 25 eligible countries in Africa, Asia and Latin America; 2027-2028 call open with deadlines set by each program (up to 28 February 2027).",
+    "ARES International Training Scholarships (Wallonia-Brussels Federation) — for residents/workers of 32 partner countries in Africa, Asia and Latin America; applicable to institutions of the Wallonia-Brussels Federation (note: AMS is a Flemish institution, so ARES is generally not applicable to AMS).",
+    "Erasmus Mundus Joint Masters Scholarships (European Commission) — EU-funded scholarships for joint master's degrees delivered by international consortia.",
+    "Belgian Development Agency (BTC/Enabel) grants — for master's and PhD students from partner countries (Algeria, Benin, Bolivia, Burundi, DR Congo, Ecuador, Mali, Morocco, Mozambique, Niger, Palestine, Peru, Rwanda, Senegal, South Africa, Tanzania, Uganda, Vietnam).",
+    "Fulbright Scholar Program — for candidates from the USA.",
+    "VSBfonds — for Dutch students only (deadline 1 March)."
+  ],
+  "notes": "Antwerp Management School (AMS) is the autonomous management school of the University of Antwerp and operates at postgraduate level only — it does NOT offer undergraduate (bachelor) programs, so no UG scholarships exist. Its flagship funding is the AMS Full-Time Master's Partial Scholarship (25% merit / 50% need-based tuition reduction), which must be applied for INSIDE the program application and cannot be added after submission. Students who can self-fund are asked not to apply. Non-EU/EEA scholarship recipients must file their student visa by 1 May 2027. Total full-time master's tuition for 2027-2028 is approximately EUR 20,600 (Master in Management, Sustainable Innovation & Entrepreneurship, Air Transport Management, Maritime Transport Management) or EUR 21,600 (Master in Global Management), VAT exempt. The Boeing Innovators Grant and the Government of Flanders maritime/air scholarships are program-specific (Maritime and Air Transport Management). The Master Mind Scholarship is under review for 2027-2028; amounts and process may change. Most aggregator-listed '116/185/98 scholarships' on WeMakeScholars/Studyportals are external third-party provider scholarships not affiliated with AMS. AMS holds triple-crown accreditation (AACSB, AMBA, EQUIS). Official AMS pages are in English (site also available in Dutch).",
+  "sources": [
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/scholarships",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/scholarships-ua",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/overview-ftm/funding-your-studies",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/boeing-scholarship",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/program/executive-mba/fees-and-funding",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/program/master-management",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/program/master-global-management",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/program/master-sustainable-innovation-entrepreneurship",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/program/master-air-transport-management",
+    "Tier 1 (official): https://www.antwerpmanagementschool.be/en/program/master-maritime-transport-management",
+    "Tier 1 (official, University of Antwerp): https://www.uantwerpen.be/en/centres/c-mat/application/scholarships-and-grants",
+    "Tier 1 (official): https://study.antwerpmanagementschool.be/download-brochure-executive-phd",
+    "Tier 2 (national/portal): https://www.studyinflanders.be/scholarships",
+    "Tier 2 (national/portal): https://www.studyinflanders.be/scholarships/master-mind-scholarships",
+    "Tier 2 (national/portal): https://www.vliruos.be/en/scholarships",
+    "Tier 2 (national/portal): https://www.vliruos.be/scholarship-guidelines",
+    "Tier 2 (national/portal): https://www.kuleuven.be/scholarships/year/2027-2028/master-mind-scholarship",
+    "Tier 2 (government/FT ranking): https://rankings.ft.com/schools/410/universiteit-antwerpen-management-school/programme-portfolio",
+    "Tier 3 (aggregator): https://www.mastersportal.com/search/scholarships/master/belgium/antwerp-management-school",
+    "Tier 3 (aggregator): https://www.phdportal.com/universities/1292/antwerp-management-school.html",
+    "Tier 4 (education site, verify with official source): https://www.wemakescholars.com/university/antwerp-management-school-belgium/scholarships",
+    "Tier 4 (education site, verify with official source): https://nbyula.com/study-abroad/university-of-antwerp/antwerp-management-school/master-management"
+  ],
+  "rankings": {
+    "qs": null,
+    "us_news": null,
+    "the": null
+  }
+}

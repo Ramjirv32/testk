@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"gobackend/config"
+	"gobackend/services/storage"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -17,12 +18,29 @@ import (
 )
 
 func ImportDefaultProfiles(ctx context.Context) (int, error) {
-	projectRoot, err := findProjectRoot()
+	moduleDir, err := FindQSModuleDir()
 	if err != nil {
 		return 0, err
 	}
-	directory := filepath.Join(projectRoot, "browseros_academic", "results", "portals", "qs", "profiles")
+	directory := filepath.Join(moduleDir, "profiles")
 	entries, err := os.ReadDir(directory)
+	if os.IsNotExist(err) && storage.Enabled() {
+		// Fresh container: profiles exist only in object storage.
+		keys, listErr := storage.List(ctx, "qs/profiles/")
+		if listErr == nil && len(keys) > 0 {
+			tmp := filepath.Join(os.TempDir(), "qs-profiles")
+			_ = os.MkdirAll(tmp, 0o755)
+			for _, key := range keys {
+				name := filepath.Base(key)
+				if !strings.HasSuffix(name, ".json") {
+					continue
+				}
+				_ = storage.DownloadToFile(ctx, key, filepath.Join(tmp, name))
+			}
+			directory = tmp
+			entries, err = os.ReadDir(directory)
+		}
+	}
 	if os.IsNotExist(err) {
 		return 0, nil
 	}
@@ -89,41 +107,4 @@ func ImportDefaultProfiles(ctx context.Context) (int, error) {
 	}
 	InvalidateRankingListCache(ctx)
 	return len(profileWrites), nil
-}
-
-func UpsertProfile(ctx context.Context, profile bson.M) error {
-	name := strings.TrimSpace(fmt.Sprint(profile["college_name"]))
-	if name == "" || name == "<nil>" {
-		return fmt.Errorf("college_name is required")
-	}
-	now := time.Now().UTC()
-	key := strings.ToLower(strings.Join(strings.Fields(name), " "))
-	profile["key"] = key
-	profile["updated_at"] = now
-	_, err := config.QSUniversityProfilesCollection.UpdateOne(
-		ctx,
-		bson.M{"key": key},
-		bson.M{"$set": profile, "$setOnInsert": bson.M{"created_at": now}},
-		options.Update().SetUpsert(true),
-	)
-	if err != nil {
-		return fmt.Errorf("upsert QS profile: %w", err)
-	}
-	set := bson.M{"profile_available": true, "profile_updated_at": now}
-	if filters, ok := profile["filters"].(map[string]interface{}); ok {
-		for field, value := range filters {
-			set[field] = value
-		}
-	} else if filters, ok := profile["filters"].(bson.M); ok {
-		for field, value := range filters {
-			set[field] = value
-		}
-	}
-	_, err = config.QSRankingsCollection.UpdateOne(ctx, bson.M{"$or": bson.A{bson.M{"key": key}, bson.M{"name": name}}}, bson.M{"$set": set})
-	if err != nil {
-		return fmt.Errorf("link QS profile to ranking: %w", err)
-	}
-	InvalidateRankingListCache(ctx)
-	_, _ = config.QSUniversityDirectoryCollection.UpdateOne(ctx, bson.M{"$or": bson.A{bson.M{"key": key}, bson.M{"name": name}}}, bson.M{"$set": set})
-	return nil
 }

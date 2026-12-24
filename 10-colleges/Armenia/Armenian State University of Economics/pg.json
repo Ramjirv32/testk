@@ -1,0 +1,304 @@
+{
+  "university": "Armenian State University of Economics (ASUE)",
+  "country": "Armenia",
+  "focus": "Postgraduate",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "total_courses": 26,
+  "courses": [
+    [
+      "Economics (Economic Theory)",
+      "MSc",
+      "1.5 years",
+      "Faculty of Economics",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Accredited Bachelor's degree (BA/BSc) in economics or related field, competitive admission score/threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/1-2026%20Տնտեսագիտության%20տեսություն%20-%20կրթական%20ծրագիր.pdf"
+    ],
+    [
+      "International Economic Relations",
+      "MSc",
+      "1.5 years",
+      "Faculty of Economics",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Accredited Bachelor's degree in economics, international relations, or business; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/2-2026%20Միջազգային%20տնտեսական%20հարաբերություններ-%20կրթական%20ծրագիր.pdf"
+    ],
+    [
+      "Nature Management Economics (Environmental Economics)",
+      "MSc",
+      "2 years",
+      "Faculty of Economics",
+      "AMD 620,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Accredited Bachelor's degree in economics, environmental science, or related discipline; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/3-2026%20Բնօգտագործման%20տնտեսագիտություն.pdf"
+    ],
+    [
+      "State Regulation of the Economy",
+      "MSc",
+      "1.5 years",
+      "Faculty of Economics",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in economics, public administration, or management; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/4-2026%20Տնտեսության%20պետական%20կարգավորում.pdf"
+    ],
+    [
+      "Macroeconomic Analysis",
+      "MSc",
+      "1.5 years",
+      "Faculty of Economics",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in economics, finance, mathematics, or statistics; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/5-2026%20Մակրոտնտեսական%20վերլուծություն-ծրագիր.pdf"
+    ],
+    [
+      "Innovation Economics",
+      "MSc",
+      "1.5 years",
+      "Faculty of Economics",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in economics, business, engineering, or related discipline; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/6-2026%20Նորարարությունների%20տնտեսագիտություն.pdf"
+    ],
+    [
+      "Green Economy",
+      "MSc",
+      "1.5 years",
+      "Faculty of Economics",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in economics, environmental studies, or management; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/23-2026%20Կանաչ%20տնտեսություն.pdf"
+    ],
+    [
+      "Accounting (by Sector)",
+      "MSc",
+      "1.5 years",
+      "Faculty of Accounting and Auditing",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in accounting, finance, or economics; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/7-2026%20Հաշվապահական%20հաշվառում.pdf"
+    ],
+    [
+      "Audit",
+      "MSc",
+      "1.5 years (Full-Time) / 2 years (Part-Time)",
+      "Faculty of Accounting and Auditing",
+      "AMD 640,000/yr (Part-Time) - AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in accounting, auditing, finance, or economics; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/8-2026%20Աուդիտ-ծրագիր.pdf"
+    ],
+    [
+      "Public Finance",
+      "MSc",
+      "1.5 years",
+      "Faculty of Applied Finance",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in finance, economics, or public administration; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/9-2026%20Հանրային%20ֆինանսներ-ծրագիր.pdf"
+    ],
+    [
+      "Corporate Finance",
+      "MSc",
+      "1.5 years",
+      "Faculty of Applied Finance",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in finance, economics, or business administration; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/10-2026%20Կորպորատիվ%20ֆինանսներ-ծրագիր.pdf"
+    ],
+    [
+      "Analysis and Management of Securities Market",
+      "MSc",
+      "1.5 years",
+      "Faculty of Applied Finance",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in finance, economics, mathematics, or actuarial science; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/11-2026%20Արժեթղթերի%20շուկայի%20վերլուծություն%20և%20կառավարում-ծրագիր.pdf"
+    ],
+    [
+      "Organization and Management of Banking Activities",
+      "MSc",
+      "1.5 years (Full-Time) / 2 years (Part-Time)",
+      "Faculty of Applied Finance",
+      "AMD 640,000/yr (Part-Time) - AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in finance, banking, or economics; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/12-2026%20Բանկային%20գործունեության%20կազմակերպում-ծրագիր.pdf"
+    ],
+    [
+      "Customs Administration",
+      "MSc",
+      "1.5 years",
+      "Faculty of Applied Finance",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in finance, law, international economic relations, or customs; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/13-2026%20Մաքսային%20վարչարարություն-%20կրթական%20ծրագիր.pdf"
+    ],
+    [
+      "Business Administration (Management)",
+      "MBA",
+      "1.5 years (Full-Time) / 2 years (Part-Time)",
+      "Faculty of Management",
+      "AMD 640,000/yr (Part-Time) - AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in any field, professional CV, interview / admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/14-2026%20Գործարար%20վարչարարություն-կրթական%20ծրագիր.pdf"
+    ],
+    [
+      "Master of Business Administration (International MBA in English)",
+      "MBA",
+      "1.5 years",
+      "International Relations Office / Faculty of Management",
+      "AMD 1,300,000/yr",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Recognized Bachelor's degree (apostilled/certified), CV, English proficiency, virtual admissions interview",
+      "https://asue.am/upload/files/international-relations/MBA.pdf"
+    ],
+    [
+      "Public Management",
+      "MPA",
+      "1.5 years",
+      "Faculty of Management",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in management, public administration, political science, or law; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/16-2026%20Հանրային%20կառավարում-ծրագիր.pdf"
+    ],
+    [
+      "Human Resource Management",
+      "MSc",
+      "1.5 years",
+      "Faculty of Management",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in management, psychology, economics, or sociology; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/17-2026%20Մարդկային%20ռեսուրսների%20կառավարում-ծրագիր.pdf"
+    ],
+    [
+      "Health Management and Administration",
+      "MSc",
+      "1 year",
+      "Faculty of Management",
+      "AMD 1,100,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in medicine, healthcare, biology, management, or economics; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2019-2020/%D4%B1%D5%BC%D5%B8%D5%B2%D5%BB%D5%A1%D5%BA%D5%A1%D5%B0%D5%B8%D6%82%D5%A9%D5%B5%D5%A1%D5%B6-%D5%B8%D5%AC%D5%B8%D6%80%D5%BF%D5%AB-%D5%AF%D5%A1%D5%BC%D5%A1%D5%BE%D5%A1%D6%80%D5%B8%D6%82%D5%B4-%D6%87-%D5%BE%D5%A1%D6%80%D5%B9%D5%A1%D6%80%D5%A1%D6%80%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6.pdf"
+    ],
+    [
+      "Information Technology in Business",
+      "MSc",
+      "1.5 years",
+      "Faculty of Information Technologies and Data Science",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in computer science, information systems, economics, or engineering; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/19-2026%20Տեղեկատվական%20տեխնոլոգիաները%20բիզնեսում%20ծրագիր.pdf"
+    ],
+    [
+      "Applied Statistics and Data Science",
+      "MSc",
+      "1.5 years",
+      "Faculty of Information Technologies and Data Science",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in statistics, data science, mathematics, computer science, or economics; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/22-2026%20Կիրառական%20վիճակագրություն%20և%20տվյալների%20գիտություն-ծրագիր.pdf"
+    ],
+    [
+      "Marketing Communications",
+      "MSc",
+      "2 years",
+      "Faculty of Marketing and Business Administration",
+      "AMD 720,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in marketing, business administration, journalism, or PR; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/20-2026%20Մարքեթինգային%20հաղորդակցություններ%20ծրագիր.pdf"
+    ],
+    [
+      "Organization and Management of Public Service Organizations",
+      "MSc",
+      "1.5 years",
+      "Faculty of Marketing and Business Administration",
+      "AMD 800,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in service management, business, tourism, or public administration; admission threshold exam",
+      "https://asue.am/upload/files/dimord-2026-2027/21-2026%20Հանրային%20ծառայությունների%20բիզնեսի%20կազմակերպում%20և%20կառավարում-ծրագիր.pdf"
+    ],
+    [
+      "Organization and Management of Banking Activities (Gyumri Branch)",
+      "MSc",
+      "1.5 years",
+      "ASUE Gyumri Branch",
+      "AMD 550,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in finance, banking, or economics; admission threshold exam",
+      "https://asue.am/en/admission/master-degree/2026-2027/-gyumri-branch"
+    ],
+    [
+      "Customs Administration (Gyumri Branch)",
+      "MSc",
+      "1.5 years",
+      "ASUE Gyumri Branch",
+      "AMD 550,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in finance, law, or economics; admission threshold exam",
+      "https://asue.am/en/admission/master-degree/2026-2027/-gyumri-branch"
+    ],
+    [
+      "Business Administration / Management (Gyumri Branch)",
+      "MBA",
+      "1.5 years",
+      "ASUE Gyumri Branch",
+      "AMD 550,000/yr (Full-Time)",
+      "AMD 1,300,000/yr (approx. USD 3,300/yr)",
+      "Bachelor's degree in any field; admission threshold exam",
+      "https://asue.am/en/admission/master-degree/2026-2027/-gyumri-branch"
+    ]
+  ],
+  "special_options_overview": [
+    "State-funded Free Seats (Anvchar): Available across almost all full-time master's specialties based on competitive national entrance merit and GPA rankings.",
+    "English-Taught International MBA: Full 1.5-year 90-ECTS MBA track delivered in English designed for local and international students, featuring courses in Strategic Management, Decision Analysis, and a Business Capstone project.",
+    "CFA Institute University Affiliation: ASUE is the only higher education institution in Armenia partnered with the CFA Institute University Affiliation Program, offering curriculum alignment and scholarship opportunities for CFA charter exam candidates.",
+    "Erasmus+ and International Academic Mobility: Active student exchange agreements with European universities (e.g., in Germany, Poland, Romania, Bulgaria, Cyprus, Croatia) and dual-degree pathways.",
+    "Incubation and Research Centers: Integration with the university-affiliated 'Amberd' Research Center (ranked among the world's top think tanks) and the S2I2 Social STEM Innovator's Incubator (jointly established with Florida State University, USA).",
+    "Tuition Discounts & Scholarships: Merit-based academic excellence scholarships, state social allowances, and tuition discount frameworks for high GPAs and special demographics."
+  ],
+  "sources": [
+    "[Tier 1 - Official] ASUE Official Master's Programs and Curricula: https://asue.am/en/admission/2026-2027/masters-degree/programs",
+    "[Tier 1 - Official] ASUE Full-Time Master's Tuition Fees, Durations, and Seat Quotas PDF: https://asue.am/upload/files/dimord-2026-2027/masnagitutyunner.pdf",
+    "[Tier 1 - Official] ASUE Full-Time Master's Admissions Regulations 2026-2027: https://asue.am/upload/files/dimord-2026-2027/2026-27%20arka%20mag..pdf",
+    "[Tier 1 - Official] ASUE Part-Time Master's Admissions Regulations & Specialty Quotas: https://asue.am/upload/files/dimord-2026-2027/2026-2027-%D5%80%D5%A5%D5%BC%D5%A1%D5%AF%D5%A1%20%D5%B4%D5%A1%D5%A3%D5%AB%D5%BD%D5%BF%D6%80%D5%A1%D5%BF%D5%B8%D6%82%D6%80%D5%A1.pdf",
+    "[Tier 1 - Official] ASUE International Master of Business Administration (MBA) Official Brochure & Prospectus: https://asue.am/upload/files/international-relations/MBA.pdf",
+    "[Tier 1 - Official] ASUE International Students Master's Portal: https://asue.am/en/international-programs/-international-students/master-s",
+    "[Tier 1 - Official] ASUE International Rankings Overview: https://asue.am/en/international-programs/-international-ranking",
+    "[Tier 1 - Official] ASUE Institutional Accreditation (AQAS) & Quality Assurance: https://asue.am/en/asue/achievements"
+  ],
+  "rankings": {
+    "qs": "Ranked in QS EECA (Emerging Europe & Central Asia) Regional Rankings; unranked in QS Global World University Rankings",
+    "us_news": null,
+    "the": "Ranked in Times Higher Education (THE) University Impact Rankings (1001+)"
+  }
+}

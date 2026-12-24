@@ -1,0 +1,359 @@
+{
+  "campus": {
+    "academic_and_labs": [
+      {
+        "capacity": 300,
+        "department": "UNSW Business School / AGSM",
+        "equipment": [
+          "Tiered lecture theatres",
+          "Case-method classrooms",
+          "Executive education suites",
+          "Video-conference enabled breakout rooms",
+          "Hybrid/online teaching studios (MBAX)"
+        ],
+        "industry_partner": null,
+        "name": "AGSM Executive Education and MBA Teaching Facilities"
+      },
+      {
+        "capacity": 0,
+        "department": "UNSW Research Infrastructure (shared, university-wide)",
+        "equipment": [
+          "Electron microscopy suite",
+          "X-ray and spectroscopy instruments",
+          "Mass spectrometry and NMR facilities"
+        ],
+        "industry_partner": null,
+        "name": "Mark Wainwright Analytical Centre"
+      }
+    ],
+    "campus_overview": {
+      "campus_area": "Approximately 38 hectares (UNSW Kensington main campus, ~12 km from Sydney CBD)",
+      "campus_setting": "Urban campus in Kensington, Sydney's eastern suburbs; AGSM is part of UNSW Business School based at the Kensington campus and UNSW's Sydney CBD campus",
+      "facilities_summary": "AGSM operates within UNSW Business School facilities including the Business School building (Heffron/AGSM building) with tiered classrooms, executive education suites, case-study and breakout rooms, and a dedicated MBA learning environment. Students access the full UNSW Kensington campus: UNSW Library system, residential colleges and apartments, UNSW Fitness \u0026 Aquatic Centre, sports fields (Village Green, David Phillips Field), medical centre, food courts and retail, and excellent public transport links (L3 light rail, buses).",
+      "green_cover_percent": null
+    },
+    "data_sources": [
+      {
+        "title": "UNSW Accommodation – Home",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/accommodation"
+      },
+      {
+        "title": "UNSW Accommodation – Colleges",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/accommodation/colleges"
+      },
+      {
+        "title": "UNSW – Our campuses",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/about-us/our-story/our-campuses"
+      },
+      {
+        "title": "UNSW Library",
+        "type": "official",
+        "url": "https://www.library.unsw.edu.au/"
+      },
+      {
+        "title": "AGSM @ UNSW Business School",
+        "type": "official",
+        "url": "https://www.business.unsw.edu.au/agsm"
+      },
+      {
+        "title": "Australian Graduate School of Management – Wikipedia",
+        "type": "third-party",
+        "url": "https://en.wikipedia.org/wiki/Australian_Graduate_School_of_Management"
+      }
+    ],
+    "digital_library": {
+      "e_journals_subscriptions": [
+        "ProQuest Business Collection",
+        "EBSCO Business Source",
+        "ScienceDirect",
+        "SpringerLink",
+        "JSTOR",
+        "Emerald Insight",
+        "SAGE Journals"
+      ],
+      "features": [
+        "24/7 study spaces",
+        "Group study and bookable rooms",
+        "Postgraduate research lounges",
+        "Interlibrary loan and document delivery",
+        "Business and management research databases (e.g., market/company data via library subscriptions)",
+        "Help Zone and research consultation services"
+      ],
+      "name": "UNSW Library (Main Library and UNSW Business School-supported collections)",
+      "print_volumes": 2000000,
+      "seating_capacity": 2000,
+      "timings": "Main Library open extended hours daily with 24/7 access zones during study periods; hours vary by branch"
+    },
+    "facilities": [
+      {
+        "campus_location": "Kensington campus, UNSW Sydney",
+        "category": "Academic",
+        "description": "Home of UNSW Business School and AGSM postgraduate programs including MBA, MBA (Executive) and MBAX",
+        "equipment": [
+          "Tiered classrooms",
+          "Breakout rooms"
+        ],
+        "facility_id": null,
+        "name": "UNSW Business School / AGSM Building (Heffron Building)",
+        "opening_hours": null,
+        "services": [
+          "MBA teaching",
+          "Executive education",
+          "Career Accelerator services"
+        ],
+        "source_url": "https://www.business.unsw.edu.au/agsm"
+      },
+      {
+        "campus_location": "Sydney CBD",
+        "category": "Academic",
+        "description": "New UNSW city campus used by Business School for selected classes",
+        "equipment": [],
+        "facility_id": null,
+        "name": "UNSW Sydney CBD Campus (PolyCentre)",
+        "opening_hours": "Access limited to scheduled classes",
+        "services": [
+          "Teaching spaces"
+        ],
+        "source_url": "https://www.unsw.edu.au/about-us/our-story/our-campuses"
+      },
+      {
+        "campus_location": "Kensington campus",
+        "category": "Sports \u0026 Fitness",
+        "description": "University gym and pool complex",
+        "equipment": [],
+        "facility_id": null,
+        "name": "UNSW Fitness \u0026 Aquatic Centre",
+        "opening_hours": null,
+        "services": [
+          "Gym",
+          "50m pool",
+          "Group fitness"
+        ],
+        "source_url": "https://www.unsw.edu.au"
+      },
+      {
+        "campus_location": "Kensington campus",
+        "category": "Health",
+        "description": "On-campus medical centre for students and staff",
+        "equipment": [],
+        "facility_id": null,
+        "name": "University Health Service",
+        "opening_hours": null,
+        "services": [
+          "GP consultations",
+          "Mental health support",
+          "Vaccinations"
+        ],
+        "source_url": "https://www.unsw.edu.au"
+      }
+    ],
+    "health_and_sustainability": {
+      "emergency": "24-hour UNSW Security on campus (emergency call points; phone +61 2 9385 6666); national emergency 000",
+      "green_initiatives": [
+        {
+          "metric": "Campus-wide sustainability program across all UNSW campuses",
+          "title": "UNSW Environmental Sustainability commitments"
+        },
+        {
+          "metric": "UNSW is a leading university in photovoltaic research and on-campus solar generation",
+          "title": "Solar PV installations on campus buildings"
+        }
+      ],
+      "medical_center": "University Health Service (UNSW campus medical centre, Quadrangle precinct) providing GP services to students and staff"
+    },
+    "hostels_and_accommodation": {
+      "blocks": [
+        {
+          "ac_available": null,
+          "amenities": [
+            "Catered dining hall",
+            "Common rooms",
+            "Academic and pastoral support",
+            "Social and charity events"
+          ],
+          "fee_range_per_year": "Approx. AUD 20,000–30,000 per year (catered; per UNSW fee schedule)",
+          "name": "Basser College",
+          "room_types": [
+            "Single catered rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Dining hall",
+            "Sporting culture",
+            "Social events calendar",
+            "Resident advisers"
+          ],
+          "fee_range_per_year": "Approx. AUD 20,000–30,000 per year (catered)",
+          "name": "Philip Baxter College",
+          "room_types": [
+            "Single catered rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Dining hall",
+            "Close-knit community",
+            "Sporting and social programs"
+          ],
+          "fee_range_per_year": "Approx. AUD 20,000–30,000 per year (catered)",
+          "name": "Goldstein College",
+          "room_types": [
+            "Single catered rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Multicultural community",
+            "Common lounges",
+            "Safe, inclusive environment"
+          ],
+          "fee_range_per_year": "Approx. AUD 15,000–25,000 per year",
+          "name": "Fig Tree Hall",
+          "room_types": [
+            "Single rooms (self-catered/college style)"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Self-catering kitchens",
+            "College community events",
+            "Hybrid college/apartment living"
+          ],
+          "fee_range_per_year": "Approx. AUD 15,000–25,000 per year (self-catered)",
+          "name": "Colombo House",
+          "room_types": [
+            "Apartment-style single rooms with shared kitchens"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Catered meals",
+            "Inclusive culture",
+            "Economical option"
+          ],
+          "fee_range_per_year": "Approx. AUD 18,000–28,000 per year (catered)",
+          "name": "UNSW Hall",
+          "room_types": [
+            "Single catered rooms"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "160-resident coeducational community",
+            "Courtyard",
+            "Focus on learning and inclusion"
+          ],
+          "fee_range_per_year": "Approx. AUD 18,000–28,000 per year",
+          "name": "International House",
+          "room_types": [
+            "Single rooms for postgraduate and senior undergraduate students"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Postgraduate community",
+            "On-campus location opposite main walkway and light rail",
+            "Apartment kitchens"
+          ],
+          "fee_range_per_year": "Approx. AUD 20,000–32,000 per year",
+          "name": "New College Postgraduate Village (affiliate)",
+          "room_types": [
+            "Self-contained postgraduate apartments/studios"
+          ]
+        }
+      ],
+      "dining_mess": {
+        "menu_system": "Catered meal plans included in college fees; self-catered options available",
+        "type": "College dining halls for catered colleges (Basser, Baxter, Goldstein, UNSW Hall, New College, Shalom, Warrane, Creston); self-catering kitchens in apartment-style options (Colombo House, NCV); campus food courts and cafes (e.g., Quadrangle Food Court) for all students"
+      },
+      "total_capacity": 2000
+    },
+    "key_metrics": {
+      "bus_fleet": null,
+      "library_volumes": "UNSW Library system holds over 2 million print and digital items (exact count not published on current site)",
+      "residential_beds": "UNSW-owned and affiliated colleges/apartments accommodate approximately 2,000+ residents across Kensington campus (official combined figure not published)",
+      "specialized_labs": "AGSM uses UNSW Business School teaching spaces and shared UNSW research infrastructure (e.g., Mark Wainwright Analytical Centre) rather than dedicated AGSM labs",
+      "total_area": "UNSW Kensington campus ~38 ha; UNSW also operates CBD, Paddington, Canberra (ADFA), regional and Bengaluru campuses"
+    },
+    "sports_and_fitness": [
+      {
+        "amenities": [
+          "Swimming lessons",
+          "Group fitness classes",
+          "Personal training"
+        ],
+        "facility": "UNSW Fitness \u0026 Aquatic Centre",
+        "specifications": "Indoor 50m heated swimming pool, gymnasium with cardio and weights zones, group fitness studios",
+        "type": "Gym and aquatic facility"
+      },
+      {
+        "amenities": [
+          "Social sport",
+          "College sport competitions"
+        ],
+        "facility": "Village Green",
+        "specifications": "Multi-use grassed oval adjacent to student accommodation",
+        "type": "Outdoor sports oval"
+      },
+      {
+        "amenities": [
+          "Club sport",
+          "Intervarsity competition"
+        ],
+        "facility": "David Phillips Field (Daceyville)",
+        "specifications": "Synthetic and grass fields for football, rugby, hockey",
+        "type": "Sports complex"
+      },
+      {
+        "amenities": [
+          "Arc sport clubs",
+          "Social sport leagues",
+          "Facility hire"
+        ],
+        "facility": "UNSW Sport \u0026 Recreation facilities (courts and studios)",
+        "specifications": "Basketball, badminton, volleyball and squash courts; martial arts and dance studios",
+        "type": "Indoor courts"
+      }
+    ],
+    "transport_and_connectivity": {
+      "coverage": "Kensington campus served by Sydney Light Rail L3 (UNSW High Street and UNSW Anzac Parade stops), multiple bus routes along Anzac Parade and High Street to Sydney CBD and eastern suburbs; campus ~12 km from CBD; AGSM also uses UNSW Sydney CBD campus facilities",
+      "fleet_count": null,
+      "nearest_transit": [
+        {
+          "distance": "On campus",
+          "hub": "UNSW High Street Light Rail Stop (L3)"
+        },
+        {
+          "distance": "On campus",
+          "hub": "UNSW Anzac Parade Light Rail Stop (L3)"
+        },
+        {
+          "distance": "Approx. 6 km",
+          "hub": "Central Station"
+        },
+        {
+          "distance": "Approx. 12 km",
+          "hub": "Sydney CBD"
+        },
+        {
+          "distance": "Approx. 10–12 km",
+          "hub": "Sydney Airport (SYD)"
+        }
+      ]
+    }
+  },
+  "college_name": "Australian Graduate School of Management (AGSM), UNSW Business School",
+  "country": "Australia",
+  "total": 10
+}

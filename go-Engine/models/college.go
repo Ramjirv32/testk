@@ -1,6 +1,12 @@
 package models
 
-import "time"
+import (
+	"encoding/json"
+	"time"
+
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/bsontype"
+)
 
 type CollegeStats struct {
 	CollegeName     string   `json:"college_name" bson:"college_name"`
@@ -48,6 +54,17 @@ type CollegeStats struct {
 	ContactInfo       ContactInfo     `json:"contact_info" bson:"contact_info"`
 	AdditionalDetails []string        `json:"additional_details_list" bson:"additional_details_list"`
 
+	// Overview section fields from overview.json. They used to be dropped by
+	// this struct, so the details page could not render them.
+	KeyHighlights       []string    `json:"key_highlights,omitempty" bson:"key_highlights,omitempty"`
+	VisionMission       interface{} `json:"vision_mission,omitempty" bson:"vision_mission,omitempty"`
+	ExecutiveLeadership interface{} `json:"executive_leadership,omitempty" bson:"executive_leadership,omitempty"`
+	CourseCounts        interface{} `json:"course_counts,omitempty" bson:"course_counts,omitempty"`
+	DataSources         interface{} `json:"data_sources,omitempty" bson:"data_sources,omitempty"`
+	CampusType          string      `json:"campus_type,omitempty" bson:"campus_type,omitempty"`
+	MottoOrVision       string      `json:"motto_or_vision,omitempty" bson:"motto_or_vision,omitempty"`
+	StudentHistoryRaw   interface{} `json:"student_history_raw,omitempty" bson:"student_history_raw,omitempty"`
+
 	// Legacy/Compat fields
 	GlobalRanking          string          `json:"global_ranking_legacy" bson:"global_ranking_legacy"`
 	Departments            []string        `json:"departments" bson:"departments"`
@@ -66,8 +83,19 @@ type CollegeStats struct {
 	// Stores full schema JSON files (e.g., ug.json, pg.json, scholarships.json, etc.)
 	Files map[string]interface{} `json:"files,omitempty" bson:"files,omitempty"`
 
-	// Stores full raw Serper output per section (including any extra fields beyond the typed struct)
+	// Section completion counters used by list/picker responses. TotalFiles is
+	// the 12-section contract; FilesCompleted is the real number of stored
+	// section objects (computed by the aggregation, not hardcoded).
+	TotalFiles     int `json:"total_files" bson:"total_files"`
+	FilesCompleted int `json:"files_completed" bson:"files_completed"`
+
+	// Stores full raw section output (including any extra fields beyond the typed struct)
 	SerperSections map[string]interface{} `json:"serper_sections,omitempty" bson:"serper_sections,omitempty"`
+
+	// Stores the raw 7-section payloads produced by the DeepSeek extraction pipeline,
+	// exactly as returned by the DeepSeek API (overview, admissions, campus, fees,
+	// scholarships, student_statistics, placements).
+	DeepSeek map[string]interface{} `json:"deepseek,omitempty" bson:"deepseek,omitempty"`
 
 	// Catch-all for any other fields not explicitly defined in the struct (e.g. root-level scraper data)
 	RawData map[string]interface{} `json:"raw_data,omitempty" bson:",inline"`
@@ -79,14 +107,28 @@ type CollegeStats struct {
 }
 
 type CollegeRankings struct {
-	NIRF2025     interface{} `json:"nirf_2025" bson:"nirf_2025"`
-	NIRF2024     interface{} `json:"nirf_2024" bson:"nirf_2024"`
-	NIRFRank     interface{} `json:"nirf_rank" bson:"nirf_rank"` // Added for Serper
-	QSWorld      interface{} `json:"qs_world" bson:"qs_world"`
-	QSAsia       interface{} `json:"qs_asia" bson:"qs_asia"`
-	THEWorld     interface{} `json:"the_world" bson:"the_world"`
-	NationalRank interface{} `json:"national_rank" bson:"national_rank"`
-	StateRank    interface{} `json:"state_rank" bson:"state_rank"`
+	NIRF2025            interface{} `json:"nirf_2025" bson:"nirf_2025"`
+	NIRF2024            interface{} `json:"nirf_2024" bson:"nirf_2024"`
+	NIRFRank            interface{} `json:"nirf_rank" bson:"nirf_rank"`
+	NIRFRankBand        interface{} `json:"nirf_rank_or_band,omitempty" bson:"nirf_rank_or_band,omitempty"`
+	NAACGrade           interface{} `json:"naac_grade,omitempty" bson:"naac_grade,omitempty"`
+	NAACCGPA            interface{} `json:"naac_cgpa,omitempty" bson:"naac_cgpa,omitempty"`
+	QSWorld             interface{} `json:"qs_world" bson:"qs_world"`
+	QSWorldRank         interface{} `json:"qs_world_rank,omitempty" bson:"qs_world_rank,omitempty"`
+	QSAsia              interface{} `json:"qs_asia" bson:"qs_asia"`
+	QSAsiaRank          interface{} `json:"qs_asia_rank,omitempty" bson:"qs_asia_rank,omitempty"`
+	THEWorld            interface{} `json:"the_world" bson:"the_world"`
+	THEWorldRank        interface{} `json:"the_world_rank,omitempty" bson:"the_world_rank,omitempty"`
+	NationalRank        interface{} `json:"national_rank" bson:"national_rank"`
+	StateRank           interface{} `json:"state_rank" bson:"state_rank"`
+	LatestYear          interface{} `json:"latest_year,omitempty" bson:"latest_year,omitempty"`
+	USNewsGlobal        interface{} `json:"us_news_global,omitempty" bson:"us_news_global,omitempty"`
+	ARWU                interface{} `json:"arwu,omitempty" bson:"arwu,omitempty"`
+	Webometrics         interface{} `json:"webometrics,omitempty" bson:"webometrics,omitempty"`
+	RankingSummary      string      `json:"ranking_summary,omitempty" bson:"ranking_summary,omitempty"`
+	FiveYearRankingPath interface{} `json:"five_year_ranking_path,omitempty" bson:"five_year_ranking_path,omitempty"`
+	DepartmentRankings  interface{} `json:"department_rankings,omitempty" bson:"department_rankings,omitempty"`
+	DataSources         interface{} `json:"data_sources,omitempty" bson:"data_sources,omitempty"`
 }
 
 type RankingEntry struct {
@@ -102,6 +144,70 @@ type GlobalRanking struct {
 	USNewsGlobal interface{} `json:"us_news_global" bson:"us_news_global"`
 	ARWU         interface{} `json:"arwu" bson:"arwu"`
 	Webometrics  interface{} `json:"webometrics" bson:"webometrics"`
+
+	// Legacy raw string from old imported documents ("QS 100"). It is kept out
+	// of the structured fields and re-emitted as a plain string below.
+	Legacy string `json:"-" bson:"-"`
+}
+
+// UnmarshalBSONValue tolerates both scraper objects and legacy plain strings,
+// so a mixed collection does not fail the whole list query.
+func (g *GlobalRanking) UnmarshalBSONValue(t bsontype.Type, data []byte) error {
+	raw := bson.RawValue{Type: t, Value: data}
+	if t == bsontype.String {
+		var str string
+		if err := raw.Unmarshal(&str); err != nil {
+			return err
+		}
+		*g = GlobalRanking{Legacy: str}
+		return nil
+	}
+	type alias GlobalRanking
+	var a alias
+	if err := raw.Unmarshal(&a); err != nil {
+		return err
+	}
+	*g = GlobalRanking(a)
+	return nil
+}
+
+// UnmarshalJSON mirrors the BSON behaviour for admin edit payloads.
+func (g *GlobalRanking) UnmarshalJSON(data []byte) error {
+	if len(data) > 0 && data[0] == '"' {
+		var str string
+		if err := json.Unmarshal(data, &str); err != nil {
+			return err
+		}
+		*g = GlobalRanking{Legacy: str}
+		return nil
+	}
+	type alias GlobalRanking
+	var a alias
+	if err := json.Unmarshal(data, &a); err != nil {
+		return err
+	}
+	*g = GlobalRanking(a)
+	return nil
+}
+
+// MarshalJSON keeps the API shape stable: legacy strings stay strings, while
+// scraper documents keep their structured object.
+func (g GlobalRanking) MarshalJSON() ([]byte, error) {
+	if g.Legacy != "" {
+		return json.Marshal(g.Legacy)
+	}
+	type alias GlobalRanking
+	return json.Marshal(alias(g))
+}
+
+// MarshalBSONValue round-trips legacy strings as strings instead of turning
+// them into an empty structured object.
+func (g GlobalRanking) MarshalBSONValue() (bsontype.Type, []byte, error) {
+	if g.Legacy != "" {
+		return bson.MarshalValue(g.Legacy)
+	}
+	type alias GlobalRanking
+	return bson.MarshalValue(alias(g))
 }
 
 type StudentStatsDetail struct {
@@ -115,6 +221,7 @@ type StudentStatsDetail struct {
 	TotalUGCourses  int     `json:"total_ug_courses" bson:"total_ug_courses"`
 	TotalPGCourses  int     `json:"total_pg_courses" bson:"total_pg_courses"`
 	TotalPhDCourses int     `json:"total_phd_courses" bson:"total_phd_courses"`
+	DataYear        int     `json:"data_year,omitempty" bson:"data_year,omitempty"`
 }
 
 type FacultyStaffDetail struct {
@@ -156,10 +263,41 @@ type GenderPlacement struct {
 }
 
 type SectorPlacement struct {
-	Year      interface{} `json:"year" bson:"year"`
-	Sector    string      `json:"sector" bson:"sector"`
-	Companies interface{} `json:"companies" bson:"companies"`
-	Percent   interface{} `json:"percent" bson:"percent"`
+	Year         interface{} `json:"year" bson:"year"`
+	Sector       string      `json:"sector" bson:"sector"`
+	Companies    interface{} `json:"companies" bson:"companies"`
+	KeyCompanies interface{} `json:"key_companies,omitempty" bson:"key_companies,omitempty"`
+	Percent      interface{} `json:"percent" bson:"percent"`
+	Percentage   interface{} `json:"percentage,omitempty" bson:"percentage,omitempty"`
+}
+
+func (s *SectorPlacement) UnmarshalBSONValue(t bsontype.Type, data []byte) error {
+	if t == bsontype.String {
+		var str string
+		raw := bson.RawValue{Type: t, Value: data}
+		if err := raw.Unmarshal(&str); err != nil {
+			return err
+		}
+		s.Sector = str
+		return nil
+	}
+	if t == bsontype.EmbeddedDocument {
+		type alias SectorPlacement
+		var a alias
+		raw := bson.RawValue{Type: t, Value: data}
+		if err := raw.Unmarshal(&a); err != nil {
+			return err
+		}
+		*s = SectorPlacement(a)
+		if s.Companies == nil && s.KeyCompanies != nil {
+			s.Companies = s.KeyCompanies
+		}
+		if s.Percent == nil && s.Percentage != nil {
+			s.Percent = s.Percentage
+		}
+		return nil
+	}
+	return nil
 }
 
 type FeesInfo struct {
@@ -185,13 +323,19 @@ type FeeGroup struct {
 }
 
 type FeesYearInfo struct {
-	Year          string      `json:"year" bson:"year"`
-	Amount        interface{} `json:"amount,omitempty" bson:"amount,omitempty"`
-	Details       string      `json:"details,omitempty" bson:"details,omitempty"`
-	UG            interface{} `json:"UG,omitempty" bson:"UG,omitempty"`
-	PG            interface{} `json:"PG,omitempty" bson:"PG,omitempty"`
-	PhD           interface{} `json:"PhD,omitempty" bson:"PhD,omitempty"`
-	HostelPerYear interface{} `json:"hostel_per_year,omitempty" bson:"hostel_per_year,omitempty"`
+	Year               string      `json:"year" bson:"year"`
+	Amount             interface{} `json:"amount,omitempty" bson:"amount,omitempty"`
+	Details            string      `json:"details,omitempty" bson:"details,omitempty"`
+	UG                 interface{} `json:"UG,omitempty" bson:"UG,omitempty"`
+	PG                 interface{} `json:"PG,omitempty" bson:"PG,omitempty"`
+	PhD                interface{} `json:"PhD,omitempty" bson:"PhD,omitempty"`
+	HostelPerYear      interface{} `json:"hostel_per_year,omitempty" bson:"hostel_per_year,omitempty"`
+	ProgramType        string      `json:"program_type,omitempty" bson:"program_type,omitempty"`
+	FeeCategory        string      `json:"fee_category,omitempty" bson:"fee_category,omitempty"`
+	PerYearLocal       interface{} `json:"per_year_local,omitempty" bson:"per_year_local,omitempty"`
+	TotalCourseLocal   interface{} `json:"total_course_local,omitempty" bson:"total_course_local,omitempty"`
+	HostelPerYearLocal interface{} `json:"hostel_per_year_local,omitempty" bson:"hostel_per_year_local,omitempty"`
+	Currency           string      `json:"currency,omitempty" bson:"currency,omitempty"`
 }
 
 type ScholarshipItem struct {
@@ -207,23 +351,23 @@ type InfraItem struct {
 }
 
 type HostelDetails struct {
-	Available     bool        `json:"available" bson:"available"`
+	Available     interface{} `json:"available" bson:"available"`
 	BoysCapacity  interface{} `json:"boys_capacity" bson:"boys_capacity"`
 	GirlsCapacity interface{} `json:"girls_capacity" bson:"girls_capacity"`
 	TotalCapacity interface{} `json:"total_capacity" bson:"total_capacity"`
-	Type          string      `json:"type" bson:"type"`
+	Type          interface{} `json:"type" bson:"type"`
 }
 
 type TransportDetails struct {
-	Buses  string `json:"buses" bson:"buses"`
-	Routes string `json:"routes" bson:"routes"`
+	Buses  interface{} `json:"buses" bson:"buses"`
+	Routes interface{} `json:"routes" bson:"routes"`
 }
 
 type LibraryDetails struct {
-	TotalBooks string `json:"total_books" bson:"total_books"`
-	Journals   string `json:"journals" bson:"journals"`
-	EResources string `json:"e_resources" bson:"e_resources"`
-	AreaSqft   string `json:"area_sqft" bson:"area_sqft"`
+	TotalBooks interface{} `json:"total_books" bson:"total_books"`
+	Journals   interface{} `json:"journals" bson:"journals"`
+	EResources interface{} `json:"e_resources" bson:"e_resources"`
+	AreaSqft   interface{} `json:"area_sqft" bson:"area_sqft"`
 }
 
 type StudentHistory struct {
@@ -284,7 +428,7 @@ type StatisticItem struct {
 	Value    interface{} `json:"value" bson:"value"`
 }
 
-// College Validation Structures (used for Groq-based validation)
+// College Validation Structures
 type CollegeValidationRequest struct {
 	CollegeName string `json:"college_name"`
 	Country     string `json:"country"`

@@ -1,193 +1,321 @@
 'use client';
 
-import { GraduationCap, BookOpen, Home, DollarSign, Info, Award } from 'lucide-react';
-import { CollegeData, formatCurrency } from '../types';
+import React from 'react';
+import { BookOpen, Building2, FileText, GraduationCap, PercentCircle } from 'lucide-react';
+import { useCurrency } from '@/contexts/CurrencyContext';
 
-interface Props { college: CollegeData }
+interface Props {
+  college: any;
+  programsCount?: number;
+  departmentsCount?: number;
+}
 
-function SectionTitle({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+const DASH = '—';
+
+function isMissing(value: any): boolean {
+  if (value === null || value === undefined) return true;
+  if (typeof value === 'string') {
+    const s = value.trim().toLowerCase();
+    return s === '' || s === 'null' || s === 'undefined' || s === 'n/a' || s === 'na' || s === 'not available';
+  }
+  if (Array.isArray(value)) return value.length === 0;
+  if (typeof value === 'object') return Object.keys(value).length === 0;
+  return false;
+}
+
+function fmt(value: any): string {
+  if (isMissing(value)) return DASH;
+  if (Array.isArray(value)) return value.map((v) => fmt(v)).join(', ');
+  if (typeof value === 'object') return JSON.stringify(value);
+  if (typeof value === 'number') return value.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  return String(value).trim();
+}
+
+function titleCase(key: string): string {
+  return key
+    .replace(/[_-]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/\bId\b/g, 'ID')
+    .replace(/\bUrl\b/g, 'URL')
+    .replace(/\bUg\b/g, 'UG')
+    .replace(/\bPg\b/g, 'PG')
+    .replace(/\bPhd\b/g, 'PhD');
+}
+
+function Section({
+  icon,
+  title,
+  subtitle,
+  children,
+}: {
+  icon?: React.ReactNode;
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <h2 className="section-title">
-      <span className="section-icon">{icon}</span>
+    <section className="content-section">
+      <h2 className="section-title">
+        {icon ? <span style={{ display: 'inline-flex', marginRight: 8, verticalAlign: 'middle' }}>{icon}</span> : null}
+        {title}
+      </h2>
+      {subtitle ? (
+        <p style={{ margin: '-4px 0 14px', color: 'var(--text-muted, #64748b)', fontSize: 13 }}>{subtitle}</p>
+      ) : null}
       {children}
-    </h2>
+    </section>
   );
 }
 
-export default function FeesTab({ college }: Props) {
-  const fees = college.fees;
-  const currencyVal = fees?.UG?.currency || fees?.PG?.currency || (fees as any)?.PhD?.currency || 'INR';
+function ValueTable({ rows }: { rows: Array<[string, any]> }) {
+  return (
+    <table className="data-table">
+      <thead>
+        <tr>
+          <th style={{ width: '34%' }}>Metric</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, value], index) => (
+          <tr key={`${label}-${index}`}>
+            <td style={{ fontWeight: 500 }}>{label}</td>
+            <td style={{ fontWeight: 600 }}>{fmt(value)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function ObjectTable({ rows, order, formatValue }: { rows: any[]; order?: string[]; formatValue?: (v: any) => string }) {
+  if (!Array.isArray(rows) || rows.length === 0) return null;
+  const allKeys: string[] = Array.from(
+    rows.reduce((set: Set<string>, row: any) => {
+      if (row && typeof row === 'object') Object.keys(row).forEach((k) => set.add(k));
+      return set;
+    }, new Set<string>()),
+  );
+  const keys = [
+    ...(order || []).filter((key) => allKeys.includes(key)),
+    ...allKeys.filter((key) => !(order || []).includes(key)),
+  ];
+  return (
+    <div style={{ overflowX: 'auto' }}>
+      <table className="data-table">
+        <thead>
+          <tr>
+            {keys.map((key) => (
+              <th key={key}>{titleCase(key)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, index) => (
+            <tr key={index}>
+              {keys.map((key) => (
+                <td key={key}>{formatValue ? formatValue(row?.[key]) : fmt(row?.[key])}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function BreakdownTable({ rows, formatValue }: { rows: any[]; formatValue?: (v: any) => string }) {
+  if (!Array.isArray(rows) || rows.length === 0) return null;
+  return (
+    <table className="data-table" style={{ marginTop: 12 }}>
+      <thead>
+        <tr>
+          <th style={{ width: '32%' }}>Category</th>
+          <th>Details / amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, index) => (
+          <tr key={index}>
+            <td style={{ fontWeight: 600 }}>{fmt(row?.category)}</td>
+            <td>{formatValue ? formatValue(row?.amount ?? row?.value ?? row?.details) : fmt(row?.amount ?? row?.value ?? row?.details)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const LEVELS: Array<{ key: 'UG' | 'PG' | 'PhD'; label: string }> = [
+  { key: 'UG', label: 'Undergraduate (UG)' },
+  { key: 'PG', label: 'Postgraduate (PG)' },
+  { key: 'PhD', label: 'Doctoral (PhD)' },
+];
+
+export default function FeesTab({ college, programsCount = 0, departmentsCount = 0 }: Props) {
+  const full =
+    college?.fee_file ||
+    college?.files?.['fees.json'] ||
+    college?.raw_data?.raw_data?.fees ||
+    college?.raw_data?.fees ||
+    null;
+
+  const root = full?.fees && typeof full.fees === 'object' ? full.fees : full && typeof full === 'object' ? full : {};
+  const groups = root?.fees || root || {};
+  const feesByYear = full?.fees_by_year || college?.fees_by_year || [];
+  const feesNote = full?.fees_note || root?.fees_note || '';
+  const sources = full?.data_sources || root?.data_sources || [];
+
+  const currency =
+    groups?.UG?.currency || groups?.PG?.currency || groups?.PhD?.currency || groups?.currency || '';
+
+  const { convertAmount, convertFeeText, selected: selectedCurrency } = useCurrency();
+  const needsConversion = !!currency && !!selectedCurrency && selectedCurrency.name !== currency;
+  const money = (v: any): string => {
+    if (isMissing(v)) return DASH;
+    const n = typeof v === 'number' ? v : parseFloat(String(v).replace(/,/g, ''));
+    if (!Number.isNaN(n) && needsConversion) {
+      const converted = convertAmount(n, currency);
+      if (converted != null) return Math.round(converted).toLocaleString('en-US');
+    }
+    return fmt(v);
+  };
+  const feeText = (v: any): string => {
+    if (isMissing(v)) return DASH;
+    if (typeof v === 'string' && needsConversion) return convertFeeText(v, currency);
+    return money(v);
+  };
+  const displayCurrency = selectedCurrency?.name || currency;
 
   return (
     <div className="tab-content">
+      <Section
+        icon={<BookOpen size={20} />}
+        title="Fees Overview"
+        subtitle="Published tuition, programme-level breakdowns and the reporting currency."
+      >
+        <ValueTable
+          rows={[
+            ['Institution', college?.college_name],
+            ['Country', college?.country],
+            ['Currency', displayCurrency],
+            ['Programs', programsCount || college?.ug_programs?.length + college?.pg_programs?.length],
+            ['Departments', departmentsCount || college?.departments?.length],
+            ['UG yearly minimum', money(groups?.ug_yearly_min)],
+            ['UG yearly maximum', money(groups?.ug_yearly_max)],
+            ['PG yearly minimum', money(groups?.pg_yearly_min)],
+            ['PG yearly maximum', money(groups?.pg_yearly_max)],
+            ['PhD yearly minimum', money(groups?.phd_yearly_min)],
+            ['PhD yearly maximum', money(groups?.phd_yearly_max)],
+            ['Hostel per year', feeText(groups?.hostel_per_year)],
+          ]}
+        />
+      </Section>
 
-      {/*  Main Fee Structure  */}
-      <section className="content-section">
-        <SectionTitle icon={<DollarSign size={20} />}>Fee Structure</SectionTitle>
+      {LEVELS.map(({ key, label }) => {
+        const group = groups?.[key];
+        if (!group || typeof group !== 'object') return null;
+        const hasValues =
+          !isMissing(group.per_year) ||
+          !isMissing(group.domestic_per_year) ||
+          !isMissing(group.international_per_year) ||
+          !isMissing(group.total_course) ||
+          (Array.isArray(group.breakdown) && group.breakdown.length > 0);
+        if (!hasValues) return null;
+        return (
+          <Section key={key} icon={<GraduationCap size={20} />} title={`${label} Fees`}>
+            <ValueTable
+              rows={[
+                ['Per year', feeText(group.per_year)],
+                ['Domestic per year', feeText(group.domestic_per_year)],
+                ['International per year', feeText(group.international_per_year)],
+                ['Total course', feeText(group.total_course)],
+                ['Currency', displayCurrency || group.currency],
+              ]}
+            />
+            <BreakdownTable rows={group.breakdown || []} formatValue={feeText} />
+          </Section>
+        );
+      })}
 
-        {(fees?.UG?.per_year || fees?.PG?.per_year || fees?.hostel_per_year) ? (
-          <div className="fee-cards-row">
-            {fees?.UG?.per_year && (
-              <div className="fee-premium-card fee-ug">
-                <div className="fee-premium-header">
-                  <GraduationCap size={20} />
-                  <span>Undergraduate (UG)</span>
-                </div>
-                <div className="fee-premium-amount">{fees.UG.per_year}</div>
-                <div className="fee-premium-sublabel">Per Year · {fees.UG.currency || currencyVal}</div>
-                {fees.UG.total_course && (
-                  <div className="fee-premium-total">
-                    <span>Total Course</span>
-                    <strong>{fees.UG.total_course}</strong>
-                  </div>
-                )}
-              </div>
-            )}
-            {fees?.PG?.per_year && (
-              <div className="fee-premium-card fee-pg">
-                <div className="fee-premium-header">
-                  <BookOpen size={20} />
-                  <span>Postgraduate (PG)</span>
-                </div>
-                <div className="fee-premium-amount">{fees.PG.per_year}</div>
-                <div className="fee-premium-sublabel">Per Year · {fees.PG.currency || currencyVal}</div>
-                {fees.PG.total_course && (
-                  <div className="fee-premium-total">
-                    <span>Total Course</span>
-                    <strong>{fees.PG.total_course}</strong>
-                  </div>
-                )}
-              </div>
-            )}
-            {fees?.hostel_per_year && (
-              <div className="fee-premium-card fee-hostel">
-                <div className="fee-premium-header">
-                  <Home size={20} />
-                  <span>Hostel</span>
-                </div>
-                <div className="fee-premium-amount">{fees.hostel_per_year}</div>
-                <div className="fee-premium-sublabel">Per Year</div>
-              </div>
-            )}
-          </div>
-        ) : (fees?.ug_yearly_min || fees?.pg_yearly_min) ? (
-          <div className="fees-grid">
-            <div className="fee-card ug">
-              <h3><GraduationCap size={16} style={{ marginRight: 6 }} />Undergraduate</h3>
-              <div className="fee-range">
-                <div className="fee-min">
-                  <span className="fee-label">Minimum</span>
-                  <span className="fee-amount">{formatCurrency(fees?.ug_yearly_min, currencyVal)}</span>
-                </div>
-                <span className="fee-arrow">→</span>
-                <div className="fee-max">
-                  <span className="fee-label">Maximum</span>
-                  <span className="fee-amount">{formatCurrency(fees?.ug_yearly_max, currencyVal)}</span>
-                </div>
-              </div>
-            </div>
-            <div className="fee-card pg">
-              <h3><BookOpen size={16} style={{ marginRight: 6 }} />Postgraduate</h3>
-              <div className="fee-range">
-                <div className="fee-min">
-                  <span className="fee-label">Minimum</span>
-                  <span className="fee-amount">{formatCurrency(fees?.pg_yearly_min, currencyVal)}</span>
-                </div>
-                <span className="fee-arrow">→</span>
-                <div className="fee-max">
-                  <span className="fee-label">Maximum</span>
-                  <span className="fee-amount">{formatCurrency(fees?.pg_yearly_max, currencyVal)}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <p className="no-data">No fee structure data available</p>
-        )}
-      </section>
+      {Array.isArray(feesByYear) && feesByYear.length > 0 && (
+        <Section
+          icon={<PercentCircle size={20} />}
+          title="Fees by Year / Programme"
+          subtitle="Year-level fee records exactly as published."
+        >
+          <ObjectTable
+            formatValue={feeText}
+            rows={feesByYear}
+            order={['year', 'program_type', 'per_year_local', 'total_course_local', 'hostel_per_year_local', 'currency']}
+          />
+        </Section>
+      )}
 
-      {/*  Fees by Year  */}
-      {(college.fees_by_year?.length ?? 0) > 0 && (
-        <section className="content-section">
-          <SectionTitle icon={<DollarSign size={20} />}>Fees by Year</SectionTitle>
+      {feesNote ? (
+        <Section icon={<FileText size={20} />} title="Fee Notes & Methodology">
+          <div className="info-callout" style={{ lineHeight: 1.65 }}>{fmt(feesNote)}</div>
+        </Section>
+      ) : null}
+
+      {Array.isArray(sources) && sources.length > 0 && (
+        <Section icon={<Building2 size={20} />} title="Verified Tuition & Fee Sources">
           <table className="data-table">
             <thead>
               <tr>
-                <th>Year</th><th>Program</th><th>Per Year</th>
-                <th>Total Course</th><th>Hostel / Year</th><th>Currency</th>
+                <th style={{ width: '50%' }}>Document / source</th>
+                <th style={{ width: '20%' }}>Category</th>
+                <th>Official link</th>
               </tr>
             </thead>
             <tbody>
-              {college.fees_by_year!.map((fy, i) => (
-                <tr key={i}>
-                  <td>{fy.year}</td>
-                  <td><span className={`program-type-badge program-type-badge--${fy.program_type.toLowerCase()}`}>{fy.program_type}</span></td>
-                  <td>{fy.per_year_local || '-'}</td>
-                  <td>{fy.total_course_local || '-'}</td>
-                  <td>{fy.hostel_per_year_local || '-'}</td>
-                  <td>{fy.currency || currencyVal}</td>
-                </tr>
-              ))}
+              {sources.map((source: any, index: number) => {
+                const title = typeof source === 'string' ? `Source ${index + 1}` : source?.title || source?.name || `Source ${index + 1}`;
+                const url = typeof source === 'string' ? source : source?.url || source?.link;
+                const type = typeof source === 'string' ? 'official' : source?.type || 'official';
+                return (
+                  <tr key={index}>
+                    <td>{title}</td>
+                    <td>
+                      <span
+                        style={{
+                          display: 'inline-block',
+                          padding: '3px 10px',
+                          borderRadius: 12,
+                          fontSize: 12,
+                          fontWeight: 700,
+                          background: 'var(--primary-light, #fef1fb)',
+                          color: 'var(--primary, #9a3197)',
+                        }}
+                      >
+                        {type}
+                      </span>
+                    </td>
+                    <td>
+                      {url ? (
+                        <a
+                          href={String(url).startsWith('http') ? String(url) : `https://${url}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: 'var(--primary, #9a3197)', fontWeight: 600, fontSize: 13 }}
+                        >
+                          {String(url).length > 58 ? 'Go to link ↗' : `${url} ↗`}
+                        </a>
+                      ) : (
+                        DASH
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
-        </section>
+        </Section>
       )}
 
-      {/*  Fees Note  */}
-      {college.fees_note && (
-        <section className="content-section">
-          <div className="info-callout">
-            <Info size={15} style={{ marginRight: 8, flexShrink: 0 }} />
-            <div>
-              <strong>Note</strong><br />
-              {college.fees_note}
-            </div>
-          </div>
-        </section>
+      {!groups?.UG && !groups?.PG && !groups?.PhD && feesByYear.length === 0 && !feesNote && (
+        <div className="info-callout info-callout--muted">No fee data is available for this institution yet.</div>
       )}
-
-      {/*  Scholarships  */}
-      <section className="content-section">
-        <SectionTitle icon={<Award size={20} />}>Scholarships</SectionTitle>
-
-        {(college.scholarships_detail?.length ?? 0) > 0 ? (
-          <div className="scholarship-cards">
-            {college.scholarships_detail!.map((s, i) => (
-              <div className="scholarship-pro-card" key={i} style={{ '--i': i } as React.CSSProperties}>
-                <div className="scholarship-pro-icon">
-                  <Award size={20} />
-                </div>
-                <div className="scholarship-pro-body">
-                  <div className="scholarship-pro-name">{s.name}</div>
-                  {s.amount && (
-                    <div className="scholarship-pro-amount">
-                      <DollarSign size={12} />
-                      {s.amount}
-                    </div>
-                  )}
-                  {s.provider && (
-                    <div className="scholarship-pro-provider">{s.provider}</div>
-                  )}
-                  {s.eligibility && (
-                    <div className="scholarship-pro-eligibility">{s.eligibility}</div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (college.scholarships?.length ?? 0) > 0 ? (
-          <div className="scholarships-grid">
-            {college.scholarships!.map((s, i) => (
-              <div className="scholarship-card" key={i}>
-                <Award size={16} />
-                <span className="scholarship-name">{s}</span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="no-data">No scholarships data available</p>
-        )}
-      </section>
     </div>
   );
 }

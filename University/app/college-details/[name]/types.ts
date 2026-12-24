@@ -1,5 +1,7 @@
 //  Shared types for college-details page 
 
+import type { DeepSeekSections } from './deepseek-types';
+
 export interface FeeGroup {
   per_year: string;
   total_course: string;
@@ -86,7 +88,7 @@ export interface PlacementInfo {
 }
 
 export interface PlacementComp {
-  year: number;
+  year: string | number;
   average_package: number;
   employment_rate_percent: number;
   package_currency: string;
@@ -140,7 +142,7 @@ export interface TransportDetails {
 }
 
 export interface StudentCountEntry {
-  year: number;
+  year: string | number;
   total_enrolled: number;
   ug: number;
   pg: number;
@@ -184,6 +186,9 @@ export interface CollegeData {
   ug_programs: string[];
   pg_programs: string[];
   phd_programs: string[];
+
+  // Raw DeepSeek extraction payloads (see deepseek-types.ts)
+  deepseek?: DeepSeekSections;
 
   rankings?: CollegeRankings;
   student_statistics_detail?: StudentStatsDetail;
@@ -241,12 +246,30 @@ const currencySymbols: { [key: string]: string } = {
   CAD: 'C$',
   SGD: 'S$',
   JPY: '¥',
+  DZD: 'DA',
+  ARS: 'AR$',
+  AMD: '֏',
+  AZN: '₼',
+  BHD: 'BD',
+  BDT: '৳',
+  BYN: 'Br',
+};
+
+/**
+ * Scraped fee data spells the currency as "DZD (Algerian Dinar)" or
+ * "BYN / USD". Keep only the leading ISO code so symbols and conversions
+ * match the currencies master.
+ */
+export const normalizeCurrencyCode = (currency?: string): string => {
+  const raw = (currency || '').trim().toUpperCase();
+  const iso = raw.match(/^[A-Z]{3}/);
+  return iso ? iso[0] : raw;
 };
 
 export const getCurrencySymbol = (currency: string): string => {
   if (!currency) return '₹';
-  const upper = currency.toUpperCase().trim();
-  return currencySymbols[upper] || currency;
+  const upper = normalizeCurrencyCode(currency);
+  return currencySymbols[upper] || upper || currency;
 };
 
 export const formatValue = (val: any): string => {

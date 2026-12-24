@@ -1,0 +1,213 @@
+{
+  "college_name": "American International University-Bangladesh",
+  "country": "Bangladesh",
+  "overview": {
+    "about": "American International University-Bangladesh (AIUB) is a government-approved private research university founded in 1994 by Dr. Anwarul Abedin in Dhaka, Bangladesh. It is an independent organization governed by its own Board of Trustees. The university received its initial Approval for Establishment and Operation on 6 November 1995 and was conferred the Certificate of Permanent Establishment and Operation on 25 October 2023. AIUB operates from a 12-acre urban campus at Kuratoli, Khilkhet, Dhaka, with about 1,300,000 sq ft of built-up area, and is officially recognized by the University Grants Commission of Bangladesh. Instruction is in English and the academic programs are organized under five faculties: Arts and Social Sciences, Business Administration, Engineering, Health and Life Sciences, and Science and Technology.",
+    "accreditations": [
+      {
+        "body": "Accreditation Council for Business Schools and Programs (ACBSP)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Association to Advance Collegiate Schools of Business (AACSB)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Institution of Engineers, Bangladesh (IEB)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Institute of Architects Bangladesh (IAB)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Bangladesh Bar Council",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Pharmacy Council of Bangladesh (PCB)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Bangladesh Accreditation Council (BAC)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Council for Higher Education Accreditation (CHEA)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "International Organization for Standardization (ISO)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Philippine Accrediting Association of Schools, Colleges and Universities (PAASCU)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Association of Commonwealth Universities (ACU)",
+        "grade": null,
+        "year": 0
+      }
+    ],
+    "affiliations": [
+      "University Grants Commission (UGC) of Bangladesh",
+      "Institute of Chartered Accountants of Bangladesh (ICAB)",
+      "Association of the Universities of Asia and the Pacific (AUAP)",
+      "International Association of University Presidents (IAUP)",
+      "International Association of Universities (IAU)",
+      "Asia Pacific Quality Network (APQN)",
+      "American Association of University Administrators (AAUA)",
+      "Global University Network for Innovation (GUNI)",
+      "Association of Management Development Institutions of South Asia (AMDISA)",
+      "American Chamber of Commerce in Bangladesh (AmCham)",
+      "Association of Management Development Institutions of Bangladesh (AMDIB)",
+      "British Council",
+      "Bangladesh Cricket Board (BCB)",
+      "Bangladesh Football Federation (BFF)"
+    ],
+    "campus_area": "12 acres (4.9 ha), approximately 1,300,000 sq ft of building area",
+    "contact_info": {
+      "address": "408/1 (Old KA 66/1), Kuratoli, Khilkhet, Dhaka 1229, Bangladesh",
+      "email": "info@aiub.edu",
+      "phone": "+88 02 841 4046-9; +88 02 841 4050; +88 02 841 2255"
+    },
+    "course_counts": {
+      "total_courses": 25,
+      "total_departments_count": 5,
+      "total_pg_courses": 9,
+      "total_phd_courses": 0,
+      "total_ug_courses": 16
+    },
+    "data_sources": [
+      "https://www.aiub.edu/about/Information",
+      "https://www.aiub.edu/about/general-information",
+      "https://www.aiub.edu/library",
+      "https://www.aiub.edu/",
+      "https://en.wikipedia.org/wiki/American_International_University-Bangladesh",
+      "https://unirank.org/bd/uni/american-international-university-bangladesh",
+      "http://www.ugc-universities.gov.bd/university-detail/10",
+      "https://www.topuniversities.com/universities/american-international-university-bangladesh-aiub"
+    ],
+    "established": 1994,
+    "executive_leadership": {
+      "chancellor_or_chairperson": "President Mirza Fakhrul Islam Alamgir (Chancellor); Mrs. Nadia Anwar (Chairman, Board of Trustees)",
+      "governing_body_or_trust": "Board of Trustees (Chairman and Founder Member: Mrs. Nadia Anwar)",
+      "key_officials": [
+        {
+          "designation": "Pro Vice Chancellor",
+          "name": "Prof. Dr. Md. Abdur Rahman, PEng., FIEB, SMIEEE"
+        },
+        {
+          "designation": "Registrar",
+          "name": "Gp Capt (Retd) Dr. Mohammad Zahidul Islam Khan"
+        },
+        {
+          "designation": "Dean, Faculty of Arts and Social Sciences",
+          "name": "Prof. Dr. Tazul Islam"
+        },
+        {
+          "designation": "Dean, Faculty of Engineering",
+          "name": "Prof. Dr. ABM Siddique Hossain"
+        },
+        {
+          "designation": "Dean-in-Charge, Faculty of Business Administration",
+          "name": "Prof. Dr. Anwar Hossain"
+        },
+        {
+          "designation": "Dean, Faculty of Science and Technology",
+          "name": "Prof. Dr. Dip Nandi"
+        },
+        {
+          "designation": "Director, IQAC",
+          "name": "Prof. Farheen Hassan, PhD, SFHEA"
+        },
+        {
+          "designation": "Controller of Examinations",
+          "name": "Mr. Mohammad Khurshed Alam"
+        }
+      ],
+      "vice_chancellor_or_principal": "Prof. Dr. Saiful Islam"
+    },
+    "faculty_staff_detail": {
+      "phd_faculty_percent": 23.7,
+      "student_faculty_ratio": 26.5,
+      "total_faculty": 510
+    },
+    "hostel_details": {
+      "available": false,
+      "hostel_names": {
+        "boys": [],
+        "girls": []
+      },
+      "type": null
+    },
+    "infrastructure": [
+      {
+        "details": "12-acre urban campus at Kuratoli, Khilkhet with about 1,300,000 sq ft of building area, including the distinctive glass-covered central globe structure.",
+        "facility": "Permanent campus"
+      },
+      {
+        "details": "Established in 1994; 43,318 books, 172,000 e-books, 68,000 e-journals, seating for 500+ students, and an in-house 'AIUB Library system'.",
+        "facility": "AIUB Library"
+      },
+      {
+        "details": "AI Supercomputing Lab, Cyber Security and Digital Forensics Laboratory, Animation and Game Development Lab, Molecular Biology Laboratory, Bioinformatics Laboratory and Biotechnology Laboratory.",
+        "facility": "Research laboratories"
+      },
+      {
+        "details": "Center for Sustainable Energy Research (CSER), Center for Nanotechnology Research (CNR), Business Incubation Center (BIC) and Center for VLSI and Embedded Systems (CVES).",
+        "facility": "Research centres"
+      },
+      {
+        "details": "AIUB Journal of Science and Engineering (AJSE, Scopus-indexed, Scimago Q3), AIUB Journal of Business and Economics (AJBE) and AIUB Journal of Arts and Social Sciences (AJASS).",
+        "facility": "Academic journals"
+      },
+      {
+        "details": "Institute of Continuing Education (ICE) and Dr. Anwarul Abedin Institute of Innovation (D2A2I).",
+        "facility": "Institutes"
+      }
+    ],
+    "institution_type": "Private research university (government-approved private university)",
+    "key_highlights": [
+      "Founded in 1994 by Dr. Anwarul Abedin and approved by the Government of Bangladesh; permanent establishment certificate awarded in 2023.",
+      "Recognized by the University Grants Commission of Bangladesh and listed in the UNESCO International University Handbook (2006 edition).",
+      "Five faculties offering 16 undergraduate and 9 graduate programs, with English as the medium of instruction.",
+      "12-acre campus in Kuratoli, Khilkhet, with roughly 1.3 million sq ft of built-up area.",
+      "510+ full-time academic staff, including 121 doctorate holders, serving about 13,500 students.",
+      "Library holdings of 43,318 books plus 172,000 e-books and 68,000 e-journals.",
+      "Motto: 'Where leaders are created'."
+    ],
+    "library_details": {
+      "area_sqft": 0,
+      "e_resources": "172,000 e-books and 68,000 e-journals; AIUB Library system (in-house automated library software)",
+      "journals": 68000,
+      "total_books": 43318
+    },
+    "location": "408/1 (Old KA 66/1), Kuratoli, Khilkhet, Dhaka 1229, Bangladesh",
+    "recognition": "University Grants Commission of Bangladesh (UGC); approved by the Ministry of Education, Government of Bangladesh",
+    "short_name": "AIUB",
+    "summary": "AIUB is a leading private university in Dhaka offering 16 undergraduate and 9 graduate degree programs across five faculties, with 510+ academic staff, around 13,500 students, and accreditations including ACBSP, AACSB, IEB, IAB and ISO. Its motto is 'Where leaders are created'.",
+    "transport_details": {
+      "buses": 0,
+      "routes": null
+    },
+    "vision_mission": {
+      "mission": "American International University-Bangladesh is committed to provide quality and excellent academic programs responsive to the emerging global challenges. The university is dedicated to produce and foster competent world class graduates imbued with strong sense of ethical values ready to face the competitive world of business, science, technology, engineering and social sciences.",
+      "motto_or_vision": "Where leaders are created",
+      "vision": "American International University-Bangladesh continuously transforms the students to become innovative and globally competitive with excellent, state-of-the-art academic knowledge and skills, nurturing their full potentials not only as future leaders in their respective fields of endeavor, but also as unique contributors to the society."
+    },
+    "website": "https://www.aiub.edu"
+  },
+  "total": 22
+}

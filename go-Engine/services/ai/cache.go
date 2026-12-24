@@ -28,16 +28,6 @@ func NewCollegeCache(ttl time.Duration) *CollegeCache {
 	return cache
 }
 
-func (c *CollegeCache) Get(key string) (*models.CollegeStats, bool) {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	entry, exists := c.cache[key]
-	if !exists || time.Now().After(entry.ExpiresAt) {
-		return nil, false
-	}
-	return entry.Data, true
-}
-
 func (c *CollegeCache) Set(key string, data *models.CollegeStats) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -66,14 +56,6 @@ var collegeCache *CollegeCache
 
 func InitializeCache() {
 	collegeCache = NewCollegeCache(1 * time.Hour)
-}
-
-func GetFromCache(collegeName string) (*models.CollegeStats, bool) {
-	if collegeCache == nil {
-		return nil, false
-	}
-	cacheKey := strings.ToLower(strings.TrimSpace(collegeName))
-	return collegeCache.Get(cacheKey)
 }
 
 func SaveToCache(collegeName string, data *models.CollegeStats) {

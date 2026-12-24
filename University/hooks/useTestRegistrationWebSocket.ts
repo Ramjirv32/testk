@@ -1,6 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react';
 
-const WS_URL = process.env.NEXT_PUBLIC_GO_API_URL?.replace(/^http/, 'ws') || 'ws://localhost:7000';
+const WS_URL = process.env.NEXT_PUBLIC_GO_API_URL?.replace(/^http/, 'ws') || 'ws://localhost:7500';
 
 interface WebSocketMessage {
     type: string;
@@ -22,6 +22,7 @@ export function useTestRegistrationWebSocket(options: UseTestRegistrationWebSock
     const wsRef = useRef<WebSocket | null>(null);
     const reconnectTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
     const reconnectAttempts = useRef(0);
+    const unmountedRef = useRef(false);
     const optionsRef = useRef(options);
     const maxReconnectAttempts = 5;
 
@@ -30,17 +31,18 @@ export function useTestRegistrationWebSocket(options: UseTestRegistrationWebSock
     }, [options]);
 
     const connect = useCallback(() => {
+        unmountedRef.current = false;
         if (!options.userId) {
             return;
         }
 
-        if (wsRef.current?.readyState === WebSocket.OPEN) {
+        if (wsRef.current && (wsRef.current.readyState === WebSocket.OPEN || wsRef.current.readyState === WebSocket.CONNECTING)) {
             return;
         }
 
         try {
 
-            const ws = new WebSocket(`${WS_URL}/ws/user/${options.userId}`);
+            const ws = new WebSocket(`${WS_URL}/ws?user_id=${encodeURIComponent(options.userId)}`);
 
             ws.onopen = () => {
                 console.log(` Test Registration WebSocket connected for user ${options.userId}`);
@@ -98,7 +100,9 @@ export function useTestRegistrationWebSocket(options: UseTestRegistrationWebSock
                 optionsRef.current.onDisconnect?.();
                 wsRef.current = null;
 
-                if (reconnectAttempts.current < maxReconnectAttempts) {
+                // Never reconnect after a clean close (1000) or when the
+                // component is gone — that leaks sockets and re-subscribes dead consumers.
+                if (event.code !== 1000 && !unmountedRef.current && reconnectAttempts.current < maxReconnectAttempts) {
                     const delay = Math.min(1000 * Math.pow(2, reconnectAttempts.current), 30000);
                     reconnectTimeoutRef.current = setTimeout(() => {
                         reconnectAttempts.current += 1;
@@ -127,6 +131,7 @@ export function useTestRegistrationWebSocket(options: UseTestRegistrationWebSock
     useEffect(() => {
         connect();
         return () => {
+            unmountedRef.current = true;
             disconnect();
         };
     }, [connect, disconnect]);

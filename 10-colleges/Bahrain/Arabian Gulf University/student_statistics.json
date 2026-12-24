@@ -1,0 +1,145 @@
+{
+  "college_name": "Arabian Gulf University",
+  "country": "Bahrain",
+  "student_statistics": {
+    "canonical_name": "Arabian Gulf University",
+    "country": "Bahrain",
+    "data": {
+      "student_demographics": {
+        "demographics_history_3yr": [
+          {
+            "phd_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": 309
+            },
+            "postgraduate_students": 309,
+            "total_students": 2204,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": 1895
+            },
+            "undergraduate_students": 1895,
+            "year": 2026
+          },
+          {
+            "phd_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "undergraduate_students": null,
+            "year": 2025
+          },
+          {
+            "phd_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "undergraduate_students": null,
+            "year": 2024
+          }
+        ],
+        "full_time_students": null,
+        "gender_breakdown_by_level": {
+          "phd_researchers": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "postgraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": 309
+          },
+          "undergraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": 1895
+          }
+        },
+        "gender_ratio": {
+          "female_percent": null,
+          "male_percent": null
+        },
+        "part_time_students": null,
+        "phd_researchers": null,
+        "postgraduate_students": 309,
+        "state_diversity": {
+          "in_state": null,
+          "international": null,
+          "out_of_state": null
+        },
+        "total_students": 2204,
+        "undergraduate_students": 1895
+      }
+    },
+    "data_sources": [
+      "https://www.agu.edu.bh/en/about/facts-figures/",
+      "https://whed.net/institutions/IAU-001043"
+    ],
+    "notes": "Official AGU Facts \u0026 Figures page (current 2026 site) reports enrollment by program level: 1,895 undergraduate; 56 postgraduate-medicine; 253 postgraduate-College of Education, Administrative and Technical Sciences (309 postgraduate total; 2,204 overall). Gender splits, full/part-time split, PhD-only enrollment, and 2025/2024 historical distributions are not published on the official portal and are left null.",
+    "official_website": "https://www.agu.edu.bh/",
+    "resolution_status": "resolved",
+    "tab": "student_statistics"
+  },
+  "total": 8
+}

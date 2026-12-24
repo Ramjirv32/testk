@@ -7,7 +7,7 @@ export default function AboutSection() {
         <div className="row">
           <div className="col-lg-6 col-md-6 col-sm-12">
             <div className="about_img">
-              <img src="/images/home-about-img.png" alt="About TRU" />
+              <img src="/images/home-about-img.webp" alt="About TRU" width={1609} height={1433} loading="lazy" decoding="async" />
             </div>
           </div>
           <div className="col-lg-6 col-md-6 col-sm-12">

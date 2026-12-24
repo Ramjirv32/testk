@@ -1,0 +1,132 @@
+{
+  "university": "AGSM at UNSW Business School",
+  "country": "Australia",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 9,
+  "scholarships": [
+    [
+      "AGSM Global Reach Scholarship",
+      "PG",
+      "merit",
+      "25%, 50%, 75%, or 100% tuition fee waiver",
+      "Admitted international candidates to the AGSM Full-Time MBA; evaluated on global citizenship, leadership potential, academic merit, and career progression (max 1 recipient per country)",
+      "December 01",
+      "international",
+      "https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships"
+    ],
+    [
+      "AGSM Academic Excellence Scholarship",
+      "PG",
+      "merit",
+      "25%, 50%, 75%, or 100% tuition fee waiver (international) or equivalent fortnightly stipend (domestic)",
+      "Candidates admitted to the AGSM Full-Time MBA with proven track records of academic excellence and professional achievement",
+      "December 01",
+      "all",
+      "https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships"
+    ],
+    [
+      "AGSM Leadership Excellence Scholarship",
+      "PG",
+      "merit",
+      "25%, 50%, 75%, or 100% tuition fee waiver (international) or equivalent fortnightly stipend (domestic)",
+      "Candidates admitted to the AGSM Full-Time MBA with demonstrated exceptional leadership and professional impact in business, government, or not-for-profit sectors",
+      "December 01",
+      "all",
+      "https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships"
+    ],
+    [
+      "AGSM Women in Leadership Scholarship",
+      "PG",
+      "merit",
+      "25%, 50%, or 75% tuition fee waiver (international) or equivalent fortnightly stipend (domestic)",
+      "Outstanding female leaders admitted to the AGSM Full-Time MBA demonstrating high leadership potential and career progression",
+      "December 01",
+      "all",
+      "https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships"
+    ],
+    [
+      "AGSM Military Scholarship",
+      "PG",
+      "merit",
+      "100% full tuition fee waiver",
+      "Current or former serving members of the Australian Defence Force (ADF) with minimum 5 consecutive years of service admitted to AGSM Full-Time MBA",
+      "March 01",
+      "domestic",
+      "https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships"
+    ],
+    [
+      "AGSM Indigenous Leaders Scholarship",
+      "PG",
+      "need-based",
+      "50% tuition fee waiver",
+      "Australian Indigenous candidates (Aboriginal and Torres Strait Islander) enrolled or holding an admission offer for AGSM Full-Time MBA, MBA (Executive), or MBAX",
+      "March 01",
+      "domestic",
+      "https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships"
+    ],
+    [
+      "AGSM MBA Accommodation Bursaries",
+      "PG",
+      "bursary",
+      "Up to AUD $20,000 living allowance stipend paid fortnightly",
+      "Domestic students admitted to the AGSM Full-Time MBA residing outside the Sydney metropolitan area; ineligible if holding a 100% tuition scholarship",
+      "March 01",
+      "domestic",
+      "https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships"
+    ],
+    [
+      "Luminis Foundation AGSM Wharton Business Innovation Scholarship",
+      "PG",
+      "merit",
+      "100% full tuition fee waiver plus exchange stipend for session at Wharton School (UPenn)",
+      "Australian citizens/permanent residents or NZ citizens admitted to Full-Time MBA exhibiting demonstrated record of business innovation, academic merit, and leadership",
+      "March 31",
+      "domestic",
+      "https://www.scholarships.unsw.edu.au/scholarships/id/1329"
+    ],
+    [
+      "Joseph Barling Fellowship",
+      "PG",
+      "merit",
+      "AUD $30,000 tuition fee waiver or stipend",
+      "UNSW Engineering graduates (preference to Electrical Engineering) admitted to AGSM MBA, MTM, or related engineering management postgraduate programs",
+      "March 31",
+      "all",
+      "https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships"
+    ]
+  ],
+  "government_scholarships": [
+    "Australian Government Research Training Program (RTP) Scholarships (PhD/Research degrees)",
+    "FEE-HELP (Australian Government tuition loan scheme for domestic full-fee paying postgraduate students)",
+    "Australia Awards Scholarships (DFAT - for eligible developing country partner nations)"
+  ],
+  "notes": "AGSM at UNSW Business School operates on rolling admissions rounds for its flagship Full-Time MBA (intake commencing each May). Most AGSM institutional merit scholarships do not require a separate application; candidates who submit an application for admission are automatically assessed across all rounds (international students are strongly encouraged to apply by Round 6, November 1, or at latest Round 7, December 1 for visa and scholarship allocations).",
+  "sources": [
+    "Tier 1: https://www.unsw.edu.au/business/our-schools/agsm/agsm-scholarships/full-time-mba-scholarships",
+    "Tier 1: https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/program-fees",
+    "Tier 1: https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/how-to-apply",
+    "Tier 1: https://www.scholarships.unsw.edu.au/scholarships/id/1329",
+    "Tier 1: https://www.scholarships.unsw.edu.au/scholarships/id/1250",
+    "Tier 1: https://www.scholarships.unsw.edu.au/scholarships/id/1149",
+    "Tier 3: https://rankings.ft.com/schools/102/australian-graduate-school-of-management/rankings/3006/mba-2026/ranking-data",
+    "Tier 3: https://www.topuniversities.com/university-rankings/mba-rankings/global/2027"
+  ],
+  "rankings": {
+    "qs": "32 (Global MBA 2027)",
+    "us_news": null,
+    "the": null
+  }
+}

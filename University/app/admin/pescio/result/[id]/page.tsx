@@ -37,12 +37,12 @@ interface ResultDetail {
 export default function PESCIOResultDetailPage() {
     const router = useRouter();
     const params = useParams();
-    const { user, token, isLoading } = useAuth();
+    const { user, token, isLoading, canAccessAdmin } = useAuth();
     const [result, setResult] = useState<ResultDetail | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!isLoading && !user) {
+        if (!isLoading && (!user || !canAccessAdmin())) {
             router.push('/login');
             return;
         }
@@ -50,15 +50,13 @@ export default function PESCIOResultDetailPage() {
         if (user && token && params.id) {
             fetchResultDetail();
         }
-    }, [user, token, isLoading, params.id]);
+    }, [user, token, isLoading, canAccessAdmin, params.id]);
 
     const fetchResultDetail = async () => {
         setLoading(true);
         try {
             const response = await adminFetch(`${API_URL}/api/admin/pescio/result/${params.id}`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {

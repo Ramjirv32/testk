@@ -20,7 +20,6 @@ Chart.register(
   ArcElement,
   Tooltip,
   Legend,
-  ChartDataLabels,
   CategoryScale,
   LinearScale
 );
@@ -56,6 +55,7 @@ export default forwardRef(function PieChartSection({
 
   const [countries, setCountries] = useState<any[]>(initialCountries);
   const [universities, setUniversities] = useState<any[]>([]);
+  const [universityLoadError, setUniversityLoadError] = useState('');
   const [selectedCountry, setSelectedCountry] = useState(initialSelectedCountry);
   const [selectedUniversity, setSelectedUniversity] = useState(initialSelectedUniversity);
   const [loading, setLoading] = useState(false);
@@ -359,23 +359,33 @@ export default forwardRef(function PieChartSection({
 
   useEffect(() => {
     if (selectedCountry) {
-      const country = countries.find(c => c.id === selectedCountry);
+      const country = countries.find(c => c.id === selectedCountry || c.name === selectedCountry);
       if (!country) return;
 
       const fetchUniversities = async () => {
         try {
           setLoading(true);
+          setUniversityLoadError('');
           let data: any[] = [];
+          let fetchFailed = false;
           try {
             const r1 = await fetch(`${API_URL}/api/colleges-by-country?country=${encodeURIComponent(country.name || country.id)}`);
-            const d1 = await r1.json();
+            if (!r1.ok) fetchFailed = true;
+            const d1 = await r1.json().catch(() => null);
             if (Array.isArray(d1) && d1.length > 0) data = d1;
-          } catch { }
+          } catch { fetchFailed = true; }
           if (data.length === 0) {
             try {
               const r2 = await fetch(`${SERPER_API_URL}/api/colleges-by-country?country=${encodeURIComponent(country.name)}`);
-              data = await r2.json();
-            } catch { }
+              if (!r2.ok) fetchFailed = true;
+              const d2 = await r2.json().catch(() => null);
+              if (d2) data = d2;
+            } catch { fetchFailed = true; }
+          }
+          // Both sources failed — the empty dropdown must not look like
+          // "this country has no universities".
+          if (fetchFailed && (!Array.isArray(data) || data.length === 0)) {
+            setUniversityLoadError('We could not load universities for this country. Please try again.');
           }
 
           // If in search mode, make sure the searched college is appended or updated in the list
@@ -449,6 +459,49 @@ export default forwardRef(function PieChartSection({
     
     // Check if data is an object (new structured format) or an array (legacy format)
     if (data && !Array.isArray(data)) {
+      // Compact metric set computed by the Go backend for the country dropdown
+      // (`data.stats`). It is already normalised, so use it first and render at
+      // most five meaningful slices.
+      const stats = (data as any).stats;
+      if (stats && typeof stats === 'object') {
+        const n = (key: string) => {
+          const v = Number(stats[key]);
+          return Number.isFinite(v) && v > 0 ? v : 0;
+        };
+        const sLabels: string[] = [];
+        const sValues: number[] = [];
+        const add = (label: string, value: number) => {
+          if (value > 0 && sLabels.length < 5) {
+            sLabels.push(label);
+            sValues.push(value);
+          }
+        };
+
+        const sTotal = n('total_students');
+        const sUG = n('ug_students');
+        const sPG = n('pg_students');
+        const sPhD = n('phd_students');
+
+        // Never mix Total Students with the UG/PG/PhD breakdown: the parts
+        // would be counted twice in the same pie.
+        if (sUG > 0 || sPG > 0 || sPhD > 0) {
+          add('UG Students', sUG);
+          add('Masters Degree', sPG);
+          add('PhD Students', sPhD);
+        } else {
+          add('Total Students', sTotal);
+        }
+        add('Staff', n('faculty'));
+        add('International Students', n('international_students'));
+        add('Female Students', n('female_students'));
+        add('Scholarships', n('scholarships'));
+
+        if (sLabels.length > 0) {
+          console.log(' Using backend pie stats:', { sLabels, sValues });
+          return { labels: sLabels, values: sValues };
+        }
+      }
+
       // If we received the whole college data object instead of just student_statistics
       // Handle Go backend's nested serper_sections for pending colleges
       const source = data.serper_sections || data;
@@ -535,19 +588,24 @@ export default forwardRef(function PieChartSection({
 
       // Avoid double-counting: if detailed student breakdown exists (UG/PG/PhD),
       // render the parts without summing Total Students into the same pie!
+      // At most five slices — the pie is an at-a-glance summary, not a report.
+      const addSlice = (label: string, value: number) => {
+        if (value > 0 && labels.length < 5) {
+          labels.push(label);
+          values.push(value);
+        }
+      };
       if (ug > 0 || pg > 0 || phd > 0) {
-        if (ug > 0) { labels.push('UG Students'); values.push(ug); }
-        if (pg > 0) { labels.push('Masters Degree'); values.push(pg); }
-        if (phd > 0) { labels.push('PhD Students'); values.push(phd); }
-        if (international > 0) { labels.push('International'); values.push(international); }
-        if (female > 0) { labels.push('Female Students'); values.push(female); }
-        if (staff > 0) { labels.push('Faculty/Staff'); values.push(staff); }
+        addSlice('UG Students', ug);
+        addSlice('Masters Degree', pg);
+        addSlice('PhD Students', phd);
       } else {
-        if (total > 0) { labels.push('Total Students'); values.push(total); }
-        if (female > 0) { labels.push('Female Students'); values.push(female); }
-        if (international > 0) { labels.push('International'); values.push(international); }
-        if (staff > 0) { labels.push('Faculty/Staff'); values.push(staff); }
+        addSlice('Total Students', total);
       }
+      addSlice('Staff', staff);
+      addSlice('International', international);
+      addSlice('Female Students', female);
+      addSlice('Scholarships', scholarshipCount);
 
       if (labels.length > 0) {
         console.log(' Extracted statistics:', { labels, values });
@@ -879,6 +937,12 @@ export default forwardRef(function PieChartSection({
                 <span className="text-muted">Select by Country or Search via Modal</span>
               </div>
 
+              {universityLoadError && (
+                <div role="alert" className="text-center" style={{ color: '#b91c1c', fontSize: '13px', marginBottom: '8px' }}>
+                  {universityLoadError}
+                </div>
+              )}
+
               { }
               <div className="select_block">
                 <div className="select_area" style={{ display: 'flex', gap: '20px', width: '100%' }}>
@@ -1180,7 +1244,7 @@ export default forwardRef(function PieChartSection({
                         ? (searchedCollege.college_name || searchedCollege.name || selectedUniversity)
                         : universities.find(u => (u.id || u.name) === selectedUniversity)?.name || selectedUniversity;
                       if (!collegeName || !String(collegeName).trim()) return;
-                      const slug = String(collegeName).trim().toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+                      const slug = String(collegeName).trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
                       router.push(`/college-details/${encodeURIComponent(slug)}`);
                     }}
                     style={{

@@ -12,6 +12,8 @@ export function useWebSocket(url: string, options: UseWebSocketOptions = {}) {
     const wsRef = useRef<WebSocket | null>(null);
     const reconnectTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
     const optionsRef = useRef(options);
+    const hasConnectedRef = useRef(false);
+    const intentionalCloseRef = useRef(false);
 
     useEffect(() => {
         optionsRef.current = options;
@@ -32,13 +34,13 @@ export function useWebSocket(url: string, options: UseWebSocketOptions = {}) {
                 ws.onopen = () => {
                     console.log('WebSocket connected to:', url);
                     setIsConnected(true);
+                    hasConnectedRef.current = true;
                     optionsRef.current.onOpen?.();
                 };
 
                 ws.onmessage = (event) => {
                     try {
                         const data = JSON.parse(event.data);
-                        console.log('WebSocket message received:', data);
                         optionsRef.current.onMessage?.(data);
                     } catch (error) {
                         console.error('Error parsing WebSocket message:', error);
@@ -56,9 +58,10 @@ export function useWebSocket(url: string, options: UseWebSocketOptions = {}) {
                     setIsConnected(false);
                     optionsRef.current.onClose?.();
 
-                    // Only reconnect if the close wasn't clean (server went away, not a URL error)
-                    // Code 1006 = abnormal closure (server dropped); don't reconnect on initial failure
-                    if (event.code === 1006 && wsRef.current) {
+                    // Reconnect on any unexpected close. Skip only the initial failure
+                    // (never connected), a deliberate clean close during unmount (1000),
+                    // or a socket the cleanup already tore down (wsRef nulled).
+                    if (!intentionalCloseRef.current && hasConnectedRef.current && event.code !== 1000 && wsRef.current === ws) {
                         reconnectTimeoutRef.current = setTimeout(() => {
                             console.log('Attempting to reconnect...');
                             connect();
@@ -73,11 +76,14 @@ export function useWebSocket(url: string, options: UseWebSocketOptions = {}) {
         connect();
 
         return () => {
+            intentionalCloseRef.current = true;
             if (reconnectTimeoutRef.current) {
                 clearTimeout(reconnectTimeoutRef.current);
             }
+            hasConnectedRef.current = false;
             if (wsRef.current) {
-                wsRef.current.close();
+                wsRef.current.close(1000, 'Component unmounting');
+                wsRef.current = null;
             }
         };
     }, [url]);

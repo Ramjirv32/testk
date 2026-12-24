@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { API_URL } from '@/lib/config';
+import { fetchUpstream, forwardUpstreamError, upstreamUnreachable } from '@/lib/server-proxy';
 
-const GO_API_URL = process.env.NEXT_PUBLIC_GO_API_URL || 'https://api.cloudlab.works';
 
 export async function GET() {
     try {
-        const response = await fetch(`${GO_API_URL}/api/dontsettle/countries`, {
+        const response = await fetchUpstream(`${API_URL}/api/dontsettle/countries`, {
+                credentials: 'include',
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -12,16 +14,12 @@ export async function GET() {
         });
 
         if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+            return forwardUpstreamError(response, 'Failed to fetch countries');
         }
 
         const data = await response.json();
         return NextResponse.json(data);
     } catch (error) {
-        console.error('Error fetching countries:', error);
-        return NextResponse.json(
-            { error: 'Failed to fetch countries' },
-            { status: 500 }
-        );
+        return upstreamUnreachable("dontsettle countries", error);
     }
 }

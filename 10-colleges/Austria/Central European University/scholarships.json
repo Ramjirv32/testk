@@ -1,0 +1,223 @@
+{
+  "university": "Central European University",
+  "country": "Austria",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 17,
+  "scholarships": [
+    [
+      "CEU Bachelor's Partial Tuition Award",
+      "UG",
+      "merit",
+      "Partial tuition award, up to 50% of tuition fee (up to EUR 4,000 per academic year)",
+      "Merit-based; awarded to a small number of outstanding applicants to CEU undergraduate programs. Applicants from any country may apply. Indicate interest in the 'Funding' section of the CEU Application Form; no separate application",
+      "2027-02-02 (Master's round 2 date; bachelor's deadlines published on CEU admissions page - verify exact undergraduate round deadline on official page)",
+      "all",
+      "https://www.ceu.edu/admissions/financial-aid"
+    ],
+    [
+      "CEU Master's Tuition Award",
+      "PG",
+      "merit",
+      "Tuition award covering 50% up to 80% of the tuition fee; full tuition award only possible in exceptional cases",
+      "Awarded solely on academic merit; available for most full-time master's programs. Candidates from any country may apply. Indicate interest in the 'Funding' section of the CEU Application Form. CEU institutional financial aid awarded in admission Rounds 1 and 2 only",
+      "2026-10-15 (Round 1) and 2027-02-02 (Round 2)",
+      "all",
+      "https://www.ceu.edu/admissions/financial-aid"
+    ],
+    [
+      "CEU Master's Stipend Award",
+      "PG",
+      "merit",
+      "Monthly stipend of EUR 300/month up to EUR 750/month (in addition to any tuition award)",
+      "Awarded on academic merit for full-time master's programs. Candidates from any country may apply. Indicate interest in the 'Funding' section of the CEU Application Form. Awarded in admission Rounds 1 and 2 only",
+      "2026-10-15 (Round 1) and 2027-02-02 (Round 2)",
+      "all",
+      "https://www.ceu.edu/admissions/financial-aid"
+    ],
+    [
+      "CEU Doctoral Scholarship",
+      "PhD",
+      "PhD stipend",
+      "Full cost of tuition plus monthly stipend of EUR 2,002 gross/month, awarded for 48 months total",
+      "Awarded automatically (auto-considered) to candidates who apply by the doctoral financial aid deadline. Requires bachelor's and master's degrees (300 ECTS or equivalent). PhD stipends are taxable in Austria and considered self-employed income; students must register with SVS health insurance and pay social security contributions via SVS",
+      "2027-01-15 (23:59 Central European Time)",
+      "all",
+      "https://www.ceu.edu/admissions/financial-aid"
+    ],
+    [
+      "Open Society Scholarship",
+      "PG",
+      "need-based",
+      "Full tuition award plus monthly stipend and/or housing benefits, valued at EUR 8,000 per academic year (covers living expenses September to June)",
+      "Need-based for talented at-risk students from underprivileged family backgrounds committed to social change; open to candidates applying for their first master's degree. Monthly income must not exceed EUR 1,030.49 and family assets must be fully depleted. Must apply in Round 1 (by October 15, 2026) for an eligible MA program and pass the first stage of admission, then complete a separate scholarship application form (personal statement, references, signed income declaration) and interview if shortlisted. Ineligible programs: MESPOM; MATILDA (European Women's and Gender History); History in the Public Sphere; MA in International Relations - New York City Track (1 Year); Mundus MAPP; MS in Business Data Analytics and AI (part-time); MS in Finance, Data and AI (part-time)",
+      "2026-10-15 (Round 1 admission deadline)",
+      "all",
+      "https://www.ceu.edu/admissions/financial-aid/student-scholarships"
+    ],
+    [
+      "Yehuda Elkana Doctoral Fellowship in Higher Education Policy",
+      "PhD",
+      "PhD stipend",
+      "Covers full cost of tuition plus monthly stipend (same terms as CEU Doctoral Scholarship); awarded for 48 months",
+      "For outstanding young scholars pursuing a doctoral degree with a specialization in higher education policy in a CEU department/program. Submit a regular CEU doctoral application plus a research proposal related to higher education policy; the Statement of Purpose must begin with the sentence: 'Please consider this application for the Yehuda Elkana Fellowship.' Candidates are simultaneously considered for the Elkana Fellowship and the standard CEU Doctoral Scholarship",
+      "2027-01-15 (23:59 Central European Time)",
+      "all",
+      "https://elkana.ceu.edu/call-applications-yehuda-elkana-fellowship"
+    ],
+    [
+      "Talent & Outstanding Merit Scholarships (Analytics/France Talent and Outstanding Merit)",
+      "PG",
+      "merit",
+      "Talent Scholarship: reduced tuition fee EUR 6,900 (value EUR 8,100; standard fee EUR 15,000). Outstanding Merit Scholarship: reduced tuition fee EUR 3,000 (value EUR 12,000)",
+      "Merit-based tuition reduction for CEU business master's programs (MS in Finance and AI / MS in Business Data Analytics and AI), evaluated solely on academic and professional achievement. Requires math test scores (GMAT 650 older / 600 focus, or GMAT Focus Quantitative 82 + Data Insights 79, or GRE Quantitative 163, or equivalent CEU Math test), English proficiency, and relevant academic/professional background. Outstanding Merit awarded to up to 3 top-ranked candidates. Acceptance within 10 days with a EUR 3,000 first instalment required",
+      "2025-10-15 (visa-sensitive countries) and 2026-02-04 (all other countries) - verify updated 2027-intake dates",
+      "all",
+      "https://www.ceu.edu/departments/economics/scholarships"
+    ],
+    [
+      "Analytics Hiflyer Scholarship (sponsored by Hiflylabs)",
+      "PG",
+      "merit",
+      "Full tuition fee coverage for the top recipient (value EUR 15,000); EUR 12,000 partial coverage for a second candidate and EUR 8,100 for a third. No monthly stipend. Top recipient receives a capstone project opportunity at Hiflylabs and a subsequent job offer",
+      "Only for applicants enrolling in the one-year full-time MS in Business Analytics program for study year 2027-2028. Merit-based with interview. Applicants must hold a valid work permit for Hungary or not require one (e.g. EU students); remote work possible. Must add an extra page to the motivation letter answering: 'Why do you think you are the best candidate for the Hiflylabs Scholarship?'",
+      null,
+      "all",
+      "https://www.ceu.edu/departments/economics/scholarships"
+    ],
+    [
+      "Dr. Elemer Hantos Scholarship",
+      "all levels",
+      "need-based / endowment",
+      "Not published (award amount varies)",
+      "Awarded to students from Central Europe or Latin America studying in select programs in Economics and Business, Network Science, Legal Studies, International Relations, Political Science, and Public Policy who would otherwise not have resources to study at CEU. Undergraduates and graduates in select programs are eligible. Cannot be applied for separately - students are informed by Admissions or the Financial Aid Office, generally as part of the acceptance offer",
+      null,
+      "specific country",
+      "https://www.ceu.edu/admissions/financial-aid/student-scholarships"
+    ],
+    [
+      "George Soros Leadership Fund Scholarship",
+      "all levels",
+      "need-based / endowment",
+      "Not published",
+      "Awarded to students from exceptional circumstances who embody open society ideals. Cannot be applied for separately - offered as part of the acceptance offer when available",
+      null,
+      "all",
+      "https://www.ceu.edu/admissions/financial-aid/student-scholarships"
+    ],
+    [
+      "Hiflylabs CEU Business Analytics Scholarship",
+      "PG",
+      "merit",
+      "Covers tuition expenses for one student attending CEU's one-year Business Analytics MS program",
+      "For one student attending CEU's 1-year MS in Business Analytics program; sponsored by corporate partner Hiflylabs. Cannot be applied for separately",
+      null,
+      "all",
+      "https://www.ceu.edu/admissions/financial-aid/student-scholarships"
+    ],
+    [
+      "Peter Hangartner Fellowship",
+      "PG",
+      "merit / endowment",
+      "Not published",
+      "Awarded to the Economics MA degree student with the highest grade point average in their class during their first year. Cannot be applied for separately",
+      null,
+      "all",
+      "https://www.ceu.edu/admissions/financial-aid/student-scholarships"
+    ],
+    [
+      "Peter A. Nadosy Scholarship",
+      "PG",
+      "merit / need-based / endowment",
+      "Not published",
+      "Awarded annually to a Hungarian student entering a CEU MA program who demonstrates exceptional merit and financial need. Cannot be applied for separately",
+      null,
+      "specific country",
+      "https://www.ceu.edu/admissions/financial-aid/student-scholarships"
+    ],
+    [
+      "Postgraduate Opportunity Scholarship",
+      "PG",
+      "need-based / endowment",
+      "Not published as a fixed amount; up to nine awards available annually; awardees in two-year master's programs automatically eligible for continued funding if the prior year is completed in good standing",
+      "Open to students pursuing a Master's at CEU who are citizens of any of 30 eligible countries, primarily in Central & Eastern Europe and the former Soviet Union (Albania, Armenia, Azerbaijan, Belarus, Bosnia and Herzegovina, Bulgaria, Croatia, Czech Republic, Estonia, Georgia, Hungary, Kazakhstan, Kosovo, Kyrgyzstan, Latvia, Lithuania, Macedonia, Moldova, Mongolia, Montenegro, Poland, Romania, Russian Federation, Serbia, Slovakia, Slovenia, Tajikistan, Turkmenistan, Ukraine, Uzbekistan). Must fulfill all application requirements of the chosen degree program and hold citizenship from an eligible country. Endowed by anonymous donors",
+      null,
+      "specific country",
+      "https://www.ceu.edu/admissions/financial-aid/student-scholarships"
+    ],
+    [
+      "Andras Felkai Academic Award",
+      "all levels",
+      "merit / external",
+      "Not published",
+      "Scholarship intended to support young Hungarian economics students to obtain a university degree or further studies; available for both undergraduate and graduate studies in Hungary and abroad. Administered externally",
+      null,
+      "specific country",
+      "https://www.felkaiandrasosztondij.hu/index-8.html"
+    ],
+    [
+      "CEU Registration Fee schedule (financial aid-related fee)",
+      "all levels",
+      "fee waiver",
+      "Registration fee: EUR 500 standard; EUR 1,000 (MS in Social Data Science); EUR 3,000 (MS in Finance and MS in Business Analytics); no registration fee for MESPOM and Mundus MAPP. Application fee EUR 30 is non-refundable and cannot be waived",
+      "Applies to all admitted students upon accepting the offer. Application fee is charged once per admissions cycle regardless of number of programs. Fee payments processed via Flywire",
+      null,
+      "all",
+      "https://www.ceu.edu/admissions/tuition-fees"
+    ],
+    [
+      "CEU work-study / Career Services employment support",
+      "all levels",
+      "bursary",
+      "Not published (employment-based support)",
+      "CEU offers work-study/employment guidance through the Career Services Office; students can seek on-campus and external employment. Contact careercenter.ceu.edu. Note: CEU cannot process or administer any federal student loan for Canadian or US citizens",
+      "rolling",
+      "all",
+      "https://careercenter.ceu.edu/"
+    ]
+  ],
+  "government_scholarships": [
+    "Austrian Database for Scholarships and Research Grants (grants.at) - Austrian national scholarship database recommended by CEU",
+    "OeAD Scholarship Programmes (Austria's national agency for education and internationalisation) - administers Austrian government-funded scholarships open to international students",
+    "Stipendium.at / Studienbeihilfe - Austrian study grant (Studienbeihilfe)",
+    "Fulbright Austria Combined Grant (study, research and teaching assistantship) - external deadline October 7, 2026",
+    "Dr. Maria Schaumayer Foundation's Scholarship - external deadline October 15, 2026",
+    "Richard Plaschka Fellowship (Austria, via grants.at) - external deadline September 15, 2026",
+    "National Scholarship Programme of the Slovak Republic - external deadline October 31, 2026",
+    "Wallonie-Bruxelles Higher Education Allowance (Belgium) - external deadline October 31, 2026",
+    "Study Grant from the Ministry of the German-speaking Community (Belgium) - external deadline October 31, 2026",
+    "Candidates from any country may apply for CEU institutional financial aid; CEU maintains regional external funding brochures (Europe, Eastern Europe, Northern/Southern/Western Europe, Asia, Africa, Americas, Australia & Oceania) and a Global Opportunities brochure"
+  ],
+  "notes": "CEU's financial aid is primarily merit-based at undergraduate and master's level and cannot be applied for separately from admission - applicants must indicate interest in the 'Funding' section of the CEU Application Form. Entry year 2027 intake deadlines: Master's Round 1 = October 15, 2026; Round 2 = February 2, 2027; Round 3 = April 15, 2027; Round 4 = July 15, 2027. CEU institutional financial aid is granted in Rounds 1 and 2 ONLY. Doctoral deadline = January 15, 2027. Visa-sensitive-country candidates may apply only in Round 1. Bachelor's level: only a small number of Partial Tuition Awards (up to 50% / EUR 4,000 per year) are available - limited undergraduate funding. Master's level: Tuition Award 50-80% (full tuition only exceptional) plus optional Stipend Award EUR 300-750/month. PhD level: fully funded CEU Doctoral Scholarship (full tuition + EUR 2,002 gross/month for 48 months, auto-considered if applying by the financial aid deadline). Business master's programs (MS Finance/Data & AI and MS Business Data Analytics & AI, tuition EUR 15,000) are heavily subsidized and offer NO full tuition waiver except the Analytics Hiflyer Scholarship; only partial tuition waivers otherwise. Many donor-funded scholarships (Hantos, Soros Leadership, Hiflylabs Business Analytics, Hangartner, Nadosy, Postgraduate Opportunity) are not open to direct application - awarded at the university's discretion or as part of the acceptance offer. The Open Society Scholarship is the main need-based award for first master's degrees. PhD stipends are taxable in Austria (self-employed income, SVS registration required). CEU cannot process US or Canadian federal student loans. Most funding is concentrated at master's and doctoral levels; undergraduate merit aid is very limited. Official site content is in English. CEU ranks in QS World University Rankings 2027 - Top 250 (as displayed on CEU's own website).",
+  "sources": [
+    "Tier 1 (official): https://www.ceu.edu/admissions/financial-aid",
+    "Tier 1 (official): https://www.ceu.edu/admissions/financial-aid/student-scholarships",
+    "Tier 1 (official): https://www.ceu.edu/admissions/financial-aid/external-funding-opportunities",
+    "Tier 1 (official): https://www.ceu.edu/departments/economics/scholarships",
+    "Tier 1 (official): https://www.ceu.edu/admissions/master",
+    "Tier 1 (official): https://www.ceu.edu/admissions/doctoral",
+    "Tier 1 (official): https://elkana.ceu.edu/call-applications-yehuda-elkana-fellowship",
+    "Tier 1 (official): https://www.ceu.edu/admissions/tuition-fees",
+    "Tier 2 (national/portal, referenced by CEU): https://grants.at/en/",
+    "Tier 2 (national/portal, referenced by CEU): https://oead.at/en/the-oead/our-programmes-from-a-to-z",
+    "Tier 2 (national/portal, referenced by CEU): https://www.stipendium.at/english",
+    "Tier 2 (national/portal, referenced by CEU): https://www.fulbright.at/programs/in-austria/students/grant-details/combined-grant-study-research-and-teaching-assistantship"
+  ],
+  "rankings": {
+    "qs": "Top 250 (QS World University Rankings 2027, as displayed on CEU website)",
+    "us_news": null,
+    "the": null
+  }
+}

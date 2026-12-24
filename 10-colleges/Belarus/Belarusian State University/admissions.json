@@ -1,0 +1,222 @@
+{
+  "admissions": {
+    "acceptance_rate": null,
+    "accepted_exams": [
+      "ЦЭ — centralized exam (centralized secondary-school examination, Belarus), taken in the final year of school",
+      "ЦТ — centralized testing (Belarus), additional subject tests required by the chosen specialty",
+      "Internal profile (creative / physical-education / teaching-aptitude) entrance tests set by BSU for specific specialties",
+      "Interview with the intended department/supervisor and candidate examinations (aspirantura, full-time and part-time forms)",
+      "BSU internal interview in the language of instruction (Russian) — foreign citizens",
+      "BSU internal interview in the language of instruction (English) — foreign citizens applying to English-taught programmes",
+      "BSU internal interview in the major subject — foreign citizens applying to master's programmes"
+    ],
+    "admission_steps": [
+      {
+        "description": "Select a bachelor's, master's or doctoral specialty from the BSU lists (Russian- or English-taught) and read the admission rules approved by Presidential Decree No. 23 of 27 January 2022 and BSU's own admission procedure for the relevant year.",
+        "step": 1,
+        "title": "Choose a programme and check the admission rules"
+      },
+      {
+        "description": "Foreign citizens from visa-required countries submit the application form and the full document set to the BSU International Relations Department (20 Leningradskaya St., office 408, Minsk) in person or through an authorized representative; documents sent by fax or e-mail are not considered. Belarusian citizens apply through the applicant personal account at abit.bsu.by during the July application window.",
+        "step": 2,
+        "title": "Prepare and submit the application and documents"
+      },
+      {
+        "description": "BSU reviews and expertises the educational documents, performs a preliminary selection (ability to follow admission rules, level of previous education, academic performance, knowledge of Russian) and, if approved, issues an official study invitation that is sent to the Migration Office of the Moscow District Police Department of Minsk. Once approved, the migration service forwards the lists to Belarusian consular offices, where the applicant obtains a study visa. The review and invitation are paid services.",
+        "step": 3,
+        "title": "Obtain the study invitation and visa (visa-required countries)"
+      },
+      {
+        "description": "Foreign applicants must arrive in Belarus during the admission interview period (10 August – 15 October). They undergo a medical examination at the 33rd city student clinic (45 Surganova St., building 4) and receive a certificate for admission to the BSU dormitory plus a certificate of full medical examination.",
+        "step": 4,
+        "title": "Arrive in Minsk and pass the medical examination"
+      },
+      {
+        "description": "Submit the originals of the legalized and recognized educational documents with transcripts, passport and notarized Russian translation, medical and HIV certificates, 6 photographs 3x4, and health insurance (except nationals of Armenia, Great Britain, Kazakhstan, Kyrgyzstan, Moldova, Uzbekistan, Ukraine, Russia, Tajikistan and Turkmenistan). Then pass the interview on knowledge of the language of instruction (Russian or English); master's applicants are additionally interviewed in their major subject. Results are announced by the admissions committee; appeals may be lodged with the Chairperson of the Admissions Committee on the day of the interview.",
+        "step": 5,
+        "title": "Submit originals and pass the interview"
+      },
+      {
+        "description": "Sign the learning contract and pay the tuition fee in Belarusian rubles at the National Bank of the Republic of Belarus rate on the payment date, at the Belinvestbank branch at the corner of Bobruyskaya and Leningradskaya Streets. After the enrolment order is issued and the fee is paid, the applicant becomes a BSU student; administrative procedures (registration, dormitory check-in) follow.",
+        "step": 6,
+        "title": "Sign the learning contract, pay tuition and enrol"
+      }
+    ],
+    "application_fee": "USD 60 (BYN 200) for review and processing of a foreign applicant's documents and issuance of the study invitation; USD 45 for the on-site language-proficiency interview and USD 60 for a remote language interview (USD 90 for the combined remote language + major-subject interview for master's applicants). Belarusian citizens applying through the domestic campaign pay no application fee.",
+    "application_portal": "https://abit.bsu.by/ (BSU applicant personal account — all applicants, including foreign citizens); domestic applicants also use https://abiturient.bsu.by/",
+    "counselling_code": null,
+    "data_sources": [
+      {
+        "title": "BSU International Relations Department — How to Apply (five-step admission process)",
+        "type": "official",
+        "url": "https://ums.bsu.by/en/for-applicants/admission-en"
+      },
+      {
+        "title": "BSU — Step 4. Submit documents for admission (documents list, interview, contract, payment)",
+        "type": "official",
+        "url": "https://ums.bsu.by/en/for-applicants/admission-en/how-to-apply"
+      },
+      {
+        "title": "BSU — Step 3. Apply for an invitation and study visa (deadlines, preliminary selection criteria)",
+        "type": "official",
+        "url": "https://ums.bsu.by/en/for-applicants/admission-en/invitation"
+      },
+      {
+        "title": "BSU applicant personal account (application portal)",
+        "type": "official",
+        "url": "https://abit.bsu.by/"
+      },
+      {
+        "title": "BSU Abiturient portal — 2026 admission campaign, admission rules, passing scores (проходные баллы), campaign stages",
+        "type": "official",
+        "url": "https://abiturient.bsu.by/priemnaia-kampaniia"
+      },
+      {
+        "title": "BSU admission procedure for 2026 (full text, PDF)",
+        "type": "official",
+        "url": "https://abiturient.by/files/univer-docs/bsu/pp-2026-2.pdf"
+      },
+      {
+        "title": "BSU — Information for foreign citizens: aspirantura and doctorantura admission requirements",
+        "type": "official",
+        "url": "https://bsu.by/obrazovanie/aspirantura-doktorantura-soiskatelstvo/aspirantura/informatsiya-dlya-inostrannykh-grazhdan.php"
+      },
+      {
+        "title": "BSU — Cost of education for foreign citizens (application review, invitation, interview and mentor fees)",
+        "type": "official",
+        "url": "https://ums.bsu.by/images/brochure/Ctoimost_rus_2025.pdf"
+      },
+      {
+        "title": "Ministry of Education of the Republic of Belarus — admission campaign 2026 (Правила приёма, Указ Президента № 23 of 27.01.2022)",
+        "type": "government",
+        "url": "https://edu.gov.by/"
+      },
+      {
+        "title": "Myfin.by — BSU named its 2026 passing scores (highest cut-offs at the university)",
+        "type": "report",
+        "url": "https://myfin.by/article/belarus/v-bgu-nazvali-prohodnye-bally-na-rad-specialnostej-gde-samye-vysokie-47136"
+      }
+    ],
+    "documents_required": [
+      "Application form (BSU form) addressed to the Rector",
+      "Passport valid for the whole period of study, plus a notarized Russian translation (translation of the passport is made in Belarus after arrival)",
+      "Original educational document, legalized and recognized in the Republic of Belarus, with the attachment listing courses taken and grades/scores obtained (bachelor's — secondary-education certificate; master's — higher-education diploma and transcript; aspirantura — master's diploma and transcript)",
+      "Certificate of recognition of the foreign educational document and its equivalence to a Belarusian educational document (issued by the Republican Institute of Higher School, Belarus ENIC)",
+      "Notarized translation of all educational documents into Russian (if not originally in Russian)",
+      "Medical certificate of health issued by the local health authority of the Republic of Belarus, not older than 6 months (plus notarized Russian translation if applicable)",
+      "Certificate of absence of HIV infection, not older than 6 months, with notarized Russian translation",
+      "6 photographs, 3x4 cm",
+      "Health insurance (not required for citizens of Armenia, Great Britain, Kazakhstan, Kyrgyzstan, Moldova, Uzbekistan, Ukraine, Russia, Tajikistan and Turkmenistan); can be issued at the BSU International Relations Department",
+      "Birth certificate with notarized Russian translation (for minors)",
+      "Minutes/record of the admission interview and, for master's applicants, of the major-subject interview (forms issued by BSU)",
+      "Candidate examinations certificate (удостоверение) — for aspirantura applicants who have already passed them",
+      "Copy of a Russian-language course completion certificate (if available) and certificates of preparatory department, advanced-training or foreign-language courses",
+      "Personal record sheet (личный листок по учёту кадров) and autobiography (forms issued by the BSU Department of Postgraduate and Doctoral Studies) — aspirantura applicants",
+      "For domestic applicants: national identity document, secondary-education certificate with transcript, centralized exam/testing certificates, medical certificate, 6 photographs, and documents confirming eligibility for privileges or targeted (целевая) training"
+    ],
+    "eligibility_criteria": "Undergraduate (bachelor's, ISCED 6): completed secondary (general) education. Belarusian citizens and equivalent categories are admitted by open competition on the results of the centralized exam (ЦЭ) and centralized testing (ЦТ) — three subjects scored on a 100-point scale (up to 400 points for the small number of specialties with a fourth test), plus internal profile/creative tests or interviews for teaching, design and journalism-type specialties; winners of republican and international olympiads and other privileged categories may enter without examinations or outside the competition. Foreign citizens are admitted without entrance examinations on a paid (contract) basis: the requirements are a recognized secondary-education certificate, legalization/recognition of the document in Belarus, a medical certificate and an HIV test no older than 6 months, health insurance, and a successful interview confirming proficiency in the language of instruction (Russian or English). Graduates of the BSU preparatory department for foreign citizens receive a state certificate granting the right to enter any Belarusian higher-education institution. Postgraduate (master's, ISCED 7): a recognized bachelor's (higher education) diploma with transcript, recognition of the foreign document (Belarus ENIC), plus an interview in the language of instruction and an additional interview in the major subject. Doctoral (aspirantura, ISCED 8): a master's degree, recognition of the diploma, an application endorsed by the intended supervisor and department, and an interview; applicants for the full-time or part-time 'researcher' qualification must have passed the candidate examinations (philosophy and methodology of science, Russian as a foreign language, IT fundamentals) before enrolment, while applicants in the external (соискательство) form may take them during their studies. There is no age limit for aspirantura. For the 2026 campaign BSU planned to admit about 4,255 students for higher education, and the highest cut-off at the university reached 395 out of 400 (Ministry of Education / BelTA reporting).",
+    "english_proficiency": "No external English certificate (IELTS/TOEFL/PTE) is required. Foreign applicants to English-taught programmes must pass a BSU interview confirming a level of English sufficient to master the programme; applicants to Russian-taught programmes pass the equivalent interview in Russian. Applicants who fail the Russian interview may be enrolled in the BSU preparatory department and re-apply after completing it.",
+    "english_proficiency_requirements": [
+      {
+        "minimum_overall_score": null,
+        "minimum_section_scores": {},
+        "notes": "Mandatory for foreign applicants to English-taught bachelor's and master's programmes; there is no published numeric minimum and no IELTS/TOEFL/PTE requirement. The interview is held in Minsk per the Rector-approved schedule (18 August – 15 October; from September every Tuesday and Thursday) and can also be conducted remotely at the invitation/pre-selection stage (USD 60–90). A major-subject interview is added for master's applicants.",
+        "test_name": "BSU internal interview in English (language of instruction)"
+      }
+    ],
+    "important_dates": [
+      {
+        "date_range": "1 July – 15 October (annually)",
+        "event": "Foreign applicants — document submission for invitation processing, bachelor's programmes"
+      },
+      {
+        "date_range": "1 July – 15 October (annually)",
+        "event": "Foreign applicants — document submission for invitation processing, master's programmes"
+      },
+      {
+        "date_range": "Until 1 November",
+        "event": "Foreign applicants — preparatory department document submission"
+      },
+      {
+        "date_range": "Throughout the year, except July and August (recommended enrolment date 1 November)",
+        "event": "Foreign applicants — aspirantura (PhD) document submission"
+      },
+      {
+        "date_range": "10 August – 15 October",
+        "event": "Foreign applicants — arrival in Belarus for admission interviews"
+      },
+      {
+        "date_range": "18 August – 15 October according to the Rector-approved schedule; from September, every Tuesday and Thursday",
+        "event": "Foreign applicants — language / major-subject interviews"
+      },
+      {
+        "date_range": "12 July 2026",
+        "event": "Domestic campaign (Belarusian citizens) — start of the 2026 admission campaign at BSU"
+      },
+      {
+        "date_range": "12–17 July 2026",
+        "event": "Domestic campaign — submission of documents (full-time and part-time)"
+      },
+      {
+        "date_range": "18–25 July 2026",
+        "event": "Domestic campaign — entrance tests / centralized exam results review"
+      },
+      {
+        "date_range": "27–29 July 2026",
+        "event": "Domestic campaign — publication of results and enrolment"
+      }
+    ],
+    "merit_selection_criteria": {
+      "doctoral": {
+        "criteria": "Aspirantura (PhD) applicants must hold a master's degree and obtain recognition of the foreign diploma; the application must be endorsed by the intended supervisor, the head of department and the dean/deputy dean for research, and the candidate's aptitude for research plus proficiency in the language of instruction are established by an interview at the relevant department. Applicants for the 'Researcher' qualification in full-time or part-time form must have passed the candidate examinations (philosophy and methodology of science, Russian as a foreign language, and a differentiated credit in IT fundamentals) before enrolment; applicants in the external form (соискательство) may pass them during their studies. Admission is on a paid basis for foreign citizens, with the final cost calculated individually; there is no upper age limit. Doctorantura requires a candidate's degree (PhD) and follows the same departmental endorsement and interview route.",
+        "entrance_exam": "Departmental interview; candidate examinations (candidate minimum) required before enrolment for full-time/part-time aspirantura",
+        "interview_required": true,
+        "streams": {
+          "doctorantura": "3 years full-time or up to 5 years external; requires a candidate's degree",
+          "external_soiskatelstvo": "up to 5 years; candidate examinations during study",
+          "full_time": "3 years; candidate examinations before enrolment",
+          "part_time": "4 years; candidate examinations before enrolment"
+        },
+        "weightings": {
+          "candidate_examinations": "mandatory precondition for full-time and part-time aspirantura",
+          "interview_with_department_and_supervisor": "pass/fail",
+          "research_output_and_publications": "assessed annually through the individual plan and attestation (twice a year)"
+        }
+      },
+      "postgraduate": {
+        "criteria": "Master's applicants must hold a recognized bachelor's (higher education) diploma; foreign applicants additionally obtain recognition of the diploma through Belarus ENIC. Belarusian applicants are ranked on the results of the entrance examinations set by BSU (major subject and, where applicable, a foreign language); foreign citizens are admitted on a paid basis without written entrance examinations, on the results of an interview in the language of instruction plus an additional interview in the major subject, together with review of academic performance.",
+        "entrance_exam": "BSU entrance examinations in the major subject (and foreign language) for domestic applicants; interview in the language of instruction + major-subject interview for foreign applicants",
+        "interview_required": true,
+        "streams": {
+          "international_paid_places": "document review, language and major-subject interviews",
+          "paid_places": "competitive, by entrance examination results; tuition per contract",
+          "state_funded_places": "competitive, by entrance examination results"
+        },
+        "weightings": {
+          "academic_performance_review": "considered in preliminary selection of foreign applicants",
+          "language_interview": "pass/fail for foreign applicants",
+          "major_subject_exam": "decisive for the competitive ranking of domestic applicants"
+        }
+      },
+      "undergraduate": {
+        "criteria": "Belarusian citizens and equivalent categories: open competition ranked by the total of centralized exam (ЦЭ) and centralized testing (ЦТ) scores — normally three subjects at 100 points each (maximum 300), and up to 400 for the few specialties with a fourth test; the 2026 highest BSU cut-off reached 395/400. School medalists, olympiad winners and other privileged categories may be admitted without examinations or outside the competition; separate competitions are run for state-funded (budget), paid, and targeted (целевая подготовка) places. Foreign citizens: no entrance examination — selection is based on review of the submitted educational documents (level and academic performance) and a pass/fail interview in the language of instruction, with admission on a paid contract basis.",
+        "entrance_exam": "ЦЭ (centralized exam) + ЦТ (centralized testing) in 3–4 subjects; internal profile/creative tests for selected specialties; foreign citizens sit only a language-of-instruction interview",
+        "interview_required": true,
+        "streams": {
+          "international_paid_places": "document review plus language interview; no score competition",
+          "paid_places": "open competition by competitive score with lower cut-offs; tuition per contract",
+          "state_funded_places": "open competition by competitive score; free tuition plus stipend",
+          "targeted_training_places": "separate competition under contracts with sponsoring organizations"
+        },
+        "weightings": {
+          "centralized_exam_and_testing_total": "up to 300 (3 subjects x 100 points)",
+          "internal_creative_profile_test": "included in the competitive total for the relevant specialties",
+          "specialties_with_fourth_test": "up to 400 points"
+        }
+      }
+    }
+  },
+  "college_name": "Belarusian State University (Беларускі дзяржаўны ўніверсітэт / БГУ)",
+  "country": "Belarus",
+  "total": 13
+}

@@ -55,7 +55,7 @@ function reducer(state: State, action: Action): State {
 export default function PsychometricResultDetailPage() {
     const router = useRouter();
     const params = useParams();
-    const { user, token, isLoading } = useAuth();
+    const { user, token, isLoading, canAccessAdmin } = useAuth();
 
     const hasFetchedRef = useRef(false);
 
@@ -70,9 +70,8 @@ export default function PsychometricResultDetailPage() {
         dispatch({ type: 'SET_LOADING', payload: true });
         try {
             const response = await fetch(`${API_URL}/api/admin/psychometric/result/${params.id}`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                credentials: 'include',
+                headers: {},
             });
 
             if (response.ok) {
@@ -95,7 +94,7 @@ export default function PsychometricResultDetailPage() {
 
         if (isLoading) return;
 
-        if (!user) {
+        if (!user || !canAccessAdmin()) {
             router.push('/login');
             return;
         }
@@ -104,7 +103,7 @@ export default function PsychometricResultDetailPage() {
             hasFetchedRef.current = true;
             fetchResultDetail();
         }
-    }, [user, token, isLoading, params.id, fetchResultDetail, router]);
+    }, [user, token, isLoading, canAccessAdmin, params.id, fetchResultDetail, router]);
 
     const getScoreLabel = useCallback((score: number): string => {
         switch (score) {

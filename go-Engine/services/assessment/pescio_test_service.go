@@ -11,6 +11,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 	authsvc "gobackend/services/auth"
 	"gobackend/services/realtime"
 )
@@ -79,17 +80,28 @@ func (s *PESCIOService) GetPESCIOQuestions() []models.PescioTestQuestion {
 	}
 }
 
+func (s *PESCIOService) GetPESCIOQuestionsForAttempt(userID, attemptID string) ([]models.PescioTestQuestion, error) {
+	registration, err := s.GetRegistrationByID(userID, attemptID)
+	if err != nil || (registration.Status != "approved" && registration.Status != "in_progress") {
+		return nil, errors.New("approved attempt not found")
+	}
+	return s.GetPESCIOQuestions(), nil
+}
+
 func (s *PESCIOService) RegisterForTest(userID, email string) error {
 	ctx := context.Background()
+
+	// Reconcile stale states first so an expired approval never blocks re-registration.
+	FinalizeExpiredForUser("pescio", userID)
 
 	var existing models.PescioTestRegistration
 	err := pescioRegistrationCollection.FindOne(ctx, bson.M{
 		"user_id": userID,
-		"status":  bson.M{"$in": []string{"pending", "approved"}},
+		"status":  bson.M{"$in": []string{"pending", "approved", "in_progress"}},
 	}).Decode(&existing)
 
 	if err == nil {
-		return errors.New("you already have a pending or approved registration")
+		return NewUserError("you already have a pending or approved registration")
 	}
 
 	user, err := authsvc.GetUserByID(userID)
@@ -106,7 +118,7 @@ func (s *PESCIOService) RegisterForTest(userID, email string) error {
 		name = profile.FullName
 	}
 
-	age := user.Age
+	age := authsvc.EffectiveAge(user)
 	studentType := user.StudentType
 
 	if studentType == "" {
@@ -131,23 +143,46 @@ func (s *PESCIOService) RegisterForTest(userID, email string) error {
 		UpdatedAt:   time.Now(),
 	}
 
+	registration.AttemptID = registration.ID
 	_, err = pescioRegistrationCollection.InsertOne(ctx, registration)
 	return err
 }
 
-func (s *PESCIOService) GetUserRegistration(userID string) (*models.PescioTestRegistration, error) {
+func (s *PESCIOService) GetUserRegistrationsPaged(userID, status, query string, page, limit int) ([]*models.PescioTestRegistration, int64, error) {
+	FinalizeExpiredForUser("pescio", userID)
+	return FindHistoryPage[models.PescioTestRegistration](pescioRegistrationCollection, userID, status, query, page, limit)
+}
+
+func (s *PESCIOService) GetUserRegistrations(userID string) ([]*models.PescioTestRegistration, error) {
+	FinalizeExpiredForUser("pescio", userID)
 	ctx := context.Background()
-	var registration models.PescioTestRegistration
-
-	err := pescioRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-	}).Decode(&registration)
-
+	var registrations []*models.PescioTestRegistration
+	cursor, err := pescioRegistrationCollection.Find(ctx, bson.M{"user_id": userID}, options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &registrations); err != nil {
+		return nil, err
+	}
+	return registrations, nil
+}
 
-	return &registration, nil
+func (s *PESCIOService) GetRegistrationByID(userID, attemptID string) (*models.PescioTestRegistration, error) {
+	var registration models.PescioTestRegistration
+	err := pescioRegistrationCollection.FindOne(context.Background(), bson.M{"user_id": userID, "_id": attemptID}).Decode(&registration)
+	return &registration, err
+}
+
+func (s *PESCIOService) GetUserRegistration(userID string) (*models.PescioTestRegistration, error) {
+	registrations, err := s.GetUserRegistrations(userID)
+	if err != nil {
+		return nil, err
+	}
+	if len(registrations) == 0 {
+		return nil, mongo.ErrNoDocuments
+	}
+	return registrations[0], nil
 }
 
 func (s *PESCIOService) GetAllRegistrations(status string) ([]models.PescioTestRegistration, error) {
@@ -155,7 +190,9 @@ func (s *PESCIOService) GetAllRegistrations(status string) ([]models.PescioTestR
 	var registrations []models.PescioTestRegistration
 
 	filter := bson.M{}
-	if status != "" {
+	if status == "approved" {
+		filter["status"] = bson.M{"$in": []string{"approved", "in_progress"}}
+	} else if status != "" {
 		filter["status"] = status
 	}
 
@@ -200,6 +237,7 @@ func (s *PESCIOService) ApproveRegistration(registrationID, adminEmail string) e
 
 	realtime.BroadcastPESCIOApproval(registration.UserID)
 
+	notifyDecision("pescio_registrations", registrationID, "PESCIO Test", true, "")
 	return nil
 }
 
@@ -218,6 +256,9 @@ func (s *PESCIOService) RejectRegistration(registrationID, reason string) error 
 		},
 	)
 
+	if err == nil {
+		notifyDecision("pescio_registrations", registrationID, "PESCIO Test", false, reason)
+	}
 	return err
 }
 
@@ -225,23 +266,14 @@ func (s *PESCIOService) SubmitTest(userID, email string, req models.PescioTestSu
 	ctx := context.Background()
 
 	var registration models.PescioTestRegistration
-	err := pescioRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-		"status":  "approved",
-	}).Decode(&registration)
+	filter := bson.M{"user_id": userID, "status": bson.M{"$in": []string{"approved", "in_progress"}}}
+	if req.AttemptID != "" {
+		filter["_id"] = req.AttemptID
+	}
+	err := pescioRegistrationCollection.FindOne(ctx, filter, options.FindOne().SetSort(bson.D{{Key: "created_at", Value: -1}})).Decode(&registration)
 
 	if err != nil {
-		return nil, errors.New("you must have an approved registration to take the test")
-	}
-
-	var existing models.PescioTestResult
-	err = pescioResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&existing)
-
-	if err == nil {
-		return nil, errors.New("you have already completed this test")
+		return nil, NewUserError("you must have an approved registration to take the test")
 	}
 
 	questions := s.GetPESCIOQuestions()
@@ -253,9 +285,13 @@ func (s *PESCIOService) SubmitTest(userID, email string, req models.PescioTestSu
 	practicalQs := []int{2, 4, 12, 27, 29, 34}
 	enterprisingQs := []int{5, 16, 19, 21, 26, 32}
 	socialQs := []int{7, 11, 18, 24, 30, 35, 36}
-	creativeQs := []int{8, 17, 22, 31}
+	// Content-verified: detail-orientation, organizing, list-making and
+	// account analysis are ORGANISATIONAL behaviours; imagination, original
+	// design, nonconformity and artistic expression are CREATIVE ones. These
+	// two lists were previously swapped, inverting both scales.
+	creativeQs := []int{3, 9, 15, 23}
 	investigativeQs := []int{6, 10, 13, 14, 20, 25, 28}
-	organisationalQs := []int{1, 3, 9, 15, 23, 33}
+	organisationalQs := []int{1, 8, 17, 22, 31, 33}
 
 	categoryScores := map[string]int{
 		"P": 0,
@@ -268,6 +304,26 @@ func (s *PESCIOService) SubmitTest(userID, email string, req models.PescioTestSu
 
 	var answers []models.PescioTestAnswer
 	totalScore := 0
+
+	submitPairs := make([][2]int, 0, len(req.Answers))
+	for _, a := range req.Answers {
+		submitPairs = append(submitPairs, [2]int{a.QuestionID, a.SelectedOption})
+	}
+	if err := ValidateSubmitAnswers("pescio", submitPairs); err != nil {
+		return nil, err
+	}
+	if !req.AutoSubmit {
+		if len(req.Answers) < len(questions) {
+			return nil, NewUserError(fmt.Sprintf("answer all %d questions before submitting the PESCIO test (%d/%d answered)", len(questions), len(req.Answers), len(questions)))
+		}
+	} else if len(req.Answers) == 0 {
+		return nil, NewUserError("no answers were recorded before the timer expired")
+	}
+
+	// Atomically claim the attempt so a concurrent double-submit cannot score twice.
+	if err := claimAttempt(pescioRegistrationCollection, registration.ID); err != nil {
+		return nil, err
+	}
 
 	for _, ans := range req.Answers {
 		question, exists := questionMap[ans.QuestionID]
@@ -302,19 +358,40 @@ func (s *PESCIOService) SubmitTest(userID, email string, req models.PescioTestSu
 		}
 	}
 
-	interpretation := s.getPESCIOInterpretation(categoryScores)
+	interpretation, topCategory := s.getPESCIOInterpretation(categoryScores, map[string]int{
+		"P": len(practicalQs), "E": len(enterprisingQs), "S": len(socialQs),
+		"C": len(creativeQs), "I": len(investigativeQs), "O": len(organisationalQs),
+	})
+	answeredCount := len(answers)
+	incomplete := answeredCount < len(questions)
+	if incomplete {
+		interpretation = fmt.Sprintf("%s Provisional result: %d/%d questions answered before time expired.", interpretation, answeredCount, len(questions))
+	}
+
+	// MaxScore is derived from the real question bank so the percentage always
+	// matches the actual instrument, even if questions are added later.
+	maxScore := len(questions) * 5
+	if maxScore <= 0 {
+		maxScore = 1
+	}
+	percentage := float64(totalScore) / float64(maxScore) * 100
 
 	result := models.PescioTestResult{
 		ID:                  primitive.NewObjectID().Hex(),
 		UserID:              userID,
+		AttemptID:           registration.ID,
 		Email:               email,
 		Name:                registration.Name,
 		Age:                 registration.Age,
 		StudentType:         registration.StudentType,
 		Answers:             answers,
 		TotalScore:          totalScore,
-		MaxScore:            180,
+		MaxScore:            maxScore,
+		Percentage:          percentage,
+		TopCategory:         topCategory,
 		Interpretation:      interpretation,
+		Incomplete:          incomplete,
+		AnsweredCount:       answeredCount,
 		PracticalScore:      categoryScores["P"],
 		EnterprisingScore:   categoryScores["E"],
 		SocialScore:         categoryScores["S"],
@@ -329,6 +406,11 @@ func (s *PESCIOService) SubmitTest(userID, email string, req models.PescioTestSu
 	}
 
 	_, err = pescioResultCollection.InsertOne(ctx, result)
+	if err != nil {
+		releaseAttemptClaim(pescioRegistrationCollection, registration.ID)
+		return nil, err
+	}
+	_, err = pescioRegistrationCollection.UpdateOne(ctx, bson.M{"_id": registration.ID}, bson.M{"$set": bson.M{"status": "completed", "result_id": result.ID, "updated_at": time.Now()}})
 	if err != nil {
 		return nil, err
 	}
@@ -345,54 +427,76 @@ func containsInt(slice []int, val int) bool {
 	return false
 }
 
-func (s *PESCIOService) getPESCIOInterpretation(categoryScores map[string]int) string {
+func (s *PESCIOService) getPESCIOInterpretation(categoryScores, categoryCounts map[string]int) (string, string) {
 	type CategoryScore struct {
 		Category string
 		Score    int
+		Pct      float64
 		Name     string
 		Desc     string
 	}
 
+	// Rank by percentage of the category maximum, not raw score: categories
+	// hold different numbers of questions (Creative 4 vs Social 7), so raw
+	// ranking structurally buries small categories no matter how strongly the
+	// student endorses them.
+	pct := func(cat string) float64 {
+		max := categoryCounts[cat] * 5
+		if max <= 0 {
+			return 0
+		}
+		return float64(categoryScores[cat]) / float64(max) * 100
+	}
+
 	categories := []CategoryScore{
-		{"P", categoryScores["P"], "Practical", "You enjoy working with tools, machines, or hands-on activities. You prefer solving manual, mechanical, or electronic problems."},
-		{"E", categoryScores["E"], "Enterprising", "You enjoy organizing projects, taking risks, and influencing others. You are ambitious, outgoing, and energetic."},
-		{"S", categoryScores["S"], "Social", "You enjoy working with people, being friendly, helpful, and sensitive to others. You like training, informing, and helping people."},
-		{"C", categoryScores["C"], "Creative", "You enjoy developing skills in art, music, drama, or writing. You are talented, expressive, and want to use your creative abilities."},
-		{"I", categoryScores["I"], "Investigative", "You enjoy intellectual challenges and using your thinking skills. You are curious, logical, and interested in solving problems."},
-		{"O", categoryScores["O"], "Organisational", "You enjoy working with data and systems. You are good with details, accurate, and prefer structured work environments."},
+		{"P", categoryScores["P"], pct("P"), "Practical", "You enjoy working with tools, machines, or hands-on activities. You prefer solving manual, mechanical, or electronic problems."},
+		{"E", categoryScores["E"], pct("E"), "Enterprising", "You enjoy organizing projects, taking risks, and influencing others. You are ambitious, outgoing, and energetic."},
+		{"S", categoryScores["S"], pct("S"), "Social", "You enjoy working with people, being friendly, helpful, and sensitive to others. You like training, informing, and helping people."},
+		{"C", categoryScores["C"], pct("C"), "Creative", "You enjoy developing skills in art, music, drama, or writing. You are talented, expressive, and want to use your creative abilities."},
+		{"I", categoryScores["I"], pct("I"), "Investigative", "You enjoy intellectual challenges and using your thinking skills. You are curious, logical, and interested in solving problems."},
+		{"O", categoryScores["O"], pct("O"), "Organisational", "You enjoy working with data and systems. You are good with details, accurate, and prefer structured work environments."},
 	}
 
 	for i := 0; i < len(categories); i++ {
 		for j := i + 1; j < len(categories); j++ {
-			if categories[j].Score > categories[i].Score {
+			if categories[j].Pct > categories[i].Pct {
 				categories[i], categories[j] = categories[j], categories[i]
 			}
 		}
 	}
 
 	interpretation := "Your top interest areas are:\n\n"
-	interpretation += fmt.Sprintf("1. %s (Score: %d): %s\n\n", categories[0].Name, categories[0].Score, categories[0].Desc)
-	interpretation += fmt.Sprintf("2. %s (Score: %d): %s\n\n", categories[1].Name, categories[1].Score, categories[1].Desc)
-	interpretation += fmt.Sprintf("3. %s (Score: %d): %s\n\n", categories[2].Name, categories[2].Score, categories[2].Desc)
+	interpretation += fmt.Sprintf("1. %s (%.0f%%): %s\n\n", categories[0].Name, categories[0].Pct, categories[0].Desc)
+	interpretation += fmt.Sprintf("2. %s (%.0f%%): %s\n\n", categories[1].Name, categories[1].Pct, categories[1].Desc)
+	interpretation += fmt.Sprintf("3. %s (%.0f%%): %s\n\n", categories[2].Name, categories[2].Pct, categories[2].Desc)
 	interpretation += "These interests can help guide your career choices and educational path."
 
-	return interpretation
+	return interpretation, categories[0].Name
 }
 
-func (s *PESCIOService) GetUserResult(userID string) (*models.PescioTestResult, error) {
+func (s *PESCIOService) GetUserResults(userID string) ([]*models.PescioTestResult, error) {
 	ctx := context.Background()
-	var result models.PescioTestResult
-
-	err := pescioResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&result)
-
+	var results []*models.PescioTestResult
+	cursor, err := pescioResultCollection.Find(ctx, bson.M{"user_id": userID, "is_completed": true}, options.Find().SetSort(bson.D{{Key: "completed_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &results); err != nil {
+		return nil, err
+	}
+	return results, nil
+}
 
-	return &result, nil
+// ListAllRegistrationsPaged powers the admin approval table: status filter,
+// identity search and paging all run in MongoDB.
+func (s *PESCIOService) ListAllRegistrationsPaged(status, query string, page, limit int) ([]*models.PescioTestRegistration, int64, error) {
+	return FindAdminRegistrationsPage[models.PescioTestRegistration](pescioRegistrationCollection, status, query, page, limit)
+}
+
+// ListAllResultsPaged powers the admin results table.
+func (s *PESCIOService) ListAllResultsPaged(query string, page, limit int) ([]*models.PescioTestResult, int64, error) {
+	return FindAdminResultsPage[models.PescioTestResult](pescioResultCollection, query, page, limit)
 }
 
 func (s *PESCIOService) GetAllResults() ([]models.PescioTestResult, error) {

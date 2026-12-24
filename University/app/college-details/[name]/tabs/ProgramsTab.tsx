@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { GraduationCap, BookOpen, Microscope, Monitor, FileText, Eye, Info, Search } from 'lucide-react';
 import { formatCurrency } from '../types';
+import { useCurrency } from '@/contexts/CurrencyContext';
 
 interface TuitionFee {
   amount: number;
@@ -39,16 +40,119 @@ interface ProgramsTabProps {
   additionalCourses: Course[];
 }
 
+const guessCurrency = (v: string) => {
+  if (!v) return '';
+  // Symbols win over ISO codes: funding text contains words like "PSG"/"UGC"
+  // that would otherwise be mistaken for a currency code.
+  if (v.includes('R$')) return 'BRL';
+  if (v.includes('₹')) return 'INR';
+  if (v.includes('£')) return 'GBP';
+  if (v.includes('€')) return 'EUR';
+  if (v.includes('₽')) return 'RUB';
+  if (v.includes('$')) return 'USD';
+  const iso = v.match(/\b([A-Z]{3})\b/);
+  return iso ? iso[1] : '';
+};
+
+const parseFee = (v: string) => {
+  if (!v) return 0;
+  const m = String(v).replace(/,/g, '').match(/\d+(\.\d+)?/);
+  return m ? Number(m[0]) : 0;
+};
+
+/** The 2027 data folders store courses as arrays, but the PhD schema differs:
+ *  UG/PG: [name, degree, duration, department, domesticFee, intlFee, requirements, url]
+ *  PhD:   [name, degree, field, duration, department, funding, eligibility, url] */
+const normalizeCourse = (c: any, fallbackCurrency = 'INR', level: 'ug' | 'pg' | 'phd' = 'ug'): Course => {
+  if (Array.isArray(c)) {
+    let duration = '';
+    let department = '';
+    let feeText = '';
+    let requirements = '';
+    let link = '';
+    if (level === 'phd') {
+      duration = String(c[3] || '');
+      department = String(c[4] || '');
+      feeText = String(c[5] || '');
+      requirements = String(c[6] || '');
+      link = String(c[7] || '');
+    } else {
+      duration = String(c[2] || '');
+      department = String(c[3] || '');
+      feeText = String(c[5] || c[4] || '');
+      requirements = String(c[6] || '');
+      link = String(c[7] || '');
+    }
+    // A funding paragraph is not a tuition fee; only read a number when the
+    // text actually carries a currency amount.
+    const hasMoney = /[₹$€£₽]|R\$/.test(feeText);
+    return {
+      course_name: String(c[0] || ''),
+      title: String(c[0] || ''),
+      degree: String(c[1] || ''),
+      duration,
+      department,
+      curriculum_link: link,
+      mode: 'On campus',
+      tuition_fee: {
+        amount: hasMoney ? parseFee(feeText) : 0,
+        currency: (hasMoney ? guessCurrency(feeText) : '') || fallbackCurrency,
+        fee_cycle: /sem/i.test(feeText) ? 'per semester' : 'per year',
+      },
+      requirements,
+    } as Course;
+  }
+  return c || {};
+};
+
 export default function ProgramsTab({
   college,
   ugCourses = [],
   pgCourses = [],
   phdCourses = [],
-  onlineCourses = [],
-  additionalCourses = [],
+  // Online / Additional categories were removed from the UI; props are still
+  // accepted (and ignored) so existing callers keep compiling.
+  onlineCourses: _onlineCourses = [],
+  additionalCourses: _additionalCourses = [],
 }: ProgramsTabProps) {
-  const [activeCategory, setActiveCategory] = useState<'ug' | 'pg' | 'phd' | 'online' | 'additional'>('ug');
+  const [activeCategory, setActiveCategory] = useState<'ug' | 'pg' | 'phd'>('ug');
   const [searchTerm, setSearchTerm] = useState('');
+
+  const COUNTRY_CURRENCY: Record<string, string> = {
+    Argentina: 'ARS', Australia: 'AUD', Brazil: 'BRL', Canada: 'CAD',
+    Chile: 'CLP', China: 'CNY', Colombia: 'COP', 'United Kingdom': 'GBP',
+    'United States': 'USD', India: 'INR', Japan: 'JPY', Mexico: 'MXN',
+    Singapore: 'SGD', Turkey: 'TRY', 'Türkiye': 'TRY', France: 'EUR',
+    Germany: 'EUR', Spain: 'EUR', Italy: 'EUR', Netherlands: 'EUR',
+  };
+  const fallbackCurrency =
+    college?.placements?.salary_currency ||
+    college?.fee_file?.fees?.UG?.currency ||
+    COUNTRY_CURRENCY[String(college?.country || '')] ||
+    'INR';
+
+  const { convertAmount, selected: selectedCurrency } = useCurrency();
+  const applySelectedCurrency = (list: Course[]): Course[] =>
+    list.map((c) => {
+      const tf: any = (c as any).tuition_fee;
+      const amt = typeof tf === 'number' ? tf : tf?.amount;
+      const src = (typeof tf === 'object' && tf?.currency) || fallbackCurrency;
+      if (!amt || !selectedCurrency || !src || selectedCurrency.name === src) return c;
+      const converted = convertAmount(amt, src);
+      if (converted == null) return c;
+      return {
+        ...c,
+        tuition_fee: {
+          ...(typeof tf === 'object' ? tf : {}),
+          amount: Math.round(converted),
+          currency: selectedCurrency.name,
+        },
+      } as Course;
+    });
+
+  ugCourses = applySelectedCurrency((ugCourses || []).map((c) => normalizeCourse(c, fallbackCurrency, 'ug')));
+  pgCourses = applySelectedCurrency((pgCourses || []).map((c) => normalizeCourse(c, fallbackCurrency, 'pg')));
+  phdCourses = applySelectedCurrency((phdCourses || []).map((c) => normalizeCourse(c, fallbackCurrency, 'phd')));
 
   // NO FALLBACKS - Use only provided course data or empty array
   const getDisplayCourses = () => {
@@ -59,10 +163,6 @@ export default function ProgramsTab({
         return pgCourses || [];
       case 'phd':
         return phdCourses || [];
-      case 'online':
-        return onlineCourses || [];
-      case 'additional':
-        return additionalCourses || [];
       default:
         return [];
     }
@@ -74,9 +174,7 @@ export default function ProgramsTab({
   const ugCount = ugCourses.length;
   const pgCount = pgCourses.length;
   const phdCount = phdCourses.length;
-  const onlineCount = onlineCourses.length;
-  const additionalCount = additionalCourses.length;
-  const totalPrograms = ugCount + pgCount + phdCount + onlineCount + additionalCount;
+  const totalPrograms = ugCount + pgCount + phdCount;
 
   // Pie chart calculation (UG, PG, PhD proportions)
   const chartTotal = ugCount + pgCount + phdCount;
@@ -236,7 +334,7 @@ export default function ProgramsTab({
         </h2>
 
         {/* Categories Bar */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '12px', marginBottom: '30px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '30px' }}>
           {/* UG */}
           <button
             onClick={() => setActiveCategory('ug')}
@@ -306,51 +404,6 @@ export default function ProgramsTab({
             <span style={{ fontSize: '11px', marginTop: '4px', opacity: 0.8 }}>({phdCount})</span>
           </button>
 
-          {/* Online */}
-          <button
-            onClick={() => setActiveCategory('online')}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '16px 8px',
-              borderRadius: '12px',
-              border: activeCategory === 'online' ? '2px solid #0284c7' : '1px solid #e2e8f0',
-              backgroundColor: activeCategory === 'online' ? '#0284c7' : '#fff',
-              color: activeCategory === 'online' ? '#fff' : '#64748b',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-              boxShadow: activeCategory === 'online' ? '0 8px 16px rgba(2,132,199,0.15)' : 'none'
-            }}
-          >
-            <Monitor size={24} style={{ marginBottom: '8px' }} />
-            <span style={{ fontSize: '13px', fontWeight: '700' }}>Online Courses</span>
-            <span style={{ fontSize: '11px', marginTop: '4px', opacity: 0.8 }}>({onlineCount})</span>
-          </button>
-
-          {/* Additional */}
-          <button
-            onClick={() => setActiveCategory('additional')}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '16px 8px',
-              borderRadius: '12px',
-              border: activeCategory === 'additional' ? '2px solid #0f766e' : '1px solid #e2e8f0',
-              backgroundColor: activeCategory === 'additional' ? '#0f766e' : '#fff',
-              color: activeCategory === 'additional' ? '#fff' : '#64748b',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-              boxShadow: activeCategory === 'additional' ? '0 8px 16px rgba(15,118,110,0.15)' : 'none'
-            }}
-          >
-            <FileText size={24} style={{ marginBottom: '8px' }} />
-            <span style={{ fontSize: '13px', fontWeight: '700' }}>Additional</span>
-            <span style={{ fontSize: '11px', marginTop: '4px', opacity: 0.8 }}>({additionalCount})</span>
-          </button>
         </div>
 
         {/* Search Input for courses */}
@@ -376,7 +429,7 @@ export default function ProgramsTab({
 
         {/* Table Title */}
         <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#070642', marginBottom: '16px', textTransform: 'capitalize' }}>
-          {activeCategory === 'ug' ? 'Undergraduate Programs' : activeCategory === 'pg' ? 'Postgraduate Programs' : activeCategory === 'phd' ? 'Doctoral (PhD) Programs' : activeCategory === 'online' ? 'Online Programs' : 'Additional Programs'} ({currentCourses.length})
+          {activeCategory === 'ug' ? 'Undergraduate Programs' : activeCategory === 'pg' ? 'Postgraduate Programs' : activeCategory === 'phd' ? 'Doctoral (PhD) Programs' : 'Programs'} ({currentCourses.length})
         </h3>
 
         {/* Courses Table with Alternating Colors */}
@@ -407,7 +460,12 @@ export default function ProgramsTab({
                   const deptDisplay = c.department || c.department_name || '-';
                   const durationYears = (c.duration_months && c.duration_months > 0) ? `${(c.duration_months / 12).toFixed(0)} Years` : (c.duration ? String(c.duration) : '-');
                   const feeAmount = c.tuition_fee?.amount || (typeof c.tuition_fee === 'number' ? c.tuition_fee : 0);
-                  const annualFee = feeAmount > 0 ? formatCurrency(feeAmount, c.tuition_fee?.currency || 'INR') : 'N/A';
+                  const feeCurrency = c.tuition_fee?.currency || fallbackCurrency || 'INR';
+                  const annualFee = feeAmount > 0
+                    ? (feeCurrency === 'INR'
+                        ? formatCurrency(feeAmount, 'INR')
+                        : `${feeCurrency} ${feeAmount.toLocaleString('en-US')}`)
+                    : 'N/A';
 
                   return (
                     <tr key={c.course_id || idx} style={{ background: rowBg, borderBottom: '1px solid #e2e8f0', transition: 'background-color 0.2s' }}>

@@ -1,0 +1,263 @@
+{
+  "college_name": "Arabian Gulf University (AGU)",
+  "country": "Bahrain",
+  "data_sources": [
+    {
+      "title": "Arabian Gulf University – Undergraduate Programs Admission \u0026 Fees",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/en/admissions-undergraduate-programs/"
+    },
+    {
+      "title": "Arabian Gulf University – Postgraduate Programs Admission \u0026 Fees",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/en/graduate-admission/"
+    },
+    {
+      "title": "Arabian Gulf University – How to Apply",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/en/how-to-apply/"
+    },
+    {
+      "title": "Arabian Gulf University – Student Housing Unit",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/student-housing/"
+    },
+    {
+      "title": "Arabian Gulf University – Student Housing Regulations 2025 (PDF)",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/wp-content/uploads/2026/08/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8%D9%8A.pdf"
+    },
+    {
+      "title": "Top Arab University Rankings – Arabian Gulf University 2026–2027 Fees",
+      "type": "portal",
+      "url": "https://topauniversity.com/en/arabian-gulf-university"
+    },
+    {
+      "title": "QS TopUniversities – Arabian Gulf University Cost of Living",
+      "type": "portal",
+      "url": "https://www.topuniversities.com/universities/arabian-gulf-university"
+    }
+  ],
+  "fees": {
+    "PG": {
+      "breakdown": [
+        {
+          "amount": "BHD 8,500",
+          "category": "Master's programmes – College of Education, Administrative \u0026 Technical Sciences (per year)"
+        },
+        {
+          "amount": "BHD 8,500 (20% discount for self-sponsored students)",
+          "category": "Master's programmes – College of Medicine \u0026 Health Sciences (per year)"
+        },
+        {
+          "amount": "BHD 13,600",
+          "category": "Master of Business Administration (MBA) – total, 18 months"
+        },
+        {
+          "amount": "BHD 4,500",
+          "category": "Postgraduate Diploma in Clinical Research – total, 1 year"
+        },
+        {
+          "amount": "BHD 5,000",
+          "category": "Postgraduate Diploma in Gerontological Nursing – total, 1 year"
+        },
+        {
+          "amount": "BHD 6,000",
+          "category": "Professional Fellowship in Health Simulation – total, 1 year"
+        },
+        {
+          "amount": "40%",
+          "category": "Self-sponsored tuition discount – CEATS Master's/PhD"
+        },
+        {
+          "amount": "20%",
+          "category": "Self-sponsored tuition discount – CHMS Master's"
+        }
+      ],
+      "currency": "BHD",
+      "domestic_per_year": "BHD 8,500 per year (Master's); 40% discount for self-sponsored students in CEATS programmes, 20% in College of Medicine \u0026 Health Sciences Master's programmes",
+      "international_per_year": "BHD 8,500 per year (Master's); same published rate, self-sponsored discounts apply",
+      "per_year": "BHD 8,500 (most Master's programmes); MBA BHD 13,600 total for 18 months",
+      "total_course": "BHD 13,600 (MBA) – 17,000 (2-year Master's at BHD 8,500/yr); Postgraduate Diplomas BHD 4,500 – 6,000"
+    },
+    "PhD": {
+      "breakdown": [
+        {
+          "amount": "BHD 8,500 (4 years)",
+          "category": "PhD in Innovation Management – per year"
+        },
+        {
+          "amount": "BHD 8,500 (4 years)",
+          "category": "PhD in Learning and Developmental Disabilities – per year"
+        },
+        {
+          "amount": "BHD 8,500 (4 years)",
+          "category": "PhD in Gifted Education – per year"
+        },
+        {
+          "amount": "BHD 8,500 (3–4 years)",
+          "category": "PhD in Molecular Medicine – per year"
+        },
+        {
+          "amount": "40%",
+          "category": "Self-sponsored tuition discount"
+        }
+      ],
+      "currency": "BHD",
+      "domestic_per_year": "BHD 8,500 per year (40% discount for self-sponsored students)",
+      "international_per_year": "BHD 8,500 per year (same published rate; self-sponsored discount applies)",
+      "per_year": "BHD 8,500",
+      "total_course": "BHD 25,500 (3 years) – 34,000 (4 years)"
+    },
+    "UG": {
+      "breakdown": [
+        {
+          "amount": "BHD 19,200 (increasing 5% annually)",
+          "category": "Doctor of Medicine (MD) – tuition, year 1"
+        },
+        {
+          "amount": "BHD 100",
+          "category": "Doctor of Medicine (MD) – application fee"
+        },
+        {
+          "amount": "BHD 4,000",
+          "category": "Bachelor of Science in Nursing – tuition per year"
+        },
+        {
+          "amount": "BHD 50 (non-refundable)",
+          "category": "Bachelor of Science in Nursing – application fee"
+        },
+        {
+          "amount": "BHD 6,000",
+          "category": "Bachelor of Science in Emergency Medical Services – tuition per year"
+        },
+        {
+          "amount": "BHD 50 (non-refundable)",
+          "category": "Bachelor of Science in Emergency Medical Services – application fee"
+        },
+        {
+          "amount": "6 years + 1 year internship",
+          "category": "Duration – MD"
+        },
+        {
+          "amount": "4 years + 6 months internship",
+          "category": "Duration – BSc Nursing"
+        },
+        {
+          "amount": "4 years + 1 year internship",
+          "category": "Duration – BSc EMS"
+        }
+      ],
+      "currency": "BHD",
+      "domestic_per_year": "BHD 4,000 – 19,200 (Nursing BHD 4,000; EMS BHD 6,000; Doctor of Medicine BHD 19,200, rising 5% annually)",
+      "international_per_year": "BHD 4,000 – 19,200 (same published rate; no separate international tariff published)",
+      "per_year": "BHD 4,000 – 19,200",
+      "total_course": "BHD 16,000 (BSc Nursing, 4 yrs) – 130,597 (MD, 6 yrs with 5% annual increase); BSc EMS BHD 24,000 (4 yrs)"
+    },
+    "hostel_per_year": null,
+    "pg_yearly_max": 13600,
+    "pg_yearly_min": 8500,
+    "ug_yearly_max": 19200,
+    "ug_yearly_min": 4000
+  },
+  "fees_by_year": [
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 19,200",
+      "program_type": "Doctor of Medicine (MD) – Year 1",
+      "total_course_local": "BHD 130,597 (6 years, 5% annual increase)",
+      "year": 2026
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 20,160",
+      "program_type": "Doctor of Medicine (MD) – Year 2",
+      "total_course_local": "BHD 130,597 (6 years)",
+      "year": 2027
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 21,168",
+      "program_type": "Doctor of Medicine (MD) – Year 3",
+      "total_course_local": "BHD 130,597 (6 years)",
+      "year": 2028
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 22,226",
+      "program_type": "Doctor of Medicine (MD) – Year 4",
+      "total_course_local": "BHD 130,597 (6 years)",
+      "year": 2029
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 23,338",
+      "program_type": "Doctor of Medicine (MD) – Year 5",
+      "total_course_local": "BHD 130,597 (6 years)",
+      "year": 2030
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 24,505",
+      "program_type": "Doctor of Medicine (MD) – Year 6",
+      "total_course_local": "BHD 130,597 (6 years)",
+      "year": 2031
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 4,000",
+      "program_type": "Bachelor of Science in Nursing",
+      "total_course_local": "BHD 16,000 (4 years)",
+      "year": 2026
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 6,000",
+      "program_type": "Bachelor of Science in Emergency Medical Services",
+      "total_course_local": "BHD 24,000 (4 years)",
+      "year": 2026
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 8,500",
+      "program_type": "Master's programmes (all colleges)",
+      "total_course_local": "BHD 17,000 (2 years)",
+      "year": 2026
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": null,
+      "program_type": "Master of Business Administration (MBA)",
+      "total_course_local": "BHD 13,600 (18 months)",
+      "year": 2026
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": "BHD 8,500",
+      "program_type": "PhD programmes (all colleges)",
+      "total_course_local": "BHD 34,000 (4 years)",
+      "year": 2026
+    },
+    {
+      "currency": "BHD",
+      "hostel_per_year_local": null,
+      "per_year_local": null,
+      "program_type": "Postgraduate Diploma in Clinical Research",
+      "total_course_local": "BHD 4,500 (1 year)",
+      "year": 2026
+    }
+  ],
+  "fees_note": "All amounts in Bahraini dinar (BHD) as published by Arabian Gulf University for the 2026/2027 intake. MD tuition is BHD 19,200 in year 1 and increases 5% annually for the 6-year programme (a separate internship year follows). BSc Nursing is BHD 4,000/year and BSc EMS BHD 6,000/year; application fees are BHD 100 (MD) and BHD 50 (Nursing/EMS). Most Master's and PhD programmes are BHD 8,500/year, with a 40% tuition discount for self-sponsored students in the College of Education, Administrative \u0026 Technical Sciences and a 20% discount in College of Medicine \u0026 Health Sciences Master's programmes; the MBA is BHD 13,600 total. AGU is a GCC regional public university and publishes a single fee schedule rather than separate domestic/international rates. Student housing (on-campus rooms/apartments at the Zallaq campus) is allocated by the Housing Unit, but per-year hostel rates are set by a President's decision and are not published on the university website; the housing regulations list room categories only. Third-party Bahrain cost guides estimate student accommodation at roughly BHD 1,200–2,400 per year, and QS/TopUniversities estimates accommodation at about USD 4,810 per year. These are indicative, not AGU-published rates, so hostel_per_year is left null.",
+  "total": 12
+}

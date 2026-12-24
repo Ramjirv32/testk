@@ -1,0 +1,205 @@
+{
+  "university": "American International University – Bangladesh",
+  "country": "Bangladesh",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 17,
+  "scholarships": [
+    [
+      "Merit Based Scholarship (Freshman Students)",
+      "UG",
+      "merit",
+      "percentage waiver",
+      "Requires GPA 5.00 (Golden) or GPA 5.00 in SSC and HSC; or 5 'A's in O-Level and 2 'A's in A-Level with no grade lower than 'B'; must pass Scholarship Exam with satisfactory grade",
+      null,
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Academic Scholarship for Regular Students",
+      "all levels",
+      "merit",
+      "percentage waiver",
+      "Must complete at least 2 regular semesters (Spring & Fall); minimum 14-15 credits (UG), 12 credits (PG), 4 courses (EMBA); CGPA 3.75 or above; no grade lower than 'B+', no F/I/W/UW/drop/retake, no disciplinary action",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Dr. Anwarul Abedin Scholarship for Female Undergraduate Students",
+      "UG",
+      "merit",
+      "100% tuition waiver",
+      "Female UG students only; CGPA 3.80 or above; no grade below B+; regular load 12-15 credits with no semester gap; AIUB club member; active extracurricular/volunteer participation; no disciplinary action; 1 recipient per faculty per regular semester",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Mrs. Hasna Abedin Scholarship",
+      "PG",
+      "merit",
+      "100% tuition waiver",
+      "Postgraduate students only; CGPA 3.80 or above; no grade below B+; regular full-time load 12 credits with no semester gap; active participation in extracurricular/social welfare/research activities; no disciplinary action; 1 recipient per faculty per regular semester",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "National Talent Scholarships",
+      "all levels",
+      "merit",
+      "partial or full tuition waiver",
+      "Recognized achievements at the national level by relevant national authorities or via MOU between AIUB and national-level organizations",
+      null,
+      "domestic",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Sports Scholarships",
+      "all levels",
+      "sports",
+      "percentage waiver",
+      "Students participating in sports activities representing the university; percentage decided by Scholarship Committee based on contribution; demonstrated financial need required",
+      null,
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Club Scholarships",
+      "all levels",
+      "bursary",
+      "percentage waiver",
+      "Active members of recognized AIUB student clubs for at least one year who have contributed to club achievements; must demonstrate financial need",
+      null,
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Scholarship for Students with Disability",
+      "all levels",
+      "need-based",
+      "percentage waiver",
+      "Full-time enrolled student with certified disability as defined by the Bangladesh Persons with Disabilities Rights and Protection Act 2013; meet standard academic progress criteria",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Scholarship for Students from Underrepresented Groups",
+      "all levels",
+      "need-based",
+      "percentage waiver",
+      "Full-time enrolled students from underrepresented groups (ethnic minorities, low-income, non-traditional students, third gender, newly settled refugees) with supporting documentation",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "General Need Based Tuition Fee Waiver",
+      "all levels",
+      "need-based",
+      "percentage waiver",
+      "Completed at least 2 regular semesters (Spring & Fall); CGPA 3.50 or above; load of 14-15 credits (UG) or 12 credits (PG); must pass VIVA interview; no F/I/W/UW/drop/retake, no disciplinary action",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Freedom Fighter Waiver",
+      "all levels",
+      "government",
+      "100% tuition waiver",
+      "Children/dependents of Freedom Fighters compliant with Ministry guidelines and UGC quota policy (minimum 3% quota under Private University Act); passed admission test, freedom fighter test exam, and maintain CGPA 3.50+",
+      "rolling",
+      "domestic",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Waiver for July Injured",
+      "all levels",
+      "need-based",
+      "percentage waiver",
+      "Students injured during the July movement verified via Ministry documentation; maintain regular academic load and minimum CGPA 3.50 with no disciplinary action",
+      "rolling",
+      "domestic",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Alumni Tuition Fee Waiver",
+      "PG",
+      "fee waiver",
+      "percentage waiver",
+      "AIUB alumni continuing into graduate studies; regular academic load (12 credits / 4 EMBA courses); maintain CGPA 3.50 or above",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Corporate Tuition Fee Waiver",
+      "PG",
+      "fee waiver",
+      "percentage waiver",
+      "Postgraduate students employed in public (civil/defense) or private partner organizations under corporate MOU; minimum registration of 12 credits or 4 EMBA courses per semester",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "Sibling Waiver",
+      "all levels",
+      "fee waiver",
+      "percentage waiver",
+      "Siblings concurrently enrolled in the same semester at AIUB; waiver percentage set by Scholarship Committee",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "AIUB Employee & Dependent Waiver",
+      "all levels",
+      "fee waiver",
+      "percentage waiver",
+      "Full-time AIUB employees and their first-degree dependents after 1 year of continuous service at AIUB",
+      "rolling",
+      "domestic",
+      "https://www.aiub.edu/admission/scholarships"
+    ],
+    [
+      "On-Campus Student Work-Study & Volunteer Scheme",
+      "all levels",
+      "bursary",
+      "stipend amount",
+      "Selected through Office of Student Affairs (OSA) for temporary part-time departmental roles or event coordination allowances",
+      "rolling",
+      "all",
+      "https://www.aiub.edu/admission/scholarships"
+    ]
+  ],
+  "government_scholarships": [
+    "Bangladesh UGC Freedom Fighter Quota Scholarship (Mandated under Bangladesh Private University Act requiring at least 6% total full scholarships, with 3% allocated to Freedom Fighter wards)"
+  ],
+  "notes": "Under the Bangladesh Private University Act, AIUB provides at least 6% of its student body with full scholarships (minimum 3% reserved for children of freedom fighters and 3% for meritorious/poor students from remote areas). AIUB offers undergraduate and postgraduate master's degree programs; standalone doctoral (PhD) degree programs and dedicated PhD fellowships are not offered at this institution. Scholarships cover tuition fee waivers only and do not cover admission, development, or laboratory fees.",
+  "sources": [
+    "Tier 1: https://www.aiub.edu/admission/scholarships",
+    "Tier 1: https://www.aiub.edu/admission/international-students",
+    "Tier 1: https://www.aiub.edu/tuition-fee"
+  ],
+  "rankings": {
+    "qs": "1401+/2025",
+    "us_news": null,
+    "the": "1501+/2025"
+  }
+}

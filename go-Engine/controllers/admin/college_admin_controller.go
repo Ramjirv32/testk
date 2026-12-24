@@ -2,6 +2,7 @@ package admin
 
 import (
 	"encoding/json"
+	"errors"
 	"log"
 	"net/http"
 
@@ -45,17 +46,26 @@ func ApproveCollege(w http.ResponseWriter, r *http.Request) {
 
 	err := collegesvc.ApproveCollege(collegeName, adminEmail)
 	if err != nil {
-		log.Printf(" Error approving college: %v", err)
-		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": "Failed to approve college",
-		})
+		if errors.Is(err, collegesvc.ErrCollegeNotFound) {
+			utils.RespondError(w, http.StatusNotFound, "No college found with that name.", "college_not_found")
+			return
+		}
+		utils.RespondInternalError(w, "ApproveCollege", err)
 		return
 	}
+	// Queue the approved college for ragv2 indexing into tru_college_sections_v2.
+	enqueueRAGV2ForName(collegeName, ragV2ActionUpsert)
 
 	college, err := collegesvc.GetApprovedCollegeByName(collegeName)
 	if err != nil {
 		log.Printf(" College approved but failed to fetch: %v", err)
 	} else {
+		// A pending document may still be cached for up to 24 h. Flush it so the
+		// public read paths immediately serve the approved copy (parity with
+		// reject/edit/delete).
+		if err := redisService.DeleteCollegeFromRedis(collegeName); err != nil {
+			log.Printf(" Failed to delete approved college from Redis cache: %v", err)
+		}
 		if err := messaging.PublishCollegeUpdated(collegeName); err != nil {
 			log.Printf(" Failed to publish RabbitMQ event: %v", err)
 		}
@@ -89,12 +99,15 @@ func RejectCollege(w http.ResponseWriter, r *http.Request) {
 
 	err := collegesvc.RejectCollege(collegeName)
 	if err != nil {
-		log.Printf(" Error rejecting college: %v", err)
-		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": "Failed to reject college",
-		})
+		if errors.Is(err, collegesvc.ErrCollegeNotFound) {
+			utils.RespondError(w, http.StatusNotFound, "No college found with that name.", "college_not_found")
+			return
+		}
+		utils.RespondInternalError(w, "RejectCollege", err)
 		return
 	}
+	// Rejected (unapproved) colleges must be pruned from the derived Qdrant v2 index.
+	enqueueRAGV2ForName(collegeName, ragV2ActionDelete)
 
 	redisService.DeleteCollegeFromRedis(collegeName)
 
@@ -117,13 +130,27 @@ func DeleteCollege(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Resolve the canonical college ID before the document disappears so the
+	// outbox delete can match its Qdrant v2 points by college_id.
+	collegeID := resolveCollegeIDByName(collegeName)
 	err := collegesvc.DeleteCollege(collegeName)
 	if err != nil {
-		log.Printf(" Error deleting college: %v", err)
-		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": "Failed to delete college",
-		})
+		if errors.Is(err, collegesvc.ErrCollegeNotFound) {
+			utils.RespondError(w, http.StatusNotFound, "No college found with that name.", "college_not_found")
+			return
+		}
+		utils.RespondInternalError(w, "DeleteCollege", err)
 		return
+	}
+	if collegeID == "" {
+		collegeID = collegeName
+	}
+	enqueueRAGV2Outbox(collegeID, ragV2ActionDelete)
+
+	// Flush the cached copy directly. The RabbitMQ consumer may be down, and a
+	// stale deleted college would keep serving from Redis for up to 24 hours.
+	if err := redisService.DeleteCollegeFromRedis(collegeName); err != nil {
+		log.Printf(" Failed to delete college from Redis cache: %v", err)
 	}
 
 	if err := messaging.PublishCollegeUpdated(collegeName); err != nil {
@@ -162,22 +189,6 @@ func SyncCollegeWithRedis(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func GetAllApprovedColleges(w http.ResponseWriter, r *http.Request) {
-	colleges, err := collegesvc.GetApprovedColleges()
-	if err != nil {
-		log.Printf(" Error fetching approved colleges: %v", err)
-		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": "Failed to fetch approved colleges",
-		})
-		return
-	}
-
-	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
-		"count":    len(colleges),
-		"colleges": colleges,
-	})
-}
-
 func UpdateCollege(w http.ResponseWriter, r *http.Request) {
 	var college models.CollegeStats
 	if err := json.NewDecoder(r.Body).Decode(&college); err != nil {
@@ -194,14 +205,20 @@ func UpdateCollege(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Never let the edit path flip moderation state or overwrite curated stats
+	// wholesale — approval_status/approved_*/created_at are owned elsewhere.
+	college.ApprovalStatus = ""
 	err := collegesvc.UpdateCollege(&college)
 	if err != nil {
-		log.Printf(" Error updating college: %v", err)
-		utils.RespondJSON(w, http.StatusInternalServerError, map[string]string{
-			"error": "Failed to update college",
-		})
+		if errors.Is(err, collegesvc.ErrCollegeNotFound) {
+			utils.RespondError(w, http.StatusNotFound, "No college found with that name.", "college_not_found")
+			return
+		}
+		utils.RespondInternalError(w, "UpdateCollege", err)
 		return
 	}
+	// Approved edits refresh the indexed section payloads; unapproved docs are pruned.
+	enqueueRAGV2ForName(college.CollegeName, ragV2ActionUpsert)
 
 	if err := redisService.DeleteCollegeFromRedis(college.CollegeName); err != nil {
 		log.Printf(" Failed to delete college from Redis cache: %v", err)

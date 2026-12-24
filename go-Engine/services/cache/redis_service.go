@@ -10,14 +10,28 @@ import (
 
 	"gobackend/config"
 	"gobackend/models"
+	"gobackend/utils"
 
 	"go.mongodb.org/mongo-driver/bson"
 )
 
 const (
-	RedisCollegePrefix = "college:"
-	RedisCacheTTL      = 24 * time.Hour
+	RedisCollegePrefix     = "college:"
+	RedisCacheTTL          = 24 * time.Hour
+	TruAICacheVersionKey   = "tru_ai:cache_version"
 )
+
+// BumpTruAICacheVersion increments the global TRU AI cache version in O(1) so
+// all cached chat answers, country lists, and recommendations revalidate
+// immediately after any college write, approval, delete, or clear.
+func BumpTruAICacheVersion() {
+	if config.RedisClient == nil {
+		return
+	}
+	if err := config.RedisClient.Incr(config.RedisCtx, TruAICacheVersionKey).Err(); err != nil {
+		log.Printf(" Warning: failed to bump TRU AI cache version: %v", err)
+	}
+}
 
 type RedisService struct{}
 
@@ -56,7 +70,7 @@ func (r *RedisService) SaveCollegeToRedisWithKey(keyName string, college *models
 	}
 
 	key := RedisCollegePrefix + strings.ToLower(strings.TrimSpace(keyName))
-	data, err := json.Marshal(college)
+	data, err := json.Marshal(utils.JSONSafe(college))
 	if err != nil {
 		return fmt.Errorf("failed to marshal college data: %w", err)
 	}
@@ -66,6 +80,7 @@ func (r *RedisService) SaveCollegeToRedisWithKey(keyName string, college *models
 		return fmt.Errorf("failed to save to redis: %w", err)
 	}
 
+	BumpTruAICacheVersion()
 	log.Printf(" Saved to Redis: %s (Status: %s, TTL: %v)", key, college.ApprovalStatus, RedisCacheTTL)
 	return nil
 }
@@ -89,6 +104,7 @@ func (r *RedisService) DeleteCollegeFromRedis(collegeName string) error {
 		return fmt.Errorf("failed to delete from redis: %w", err)
 	}
 
+	BumpTruAICacheVersion()
 	log.Printf(" Deleted from Redis: %s", key)
 	return nil
 }
@@ -143,6 +159,7 @@ func (r *RedisService) ClearAllCollegesFromRedis() error {
 		return fmt.Errorf("failed to delete keys: %w", err)
 	}
 
+	BumpTruAICacheVersion()
 	log.Printf(" Cleared %d college entries from Redis", deleted)
 	return nil
 }

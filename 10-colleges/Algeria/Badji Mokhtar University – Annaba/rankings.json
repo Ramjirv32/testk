@@ -1,0 +1,233 @@
+{
+  "college_name": "Badji Mokhtar University – Annaba",
+  "short_name": "UBMA",
+  "country": "Algeria",
+  "iso_alpha_2": "DZ",
+  "iso_alpha_3": "DZA",
+  "rankings": {
+    "latest_year": 2027,
+    "national_rank": "2nd in Algeria for scientific production (URAP 2019-2020)",
+    "state_rank": null,
+    "qs_world_rank": null,
+    "qs_regional_rank": null,
+    "the_world_rank": "1601-1800th (THE World University Rankings 2027)",
+    "arwu_shanghai_rank": null,
+    "us_news_global_rank": null,
+    "academic_reputation_score": null,
+    "employer_reputation_score": null,
+    "ranking_applicability": {
+      "qs_world": false,
+      "the_world": true,
+      "arwu": false,
+      "us_news": false,
+      "nirf": false,
+      "naac": false,
+      "tef": false,
+      "other_national": true
+    },
+    "national_accreditations": [
+      {
+        "body": "Ministère de l'Enseignement Supérieur et de la Recherche Scientifique (MESRS), Algeria",
+        "grade_or_status": "Recognized public university - all courses accredited",
+        "year": null,
+        "country_scope": "DZ"
+      }
+    ],
+    "ranking_summary": "Badji Mokhtar University – Annaba (UBMA) is a large public university in Annaba, Algeria, ranked 1601-1800th in the Times Higher Education World University Rankings 2027 and rated 1001-1500th in THE Sustainability Impact Ratings 2026. It is featured in THE subject rankings (Computer Science 801-1000th, Engineering 1001-1250th in 2026). It ranked 2nd in Algeria for scientific production and 1688th worldwide in the URAP 2019-2020 ranking. Algeria has no NIRF or NAAC system, and the institution is not ranked by QS World, ARWU, or U.S. News; national recognition is granted by the MESRS.",
+    "five_year_ranking_path": [
+      {
+        "year": 2027,
+        "ranking_body": "THE",
+        "category": "World University Rankings",
+        "rank_or_band": "1601-1800",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE",
+        "category": "World University Rankings",
+        "rank_or_band": "1601-1800",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE Subject",
+        "category": "Computer Science",
+        "rank_or_band": "801-1000",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE Subject",
+        "category": "Engineering",
+        "rank_or_band": "1001-1250",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE Subject",
+        "category": "Life Sciences",
+        "rank_or_band": "1001+",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE Subject",
+        "category": "Physical Sciences",
+        "rank_or_band": "1251+",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2026,
+        "ranking_body": "THE",
+        "category": "Sustainability Impact Ratings (Overall)",
+        "rank_or_band": "1001-1500",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2020,
+        "ranking_body": "Other",
+        "category": "URAP World Ranking (University Ranking by Academic Performance)",
+        "rank_or_band": "1688",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2020,
+        "ranking_body": "National",
+        "category": "URAP National Ranking (Algeria)",
+        "rank_or_band": "2",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      },
+      {
+        "year": 2014,
+        "ranking_body": "Regional",
+        "category": "Africa Ranking",
+        "rank_or_band": "Ranked (top African universities)",
+        "score": null,
+        "naac_grade": null,
+        "badge_type": null
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "Computer Science",
+        "ranking_body": "THE Subject Rankings",
+        "year": 2026,
+        "rank": "801-1000"
+      },
+      {
+        "department": "Engineering",
+        "ranking_body": "THE Subject Rankings",
+        "year": 2026,
+        "rank": "1001-1250"
+      },
+      {
+        "department": "Life Sciences",
+        "ranking_body": "THE Subject Rankings",
+        "year": 2026,
+        "rank": "1001+"
+      },
+      {
+        "department": "Physical Sciences",
+        "ranking_body": "THE Subject Rankings",
+        "year": 2026,
+        "rank": "1251+"
+      }
+    ],
+    "global_footprint": {
+      "collaborations": [
+        "University of Porto",
+        "Babeș-Bolyai University",
+        "University of Nantes",
+        "University of Haute-Alsace",
+        "Université du Littoral Côte d'Opale",
+        "University of Angers",
+        "Joseph Fourier University",
+        "University of Valenciennes and Hainaut-Cambrésis",
+        "University of Rouen-Normandy",
+        "Istanbul University",
+        "University of Salento",
+        "University of Genoa",
+        "Université du Québec en Abitibi-Témiscamingue",
+        "University of Jendouba",
+        "University of Monastir",
+        "University of Sfax",
+        "Cheikh Anta Diop University",
+        "University of Mahajanga",
+        "University of Milan-Bicocca",
+        "Aristotle University of Thessaloniki",
+        "Ural State Mining University",
+        "Cracow University of Technology",
+        "University of Girona",
+        "University of Caen-Normandy"
+      ],
+      "international_centers": [
+        "Téthys – Consortium of Mediterranean Universities (member)",
+        "Agence Universitaire de la Francophonie (AUF) member"
+      ]
+    },
+    "country_specific": {
+      "DZ": {
+        "national_accreditation_body": "Ministère de l'Enseignement Supérieur et de la Recherche Scientifique (MESRS)",
+        "national_ranking_system": "No national ranking system (NIRF/NAAC equivalent) exists; URAP and THE are primary reference rankings",
+        "international_students": 747,
+        "international_student_nationalities": 32,
+        "research_laboratories": 89,
+        "ongoing_research_projects": 172,
+        "students_total": 43406,
+        "faculties": 7,
+        "departments": 39
+      }
+    },
+    "data_sources": [
+      {
+        "title": "Badji Mokhtar University – Annaba — THE World University Rankings",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/badji-mokhtar-university-annaba",
+        "type": "ranking"
+      },
+      {
+        "title": "Classement des universités — Université Badji Mokhtar-Annaba (official institutional rankings page)",
+        "url": "https://www.univ-annaba.dz/classement-des-universites/",
+        "type": "official"
+      },
+      {
+        "title": "Université Badji Mokhtar-Annaba — Official Website",
+        "url": "https://www.univ-annaba.dz/",
+        "type": "official"
+      },
+      {
+        "title": "URAP — University Ranking by Academic Performance 2019-2020",
+        "url": "https://www.urapcenter.org/Rankings/2019-2020/World_Ranking_2019-2020",
+        "type": "ranking"
+      },
+      {
+        "title": "Ministère de l'Enseignement Supérieur et de la Recherche Scientifique (MESRS), Algeria",
+        "url": "https://www.mesrs.dz/",
+        "type": "government"
+      },
+      {
+        "title": "Badji Mokhtar Annaba University — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Badji_Mokhtar_Annaba_University",
+        "type": "report"
+      }
+    ]
+  }
+}

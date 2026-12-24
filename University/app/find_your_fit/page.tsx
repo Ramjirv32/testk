@@ -1,7 +1,7 @@
 import FindYourFitSection from '@/components/home/FindYourFitSection';
 
 export const metadata = {
-  title: 'Find Your Fit | Top Ranking University',
+  title: 'Find Your Fit',
   description: 'Psychometric-powered guidance to help you discover the right course and college.',
 };
 

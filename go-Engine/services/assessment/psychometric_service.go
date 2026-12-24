@@ -11,6 +11,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 	authsvc "gobackend/services/auth"
 	"gobackend/services/realtime"
 )
@@ -56,17 +57,28 @@ func (s *PsychometricService) GetPsychometricQuestions() []models.PsychometricQu
 	}
 }
 
+func (s *PsychometricService) GetPsychometricQuestionsForAttempt(userID, attemptID string) ([]models.PsychometricQuestion, error) {
+	registration, err := s.GetRegistrationByID(userID, attemptID)
+	if err != nil || (registration.Status != "approved" && registration.Status != "in_progress") {
+		return nil, errors.New("approved attempt not found")
+	}
+	return s.GetPsychometricQuestions(), nil
+}
+
 func (s *PsychometricService) RegisterForTest(userID, email string, req models.PsychometricRegistrationRequest) error {
 	ctx := context.Background()
+
+	// Reconcile stale states first so an expired approval never blocks re-registration.
+	FinalizeExpiredForUser("psychometric", userID)
 
 	var existing models.PsychometricRegistration
 	err := psychometricRegistrationCollection.FindOne(ctx, bson.M{
 		"user_id": userID,
-		"status":  bson.M{"$in": []string{"pending", "approved"}},
+		"status":  bson.M{"$in": []string{"pending", "approved", "in_progress"}},
 	}).Decode(&existing)
 
 	if err == nil {
-		return errors.New("you already have a pending or approved registration")
+		return NewUserError("you already have a pending or approved registration")
 	}
 
 	user, err := authsvc.GetUserByID(userID)
@@ -83,7 +95,7 @@ func (s *PsychometricService) RegisterForTest(userID, email string, req models.P
 		name = profile.FullName
 	}
 
-	age := user.Age
+	age := authsvc.EffectiveAge(user)
 	studentType := user.StudentType
 
 	if studentType == "" {
@@ -108,23 +120,46 @@ func (s *PsychometricService) RegisterForTest(userID, email string, req models.P
 		UpdatedAt:   time.Now(),
 	}
 
+	registration.AttemptID = registration.ID
 	_, err = psychometricRegistrationCollection.InsertOne(ctx, registration)
 	return err
 }
 
-func (s *PsychometricService) GetUserRegistration(userID string) (*models.PsychometricRegistration, error) {
+func (s *PsychometricService) GetUserRegistrationsPaged(userID, status, query string, page, limit int) ([]*models.PsychometricRegistration, int64, error) {
+	FinalizeExpiredForUser("psychometric", userID)
+	return FindHistoryPage[models.PsychometricRegistration](psychometricRegistrationCollection, userID, status, query, page, limit)
+}
+
+func (s *PsychometricService) GetUserRegistrations(userID string) ([]*models.PsychometricRegistration, error) {
+	FinalizeExpiredForUser("psychometric", userID)
 	ctx := context.Background()
-	var registration models.PsychometricRegistration
-
-	err := psychometricRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-	}).Decode(&registration)
-
+	var registrations []*models.PsychometricRegistration
+	cursor, err := psychometricRegistrationCollection.Find(ctx, bson.M{"user_id": userID}, options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &registrations); err != nil {
+		return nil, err
+	}
+	return registrations, nil
+}
 
-	return &registration, nil
+func (s *PsychometricService) GetRegistrationByID(userID, attemptID string) (*models.PsychometricRegistration, error) {
+	var registration models.PsychometricRegistration
+	err := psychometricRegistrationCollection.FindOne(context.Background(), bson.M{"user_id": userID, "_id": attemptID}).Decode(&registration)
+	return &registration, err
+}
+
+func (s *PsychometricService) GetUserRegistration(userID string) (*models.PsychometricRegistration, error) {
+	registrations, err := s.GetUserRegistrations(userID)
+	if err != nil {
+		return nil, err
+	}
+	if len(registrations) == 0 {
+		return nil, mongo.ErrNoDocuments
+	}
+	return registrations[0], nil
 }
 
 func (s *PsychometricService) GetAllRegistrations(status string) ([]models.PsychometricRegistration, error) {
@@ -132,7 +167,9 @@ func (s *PsychometricService) GetAllRegistrations(status string) ([]models.Psych
 	var registrations []models.PsychometricRegistration
 
 	filter := bson.M{}
-	if status != "" {
+	if status == "approved" {
+		filter["status"] = bson.M{"$in": []string{"approved", "in_progress"}}
+	} else if status != "" {
 		filter["status"] = status
 	}
 
@@ -172,8 +209,8 @@ func (s *PsychometricService) ApproveRegistration(registrationID, adminEmail str
 	)
 
 	if err == nil {
-
 		realtime.BroadcastPsychometricApproval(registration.UserID)
+		notifyDecision("psychometric_registrations", registrationID, "Psychometric Test", true, "")
 	}
 
 	return err
@@ -194,6 +231,9 @@ func (s *PsychometricService) RejectRegistration(registrationID, reason string) 
 		},
 	)
 
+	if err == nil {
+		notifyDecision("psychometric_registrations", registrationID, "Psychometric Test", false, reason)
+	}
 	return err
 }
 
@@ -201,23 +241,14 @@ func (s *PsychometricService) SubmitTest(userID, email string, req models.Psycho
 	ctx := context.Background()
 
 	var registration models.PsychometricRegistration
-	err := psychometricRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-		"status":  "approved",
-	}).Decode(&registration)
+	filter := bson.M{"user_id": userID, "status": bson.M{"$in": []string{"approved", "in_progress"}}}
+	if req.AttemptID != "" {
+		filter["_id"] = req.AttemptID
+	}
+	err := psychometricRegistrationCollection.FindOne(ctx, filter, options.FindOne().SetSort(bson.D{{Key: "created_at", Value: -1}})).Decode(&registration)
 
 	if err != nil {
-		return nil, errors.New("you must have an approved registration to take the test")
-	}
-
-	var existing models.PsychometricResult
-	err = psychometricResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&existing)
-
-	if err == nil {
-		return nil, errors.New("you have already completed this test")
+		return nil, NewUserError("you must have an approved registration to take the test")
 	}
 
 	questions := s.GetPsychometricQuestions()
@@ -229,6 +260,26 @@ func (s *PsychometricService) SubmitTest(userID, email string, req models.Psycho
 	var answers []models.PsychometricAnswer
 	totalScore := 0
 	maxScore := len(questions) * 5
+
+	submitPairs := make([][2]int, 0, len(req.Answers))
+	for _, a := range req.Answers {
+		submitPairs = append(submitPairs, [2]int{a.QuestionID, a.SelectedOption})
+	}
+	if err := ValidateSubmitAnswers("psychometric", submitPairs); err != nil {
+		return nil, err
+	}
+	if !req.AutoSubmit {
+		if len(req.Answers) < len(questions) {
+			return nil, NewUserError(fmt.Sprintf("answer all %d questions before submitting the Psychometric test (%d/%d answered)", len(questions), len(req.Answers), len(questions)))
+		}
+	} else if len(req.Answers) == 0 {
+		return nil, NewUserError("no answers were recorded before the timer expired")
+	}
+
+	// Atomically claim the attempt so a concurrent double-submit cannot score twice.
+	if err := claimAttempt(psychometricRegistrationCollection, registration.ID); err != nil {
+		return nil, err
+	}
 
 	for _, ans := range req.Answers {
 		question, exists := questionMap[ans.QuestionID]
@@ -256,12 +307,19 @@ func (s *PsychometricService) SubmitTest(userID, email string, req models.Psycho
 	percentage := float64(totalScore) / float64(maxScore) * 100
 
 	interpretation := s.getInterpretation(totalScore, percentage)
+	answeredCount := len(answers)
+	incomplete := answeredCount < len(questions)
+	if incomplete {
+		interpretation = fmt.Sprintf("%s Provisional result: %d/%d questions answered before time expired.", interpretation, answeredCount, len(questions))
+	}
 
-	certificateURL := fmt.Sprintf("/api/certificates/psychometric/%s", userID)
+	resultID := primitive.NewObjectID().Hex()
+	certificateURL := fmt.Sprintf("/api/certificates/psychometric/%s", resultID)
 
 	result := models.PsychometricResult{
-		ID:             primitive.NewObjectID().Hex(),
+		ID:             resultID,
 		UserID:         userID,
+		AttemptID:      registration.ID,
 		Email:          email,
 		Name:           registration.Name,
 		Age:            registration.Age,
@@ -271,6 +329,8 @@ func (s *PsychometricService) SubmitTest(userID, email string, req models.Psycho
 		MaxScore:       maxScore,
 		Percentage:     percentage,
 		Interpretation: interpretation,
+		Incomplete:     incomplete,
+		AnsweredCount:  answeredCount,
 		CertificateURL: certificateURL,
 		TotalTimeSpent: req.TotalTimeSpent,
 		IsCompleted:    true,
@@ -280,6 +340,11 @@ func (s *PsychometricService) SubmitTest(userID, email string, req models.Psycho
 	}
 
 	_, err = psychometricResultCollection.InsertOne(ctx, result)
+	if err != nil {
+		releaseAttemptClaim(psychometricRegistrationCollection, registration.ID)
+		return nil, err
+	}
+	_, err = psychometricRegistrationCollection.UpdateOne(ctx, bson.M{"_id": registration.ID}, bson.M{"$set": bson.M{"status": "completed", "result_id": result.ID, "updated_at": time.Now()}})
 	if err != nil {
 		return nil, err
 	}
@@ -298,20 +363,29 @@ func (s *PsychometricService) getInterpretation(totalScore int, percentage float
 	return "Needs improvement. Suggests challenges in emotional control, confidence, attention, or social interaction. Additional guidance or structured coaching may help."
 }
 
-func (s *PsychometricService) GetUserResult(userID string) (*models.PsychometricResult, error) {
+func (s *PsychometricService) GetUserResults(userID string) ([]*models.PsychometricResult, error) {
 	ctx := context.Background()
-	var result models.PsychometricResult
-
-	err := psychometricResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&result)
-
+	var results []*models.PsychometricResult
+	cursor, err := psychometricResultCollection.Find(ctx, bson.M{"user_id": userID, "is_completed": true}, options.Find().SetSort(bson.D{{Key: "completed_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &results); err != nil {
+		return nil, err
+	}
+	return results, nil
+}
 
-	return &result, nil
+// ListAllRegistrationsPaged powers the admin approval table: status filter,
+// identity search and paging all run in MongoDB.
+func (s *PsychometricService) ListAllRegistrationsPaged(status, query string, page, limit int) ([]*models.PsychometricRegistration, int64, error) {
+	return FindAdminRegistrationsPage[models.PsychometricRegistration](psychometricRegistrationCollection, status, query, page, limit)
+}
+
+// ListAllResultsPaged powers the admin results table.
+func (s *PsychometricService) ListAllResultsPaged(query string, page, limit int) ([]*models.PsychometricResult, int64, error) {
+	return FindAdminResultsPage[models.PsychometricResult](psychometricResultCollection, query, page, limit)
 }
 
 func (s *PsychometricService) GetAllResults() ([]models.PsychometricResult, error) {

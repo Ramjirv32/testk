@@ -35,12 +35,12 @@ interface ResultDetail {
 export default function CognitiveResultDetailPage() {
     const router = useRouter();
     const params = useParams();
-    const { user, token, isLoading } = useAuth();
+    const { user, token, isLoading, canAccessAdmin } = useAuth();
     const [result, setResult] = useState<ResultDetail | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!isLoading && !user) {
+        if (!isLoading && (!user || !canAccessAdmin())) {
             router.push('/login');
             return;
         }
@@ -48,16 +48,14 @@ export default function CognitiveResultDetailPage() {
         if (user && token && params.id) {
             fetchResultDetail();
         }
-    }, [user, token, isLoading, params.id]);
+    }, [user, token, isLoading, canAccessAdmin, params.id]);
 
     const fetchResultDetail = async () => {
         setLoading(true);
         try {
 
             const response = await adminFetch(`${API_URL}/api/admin/cognitive/result/${params.id}`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {
@@ -88,6 +86,18 @@ export default function CognitiveResultDetailPage() {
         if (percentage >= 40) return 'Average';
         return 'Below Average';
     };
+
+    // Legacy rows can have total_score>0 but max_score/percentage=0 (the old
+    // write path skipped them). Deriving a sensible percentage at read time
+    // stops a 78% performance being labelled "Below Average".
+    const effectiveMax = result
+        ? (result.max_score > 0 ? result.max_score : (result.total_score > 0 ? 100 : 0))
+        : 0;
+    const effectivePct = result
+        ? (result.max_score > 0
+            ? (Number((result as { percentage?: number }).percentage) || 0)
+            : (result.total_score > 0 ? Math.min(100, result.total_score) : 0))
+        : 0;
 
     return (
         <AdminLayout>
@@ -149,45 +159,45 @@ export default function CognitiveResultDetailPage() {
                     <div className="row g-3 mb-4">
                         <div className="col-md-3">
                             <div className="card border-0 shadow-sm" style={{
-                                borderLeft: `4px solid ${getPercentageColor(result.percentage)}`,
+                                borderLeft: `4px solid ${getPercentageColor(effectivePct)}`,
                                 borderRadius: '8px'
                             }}>
                                 <div className="card-body p-3 text-center">
                                     <p className="text-muted mb-1 text-uppercase" style={{ fontSize: '11px', fontWeight: '600' }}>
                                         Total Score
                                     </p>
-                                    <h3 className="mb-0" style={{ color: getPercentageColor(result.percentage), fontSize: '28px' }}>
-                                        {result.total_score}/{result.max_score}
+                                    <h3 className="mb-0" style={{ color: getPercentageColor(effectivePct), fontSize: '28px' }}>
+                                        {result.total_score}/{effectiveMax}
                                     </h3>
                                 </div>
                             </div>
                         </div>
                         <div className="col-md-3">
                             <div className="card border-0 shadow-sm" style={{
-                                borderLeft: `4px solid ${getPercentageColor(result.percentage)}`,
+                                borderLeft: `4px solid ${getPercentageColor(effectivePct)}`,
                                 borderRadius: '8px'
                             }}>
                                 <div className="card-body p-3 text-center">
                                     <p className="text-muted mb-1 text-uppercase" style={{ fontSize: '11px', fontWeight: '600' }}>
                                         Percentage
                                     </p>
-                                    <h3 className="mb-0" style={{ color: getPercentageColor(result.percentage), fontSize: '28px' }}>
-                                        {result.percentage?.toFixed(1)}%
+                                    <h3 className="mb-0" style={{ color: getPercentageColor(effectivePct), fontSize: '28px' }}>
+                                        {effectivePct?.toFixed(1)}%
                                     </h3>
                                 </div>
                             </div>
                         </div>
                         <div className="col-md-3">
                             <div className="card border-0 shadow-sm" style={{
-                                borderLeft: `4px solid ${getPercentageColor(result.percentage)}`,
+                                borderLeft: `4px solid ${getPercentageColor(effectivePct)}`,
                                 borderRadius: '8px'
                             }}>
                                 <div className="card-body p-3 text-center">
                                     <p className="text-muted mb-1 text-uppercase" style={{ fontSize: '11px', fontWeight: '600' }}>
                                         Performance
                                     </p>
-                                    <h3 className="mb-0" style={{ color: getPercentageColor(result.percentage), fontSize: '22px' }}>
-                                        {getPerformanceLabel(result.percentage)}
+                                    <h3 className="mb-0" style={{ color: getPercentageColor(effectivePct), fontSize: '22px' }}>
+                                        {getPerformanceLabel(effectivePct)}
                                     </h3>
                                 </div>
                             </div>
@@ -218,8 +228,8 @@ export default function CognitiveResultDetailPage() {
                                     Interpretation
                                 </h5>
                                 <div className="p-3 rounded" style={{
-                                    backgroundColor: getPercentageColor(result.percentage) + '15',
-                                    borderLeft: `4px solid ${getPercentageColor(result.percentage)}`
+                                    backgroundColor: getPercentageColor(effectivePct) + '15',
+                                    borderLeft: `4px solid ${getPercentageColor(effectivePct)}`
                                 }}>
                                     <p className="mb-0" style={{ fontSize: '14px', lineHeight: '1.6' }}>
                                         {result.interpretation}

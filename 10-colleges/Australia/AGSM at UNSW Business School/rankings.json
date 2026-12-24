@@ -1,0 +1,244 @@
+{
+  "college_name": "AGSM @ UNSW Business School (Australian Graduate School of Management)",
+  "country": "Australia",
+  "iso_alpha_2": "AU",
+  "iso_alpha_3": "AUS",
+  "rankings": {
+    "academic_reputation_score": null,
+    "arwu_shanghai_rank": "#1 in Australia for Finance and Management (ShanghaiRanking Global Ranking of Academic Subjects, 2021)",
+    "country_specific": {
+      "AU": {
+        "aage_award": "Career Accelerator named most Outstanding Careers Service (AAGE, 2023 and 2025)",
+        "afr_boss_best_business_schools": "Top tier, #1 in Sydney (2026); #1 nationally 2022–2024; #2 in 2025",
+        "cricos_provider_code": "00098G",
+        "era_rating": "Economics and commerce research rated 'well above world standard' (ARC Excellence in Research for Australia, 2018)",
+        "teqsa_provider_id": "PRV12055"
+      }
+    },
+    "data_sources": [
+      {
+        "title": "UNSW Business School – Rankings \u0026 Reputation (official)",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/business/about-us/rankings-reputation"
+      },
+      {
+        "title": "UNSW Business School – Accreditation \u0026 PRME (AACSB, EQUIS, TEQSA)",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/business/about-us/accreditation"
+      },
+      {
+        "title": "Financial Times Global MBA Rankings – AGSM at UNSW Business School",
+        "type": "ranking",
+        "url": "https://rankings.ft.com/schools/102/australian-graduate-school-of-management/rankings/2997/mba-2025/programme-info"
+      },
+      {
+        "title": "QS TopUniversities – AGSM @ UNSW Business School profile (QS International Trade Ranking 2025–2027)",
+        "type": "ranking",
+        "url": "https://www.topuniversities.com/universities/university-new-south-wales-unsw-sydney/australian-graduate-school-management-agsm-university-new-south-wales-business-school"
+      },
+      {
+        "title": "AGSM Exchange Fact Sheet 2026-2027 (UNSW Business School official)",
+        "type": "official",
+        "url": "https://mba-inside.wharton.upenn.edu/wp-content/uploads/2026/01/AGSM-Exchange-Fact-Sheet-2026-2027.pdf"
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "Accounting \u0026 Finance",
+        "rank": "Top 30 globally",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Business \u0026 Management Studies",
+        "rank": "35 (1st in Australia)",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2025
+      },
+      {
+        "department": "Marketing",
+        "rank": "20 (1st in Australia)",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2025
+      },
+      {
+        "department": "Economics \u0026 Econometrics",
+        "rank": "40 (2nd in Australia)",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2025
+      },
+      {
+        "department": "Actuarial Studies \u0026 Risk Management",
+        "rank": "1",
+        "ranking_body": "UNL Global Research Rankings of Actuarial Science and Risk Management \u0026 Insurance",
+        "year": 2024
+      },
+      {
+        "department": "Information Systems \u0026 Technology Management",
+        "rank": "10 (1st in Australia)",
+        "ranking_body": "Association for Information Systems",
+        "year": 2024
+      }
+    ],
+    "employer_reputation_score": null,
+    "five_year_ranking_path": [
+      {
+        "category": "International Trade Ranking – Masters and MBA",
+        "rank_or_band": "54",
+        "ranking_body": "QS Subject",
+        "year": 2027
+      },
+      {
+        "category": "Full-Time MBA (Financial Times Global MBA Rankings)",
+        "rank_or_band": "48",
+        "ranking_body": "Other",
+        "year": 2026
+      },
+      {
+        "category": "Online MBA / MBAX (Financial Times Online MBA Rankings)",
+        "rank_or_band": "1 in Australia; #1 globally for Carbon Footprint \u0026 Sector Diversity (ESG)",
+        "ranking_body": "Other",
+        "year": 2026
+      },
+      {
+        "category": "Business School (AFR BOSS Best Business Schools)",
+        "rank_or_band": "Top tier; #1 in Sydney",
+        "ranking_body": "National",
+        "year": 2026
+      },
+      {
+        "category": "International Trade Ranking – Masters and MBA",
+        "rank_or_band": "52",
+        "ranking_body": "QS Subject",
+        "year": 2026
+      },
+      {
+        "category": "Full-Time MBA (Financial Times Global MBA Rankings)",
+        "rank_or_band": "67",
+        "ranking_body": "Other",
+        "year": 2025
+      },
+      {
+        "category": "Global MBA Rankings",
+        "rank_or_band": "33",
+        "ranking_body": "QS Subject",
+        "year": 2025
+      },
+      {
+        "category": "MBAX (Financial Times Online MBA Rankings)",
+        "rank_or_band": "10",
+        "ranking_body": "Other",
+        "year": 2025
+      },
+      {
+        "category": "Business School (AFR BOSS Best Business Schools)",
+        "rank_or_band": "2",
+        "ranking_body": "National",
+        "year": 2025
+      },
+      {
+        "category": "International Trade Ranking – Masters and MBA",
+        "rank_or_band": "39",
+        "ranking_body": "QS Subject",
+        "year": 2025
+      },
+      {
+        "category": "Full-Time MBA (Financial Times Global MBA Rankings)",
+        "rank_or_band": "79",
+        "ranking_body": "Other",
+        "year": 2024
+      },
+      {
+        "category": "Global Executive MBA Rankings",
+        "rank_or_band": "27",
+        "ranking_body": "QS Subject",
+        "year": 2024
+      },
+      {
+        "category": "Online MBA Rankings",
+        "rank_or_band": "4",
+        "ranking_body": "QS Subject",
+        "year": 2024
+      },
+      {
+        "category": "Business School (AFR BOSS Best Business Schools)",
+        "rank_or_band": "1",
+        "ranking_body": "National",
+        "year": 2024
+      },
+      {
+        "category": "Business School (AFR BOSS Best Business Schools)",
+        "rank_or_band": "1",
+        "ranking_body": "National",
+        "year": 2023
+      },
+      {
+        "category": "Business and Management Studies",
+        "rank_or_band": "42",
+        "ranking_body": "QS Subject",
+        "year": 2023
+      },
+      {
+        "category": "Business School (AFR BOSS Best Business Schools)",
+        "rank_or_band": "1",
+        "ranking_body": "National",
+        "year": 2022
+      }
+    ],
+    "global_footprint": {
+      "collaborations": [
+        "Global Network for Advanced Management (sole Australian member school, alongside Yale, INSEAD, Fudan)",
+        "Universitas 21",
+        "Group of Eight (Go8)",
+        "Plus Alliance"
+      ],
+      "international_centers": []
+    },
+    "latest_year": 2027,
+    "national_accreditations": [
+      {
+        "body": "AACSB International",
+        "country_scope": "AU",
+        "grade_or_status": "Accredited (5-year re-accreditation awarded July 2024)",
+        "year": 2024
+      },
+      {
+        "body": "EQUIS (EFMD)",
+        "country_scope": "AU",
+        "grade_or_status": "Accredited (5-year accreditation, fourth consecutive cycle, June 2025)",
+        "year": 2025
+      },
+      {
+        "body": "TEQSA (Tertiary Education Quality and Standards Agency)",
+        "country_scope": "AU",
+        "grade_or_status": "Registered provider with self-accrediting authority (Provider ID PRV12055)",
+        "year": null
+      },
+      {
+        "body": "UN Principles for Responsible Management Education (PRME)",
+        "country_scope": "AU",
+        "grade_or_status": "Signatory since 2010",
+        "year": 2010
+      }
+    ],
+    "national_rank": "#1 in Australia for Full-Time MBA (Financial Times Global MBA Rankings 2026); #1 in Australia for Online MBA/MBAX (FT Online MBA Rankings 2026); Top-tier business school, #1 in Sydney (AFR BOSS Best Business Schools 2026)",
+    "qs_regional_rank": "#1 in Australia for MBA (Executive) (QS Global EMBA Rankings 2024, 27th worldwide)",
+    "qs_world_rank": "33 (QS Global MBA Rankings 2025); 54 (QS International Trade Ranking – Masters \u0026 MBA 2027)",
+    "ranking_applicability": {
+      "arwu": true,
+      "naac": false,
+      "nirf": false,
+      "other_national": true,
+      "qs_world": true,
+      "tef": false,
+      "the_world": false,
+      "us_news": false
+    },
+    "ranking_summary": "AGSM @ UNSW Business School is Australia's leading postgraduate management school. Its Full-Time MBA is ranked #48 globally and #1 in Australia in the Financial Times Global MBA Rankings 2026 (up from #67 in 2025 and #79 in 2024). The MBAX online MBA is #1 in Australia and top-10 globally (FT Online MBA Rankings 2025/2026), and was #4 worldwide in the QS Online MBA Rankings 2024. The MBA (Executive) ranked #27 worldwide and #1 in Australia in the QS Global EMBA Rankings 2024. The parent UNSW Business School is AACSB- and EQUIS-accredited (re-accredited July 2024 and June 2025 respectively), a TEQSA self-accrediting provider, the only Australian member of the Global Network for Advanced Management, and was ranked the #1 business school in Australia by the Australian Financial Review BOSS Best Business Schools in 2022, 2023 and 2024 (#2 in 2025, top-tier/#1 in Sydney in 2026).",
+    "state_rank": "#1 Business School in Sydney / New South Wales (AFR BOSS Best Business Schools 2026; QS Subject rankings 2026 for Business \u0026 Management and Marketing)",
+    "the_world_rank": null,
+    "us_news_global_rank": null
+  },
+  "short_name": "AGSM",
+  "total": 18
+}

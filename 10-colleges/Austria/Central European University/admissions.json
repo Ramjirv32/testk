@@ -1,0 +1,231 @@
+{
+  "admissions": {
+    "acceptance_rate": "Not published as a single official figure by CEU; its Institutional Factbook reports application, offer and admitted-student counts instead. Third-party estimates conflict (approx. 40% to 52.9%), so no reliable single rate can be verified.",
+    "accepted_exams": [
+      "SAT (CEU College Board code 4567)",
+      "ACT",
+      "Advanced Placement (AP) exams",
+      "International Baccalaureate (IB) Diploma",
+      "GRE (program-specific for some master's and doctoral programs)",
+      "GMAT (program-specific; e.g. MS in Finance, Data \u0026 AI requires valid GMAT of at least 570 or GRE equivalent)",
+      "TOEFL iBT incl. TOEFL iBT Special Home Edition",
+      "TOEFL Paper-based",
+      "IELTS Academic",
+      "Cambridge English C1 Advanced / C2 Proficiency",
+      "Pearson Test of English (PTE)"
+    ],
+    "admission_steps": [
+      {
+        "description": "Review CEU's general admission requirements and the specific entry requirements of the chosen bachelor's, master's or doctoral program.",
+        "step": 1,
+        "title": "Check eligibility"
+      },
+      {
+        "description": "Select the admission round based on program, citizenship and financial-aid needs, and check the program-specific requirements (statement of purpose, research proposal, GRE/GMAT, etc.).",
+        "step": 2,
+        "title": "Check deadlines and requirements"
+      },
+      {
+        "description": "Fill in the online application form via the CEU application portal, uploading academic records/transcripts, CV, academic writing, letters of recommendation, English test scores and any required standardized or program-specific documents.",
+        "step": 3,
+        "title": "Complete the online application"
+      },
+      {
+        "description": "Pay the one-time, non-refundable 30 EUR application fee; access to the Applicant Portal is granted once the first application and fee are received.",
+        "step": 4,
+        "title": "Pay the application fee"
+      },
+      {
+        "description": "Monitor progress and status in the Applicant Portal using the same login and password as the application.",
+        "step": 5,
+        "title": "Track the application"
+      },
+      {
+        "description": "CEU evaluates academic achievement, recommendations, quality of written work, English proficiency, work experience where applicable and overall fit; some programs may require additional tests or interviews.",
+        "step": 6,
+        "title": "Admissions review"
+      },
+      {
+        "description": "Admission decisions are released according to the timetable of the chosen admission round (e.g. Round 1 decisions December 1, 2026 - January 15, 2027; Round 2 decisions April 1-30, 2027).",
+        "step": 7,
+        "title": "Receive the decision"
+      },
+      {
+        "description": "Accept the admission offer, pay the one-time non-refundable registration fee (500 EUR for bachelor's, credited toward tuition) and complete onboarding/pay the enrollment and ÖH fees.",
+        "step": 8,
+        "title": "Accept the offer and register"
+      },
+      {
+        "description": "Submit official electronic copies of final transcripts and degree certificates to the Admissions Office by August 1, 2027 as a precondition of enrollment.",
+        "step": 9,
+        "title": "Submit final academic documents"
+      }
+    ],
+    "application_fee": "30 EUR per candidate per admissions cycle, irrespective of the number of programs applied to; non-refundable",
+    "application_portal": "Online application form: https://sits.ceu.edu/urd/sits.urd/run/siw_ipp_lgn.login?process=siw_ipp_app_crs; Applicant Portal for tracking: https://sits.ceu.edu/urd/sits.urd/run/siw_lgn",
+    "counselling_code": "CEU College Board (SAT) code: 4567; no national centralized counselling code applies in Austria",
+    "data_sources": [
+      {
+        "title": "Admissions | How to Apply, Application Checklist and Deadlines",
+        "type": "official",
+        "url": "https://www.ceu.edu/admissions"
+      },
+      {
+        "title": "Apply to a Bachelor's Program at CEU (rounds, fees, English scores, documents)",
+        "type": "official",
+        "url": "https://ceu.edu/admissions/bachelor"
+      },
+      {
+        "title": "Apply to a Master's Program at CEU (rounds, eligibility, fee, documents)",
+        "type": "official",
+        "url": "https://ceu.edu/admissions/master"
+      },
+      {
+        "title": "Apply to a Doctoral Program at CEU (PhD eligibility, TOEFL 100, deadlines)",
+        "type": "official",
+        "url": "https://ceu.edu/admissions/doctoral"
+      },
+      {
+        "title": "Application Checklist - CEU (required documents, test scores, fee)",
+        "type": "official",
+        "url": "https://ceu.edu/node/13737"
+      },
+      {
+        "title": "Undergraduate Application Checklist - CEU (SAT/ACT/AP, English test table, College Board code 4567)",
+        "type": "official",
+        "url": "https://ceu.edu/admission/undergraduate/apply/checklist"
+      },
+      {
+        "title": "CEU Admissions FAQ",
+        "type": "official",
+        "url": "https://www.ceu.edu/admissions/faq"
+      },
+      {
+        "title": "CEU Admissions FAQ (how to apply, online application form)",
+        "type": "official",
+        "url": "https://ceu.edu/admissions/how-to-apply/faq"
+      },
+      {
+        "title": "CEU Online Application Form (SITS portal)",
+        "type": "official",
+        "url": "https://sits.ceu.edu/urd/sits.urd/run/siw_ipp_lgn.login?process=siw_ipp_app_crs"
+      },
+      {
+        "title": "CEU Applicant Portal",
+        "type": "official",
+        "url": "https://sits.ceu.edu/urd/sits.urd/run/siw_lgn"
+      },
+      {
+        "title": "Institutional Factbook: Student Admissions (applications, offers, admitted)",
+        "type": "official",
+        "url": "https://ceu.edu/facts-figures/institutional-factbook/admissions"
+      },
+      {
+        "title": "CEU Admissions Policy and Procedures (July 2025)",
+        "type": "official",
+        "url": "https://documents.ceu.edu/file/13337/download?token=Tg4IYsYt"
+      },
+      {
+        "title": "Apply to a Doctoral Program at CEU - Applicant Portal information",
+        "type": "official",
+        "url": "https://ceu.edu/admission/undergraduate/after-you-apply/applicant-portal"
+      },
+      {
+        "title": "Central European University - Admission Stats (acceptance rate cross-check)",
+        "type": "report",
+        "url": "https://admission.ai/universities/central-european-university/admissions"
+      },
+      {
+        "title": "Central European University Acceptance Rate + Statistics (cross-check)",
+        "type": "report",
+        "url": "https://edurank.org/uni/central-european-university/"
+      }
+    ],
+    "documents_required": [
+      "Official academic transcripts / academic records (including secondary-school records for bachelor's applicants)",
+      "Certificate of enrollment with expected graduation date if the degree is not yet completed",
+      "Curriculum Vitae / resume (with publication list if available)",
+      "Statement of purpose, letter of motivation or essay (program-specific)",
+      "Academic writing sample(s)",
+      "Letters of recommendation / references",
+      "English language qualification scores (TOEFL, IELTS, Cambridge or PTE)",
+      "SAT, ACT, AP or IB results where applicable for bachelor's applicants",
+      "GRE or GMAT scores where required by the specific master's or doctoral program",
+      "Research proposal for doctoral applications",
+      "Final degree diploma/certificate and official transcript submitted before enrollment"
+    ],
+    "eligibility_criteria": "Bachelor's: completion of secondary/high-school education (high-school diploma or equivalent, e.g. IB Diploma); GPA entered in the application; English proficiency; supplementary program-specific documents. Master's: completed (or final-year) bachelor's degree of at least three years full-time study / 180 ECTS (some programs require 240 ECTS); program-specific academic prerequisites, statement of purpose, academic writing and references; GRE/GMAT required only by a limited number of programs. Doctoral: master's degree or equivalent in a relevant discipline, research proposal, statement of purpose, letters of recommendation, academic writing sample and higher English proficiency; doctoral committees may set additional criteria such as GRE. All applications must meet general and program-specific entry requirements or they are rejected by the Admissions Office.",
+    "english_proficiency": "Required for applicants whose first language is not English; native English speakers are normally exempt. Official minimums: TOEFL iBT 88 for bachelor's and master's (not older than two years), TOEFL iBT 100 for doctoral programs; IELTS Academic 6.5; TOEFL paper-based 570; Cambridge English C1 Advanced/C2 Proficiency 180. Scores must be uploaded in the online application.",
+    "english_proficiency_requirements": [
+      {
+        "minimum_overall_score": "88 for bachelor's and master's; 100 for doctoral programs",
+        "notes": "Official level-specific minimums from CEU bachelor's, master's and doctoral application pages.",
+        "test_name": "TOEFL iBT (including TOEFL iBT Special Home Edition; not older than two years at application)"
+      },
+      {
+        "minimum_overall_score": "570",
+        "notes": "Listed in CEU admissions policy/checklist; applicants whose first language is not English normally need a standardized score.",
+        "test_name": "TOEFL Paper-based"
+      },
+      {
+        "minimum_overall_score": "6.5",
+        "notes": "Listed in official CEU admissions regulations as an accepted Standardized English language test.",
+        "test_name": "IELTS Academic"
+      },
+      {
+        "minimum_overall_score": "180",
+        "notes": "Accepted per CEU admissions policy/checklist.",
+        "test_name": "Cambridge English C1 Advanced / C2 Proficiency"
+      },
+      {
+        "minimum_overall_score": null,
+        "notes": "Listed as an accepted test in CEU official regulations; exact minimum score not available in the retrieved source.",
+        "test_name": "Pearson Test of English (PTE)"
+      }
+    ],
+    "important_dates": [
+      {
+        "date_range": "October 15, 2026, 23:59 CET; decisions December 1, 2026 - January 15, 2027",
+        "event": "Admission Round 1 application deadline (bachelor's and master's; financial-aid applicants should apply in Round 1 or 2)"
+      },
+      {
+        "date_range": "February 2, 2027, 23:59 CET; decisions April 1-30, 2027",
+        "event": "Admission Round 2 application deadline (bachelor's and master's)"
+      },
+      {
+        "date_range": "January 15, 2027",
+        "event": "Doctoral program application deadline (current round on program pages)"
+      },
+      {
+        "date_range": "August 1, 2027",
+        "event": "Deadline to submit final academic documents (transcripts/degree certificates) as a precondition of enrollment"
+      }
+    ],
+    "merit_selection_criteria": {
+      "doctoral": {
+        "criteria": "Evaluation of master's-level academic record, research proposal, statement of purpose, letters of recommendation, academic writing, English proficiency (TOEFL iBT 100) and research fit with the department; doctoral committees may set additional criteria.",
+        "entrance_exam": "GRE or other tests may be set as additional criteria by individual doctoral committees.",
+        "interview_required": null,
+        "streams": {},
+        "weightings": {}
+      },
+      "postgraduate": {
+        "criteria": "Overall evaluation of prior academic achievement, strength of recommendations, statement of purpose and academic writing quality, English proficiency, relevant work experience and general fit for the program.",
+        "entrance_exam": "GRE/GMAT optional and required only by a limited number of programs (e.g. valid GMAT \u003e=570 or GRE equivalent for MS in Finance, Data \u0026 AI); Mundus MAPP, MESPOM and other joint programs have their own criteria.",
+        "interview_required": null,
+        "streams": {},
+        "weightings": {}
+      },
+      "undergraduate": {
+        "criteria": "Overall evaluation of secondary-school academic results (GPA), strength of recommendations, quality of application essays/academic writing, English proficiency, supplementary achievements (SAT/ACT/AP/IB, competitions) and general fit; applications missing general or program-specific requirements are rejected by the Admissions Office.",
+        "entrance_exam": "SAT (CEU code 4567), ACT, AP and/or IB Diploma results may be uploaded as supporting standardized evidence; no single mandatory entrance exam score is published.",
+        "interview_required": null,
+        "streams": {},
+        "weightings": {}
+      }
+    }
+  },
+  "college_name": "Central European University (CEU) Private University, Vienna",
+  "country": "Austria",
+  "total": 13
+}

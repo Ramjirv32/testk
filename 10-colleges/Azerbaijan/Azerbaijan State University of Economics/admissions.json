@@ -1,0 +1,235 @@
+{
+  "admissions": {
+    "acceptance_rate": "Approximately 90–99% (uniRank estimate; UNEC does not publish an official acceptance rate)",
+    "accepted_exams": [
+      "SEC/DİM centralized undergraduate admission examination (two stages; Groups I–V)",
+      "SEC/DİM graduate (master's) admission examination — logic, foreign language and computer science",
+      "SEC foreign-language examination for doctoral admission (minimum 25 points), followed by philosophy and specialty examinations",
+      "SAT — minimum 1000 total and at least 560 in the Mathematics section for SAT-based admission to English-taught programmes",
+      "IELTS Academic — minimum 6.0 for English-taught/SAT pathway",
+      "TOEFL iBT — minimum 75 for English-taught/SAT pathway"
+    ],
+    "admission_steps": [
+      {
+        "description": "Review UNEC's bachelor's, master's, MBA or doctoral programme list and select the specialty and language of instruction (Azerbaijani, English, Russian or Turkish). International applicants may contact admission@unec.edu.az for guidance.",
+        "step": 1,
+        "title": "Choose level, specialty and language of instruction"
+      },
+      {
+        "description": "Local undergraduate applicants register for the SEC two-stage examination; local master's applicants register for the SEC graduate examination; doctoral applicants register for the SEC foreign-language examination. International applicants follow the document-based track and do not take the centralized entrance examination.",
+        "step": 2,
+        "title": "Register for the required examination or document review track"
+      },
+      {
+        "description": "Apply through portal.edu.az and complete the UNEC applicant cabinet at kabinet.unec.edu.az. Select the specialty and language, enter personal and academic details, and submit the application/petition addressed to the rector.",
+        "step": 3,
+        "title": "Create an account and submit the online application"
+      },
+      {
+        "description": "Upload scanned PDF copies of the school certificate or bachelor's/master's diplomas and transcripts, passport, CV, English proficiency document, photograph and medical certificate. Documents issued abroad must be apostilled and accompanied by a notarised Azerbaijani translation.",
+        "step": 4,
+        "title": "Upload supporting documents"
+      },
+      {
+        "description": "Local applicants sit the relevant SEC examination and participate in the specialty competition. International applicants undergo document evaluation and, where required, an interview by Skype or telephone to confirm academic and language readiness.",
+        "step": 5,
+        "title": "Sit examinations or attend an interview"
+      },
+      {
+        "description": "UNEC's International Cooperation Department reviews international applications and issues an official invitation letter to eligible candidates. Local candidates are placed through the SEC competition based on their examination scores and specialty choices.",
+        "step": 6,
+        "title": "Receive the admission decision and invitation letter"
+      },
+      {
+        "description": "Accepted students sign the enrolment contract, pay the required tuition, obtain an education visa where applicable, travel to Baku and submit original documents to the International Cooperation Department before classes begin.",
+        "step": 7,
+        "title": "Confirm enrolment, sign the contract and pay tuition"
+      }
+    ],
+    "application_fee": "No application fee is listed for international applicants. Local applicants must pay the SEC examination participation fee set for the admission cycle.",
+    "application_portal": "https://portal.edu.az (Ministry of Science and Education online application portal) and https://kabinet.unec.edu.az (UNEC applicant cabinet); international enquiries: admission@unec.edu.az",
+    "counselling_code": null,
+    "data_sources": [
+      {
+        "title": "UNEC — Admission of International Students (official)",
+        "type": "official",
+        "url": "https://unec.edu.az/en/admission/international-students"
+      },
+      {
+        "title": "UNEC — Admissions for International Students, 2026/2027 academic year (official announcement)",
+        "type": "official",
+        "url": "https://unec.edu.az/en/elan/unec-de-20262027-ci-tedris-ili-uzre-ecnebi-telebelerin-qebuluna-baslanilib"
+      },
+      {
+        "title": "UNEC — International student application deadline extended (official announcement)",
+        "type": "official",
+        "url": "https://unec.edu.az/en/events/unec-e-ecnebi-telebe-qebulu-uzaldildi"
+      },
+      {
+        "title": "UNEC — Alternative Admission Policy for International Students (official PDF)",
+        "type": "official",
+        "url": "http://unec.edu.az/application/uploads/2025/02/UNEC-Alternative-Admission-Policy-for-International-Students-merged.pdf"
+      },
+      {
+        "title": "UNEC — Doctoral Studies: admission requirements and examinations (official)",
+        "type": "official",
+        "url": "https://absentia.unec.edu.az/en/doktorantura"
+      },
+      {
+        "title": "UNEC — Bachelor's degree admission and examination structure (official)",
+        "type": "official",
+        "url": "https://absentia.unec.edu.az/en/bakalavriat"
+      },
+      {
+        "title": "State Examination Center of Azerbaijan — Undergraduate admission (official government portal)",
+        "type": "government",
+        "url": "https://dim.gov.az/en/fealiyyet/qebul-ve-imtahanlar/bakalavriat"
+      },
+      {
+        "title": "State Examination Center of Azerbaijan — Graduate admission (official government portal)",
+        "type": "government",
+        "url": "https://dim.gov.az/en/fealiyyet/qebul-ve-imtahanlar/magistratura"
+      },
+      {
+        "title": "SEC/DİM 2026 undergraduate passing scores for UNEC (directory)",
+        "type": "portal",
+        "url": "https://sec.az/universitetler/unec"
+      },
+      {
+        "title": "CELT — How admission to UNEC is conducted with SAT scores (SAT minimums and steps)",
+        "type": "report",
+        "url": "https://celt.az/en/blog/how-is-the-admission-process-to-unec-conducted-with-sat-scores"
+      },
+      {
+        "title": "UniversityAdmission — UNEC admission requirements 2027 (cross-check)",
+        "type": "portal",
+        "url": "https://universityadmissionbd.com/universities/azerbaijan-state-university-of-economics/admission"
+      },
+      {
+        "title": "uniRank — Azerbaijan State University of Economics acceptance rate estimate",
+        "type": "portal",
+        "url": "https://unirank.org/az/uni/azerbaijan-state-university-of-economics"
+      }
+    ],
+    "documents_required": [
+      "Secondary school graduation certificate (attestat) and supplement — bachelor's applicants",
+      "Apostille of the school certificate and supplement, with notarised Azerbaijani translation if issued abroad",
+      "Bachelor's diploma, transcript and diploma supplement — master's applicants",
+      "Apostille and notarised translation of the bachelor's diploma and transcript if issued abroad",
+      "Bachelor's and master's diplomas and transcripts plus a recognition/nostrification certificate — doctoral applicants",
+      "Valid passport copy",
+      "CV/resume",
+      "English language proficiency document (IELTS/TOEFL or equivalent)",
+      "3x4 cm photograph on a white background",
+      "Medical certificate including negative Hepatitis B, Hepatitis C and HIV test results",
+      "Application/petition addressed to the rector (submitted through kabinet.unec.edu.az)",
+      "Military registration certificate or military ID — male local applicants"
+    ],
+    "eligibility_criteria": "Undergraduate (local applicants): completion of full secondary education and a state-recognised school-leaving certificate; admission is by the State Examination Center's (SEC/DİM) two-stage centralized examination. Stage 1 covers Azerbaijani or Russian language (30 questions), a foreign language (30) and mathematics (25), maximum 300 points, valid two years. Stage 2 covers three subjects according to the chosen specialty group, 90 tasks, maximum 400 points, valid one year; total maximum is 700. UNEC's specialties fall in groups I–V, and Group V (design) is admitted on Stage 1 results only. Undergraduate (international applicants): a secondary school certificate (attestat) or equivalent, apostilled and notarised/translated where issued abroad; admission is document-based without the centralized SEC exam, and an interview may be held if needed. Postgraduate: a bachelor's degree (or equivalent) is required. Local master's applicants take the SEC graduate admission examination (50 logic questions, 25 foreign-language questions and 25 computer-science questions; 100 marks; 3 hours). International master's applicants are assessed on their bachelor's diploma, transcript and English-language proficiency document. Doctoral: a master's degree (or equivalent) is required; applicants must pass the SEC foreign-language examination with at least 25 points, then the philosophy and specialty examinations, and may be invited to an interview. Instruction is offered in Azerbaijani, English, Russian and Turkish, and applicants must demonstrate proficiency in the chosen language of instruction.",
+    "english_proficiency": "For SAT-based admission to English-taught programmes, IELTS Academic 6.0 or TOEFL iBT 75 is required. For general international admission, UNEC requires an English-language proficiency document but publishes no numeric minimum score; proficiency may also be assessed through an interview.",
+    "english_proficiency_requirements": [
+      {
+        "minimum_overall_score": "6.0",
+        "minimum_section_scores": {},
+        "notes": "Required for SAT-based admission to English-taught programmes; no numeric minimum is published for the general document-based international route.",
+        "test_name": "IELTS Academic"
+      },
+      {
+        "minimum_overall_score": "75",
+        "minimum_section_scores": {},
+        "notes": "Required for SAT-based admission to English-taught programmes; alternatives may be assessed through an interview.",
+        "test_name": "TOEFL iBT"
+      }
+    ],
+    "important_dates": [
+      {
+        "date_range": "25 May 2026",
+        "event": "International applications open — Fall 2026/2027 intake"
+      },
+      {
+        "date_range": "30 September 2026",
+        "event": "International application deadline — Fall 2026/2027 intake (extended)"
+      },
+      {
+        "date_range": "15 September 2026",
+        "event": "Classes begin — 2026/2027 academic year"
+      },
+      {
+        "date_range": "30 January 2027",
+        "event": "International application deadline — Spring 2027 intake"
+      },
+      {
+        "date_range": "15 October 2027",
+        "event": "International application deadline — Fall 2027/2028 intake (provisional)"
+      },
+      {
+        "date_range": "April 2027 (2026 examination held 19 April 2026)",
+        "event": "Local undergraduate Stage 1 school-leaving examination"
+      },
+      {
+        "date_range": "June–July 2027 (2026 examinations held 7 June and 5 July 2026)",
+        "event": "Local undergraduate Stage 2 admission examinations"
+      },
+      {
+        "date_range": "Late August–early September 2027 (2026 window: 28 August–8 September 2026)",
+        "event": "UNEC bachelor document submission for local applicants"
+      },
+      {
+        "date_range": "February 2027 (2026 examination held 15 February 2026)",
+        "event": "SEC master's admission examination"
+      },
+      {
+        "date_range": "June 2027 (2025 cycle examination held in June 2025)",
+        "event": "Doctoral foreign-language examination"
+      }
+    ],
+    "merit_selection_criteria": {
+      "doctoral": {
+        "criteria": "A master's degree or equivalent is required. Applicants must pass the SEC foreign-language examination with at least 25 points, then the philosophy and specialty examinations; academic publications, research potential and an interview may also be considered.",
+        "entrance_exam": "SEC foreign-language examination (minimum 25 points), followed by philosophy and specialty examinations.",
+        "interview_required": true,
+        "streams": {
+          "full_time": "3 years",
+          "part_time": "4 years"
+        },
+        "weightings": {}
+      },
+      "postgraduate": {
+        "criteria": "A bachelor's degree is required. Local applicants are ranked by the SEC graduate admission examination and their ordered specialty choices; international applicants are assessed on their bachelor's diploma, transcript and English-language proficiency document.",
+        "entrance_exam": "SEC paper-based master's admission examination: 50 logic questions, 25 foreign-language questions and 25 computer-science questions; 100 marks; 3 hours.",
+        "interview_required": false,
+        "streams": {
+          "MBA": "UNEC Business School MBA specialisations, full-time",
+          "standard_master": "1.5–2-year academic master's programmes"
+        },
+        "weightings": {
+          "computer_science": "25 questions",
+          "foreign_language": "25 questions",
+          "logic": "50 questions",
+          "maximum_score": 100
+        }
+      },
+      "undergraduate": {
+        "criteria": "Local applicants compete on the SEC centralized examination score (maximum 700). UNEC's 2026 state-order minimum cutoffs ranged from 217.2 to 635.1, with an average of about 422; paid seats are ranked separately. International applicants are assessed on prior academic documents and, where needed, an interview.",
+        "entrance_exam": "SEC/DİM two-stage centralized admission examination: Stage 1 — 85 questions, 300 points; Stage 2 — 90 tasks, 400 points. Group V is admitted on Stage 1 results only.",
+        "interview_required": null,
+        "streams": {
+          "Group I": "Mathematics, Physics, Chemistry — engineering, IT, computer science, food and industrial engineering",
+          "Group II": "Mathematics, Geography, History — economics, finance, accounting, business, management, marketing, statistics, tourism",
+          "Group III": "Azerbaijani/Russian language, History, Literature — international relations and social work",
+          "Group IV": "Biology, Chemistry, Physics — ecology",
+          "Group V": "Design — competition based on Stage 1 results only"
+        },
+        "weightings": {
+          "stage_1_max": 300,
+          "stage_1_subjects": "Azerbaijani/Russian language 30 questions, foreign language 30 questions, mathematics 25 questions",
+          "stage_2_max": 400,
+          "total_max": 700
+        }
+      }
+    }
+  },
+  "college_name": "Azerbaijan State University of Economics (UNEC)",
+  "country": "Azerbaijan",
+  "total": 13
+}

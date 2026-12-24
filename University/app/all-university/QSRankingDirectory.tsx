@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type SyntheticEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type SyntheticEvent } from 'react';
 import Image from 'next/image';
 import styles from './all-university.module.css';
 import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
@@ -19,6 +19,14 @@ type Ranking = {
   is_qs_ranked?: boolean;
   // QS publishes "=2" for a shared rank; the API splits it into rank + tied.
   tied?: boolean;
+  // "college" rows come from college_details (shown first); "qs" rows are the
+  // selected edition's ranking rows.
+  source?: 'qs' | 'college';
+  // College profiles can fall back to another ranking body (THE, ARWU, a
+  // regional/subject table) when the QS overall table has no row for them.
+  rank_label?: string;
+  rank_detail?: string;
+  score_label?: string;
 };
 
 type RankingResponse = {
@@ -27,8 +35,11 @@ type RankingResponse = {
   page: number;
   per_page: number;
   total_items: number;
+  college_total?: number;
+  qs_total?: number;
   total_pages: number;
   ranking_year: number;
+  available_years?: number[];
   cache: string;
 };
 
@@ -77,6 +88,7 @@ export default function QSRankingDirectory() {
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [country, setCountry] = useState('');
+  const [year, setYear] = useState('');
   const [rankBand, setRankBand] = useState('');
   const [scoreMin, setScoreMin] = useState('');
   const [profileFilters, setProfileFilters] = useState<ProfileFilters>(EMPTY_PROFILE_FILTERS);
@@ -87,24 +99,30 @@ export default function QSRankingDirectory() {
 
   const writeURL = useCallback((
     method: 'pushState' | 'replaceState' = 'replaceState',
-    overrides: { dataset?: 'qs' | 'all'; page?: number } = {},
+    overrides: { dataset?: 'qs' | 'all'; page?: number; year?: string } = {},
   ) => {
     const selectedDataset = overrides.dataset ?? dataset;
     const selectedPage = overrides.page ?? page;
+    const selectedYear = overrides.year ?? year;
     const params = new URLSearchParams();
     params.set('dataset', selectedDataset);
     params.set('page', String(selectedPage));
     if (search) params.set('q', search);
     if (country) params.set('country', country);
     if (selectedDataset === 'qs') {
+      if (selectedYear) params.set('year', selectedYear);
       if (rankBand) params.set('rank', rankBand);
       if (scoreMin) params.set('score', scoreMin);
-      Object.entries(profileFilters).forEach(([key, value]) => {
-        if (value) params.set(key, value);
+      if (profileFilters.discipline) params.set('discipline', profileFilters.discipline);
+    } else {
+      // All colleges has no year selector; the QS part always follows the
+      // latest edition. The programme filters are the ones that belong here.
+      (['discipline', 'format', 'degree', 'special_program'] as const).forEach((key) => {
+        if (profileFilters[key]) params.set(key, profileFilters[key]);
       });
     }
     window.history[method](null, '', `/all-university?${params.toString()}`);
-  }, [dataset, page, search, country, rankBand, scoreMin, profileFilters]);
+  }, [dataset, page, search, country, year, rankBand, scoreMin, profileFilters]);
 
   useEffect(() => {
     const restoreFromURL = () => {
@@ -117,13 +135,14 @@ export default function QSRankingDirectory() {
       setSearchInput(restoredSearch);
       setSearch(restoredSearch);
       setCountry(params.get('country') || '');
-      setRankBand(params.get('rank') || '');
-      setScoreMin(params.get('score') || '');
+      setYear(restoredDataset === 'qs' ? params.get('year') || '' : '');
+      setRankBand(restoredDataset === 'qs' ? params.get('rank') || '' : '');
+      setScoreMin(restoredDataset === 'qs' ? params.get('score') || '' : '');
       setProfileFilters({
         discipline: params.get('discipline') || '',
-        format: params.get('format') || '',
-        degree: params.get('degree') || '',
-        special_program: params.get('special_program') || '',
+        format: restoredDataset === 'all' ? params.get('format') || '' : '',
+        degree: restoredDataset === 'all' ? params.get('degree') || '' : '',
+        special_program: restoredDataset === 'all' ? params.get('special_program') || '' : '',
       });
       setData(null);
       setLoading(true);
@@ -137,14 +156,6 @@ export default function QSRankingDirectory() {
   useEffect(() => {
     if (urlReady) writeURL('replaceState');
   }, [urlReady, writeURL]);
-
-  // While the complete directory is being populated, refresh its MongoDB
-  // count/cards automatically. Users do not need to reload the page.
-  useEffect(() => {
-    if (dataset !== 'all') return;
-    const timer = window.setInterval(() => setRefreshTick((value) => value + 1), 30_000);
-    return () => window.clearInterval(timer);
-  }, [dataset]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -165,17 +176,23 @@ export default function QSRankingDirectory() {
     const params = new URLSearchParams({ page: String(page), limit: String(PAGE_SIZE) });
     if (search) params.set('search', search);
     if (country) params.set('country', country);
+    if (dataset === 'qs' && year) params.set('year', year);
     if (dataset === 'qs' && rankBand) {
       const [rankMin, rankMax] = rankBand.split('-');
       params.set('rank_min', rankMin);
       if (rankMax) params.set('rank_max', rankMax);
     }
     if (dataset === 'qs' && scoreMin) params.set('score_min', scoreMin);
-    if (dataset === 'qs') Object.entries(profileFilters).forEach(([key, value]) => {
-      if (value) params.set(key, value);
-    });
+    if (dataset === 'qs') {
+      if (profileFilters.discipline) params.set('discipline', profileFilters.discipline);
+    } else {
+      (['discipline', 'format', 'degree', 'special_program'] as const).forEach((key) => {
+        if (profileFilters[key]) params.set(key, profileFilters[key]);
+      });
+    }
 
-    fetch(`${dataset === 'qs' ? '/api/qs-rankings' : '/api/all-universities'}?${params}`, { signal: controller.signal, cache: 'no-store' })
+    fetch(`${dataset === 'qs' ? '/api/qs-rankings' : '/api/all-universities'}?${params}`, {
+                credentials: 'include', signal: controller.signal, cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) throw new Error(safeApiErrorMessage(response.status));
         const body = await response.json();
@@ -191,12 +208,12 @@ export default function QSRankingDirectory() {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [urlReady, dataset, page, search, country, rankBand, scoreMin, profileFilters, refreshTick]);
+  }, [urlReady, dataset, page, search, country, year, rankBand, scoreMin, profileFilters, refreshTick]);
 
   // Only count filters that are actually rendered for the active dataset.
   const activeFilterCount = (dataset === 'qs'
-    ? [country, rankBand, scoreMin, ...Object.values(profileFilters)]
-    : [country]
+    ? [country, rankBand, scoreMin, profileFilters.discipline]
+    : [country, profileFilters.discipline, profileFilters.format, profileFilters.degree, profileFilters.special_program]
   ).filter(Boolean).length;
 
   const selectCountry = (value: string) => {
@@ -232,6 +249,15 @@ export default function QSRankingDirectory() {
     setPage(1);
   };
 
+  const selectYear = (nextYear: string) => {
+    if (nextYear === year) return;
+    setLoading(true);
+    setError('');
+    setYear(nextYear);
+    setPage(1);
+    writeURL('pushState', { page: 1, year: nextYear });
+  };
+
   const setProfileFilter = (key: ProfileFilterKey, value: string) => {
     setLoading(true);
     setError('');
@@ -255,13 +281,14 @@ export default function QSRankingDirectory() {
     if (nextDataset === dataset) return;
     // QS-only filters do not exist on the directory endpoint; keeping them
     // selected silently returned an empty page after switching datasets.
-    window.history.pushState(null, '', `/all-university?dataset=${nextDataset}&page=1`);
+    writeURL('pushState', { dataset: nextDataset, page: 1, year: '' });
     setDataset(nextDataset);
     setPage(1);
     setData(null);
     setLoading(true);
     setError('');
     setCountry('');
+    setYear('');
     setRankBand('');
     setScoreMin('');
     setProfileFilters(EMPTY_PROFILE_FILTERS);
@@ -271,16 +298,16 @@ export default function QSRankingDirectory() {
     <main className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>{dataset === 'qs' ? 'QS WORLD UNIVERSITY RANKINGS' : 'GLOBAL UNIVERSITY DIRECTORY'}</p>
-          <h1>{dataset === 'qs' ? "Explore the world's ranked universities" : "Explore the complete university directory"}</h1>
-          <p>{dataset === 'qs' ? `Search all ${data?.total_items?.toLocaleString() || '1,504'} ranked institutions, with official QS rank, score, location and logo.` : `Search all ${data?.total_items?.toLocaleString() || '7,430'} QS directory institutions, including universities without a published QS world rank.`}</p>
+          <p className={styles.eyebrow}>{dataset === 'qs' ? 'QS WORLD UNIVERSITY RANKINGS' : 'COLLEGE DIRECTORY'}</p>
+          <h1>{dataset === 'qs' ? "Explore the world's ranked universities" : 'Explore all colleges'}</h1>
+          <p>{dataset === 'qs' ? `Search all ${data?.total_items?.toLocaleString() || '1,504'} ranked institutions, with official QS rank, score, location and logo.` : `Our ${data?.college_total?.toLocaleString() || '—'} detailed college profiles come first, followed by ${data?.qs_total?.toLocaleString() || '—'} QS-ranked universities for QS ${data?.ranking_year || year || '—'}.`}</p>
         </div>
       </section>
 
       <section className={styles.directory}>
         <div className={styles.datasetTabs} aria-label="University dataset">
           <button className={dataset === 'qs' ? styles.activeDataset : ''} onClick={() => selectDataset('qs')}>QS ranked</button>
-          <button className={dataset === 'all' ? styles.activeDataset : ''} onClick={() => selectDataset('all')}>All universities</button>
+          <button className={dataset === 'all' ? styles.activeDataset : ''} onClick={() => selectDataset('all')}>All colleges</button>
         </div>
         <div className={styles.toolbar}>
           <label className={styles.searchBox}>
@@ -301,6 +328,24 @@ export default function QSRankingDirectory() {
             <option value="">All countries</option>
             {(data?.countries || []).map((name) => <option key={name} value={name}>{name}</option>)}
           </select>
+          {dataset === 'qs' && (
+            <select
+              className={styles.countrySelect}
+              value={year || (data?.ranking_year ? String(data.ranking_year) : '')}
+              onChange={(event) => selectYear(event.target.value)}
+              aria-label="Filter by ranking year"
+              title="Ranking year"
+            >
+              {(data?.available_years?.length
+                ? data.available_years
+                : data?.ranking_year
+                  ? [data.ranking_year]
+                  : []
+              ).map((value) => (
+                <option key={value} value={String(value)}>QS {value}</option>
+              ))}
+            </select>
+          )}
           <div className={styles.resultCount}>
             <strong>{data?.total_items?.toLocaleString() || 0}</strong>
             <span>results</span>
@@ -324,12 +369,12 @@ export default function QSRankingDirectory() {
               </select></label>
             </details>}
 
-            {dataset === 'qs' && <details open className={styles.filterGroup}>
+            <details open className={styles.filterGroup}>
               <summary>Discipline</summary>
               <select aria-label="Discipline" value={profileFilters.discipline} onChange={(event) => setProfileFilter('discipline', event.target.value)}>
                 <option value="">All disciplines</option>{FILTER_OPTIONS.discipline.map((value) => <option key={value}>{value}</option>)}
               </select>
-            </details>}
+            </details>
 
             <details open className={styles.filterGroup}>
               <summary>Location</summary>
@@ -338,7 +383,7 @@ export default function QSRankingDirectory() {
               </select>
             </details>
 
-            {dataset === 'qs' && ([
+            {dataset === 'all' && ([
               ['format', 'Format', 'All formats'],
               ['degree', 'Degree', 'All degrees'],
               ['special_program', 'Special Programmes', 'All programmes'],
@@ -352,52 +397,79 @@ export default function QSRankingDirectory() {
               </details>
             ))}
 
-            <div className={styles.filterMeta}><span>{dataset === 'qs' ? `QS ${data?.ranking_year || 2027}` : 'QS directory'}</span><span>{PAGE_SIZE} per page</span></div>
+            <div className={styles.filterMeta}><span>{dataset === 'qs' ? `QS ${data?.ranking_year || 2027}` : 'College profiles + QS rankings'}</span><span>{PAGE_SIZE} per page</span></div>
           </aside>
 
           <div className={styles.results} aria-live="polite">
             {error && <div className={styles.error} role="alert">{error} <button type="button" onClick={() => { setLoading(true); setError(''); setRefreshTick((tick) => tick + 1); }}>Retry</button></div>}
             {loading ? (
-              <div className={styles.loading}>Loading {dataset === 'qs' ? 'QS ranked' : 'all'} universities…</div>
+              <div className={styles.loading}>Loading {dataset === 'qs' ? 'QS ranked universities' : 'colleges'}…</div>
             ) : data?.items.length ? (
               <>
                 <div className={styles.cards}>
-                  {data.items.map((university) => (
-                    <article className={styles.card} key={`${university.ranking_year}-${university.inner_url || university.name}`}>
-                      <div className={styles.rankPanel}>
-                        <span>{hasPublishedRank(university) ? 'Rank' : 'Directory'}</span>
-                        <strong>{hasPublishedRank(university) ? displayRank(university.rank) : '—'}</strong>
-                        {university.tied && hasPublishedRank(university) && <em className={styles.tieBadge}>tied</em>}
-                        <div><small>{hasPublishedRank(university) ? 'Overall score' : 'Ranking status'}</small><b>{hasPublishedRank(university) ? (university.score && university.score !== 'n/a' ? university.score : '—') : 'Not ranked'}</b></div>
-                      </div>
-                      <div className={styles.cardBody}>
-                        <div className={styles.identity}>
-                          <Image
-                            src={university.logo_path || DEFAULT_LOGO}
-                            alt={`${university.name} logo`}
-                            width={80}
-                            height={80}
-                            onError={(event: SyntheticEvent<HTMLImageElement>) => { event.currentTarget.src = DEFAULT_LOGO; }}
-                          />
+                  {data.items.map((university) => {
+                    const isCollege = university.source === 'college';
+                    const published = hasPublishedRank(university);
+                    const hasScore = Boolean(university.score && university.score !== 'n/a');
+                    const rankLabel = isCollege
+                      ? (university.rank_label || 'College rank')
+                      : published ? 'Rank' : 'Directory';
+                    const scoreLabel = isCollege
+                      ? (university.score_label || 'Overall score')
+                      : 'Overall score';
+                    const rankText = published ? displayRank(university.rank) : '—';
+                    return (
+                      <article className={styles.card} key={`${university.source || 'qs'}-${university.ranking_year}-${university.inner_url || university.name}`}>
+                        <div className={styles.rankPanel}>
+                          <span>{rankLabel}</span>
+                          <strong className={rankText.length >= 6 ? styles.rankBand : undefined}>{rankText}</strong>
+                          {isCollege
+                            ? <em className={styles.tieBadge}>College profile</em>
+                            : university.tied && published && <em className={styles.tieBadge}>tied</em>}
                           <div>
-                            <h2>{university.name}</h2>
-                            <p><span aria-hidden="true">⌖</span> {university.location || university.country || 'Location unavailable'}</p>
-                            <div className={styles.cardActions}>
-                              <a href={`/qs/viewdetails/${encodeURIComponent(university.name)}`}>View details</a>
-                              {university.inner_url && (
-                                <a href={university.inner_url} target="_blank" rel="noreferrer">Explore QS ↗</a>
-                              )}
-                            </div>
+                            <small>{isCollege ? scoreLabel : published ? 'Overall score' : 'Ranking status'}</small>
+                            <b>{isCollege
+                              ? (hasScore ? university.score : 'Not published')
+                              : published ? (hasScore ? university.score : '—') : 'Not ranked'}</b>
                           </div>
                         </div>
-                        <div className={styles.scoreStrip}>
-                          <div><span>QS world rank</span><strong>{hasPublishedRank(university) ? displayRank(university.rank) : 'Not published'}</strong></div>
-                          <div><span>Overall score</span><strong>{hasPublishedRank(university) && university.score && university.score !== 'n/a' ? university.score : 'Not published'}</strong></div>
-                          <div><span>Country</span><strong>{university.country || '—'}</strong></div>
+                        <div className={styles.cardBody}>
+                          <div className={styles.identity}>
+                            <Image
+                              src={university.logo_path || DEFAULT_LOGO}
+                              alt={`${university.name} logo`}
+                              width={80}
+                              height={80}
+                              onError={(event: SyntheticEvent<HTMLImageElement>) => { event.currentTarget.src = DEFAULT_LOGO; }}
+                            />
+                            <div>
+                              <h2>{university.name}</h2>
+                              <p><span aria-hidden="true">⌖</span> {university.location || university.country || 'Location unavailable'}</p>
+                              {isCollege && university.rank_detail && (
+                                <p className={styles.rankDetail}>{university.rank_detail}</p>
+                              )}
+                              <div className={styles.cardActions}>
+                                {university.inner_url && (
+                                  <a
+                                    href={university.inner_url}
+                                    target={isCollege ? undefined : '_blank'}
+                                    rel={isCollege ? undefined : 'noreferrer'}
+                                  >
+                                    {isCollege ? 'View college profile ↗' : 'Explore QS ↗'}
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                          <div className={styles.scoreStrip}>
+                            <div><span>{isCollege ? rankLabel : 'QS world rank'}</span><strong>{published ? displayRank(university.rank) : 'Not published'}</strong></div>
+                            <div><span>{scoreLabel}</span><strong>{hasScore ? university.score : 'Not published'}</strong></div>
+                            <div><span>Country</span><strong>{university.country || '—'}</strong></div>
+                          </div>
                         </div>
-                      </div>
-                    </article>
-                  ))}
+                      </article>
+                    );
+                  })}
                 </div>
 
                 {data.total_pages > 1 && (

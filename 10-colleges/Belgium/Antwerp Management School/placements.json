@@ -1,0 +1,481 @@
+{
+  "average_package": null,
+  "average_starting_salary": null,
+  "branch_or_program_breakdown": [],
+  "career_destinations": [
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": "Accenture, McKinsey \u0026 Company, KPMG, delaware, Deloitte",
+      "percent": null,
+      "percentage": null,
+      "sector": "Consulting",
+      "students_count": null,
+      "year": 2026
+    },
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": null,
+      "percent": null,
+      "percentage": null,
+      "sector": "Business analysis / analyst roles",
+      "students_count": null,
+      "year": 2026
+    },
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": null,
+      "percent": null,
+      "percentage": null,
+      "sector": "Trainee programs",
+      "students_count": null,
+      "year": 2026
+    },
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": null,
+      "percent": null,
+      "percentage": null,
+      "sector": "Project management",
+      "students_count": null,
+      "year": 2026
+    },
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": null,
+      "percent": null,
+      "percentage": null,
+      "sector": "General management",
+      "students_count": null,
+      "year": 2026
+    }
+  ],
+  "companies_visited": null,
+  "conflicts": [],
+  "country": "Belgium",
+  "data_as_of": "2026",
+  "data_sources": [
+    {
+      "title": "Career opportunities - 90% of graduates employed within three months; 80+ talent partner employers",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/career-opportunities"
+    },
+    {
+      "title": "Career Services - Talent partners list and career support approach",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/career-management"
+    },
+    {
+      "title": "Master in Management - 90% employment within three months, career paths and consulting bootcamp companies",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/program/master-management"
+    },
+    {
+      "title": "AMS Alumni - 26,000+ alumni in 110 countries",
+      "type": "official",
+      "url": "https://www.antwerpmanagementschool.be/en/alumni"
+    },
+    {
+      "title": "Master in Management brochure landing page - career paths",
+      "type": "official",
+      "url": "https://study.antwerpmanagementschool.be/download-brochure-master-management"
+    }
+  ],
+  "employment_rate_percent": 90,
+  "employment_statistics_3year": [
+    {
+      "academic_year": "2025-2026",
+      "employment_rate_percent": 90,
+      "source_url": "https://www.antwerpmanagementschool.be/en/program/master-management",
+      "year": 2026
+    },
+    {
+      "academic_year": "2024-2025",
+      "employment_rate_percent": null,
+      "year": 2025
+    },
+    {
+      "academic_year": "2023-2024",
+      "employment_rate_percent": null,
+      "year": 2024
+    }
+  ],
+  "gender_based_placements": [],
+  "graduates_employed": null,
+  "graduates_surveyed": null,
+  "highest_package": null,
+  "highlights_summary": "Antwerp Management School reports that 90% of its graduates find a job within three months of graduation, a figure published on both its Career Services career-opportunities page and its Master in Management program page. Career Services engages 80+ AMS Talent Partner Employers through career fairs held each semester, sector nights, company visits, case workshops and networking events. The alumni community counts 26,000+ graduates across 110 countries. Published career paths for Master in Management graduates include consulting, analyst roles, trainee programs, project management and general management, with a Consulting Skills Bootcamp featuring Accenture, McKinsey \u0026 Company, KPMG, delaware and Deloitte. The listed companies are the institution's published talent partners and bootcamp contributors from the preceding year; they are not a volume-ranked placement list. No official placement report with per-year placed-student counts, offer counts or salary distributions is published, so those fields are null.",
+  "institution_name": "Antwerp Management School",
+  "institution_type": "Autonomous postgraduate business school of the University of Antwerp",
+  "latest_year": 2026,
+  "lowest_package": null,
+  "median_package": null,
+  "median_starting_salary": null,
+  "multi_year_history": [
+    {
+      "academic_year": "2025-2026",
+      "companies_count": 80,
+      "employment_rate_percent": 90,
+      "placement_rate_percent": 90,
+      "source_url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/career-opportunities",
+      "year": 2026
+    },
+    {
+      "academic_year": "2024-2025",
+      "companies_count": null,
+      "employment_rate_percent": null,
+      "placement_rate_percent": null,
+      "year": 2025
+    },
+    {
+      "academic_year": "2023-2024",
+      "companies_count": null,
+      "employment_rate_percent": null,
+      "placement_rate_percent": null,
+      "year": 2024
+    }
+  ],
+  "new_recruiters": null,
+  "notable_achievements_callout": "90% of AMS graduates find a job within three months of graduation, supported by a network of 80+ talent partner employers.",
+  "placement_definition": "Graduates who find a job within three months of completing their master's degree, as stated by Antwerp Management School Career Services.",
+  "placement_rate_percent": 90,
+  "placement_statistics_3year": [
+    {
+      "academic_year": "2025-2026",
+      "average_package": null,
+      "companies_count": 80,
+      "employment_rate_percent": 90,
+      "highest_package": null,
+      "median_package": null,
+      "mode": null,
+      "placed_students": null,
+      "placement_rate_percent": 90,
+      "source_url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/career-opportunities",
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2026
+    },
+    {
+      "academic_year": "2024-2025",
+      "average_package": null,
+      "companies_count": null,
+      "employment_rate_percent": null,
+      "highest_package": null,
+      "median_package": null,
+      "mode": null,
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2025
+    },
+    {
+      "academic_year": "2023-2024",
+      "average_package": null,
+      "companies_count": null,
+      "employment_rate_percent": null,
+      "highest_package": null,
+      "median_package": null,
+      "mode": null,
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2024
+    }
+  ],
+  "placements": {
+    "average_package": null,
+    "average_starting_salary": null,
+    "branch_or_program_breakdown": [],
+    "career_destinations": [],
+    "companies_visited": null,
+    "data_sources": [
+      "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/career-opportunities",
+      "https://www.antwerpmanagementschool.be/en/career-management",
+      "https://www.antwerpmanagementschool.be/en/program/master-management",
+      "https://www.antwerpmanagementschool.be/en/alumni"
+    ],
+    "employment_rate_percent": 90,
+    "employment_statistics_3year": [
+      {
+        "academic_year": "2025-2026",
+        "employment_rate_percent": 90,
+        "source_url": "https://www.antwerpmanagementschool.be/en/program/master-management",
+        "year": 2026
+      },
+      {
+        "academic_year": "2024-2025",
+        "employment_rate_percent": null,
+        "year": 2025
+      },
+      {
+        "academic_year": "2023-2024",
+        "employment_rate_percent": null,
+        "year": 2024
+      }
+    ],
+    "gender_based_placements": [],
+    "graduates_employed": null,
+    "graduates_surveyed": null,
+    "highest_package": null,
+    "highlights_summary": "Official AMS pages report that 90% of graduates find a job within three months of graduation and that the school works with 80+ talent partner employers each semester. Company names are drawn from the official talent-partner and consulting-bootcamp lists; no per-year placement counts or salary figures are published.",
+    "latest_year": 2026,
+    "median_package": null,
+    "median_starting_salary": null,
+    "multi_year_history": [
+      {
+        "academic_year": "2025-2026",
+        "companies_count": 80,
+        "employment_rate_percent": 90,
+        "placement_rate_percent": 90,
+        "year": 2026
+      },
+      {
+        "academic_year": "2024-2025",
+        "employment_rate_percent": null,
+        "placement_rate_percent": null,
+        "year": 2025
+      },
+      {
+        "academic_year": "2023-2024",
+        "employment_rate_percent": null,
+        "placement_rate_percent": null,
+        "year": 2024
+      }
+    ],
+    "placement_rate_percent": 90,
+    "placement_statistics_3year": [
+      {
+        "academic_year": "2025-2026",
+        "companies_count": 80,
+        "employment_rate_percent": 90,
+        "placement_rate_percent": 90,
+        "source_url": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/career-opportunities",
+        "year": 2026
+      },
+      {
+        "academic_year": "2024-2025",
+        "employment_rate_percent": null,
+        "placement_rate_percent": null,
+        "year": 2025
+      },
+      {
+        "academic_year": "2023-2024",
+        "employment_rate_percent": null,
+        "placement_rate_percent": null,
+        "year": 2024
+      }
+    ],
+    "salary_comparison": [],
+    "salary_currency": "EUR",
+    "sector_breakdown": [
+      {
+        "key_companies": "Accenture, McKinsey \u0026 Company, KPMG, delaware, Deloitte",
+        "sector": "Consulting",
+        "year": 2026
+      },
+      {
+        "key_companies": null,
+        "sector": "Business analysis / analyst roles",
+        "year": 2026
+      },
+      {
+        "key_companies": null,
+        "sector": "Trainee programs",
+        "year": 2026
+      },
+      {
+        "key_companies": null,
+        "sector": "Project management",
+        "year": 2026
+      },
+      {
+        "key_companies": null,
+        "sector": "General management",
+        "year": 2026
+      }
+    ],
+    "top_employers": [
+      "Accenture",
+      "Deloitte",
+      "EY",
+      "KPMG",
+      "PwC",
+      "AB InBev",
+      "Atlas Copco",
+      "ING",
+      "KBC",
+      "Umicore",
+      "Unilever",
+      "Procter \u0026 Gamble",
+      "Microsoft",
+      "Coca-Cola",
+      "DHL",
+      "DEME",
+      "SD Worx",
+      "Johnson \u0026 Johnson",
+      "GSK",
+      "Colruyt Group",
+      "Port of Antwerp International",
+      "Infosys",
+      "Odoo"
+    ],
+    "top_recruiters": [
+      "Accenture",
+      "Deloitte",
+      "EY",
+      "KPMG",
+      "PwC",
+      "McKinsey \u0026 Company",
+      "delaware",
+      "AB InBev",
+      "Atlas Copco",
+      "ING",
+      "KBC",
+      "AXA",
+      "Umicore",
+      "Unilever",
+      "Procter \u0026 Gamble",
+      "Microsoft",
+      "Coca-Cola",
+      "DHL",
+      "DEME",
+      "SD Worx",
+      "Johnson \u0026 Johnson",
+      "GSK",
+      "Colruyt Group",
+      "Port of Antwerp International",
+      "Hilti",
+      "Infosys",
+      "Mazars",
+      "Cartamundi",
+      "Odoo",
+      "Arthur D. Little"
+    ],
+    "total_offers": null,
+    "total_registered_students": null,
+    "total_students_placed": null
+  },
+  "primary_source": "https://www.antwerpmanagementschool.be/en/overview-ftm/belgium-for-international-students/career-opportunities",
+  "reporting_batch_or_year": "2026",
+  "salary_comparison": [],
+  "salary_currency": "EUR",
+  "sector_breakdown": [
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": "Accenture, McKinsey \u0026 Company, KPMG, delaware, Deloitte",
+      "percent": null,
+      "percentage": null,
+      "sector": "Consulting",
+      "students_count": null,
+      "year": 2026
+    },
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": null,
+      "percent": null,
+      "percentage": null,
+      "sector": "Business analysis / analyst roles",
+      "students_count": null,
+      "year": 2026
+    },
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": null,
+      "percent": null,
+      "percentage": null,
+      "sector": "Trainee programs",
+      "students_count": null,
+      "year": 2026
+    },
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": null,
+      "percent": null,
+      "percentage": null,
+      "sector": "Project management",
+      "students_count": null,
+      "year": 2026
+    },
+    {
+      "companies": null,
+      "companies_count": null,
+      "key_companies": null,
+      "percent": null,
+      "percentage": null,
+      "sector": "General management",
+      "students_count": null,
+      "year": 2026
+    }
+  ],
+  "top_employers": [
+    "Accenture",
+    "Deloitte",
+    "EY",
+    "KPMG",
+    "PwC",
+    "AB InBev",
+    "Atlas Copco",
+    "ING",
+    "KBC",
+    "Umicore",
+    "Unilever",
+    "Procter \u0026 Gamble",
+    "Microsoft",
+    "Coca-Cola",
+    "DHL",
+    "DEME",
+    "SD Worx",
+    "Johnson \u0026 Johnson",
+    "GSK",
+    "Colruyt Group",
+    "Port of Antwerp International",
+    "Infosys",
+    "Odoo"
+  ],
+  "top_recruiters": [
+    "Accenture",
+    "Deloitte",
+    "EY",
+    "KPMG",
+    "PwC",
+    "McKinsey \u0026 Company",
+    "delaware",
+    "AB InBev",
+    "Atlas Copco",
+    "ING",
+    "KBC",
+    "AXA",
+    "Umicore",
+    "Unilever",
+    "Procter \u0026 Gamble",
+    "Microsoft",
+    "Coca-Cola",
+    "DHL",
+    "DEME",
+    "SD Worx",
+    "Johnson \u0026 Johnson",
+    "GSK",
+    "Colruyt Group",
+    "Port of Antwerp International",
+    "Hilti",
+    "Infosys",
+    "Mazars",
+    "Cartamundi",
+    "Odoo",
+    "Arthur D. Little"
+  ],
+  "total_offers": null,
+  "total_registered_students": null,
+  "total_students_placed": null,
+  "total": 30
+}

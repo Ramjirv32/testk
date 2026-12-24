@@ -32,12 +32,12 @@ interface ResultDetail {
 export default function MBTIResultDetailPage() {
     const router = useRouter();
     const params = useParams();
-    const { user, token, isLoading } = useAuth();
+    const { user, token, isLoading, canAccessAdmin } = useAuth();
     const [result, setResult] = useState<ResultDetail | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!isLoading && !user) {
+        if (!isLoading && (!user || !canAccessAdmin())) {
             router.push('/login');
             return;
         }
@@ -45,15 +45,13 @@ export default function MBTIResultDetailPage() {
         if (user && token && params.id) {
             fetchResultDetail();
         }
-    }, [user, token, isLoading, params.id]);
+    }, [user, token, isLoading, canAccessAdmin, params.id]);
 
     const fetchResultDetail = async () => {
         setLoading(true);
         try {
-            const response = await adminFetch(`${API_URL}/api/admin/test-result/${params.id}?test_type=mvti`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+            const response = await adminFetch(`${API_URL}/api/admin/mbti/result/${params.id}`, {
+                headers: {},
             });
 
             if (response.ok) {

@@ -7,6 +7,12 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 )
 
+func TestPasswordResetLinkExpiresAfterTenMinutes(t *testing.T) {
+	if passwordResetLifetime != 10*time.Minute {
+		t.Fatalf("reset link lifetime = %s, want 10m", passwordResetLifetime)
+	}
+}
+
 func TestPasswordResetUpdateConsumesTokenWithoutChangingActiveStatus(t *testing.T) {
 	now := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
 	filter := passwordResetFilter("sha256-digest", now)

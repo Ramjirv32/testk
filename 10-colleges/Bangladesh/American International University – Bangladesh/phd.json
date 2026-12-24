@@ -1,0 +1,46 @@
+{
+  "university": "American International University-Bangladesh (AIUB)",
+  "country": "Bangladesh",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 0,
+  "programs": [],
+  "funding_overview": [
+    "AIUB does not currently offer any PhD or doctoral programs and therefore has no institution-wide doctoral funding or fellowship scheme.",
+    "AIUB is a private university in Bangladesh. Under the Private University Act 2010, private universities in Bangladesh have not been authorized to award PhD degrees; only public universities may do so.",
+    "On 17 August 2026 the Minister of Education, at the QS Bangladesh Forum 2026 hosted by AIUB, announced that initiatives would soon be taken to introduce PhD programs at private universities. As of the verification date no such program exists at AIUB.",
+    "AIUB does not award its own PhDs but has partnership arrangements enabling doctoral study elsewhere: a renewed MoA with the Asian Institute of Technology (AIT), Thailand (signed 15 November 2023) supports AIUB faculty and graduates pursuing doctoral degrees at AIT, including financial assistance; similar MoUs exist with Amity University Tashkent and Kimyo International University for doctoral study support.",
+    "Past external route: the LPU-AIUB PhD Scholarship Program (2020, intake January 2021) offered AIUB academic/administrative employees 10 scholarships (2 at 100% and 8 at 50% tuition waiver) for PhD programs awarded by Lovely Professional University (LPU), India — i.e., a PhD from LPU, not from AIUB."
+  ],
+  "notes": "AIUB does not offer any PhD, DPhil, EngD, MD-PhD, or Integrated PhD programs as of the verification date, so total_programs is 0. This is not a partial list: the official AIUB 'General Information / Degrees Offered at Present' page and the official 'Tuition Fee' page (effective Fall 2026-27) both enumerate every degree the university awards across all five faculties (FASS, FBA, FE, FHLS, FST) and list only undergraduate and taught postgraduate (master's) programs; no doctoral route appears at the faculty level or by any other naming convention. The reason is regulatory: AIUB is a private university and Bangladeshi private universities are not yet permitted to confer PhD degrees (only the Education Minister's August 2026 announcement signals future plans). The only 'PhD' references associated with AIUB are (a) external partner universities (AIT Thailand, LPU India, Amity University Tashkent, Kimyo International University) where AIUB faculty/graduates may pursue doctorates awarded by those institutions, and (b) a third-party aggregator (academicjobs.com) that speculates about AIUB 'PhD programs' without official confirmation — this claim is unverified and contradicted by AIUB's own official program and fee listings. The official site is in English. partial_list: false.",
+  "sources": [
+    "https://www.aiub.edu/about/general-information",
+    "https://www.aiub.edu/tuition-fee",
+    "https://www.aiub.edu/admission",
+    "https://www.aiub.edu/faculties/fass/programs/graduate",
+    "https://www.aiub.edu/faculties/engg/departments/eee/program/graduate-program/admission",
+    "https://www.tbsnews.net/economy/corporates/aiub-hosts-first-qs-bangladesh-forum-2026-education-minister-announces-phd-plans",
+    "http://demo.aiub.edu/aiub-hosts-the-first-ever-qs-bangladesh-forum-2026",
+    "http://aiub.edu/Files/Uploads/notice_lpu-phd-scholarship-2020.pdf",
+    "http://www.aiub.edu/Files/Uploads/lpu-aiub-phd-scholarship-program-2020_additional-details.pdf",
+    "http://aiub.edu/Files/Uploads/sdg17.pdf",
+    "https://www.academicjobs.com/employers/american-international-university-bangladesh/5792/phd-program"
+  ],
+  "rankings": {
+    "qs": null,
+    "us_news": null,
+    "the": null
+  }
+}

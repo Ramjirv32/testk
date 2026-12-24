@@ -7,9 +7,10 @@ import { CollegeData } from '../types';
 interface DepartmentsTabProps {
   college: CollegeData;
   richDepartments?: any[];
+  departmentsFile?: any;
 }
 
-export default function DepartmentsTab({ college, richDepartments = [] }: DepartmentsTabProps) {
+export default function DepartmentsTab({ college, richDepartments = [], departmentsFile }: DepartmentsTabProps) {
   // Use rich departments if available, else format raw string departments
   let rawDepts: any[] = [];
   if (Array.isArray(college?.departments)) {
@@ -22,12 +23,42 @@ export default function DepartmentsTab({ college, richDepartments = [] }: Depart
       rawDepts = obj.departments;
     }
   }
-  const displayDepts = Array.isArray(richDepartments) && richDepartments.length > 0
-    ? richDepartments.map(d => ({
+  // departments.json stores the hierarchy under `organization` as arrays:
+  // [name, type, parent, website]. Accept that shape as well as the richer
+  // object form used by older imports.
+  const orgFromFile =
+    (college as any)?.files?.['departments.json']?.organization ||
+    departmentsFile?.organization ||
+    (college as any)?.departments_file?.organization;
+  const fallbackRich = Array.isArray(orgFromFile)
+    ? orgFromFile.map((row: any) => {
+      if (Array.isArray(row)) {
+        return {
+          name: String(row[0] || ''),
+          tier: String(row[1] || ''),
+          parent: row[2] ?? null,
+          website: String(row[3] || ''),
+        };
+      }
+      return row;
+    })
+    : [];
+  const deptSource = fallbackRich.length > 0
+    ? fallbackRich.map((org: any) => {
+      const rich = (richDepartments || []).find(
+        (d: any) => String(d?.name || '').trim().toLowerCase() === String(org?.name || '').trim().toLowerCase(),
+      );
+      return { ...(rich || {}), ...org };
+    })
+    : (Array.isArray(richDepartments) ? richDepartments : []);
+
+  const displayDepts = Array.isArray(deptSource) && deptSource.length > 0
+    ? deptSource.map((d: any) => ({
       unit_id: d.unit_id || `DEP-${d.name || ''}`,
       name: d.name || String(d),
       slug: (d.slug || String(d.name || d)).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      tier: d.tier || 'DEPARTMENT',
+      tier: d.tier || d.type || 'DEPARTMENT',
+      website: d.website || d.url || '',
       hod_name: d.hod_name || 'not_available',
       established_year: d.established_year || 'not_available',
       faculty_count: d.faculty_count || 'not_available',
@@ -41,6 +72,7 @@ export default function DepartmentsTab({ college, richDepartments = [] }: Depart
           name: dName,
           slug: dName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
           tier: 'DEPARTMENT',
+          website: '',
           hod_name: 'not_available',
           established_year: 'not_available',
           faculty_count: 'not_available',
@@ -131,10 +163,12 @@ export default function DepartmentsTab({ college, richDepartments = [] }: Depart
             <thead>
               <tr style={{ background: '#070642', color: '#fff', textAlign: 'left' }}>
                 <th style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '700' }}>Department Name</th>
+                <th style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '700' }}>Type</th>
                 <th style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '700' }}>HOD</th>
                 <th style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '700' }}>Establishment Year</th>
                 <th style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '700' }}>Number of Faculty</th>
                 <th style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '700' }}>Student Strength</th>
+                <th style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '700' }}>Website</th>
               </tr>
             </thead>
             <tbody>
@@ -150,16 +184,24 @@ export default function DepartmentsTab({ college, richDepartments = [] }: Depart
                       }}
                     >
                       <td style={{ padding: '16px 20px', fontSize: '14px', fontWeight: '600', color: '#1e293b' }}>{dept.name}</td>
+                      <td style={{ padding: '16px 20px', fontSize: '14px', color: '#475569', textTransform: 'capitalize' }}>{formatDeptValue(dept.tier)}</td>
                       <td style={{ padding: '16px 20px', fontSize: '14px', color: '#475569' }}>{formatDeptValue(dept.hod_name)}</td>
                       <td style={{ padding: '16px 20px', fontSize: '14px', color: '#475569' }}>{formatDeptValue(dept.established_year)}</td>
                       <td style={{ padding: '16px 20px', fontSize: '14px', color: '#475569' }}>{formatDeptValue(dept.faculty_count)}</td>
                       <td style={{ padding: '16px 20px', fontSize: '14px', color: '#1e293b', fontWeight: '600' }}>{formatDeptValue(dept.student_strength)}</td>
+                      <td style={{ padding: '16px 20px', fontSize: '14px' }}>
+                        {dept.website ? (
+                          <a href={dept.website.startsWith('http') ? dept.website : `https://${dept.website}`} target="_blank" rel="noopener noreferrer" style={{ color: '#9a3197', fontWeight: 600 }}>
+                            Visit
+                          </a>
+                        ) : '-'}
+                      </td>
                     </tr>
                   );
                 })
               ) : (
                 <tr>
-                  <td colSpan={5} style={{ padding: '30px', textAlign: 'center', color: '#64748b', fontStyle: 'italic' }}>
+                  <td colSpan={7} style={{ padding: '30px', textAlign: 'center', color: '#64748b', fontStyle: 'italic' }}>
                     No departments available.
                   </td>
                 </tr>

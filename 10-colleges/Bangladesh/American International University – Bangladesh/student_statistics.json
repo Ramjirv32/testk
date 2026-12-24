@@ -1,0 +1,151 @@
+{
+  "college_name": "American International University-Bangladesh",
+  "country": "Bangladesh",
+  "student_statistics": {
+    "canonical_name": "American International University-Bangladesh",
+    "country": "Bangladesh",
+    "data": {
+      "student_demographics": {
+        "demographics_history_3yr": [
+          {
+            "phd_gender_breakdown": {
+              "female": 0,
+              "female_percent": null,
+              "male": 0,
+              "male_percent": null,
+              "total": 0
+            },
+            "phd_researchers": 0,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": 24,
+              "male": null,
+              "male_percent": 76,
+              "total": 987
+            },
+            "postgraduate_students": 987,
+            "total_students": 13515,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": 24,
+              "male": null,
+              "male_percent": 76,
+              "total": 12528
+            },
+            "undergraduate_students": 12528,
+            "year": 2026
+          },
+          {
+            "phd_gender_breakdown": {
+              "female": 0,
+              "female_percent": null,
+              "male": 0,
+              "male_percent": null,
+              "total": 0
+            },
+            "phd_researchers": 0,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "postgraduate_students": null,
+            "total_students": 13000,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "undergraduate_students": null,
+            "year": 2025
+          },
+          {
+            "phd_gender_breakdown": {
+              "female": 0,
+              "female_percent": null,
+              "male": 0,
+              "male_percent": null,
+              "total": 0
+            },
+            "phd_researchers": 0,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "undergraduate_students": null,
+            "year": 2024
+          }
+        ],
+        "full_time_students": null,
+        "gender_breakdown_by_level": {
+          "phd_researchers": {
+            "female": 0,
+            "female_percent": null,
+            "male": 0,
+            "male_percent": null,
+            "total": 0
+          },
+          "postgraduate": {
+            "female": null,
+            "female_percent": 24,
+            "male": null,
+            "male_percent": 76,
+            "total": 987
+          },
+          "undergraduate": {
+            "female": null,
+            "female_percent": 24,
+            "male": null,
+            "male_percent": 76,
+            "total": 12528
+          }
+        },
+        "gender_ratio": {
+          "female_percent": 24,
+          "male_percent": 76
+        },
+        "part_time_students": null,
+        "phd_researchers": 0,
+        "postgraduate_students": 987,
+        "state_diversity": {
+          "in_state": null,
+          "international": 890,
+          "out_of_state": null
+        },
+        "total_students": 13515,
+        "undergraduate_students": 12528
+      }
+    },
+    "data_sources": [
+      "https://www.aiub.edu/about/Why-Study-Here",
+      "https://www.aiub.edu/",
+      "https://www.aiub.edu/about/general-information",
+      "https://www.aiub.edu/sustainability/sdg5/2025-2026",
+      "https://en.wikipedia.org/wiki/American_International_University-Bangladesh",
+      "https://www.topuniversities.com/universities/american-international-university-bangladesh-aiub",
+      "https://unirank.org/bd/uni/american-international-university-bangladesh",
+      "http://www.ugc-universities.gov.bd/university-detail/10"
+    ],
+    "notes": "No dedicated public student-records dashboard exists on the official site. Current total enrollment of 13,515 is the latest precise figure from the International Association of Universities (as of 2024-25, cited on the Wikipedia infobox); the official 'Why Study Here' page states 'Over 13,000 students' as of 31 December 2025 (source: Office of Strategic Communication), and uniRank reports an enrollment range of 10,000-14,999. Undergraduate/postgraduate split (92.7% / 7.3%) and the international-student count (890) are taken from the QS TopUniversities Students \u0026 Staff profile and applied to the latest total to derive 12,528 UG and 987 PG; these are estimates, not institutionally published counts. Gender percentages (~24% female) come from AIUB's official SDG 5 report and are approximate; AIUB's 2025-2026 SDG 5 report tracks gender-disaggregated data but does not publish overall enrollment percentages. AIUB offers no doctoral degree programmes, so PhD researcher count is 0. Historical figures for 2024 are not published in accessible official sources and are left null.",
+    "official_website": "https://www.aiub.edu",
+    "resolution_status": "resolved",
+    "tab": "student_statistics"
+  },
+  "total": 8
+}

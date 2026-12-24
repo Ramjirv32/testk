@@ -36,15 +36,30 @@ func mapPlacements(data map[string]interface{}, stats *models.CollegeStats) {
 	}
 	if GetFloatFromAny(stats.Placements.AveragePackage) == 0 {
 		stats.Placements.AveragePackage = GetFloatFromAny(pl["average"])
+		if stats.Placements.AveragePackage == 0 {
+			stats.Placements.AveragePackage = GetFloatFromAny(pl["average_starting_salary"])
+		}
 	}
 	if GetFloatFromAny(stats.Placements.MedianPackage) == 0 {
 		stats.Placements.MedianPackage = GetFloatFromAny(pl["median"])
+		if stats.Placements.MedianPackage == 0 {
+			stats.Placements.MedianPackage = GetFloatFromAny(pl["median_starting_salary"])
+		}
 	}
 	if GetFloatFromAny(stats.Placements.PlacementRatePercent) == 0 {
 		stats.Placements.PlacementRatePercent = GetFloatFromAny(pl["employment_rate"])
+		if stats.Placements.PlacementRatePercent == 0 {
+			stats.Placements.PlacementRatePercent = GetFloatFromAny(pl["employment_rate_percent"])
+		}
+	}
+	if stats.Placements.TotalCompaniesVisited == 0 {
+		stats.Placements.TotalCompaniesVisited = GetInt(pl, "companies_visited")
 	}
 	if stats.Placements.PackageCurrency == "" {
-		stats.Placements.PackageCurrency = GetString(pl, "currency")
+		stats.Placements.PackageCurrency = GetString(pl, "salary_currency")
+		if stats.Placements.PackageCurrency == "" {
+			stats.Placements.PackageCurrency = GetString(pl, "currency")
+		}
 	}
 
 	// Normalize Placements
@@ -73,6 +88,9 @@ func mapPlacements(data map[string]interface{}, stats *models.CollegeStats) {
 	pc := GetSlice(data, "placement_comparison_last_3_years")
 	if len(pc) == 0 {
 		pc = GetSlice(pl, "placement_comparison_last_3_years")
+	}
+	if len(pc) == 0 {
+		pc = GetSlice(pl, "salary_comparison")
 	}
 	for _, raw := range pc {
 		if m, ok := raw.(map[string]interface{}); ok {

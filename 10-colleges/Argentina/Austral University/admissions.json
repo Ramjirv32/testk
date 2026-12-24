@@ -1,0 +1,145 @@
+{
+  "college_name": "Universidad Austral",
+  "country": "Argentina",
+  "admissions": {
+    "application_portal": "https://www.austral.edu.ar/admisiones/inscripciones/",
+    "counselling_code": null,
+    "acceptance_rate": null,
+    "eligibility_criteria": "Applicants for undergraduate degree programs must have completed secondary school education (título secundario) or present a certificate of regular student status / secondary certificate in progress. Foreign applicants must present a valid passport or national ID (for Mercosur citizens), legalized and validated secondary school diploma / convalidation in Argentina, and obtain Argentine residency/DNI. Applicants must complete an admissions personal interview and either pass the relevant Curso de Ingreso (Preparatory/Entrance Course with >=80% attendance and passing exam scores) or qualify for direct admission (Ingreso Directo) via recognized credentials such as International Baccalaureate (IB score >= 30), Cambridge AICE (>= 225 points), or approved CBC (Ciclo Básico Común) coursework. Postgraduate applicants must hold an undergraduate university degree from an accredited institution, submit academic transcripts and CV, and complete an interview/evaluation process.",
+    "accepted_exams": [
+      "Curso de Ingreso Universidad Austral",
+      "International Baccalaureate (IB)",
+      "Cambridge AICE",
+      "Ciclo Básico Común (CBC)"
+    ],
+    "english_proficiency": "Placement Test de Inglés (level B2 equivalent required for relevant tracks, or exemption via B2 First/Cambridge certificate)",
+    "application_fee": null,
+    "admission_steps": [
+      {
+        "step": 1,
+        "title": "Inquiry and Personal Admissions Interview",
+        "description": "Schedule and complete a personal admissions interview (presential at Campus Pilar/Rosario or virtual online) with an academic director or admissions advisor."
+      },
+      {
+        "step": 2,
+        "title": "Online Registration and Document Submission",
+        "description": "Submit registration form via the official admissions portal along with national identity document (DNI or Passport) and secondary school diploma/certificate of studies."
+      },
+      {
+        "step": 3,
+        "title": "Admissions Pathway Assessment (Curso de Ingreso or Ingreso Directo)",
+        "description": "Enroll in and complete the required Curso de Ingreso (offered in June, October, or February editions with minimum 80% attendance and passing exams) or submit documentation for Ingreso Directo (IB diploma >=30, Cambridge AICE >=225, or approved CBC coursework)."
+      },
+      {
+        "step": 4,
+        "title": "English Placement and Co-curricular Assessments",
+        "description": "Complete the required English placement test (for candidates without an accredited B2 certification) and study skills diagnostic."
+      },
+      {
+        "step": 5,
+        "title": "Enrollment Confirmation and Matriculation",
+        "description": "Upon meeting all academic and documentary requirements, finalize enrollment and tuition/registration payment to confirm admission."
+      }
+    ],
+    "important_dates": [
+      {
+        "event": "Curso de Ingreso - June Intake",
+        "date_range": "June (5 weeks, Monday to Friday)"
+      },
+      {
+        "event": "Curso de Ingreso - October Intake",
+        "date_range": "October (5 weeks, Monday to Friday)"
+      },
+      {
+        "event": "Curso de Ingreso - February Intake",
+        "date_range": "February (intensive month-long session)"
+      },
+      {
+        "event": "Academic Year Commencement",
+        "date_range": "March"
+      }
+    ],
+    "documents_required": [
+      "Fotocopia del Documento Nacional de Identidad (DNI) or Passport",
+      "Constancia de alumno regular, constancia de título secundario en trámite o copia legalizada del título secundario",
+      "Convalidación oficial del título secundario ante el Ministerio de Educación de la Nación (para estudiantes extranjeros)",
+      "Tramitación de residencia y DNI argentino ante la Dirección Nacional de Migraciones (para estudiantes extranjeros)",
+      "Certificado de notas/analítico de materias aprobadas CBC foliado y sellado (en caso de postulación por CBC)",
+      "Certificados o diplomas internacionales (IB Diploma, Cambridge AICE) si aplica para Ingreso Directo",
+      "Certificado oficial de suficiencia de idioma inglés nivel B2 (si se posee, para exención de placement test)"
+    ],
+    "data_sources": [
+      {
+        "title": "Universidad Austral - Sitio Oficial",
+        "url": "https://www.austral.edu.ar",
+        "type": "official_institution_site"
+      },
+      {
+        "title": "Universidad Austral - Admisiones Carreras de Grado",
+        "url": "https://www.austral.edu.ar/admisiones/",
+        "type": "official_institution_site"
+      },
+      {
+        "title": "Universidad Austral - Inscripciones y Requisitos",
+        "url": "https://www.austral.edu.ar/admisiones/inscripciones/",
+        "type": "official_institution_site"
+      },
+      {
+        "title": "Universidad Austral Sede Rosario - Admisiones e Ingreso",
+        "url": "https://www.austral.edu.ar/rosario/admisiones/ingreso/?sede=rosario",
+        "type": "official_institution_site"
+      },
+      {
+        "title": "Universidad Austral - Facultad de Ciencias Biomédicas Admisión Medicina",
+        "url": "https://www.austral.edu.ar/carreras-de-grado/cienciasbiomedicas/medicina/",
+        "type": "official_institution_site"
+      },
+      {
+        "title": "Universidad Austral - Facultad de Ingeniería",
+        "url": "https://www.austral.edu.ar/carreras-de-grado/ingenieria/carrera-de-ingenieria/",
+        "type": "official_institution_site"
+      },
+      {
+        "title": "Universidad Austral - Entrevista de Admisión",
+        "url": "https://www.austral.edu.ar/entrevista-de-admision-carreras-de-grado/",
+        "type": "official_institution_site"
+      },
+      {
+        "title": "Universidad Austral - Posgrados",
+        "url": "https://www.austral.edu.ar/posgrado/",
+        "type": "official_institution_site"
+      }
+    ],
+    "english_proficiency_requirements": [
+      {
+        "test_name": "CEFR / Cambridge English",
+        "minimum_overall_score": "B2",
+        "minimum_section_scores": null,
+        "notes": "Candidates without an accredited B2 certification take the institutional Placement Test de Inglés during admissions."
+      }
+    ],
+    "merit_selection_criteria": {
+      "undergraduate": {
+        "criteria": "Admission is granted based on secondary school academic record, mandatory admissions personal interview, and passing the faculty-specific Curso de Ingreso (requiring minimum 80% attendance and passing exam marks in foundational core subjects such as Mathematics or Language/Communications), or meeting direct admission standards (IB Diploma >= 30, Cambridge AICE >= 225, or completed UBA CBC).",
+        "entrance_exam": "Curso de Ingreso Examen",
+        "interview_required": true,
+        "weightings": null,
+        "streams": null
+      },
+      "postgraduate": {
+        "criteria": "Admission requires an accredited undergraduate university degree (título de grado), curricular evaluation, letters of recommendation or professional experience depending on program, and an admissions interview with program directorship.",
+        "entrance_exam": null,
+        "interview_required": true,
+        "weightings": null,
+        "streams": null
+      },
+      "doctoral": {
+        "criteria": "Admission requires a relevant university degree, research proposal, academic transcripts, review by the doctoral academic committee, and an admissions interview.",
+        "entrance_exam": null,
+        "interview_required": true,
+        "weightings": null,
+        "streams": null
+      }
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "admissions": {
+    "acceptance_rate": null,
+    "accepted_exams": [
+      "AIUB Admission Written Examination (own on-campus test, compulsory unless waived)",
+      "AIUB Viva/Oral Examination (after written test)",
+      "SAT (waiver of written exam: minimum 1106 out of 1600, or 1650 out of 2400)",
+      "GMAT (graduate written-exam waiver: minimum 550)",
+      "GRE (graduate written-exam waiver: minimum 550)",
+      "TOEFL (international applicants: minimum 550 paper-based)",
+      "IELTS (accepted from international applicants; no minimum score published)",
+      "HSC/A-Level/IB/High School Diploma results (academic basis; GED not accepted)"
+    ],
+    "admission_steps": [
+      {
+        "description": "Log in or create a new applicant account at https://admission.aiub.edu/ (forms can also be collected manually from the Admission/Information Office, 408/1 Kuratoli, Khilkhet, Dhaka 1229, or the MBA Program Office between 2 PM and 8 PM).",
+        "step": 1,
+        "title": "Create applicant account on the online admission portal"
+      },
+      {
+        "description": "Fill in all required fields with correct data and upload a recent colour photograph and academic papers in .JPG format.",
+        "step": 2,
+        "title": "Complete the application form and upload documents"
+      },
+      {
+        "description": "Pay BDT 1,000 through the portal after educational information verification (verification normally takes 24 hours, or 72 hours over weekends).",
+        "step": 3,
+        "title": "Pay the non-refundable application fee"
+      },
+      {
+        "description": "After verification and payment, download the admit card from the portal; it must be brought to the admission examination.",
+        "step": 4,
+        "title": "Download the admit card"
+      },
+      {
+        "description": "Attend the on-campus written test on the scheduled date (undergraduate at 12:00 PM, postgraduate at 6:30 PM). Candidates meeting SAT/GMAT/GRE/AIUB-CGPA waiver conditions are called directly to the viva.",
+        "step": 5,
+        "title": "Sit the AIUB admission written examination"
+      },
+      {
+        "description": "Shortlisted candidates attend an on-campus viva on the published date; the specific schedule is announced separately.",
+        "step": 6,
+        "title": "Attend the viva/oral examination"
+      },
+      {
+        "description": "Final results are published after 5:00 PM on www.aiub.edu and on university notice boards; a waiting list is released the following day where applicable.",
+        "step": 7,
+        "title": "Check the final result and waiting list"
+      },
+      {
+        "description": "Selected candidates complete online admission and registration at https://admission.aiub.edu/ (or on campus) within the announced window, submitting original credentials; a student ID and Microsoft Office 365 student email are issued afterwards.",
+        "step": 8,
+        "title": "Complete admission and registration"
+      },
+      {
+        "description": "Join the department-wise orientation (schedule published separately) and begin freshman classes on the notified commencement date.",
+        "step": 9,
+        "title": "Attend orientation and start classes"
+      }
+    ],
+    "application_fee": "BDT 1,000 (non-refundable application form/processing fee)",
+    "application_portal": "https://admission.aiub.edu/",
+    "counselling_code": "Not applicable — AIUB admits directly through its own online admission portal; Bangladesh has no centralized university counselling code for private universities",
+    "data_sources": [
+      {
+        "title": "AIUB — Admission Circular (admission schedule, requirements, documents, waiver conditions)",
+        "type": "official",
+        "url": "https://aiub.edu/admission"
+      },
+      {
+        "title": "AIUB — Apply Now for Admission (online form steps and BDT 1,000 application fee)",
+        "type": "official",
+        "url": "https://www.aiub.edu/admission/apply-now-for-admission"
+      },
+      {
+        "title": "AIUB — International Students (admission procedure, English proficiency, visa and financial documents)",
+        "type": "official",
+        "url": "https://aiub.edu/admission/international-students"
+      },
+      {
+        "title": "AIUB — Admission, Scholarship and Tuition Fees",
+        "type": "official",
+        "url": "https://www.aiub.edu/future-students/admission-scholarship-and-tuition-fees"
+      },
+      {
+        "title": "AIUB Faculty of Business Administration — FAQ (application processing fee confirmation)",
+        "type": "official",
+        "url": "https://arc.aiub.edu/faculties/fba/fba-faq"
+      },
+      {
+        "title": "AIUB — Admission Policy (non-discriminatory, disability and underrepresented-group policies)",
+        "type": "official",
+        "url": "https://www.aiub.edu/admission/admission-policy/aiub-non-discriminatory-admission-policy"
+      },
+      {
+        "title": "TheUniReview — American International University Bangladesh admissions and deadlines",
+        "type": "portal",
+        "url": "https://theunireview.com/en/university/aiub"
+      }
+    ],
+    "documents_required": [
+      "Attested photocopies of all board mark sheets and certificates/testimonials (SSC/O-Level and HSC/A-Level or equivalent)",
+      "Three copies of recent formal colour passport-sized photographs",
+      "A-Level appeared candidates: attested photocopy of A2 statement of entry and A/S Level mark sheets (with cash-in code)",
+      "HSC appeared candidates: appeared certificate plus attested photocopies of HSC admit card and registration card",
+      "Graduate applicants: officially issued bachelor's transcripts and provisional certificate (student copy not accepted)",
+      "Job certificate(s) for EMBA applicants (minimum 3 years' work experience)",
+      "Appeared National University students: attested appeared certificate and previous three years' results",
+      "Freedom Fighter quota applicants: provisional certificate from the Ministry of Liberation War Affairs, Mukti Barta, Gazette, national ID/birth certificate of the freedom fighter, and freedom fighter number",
+      "International applicants: certified scanned O-Level/A-Level, secondary/senior high school, High School Diploma or IB records (with certified English translation if required)",
+      "International applicants: TOEFL/IELTS/GRE/GMAT/SAT score reports, or Medium of Instruction (MOI) certificate",
+      "International applicants: two letters of recommendation/testimonials from the previous school/college/institution",
+      "International applicants: valid passport and valid student visa (or visa letter from embassy/immigration authority), plus migration certificate if transferring from a Bangladeshi bachelor's program",
+      "International applicants: certification of financial records or bank statement covering tuition and living expenses",
+      "International applicants: medical records proving completion of hepatitis A and B series and a tuberculin test",
+      "International applicants: police clearance and other relevant documents"
+    ],
+    "eligibility_criteria": "Undergraduate: BBA, BA in English, BA in Journalism \u0026 Mass Communication, BSS in Economics and LLB require a combined SSC/HSC GPA of 5.00 (scale 10) with minimum GPA 2.50 in each; O-Level minimum GPA 2.50 in best 5 subjects with no grade below D and A-Level minimum GPA 2.00 in 2 subjects (only one E grade allowed across O/A levels); High School Diploma/IB accepted with minimum grade B (grade C for Arts/Social Science/LLB); GED not accepted. Engineering/Science (EEE, IPE, COE, ME, B.Arch, CSE, Data Science, CNCS) require total GPA 5.00 with minimum 2.50 in Science background including Mathematics at HSC; A-Level must include Mathematics and Physics (COE may substitute Computer Studies/IT) with grade not below D; IB/High School Diploma with minimum grade B in Mathematics. B.Pharm requires SSC and HSC in Science with total GPA 8.00/10 and minimum 3.50/5 separately, minimum 3.50 in Chemistry and Biology and 3.00 in Physics and Mathematics at HSC (A-Level: B recommended in Chemistry/Biology, C minimum in Physics/Mathematics), HSC/A-Level passed in the current year or within the past two years, Bangladeshi permanent residency (foreigners only via government-reserved seats) and Bangladesh Pharmacy Council equivalence for foreign degrees. BSc in Biochemistry \u0026 Molecular Biology and BSc in Microbiology require Science background with combined SSC+HSC GPA 5.00 and minimum 2.50 in each, Physics/Chemistry/Biology/Mathematics at pre-university level, and HSC/A-Level in the current year (maximum one-year study break). Postgraduate: a minimum 3-year bachelor's degree (4-year degree for MSc in Computer Science, MEEE and MTel in relevant science/technical disciplines) with minimum second division in SSC, HSC and bachelor's, or minimum GPA 2.50 in SSC and HSC (scale 5) and minimum CGPA 2.50 in the bachelor's (scale 4); O/A-Level applicants need minimum GPA 2.50 at O-Level and 2.00 at A-Level with no grade below D. EMBA requires a bachelor's in any discipline with minimum second division plus at least 3 years of working experience in a permanent job; MPH requires a health-science bachelor's, health-care work experience, or MBBS/BDS/MD, with no third division; LLM requires a 3-year LLB (Hons). PhD/MPhil: AIUB does not currently offer doctoral or MPhil programs.",
+    "english_proficiency": "International applicants whose first language is not English must submit TOEFL/IELTS/GRE/GMAT/SAT scores as applicable, or a Medium of Instruction (MOI) certificate; applicants from countries where English is the only official language are exempt. AIUB publishes a minimum TOEFL score of 550 (paper-based) but no minimum IELTS band.",
+    "english_proficiency_requirements": [
+      {
+        "minimum_overall_score": "550 (paper-based)",
+        "minimum_section_scores": {},
+        "notes": "Required for international applicants whose first language is not English; applicants from countries where English is the only official language are exempt.",
+        "test_name": "TOEFL"
+      },
+      {
+        "minimum_overall_score": null,
+        "minimum_section_scores": {},
+        "notes": "Accepted from international applicants, but AIUB does not publish a minimum band score; a Medium of Instruction (MOI) certificate is required if English is not the first language.",
+        "test_name": "IELTS"
+      },
+      {
+        "minimum_overall_score": "1106 out of 1600 (or 1650 out of 2400)",
+        "minimum_section_scores": {},
+        "notes": "Used as an undergraduate written-examination waiver; waived candidates are called directly to the viva.",
+        "test_name": "SAT"
+      },
+      {
+        "minimum_overall_score": "550",
+        "minimum_section_scores": {},
+        "notes": "Graduate-level written-examination waiver threshold published by AIUB.",
+        "test_name": "GRE"
+      },
+      {
+        "minimum_overall_score": "550",
+        "minimum_section_scores": {},
+        "notes": "Graduate-level written-examination waiver threshold published by AIUB.",
+        "test_name": "GMAT"
+      }
+    ],
+    "important_dates": [
+      {
+        "date_range": "18 October 2026",
+        "event": "Spring 2026-27 (all programs except B.Pharm \u0026 LL.B) — online admission form opens"
+      },
+      {
+        "date_range": "23 November 2026 (till 2:00 PM)",
+        "event": "Spring 2026-27 (all programs except B.Pharm \u0026 LL.B) — form submission deadline"
+      },
+      {
+        "date_range": "24 November 2026 (till 2:00 PM)",
+        "event": "Spring 2026-27 (all programs except B.Pharm \u0026 LL.B) — online admission payment deadline"
+      },
+      {
+        "date_range": "26 November 2026",
+        "event": "Spring 2026-27 — admission written examination (on campus; UG 12:00 PM, PG 6:30 PM)"
+      },
+      {
+        "date_range": "30 November 2026",
+        "event": "Spring 2026-27 — written result published"
+      },
+      {
+        "date_range": "3 December 2026",
+        "event": "Spring 2026-27 — viva examination (on campus)"
+      },
+      {
+        "date_range": "7 December 2026 (after 5:00 PM)",
+        "event": "Spring 2026-27 — final result published"
+      },
+      {
+        "date_range": "8–14 December 2026 (except government holidays)",
+        "event": "Spring 2026-27 — admission and registration"
+      },
+      {
+        "date_range": "15 December 2026",
+        "event": "Spring 2026-27 — waiting list published"
+      },
+      {
+        "date_range": "24 January 2027",
+        "event": "Spring 2026-27 — freshmen classes start (tentative)"
+      },
+      {
+        "date_range": "29 November 2026 (form, 2:00 PM); 30 November 2026 (payment, 2:00 PM)",
+        "event": "Spring 2026-27 Slot-2 (B.Pharm \u0026 LL.B only) — form submission and payment deadlines"
+      },
+      {
+        "date_range": "1 December 2026 (test); 2 December 2026 (result); 3 December 2026 (viva)",
+        "event": "Spring 2026-27 Slot-2 (B.Pharm \u0026 LL.B only) — written examination, written result and viva"
+      }
+    ],
+    "merit_selection_criteria": {
+      "doctoral": {
+        "criteria": "Not applicable — AIUB does not currently offer PhD or MPhil programs.",
+        "entrance_exam": null,
+        "interview_required": null,
+        "streams": {},
+        "weightings": {}
+      },
+      "postgraduate": {
+        "criteria": "Applicants must hold a minimum 3-year bachelor's degree (4-year in relevant disciplines for MSc CS, MEEE and MTel) with at least a second division or CGPA 2.50/4.00; selection is via the AIUB written admission examination and viva. Written-exam waiver (direct viva) for AIUB graduates with bachelor's CGPA 3.0 or above, GMAT/GRE score of at least 550, or 3 years' supervisory work experience (MBA) / 3 years' work experience (EMBA).",
+        "entrance_exam": "AIUB Admission Written Examination (own test) followed by viva",
+        "interview_required": true,
+        "streams": {
+          "LLM": "3-year LLB (Hons) with second division or CGPA 2.50",
+          "MBA / EMBA": "Bachelor's in any discipline; EMBA requires 3+ years' permanent-job experience",
+          "MDS": "Bachelor's in any discipline with CGPA 2.50 or second class",
+          "MEEE / MTel": "4-year degree in EEE/COE/ECE/ETE/CS/CSE/CIS/SE/CSSE/Applied Physics \u0026 Electronics/ICT/ICE/APEE/APECE or related field",
+          "MPH": "Health-science bachelor's, health-care work experience, or MBBS/BDS/MD; no third division",
+          "MSc in Computer Science": "4-year degree in CS/CSE/CIS/SE/CSSE/EEE/COE/ECE/MIS/Electronics/Mathematics/Physics or related science/technical field"
+        },
+        "weightings": {}
+      },
+      "undergraduate": {
+        "criteria": "Eligible applicants sit the AIUB on-campus written admission examination; shortlisted candidates then attend a viva. Final selection is merit-based on written test and viva performance plus academic results. Written-exam waiver (direct viva) for SAT scores of at least 1106/1600 or 1650/2400.",
+        "entrance_exam": "AIUB Admission Written Examination (own test) followed by viva",
+        "interview_required": true,
+        "streams": {
+          "Arts/Social Science/Law": "Total GPA 5.00 with minimum 2.50",
+          "Business (BBA)": "Total GPA 5.00 with minimum 2.50",
+          "Science (B.Pharm)": "Total GPA 8.00/10 with minimum 3.50/5 in SSC and HSC",
+          "Science (Biochemistry/Microbiology)": "Combined SSC+HSC GPA 5.00 with minimum 2.50 each",
+          "Science (Engineering/CSE/Data Science/CNCS/Architecture)": "Total GPA 5.00 with minimum 2.50; Mathematics and Physics required"
+        },
+        "weightings": {}
+      }
+    }
+  },
+  "college_name": "American International University-Bangladesh (AIUB)",
+  "country": "Bangladesh",
+  "total": 13
+}

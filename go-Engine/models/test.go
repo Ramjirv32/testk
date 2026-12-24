@@ -21,7 +21,7 @@ type TestQuestion struct {
 	QuestionID   int      `json:"question_id" bson:"question_id"`
 	Question     string   `json:"question" bson:"question"`
 	Options      []string `json:"options" bson:"options"`
-	CorrectIndex int      `json:"correct_index" bson:"correct_index"`
+	CorrectIndex int      `json:"-" bson:"correct_index"`
 	Hint         string   `json:"hint,omitempty" bson:"hint,omitempty"`
 }
 
@@ -119,6 +119,7 @@ type FlagQuestionRequest struct {
 }
 
 type BehavioralTestResult struct {
+	AttemptID      string       `json:"attempt_id,omitempty" bson:"attempt_id,omitempty"`
 	ID             interface{}  `json:"id" bson:"_id,omitempty"`
 	UserID         string       `json:"user_id" bson:"user_id"`
 	UserName       string       `json:"user_name" bson:"user_name"`
@@ -129,10 +130,13 @@ type BehavioralTestResult struct {
 	MaxScore       int          `json:"max_score" bson:"max_score"`
 	Percentage     float64      `json:"percentage" bson:"percentage"`
 	Interpretation string       `json:"interpretation" bson:"interpretation"`
+	Incomplete     bool         `json:"incomplete,omitempty" bson:"incomplete,omitempty"`
+	AnsweredCount  int          `json:"answered_count,omitempty" bson:"answered_count,omitempty"`
 	Answers        []UserAnswer `json:"answers" bson:"answers"`
 	TotalTimeSpent int          `json:"total_time_spent" bson:"total_time_spent"`
 	IsCompleted    bool         `json:"is_completed" bson:"is_completed"`
 	CompletedAt    time.Time    `json:"completed_at" bson:"completed_at"`
+	ResultID       string       `json:"result_id,omitempty" bson:"result_id,omitempty"`
 }
 
 type BehavioralSubmitRequest struct {
@@ -142,4 +146,7 @@ type BehavioralSubmitRequest struct {
 		QuestionID     int `json:"question_id"`
 		SelectedOption int `json:"selected_option"`
 	} `json:"answers"`
+	AttemptID string `json:"attempt_id"`
+	// AutoSubmit is set by timer/expiry finalization; manual submits require all questions.
+	AutoSubmit bool `json:"auto_submit"`
 }

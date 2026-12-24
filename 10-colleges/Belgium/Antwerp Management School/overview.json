@@ -1,0 +1,156 @@
+{
+  "college_name": "Antwerp Management School",
+  "country": "Belgium",
+  "overview": {
+    "about": "Antwerp Management School (AMS) is the autonomous postgraduate business school of the University of Antwerp. Located in the heart of Antwerp at the historic De Boogkeers campus, AMS was founded in 1959 as the Institute for Postgraduate Education (IPO). Together with the University of Antwerp's Faculty of Business and Economics, it forms the university's business school, offering advanced master's programs, executive education, customized learning paths and an Executive PhD program for senior executives. AMS is internationally recognized, triple-crown accredited (AACSB, AMBA and EQUIS), and has a community of more than 20,000 alumni worldwide. Its philosophy combines research-based, practical education with personal development, guided by the tagline 'Opening minds to impact the world' and the core values of a global mindset, social awareness and critical reflection.",
+    "accreditations": [
+      {
+        "body": "AACSB (Association to Advance Collegiate Schools of Business)",
+        "grade": "Accredited (renewed in 2025 for five years)",
+        "year": 2005
+      },
+      {
+        "body": "AMBA (Association of MBAs)",
+        "grade": "Accredited (Executive MBA; renewed in 2023)",
+        "year": 2015
+      },
+      {
+        "body": "EQUIS (EFMD) - via University of Antwerp Faculty of Business and Economics",
+        "grade": "Accredited (first awarded 2023)",
+        "year": 2023
+      },
+      {
+        "body": "NVAO (Dutch-Flemish Accreditation Organization)",
+        "grade": "Accredited (all full-time and executive master's programs)",
+        "year": 0
+      }
+    ],
+    "affiliations": [
+      "University of Antwerp",
+      "Faculty of Business and Economics, University of Antwerp",
+      "AACSB International",
+      "Association of MBAs (AMBA)",
+      "EFMD (EQUIS)",
+      "NVAO - Dutch-Flemish Accreditation Organization",
+      "Principles for Responsible Management Education (PRME), signatory since 2012"
+    ],
+    "campus_area": null,
+    "contact_info": {
+      "address": "Boogkeers 5, 2000 Antwerp, Belgium",
+      "email": "info@antwerpmanagementschool.be",
+      "phone": "+32 (0)3 265 47 58"
+    },
+    "course_counts": {
+      "total_courses": 43,
+      "total_departments_count": 0,
+      "total_pg_courses": 43,
+      "total_phd_courses": 1,
+      "total_ug_courses": 0
+    },
+    "data_sources": [
+      "https://www.antwerpmanagementschool.be/en",
+      "https://www.antwerpmanagementschool.be/en/about-ams",
+      "https://www.antwerpmanagementschool.be/en/about-ams/accreditations-rankings",
+      "https://www.antwerpmanagementschool.be/en/who-is-who",
+      "https://www.antwerpmanagementschool.be/en/program",
+      "https://www.antwerpmanagementschool.be/en/news/wouter-dewulf-new-dean-antwerp-management-school"
+    ],
+    "established": 1959,
+    "executive_leadership": {
+      "chancellor_or_chairperson": "Jan Remeysen (Chairman of the Board of Directors; the General Council is chaired by the Rector of the University of Antwerp)",
+      "governing_body_or_trust": "Board of Directors and General Council of Antwerp Management School (the General Council is chaired by the Rector of the University of Antwerp); strategy aligned with the Faculty of Business and Economics through a Joint Strategy Board.",
+      "key_officials": [
+        {
+          "designation": "Dean of Antwerp Management School",
+          "name": "Wouter Dewulf"
+        },
+        {
+          "designation": "Chairman Board of Directors",
+          "name": "Jan Remeysen"
+        },
+        {
+          "designation": "Associate Dean of Research and Valorization",
+          "name": "Bart Cambré"
+        },
+        {
+          "designation": "Associate Dean Education",
+          "name": "Roel Gevaers"
+        },
+        {
+          "designation": "Associate Dean for International Outreach",
+          "name": "Steffi Weil"
+        },
+        {
+          "designation": "Finance Director",
+          "name": "Roel Eykens"
+        },
+        {
+          "designation": "Quality and Accreditations Manager",
+          "name": "Wim Van Driessen"
+        }
+      ],
+      "vice_chancellor_or_principal": "Wouter Dewulf (Dean / Executive Dean of Antwerp Management School, appointed in 2026, succeeding Steven De Haes)"
+    },
+    "faculty_staff_detail": {
+      "phd_faculty_percent": 0,
+      "student_faculty_ratio": 0,
+      "total_faculty": 27
+    },
+    "hostel_details": {
+      "available": false,
+      "hostel_names": {
+        "boys": [],
+        "girls": []
+      },
+      "type": null
+    },
+    "infrastructure": [
+      {
+        "details": "Historic building at Mechelse plein in the city centre of Antwerp, completely renovated with a new extension; a sustainable, socially responsible building designed around AMS's open-house philosophy.",
+        "facility": "Campus De Boogkeers"
+      },
+      {
+        "details": "Supports international students, exchanges and partnerships; led by the Director of International Relations.",
+        "facility": "International Office"
+      },
+      {
+        "details": "Includes research centers such as 'Next Generation Work' and 'Smart Ecosystems \u0026 Networks', involving professors, senior researchers and PhD researchers.",
+        "facility": "Research competence centers"
+      },
+      {
+        "details": "Career management support connecting students with Belgian and international companies through partnerships, events and coaching.",
+        "facility": "Career Services"
+      }
+    ],
+    "institution_type": "Autonomous postgraduate business school of the University of Antwerp (public university)",
+    "key_highlights": [
+      "Triple Crown accredited: AACSB, AMBA and EQUIS — a distinction held by about 1% of business schools worldwide.",
+      "Founded in 1959 as IPO (Institute for Postgraduate Education).",
+      "Postgraduate business school of the University of Antwerp, together with its Faculty of Business and Economics.",
+      "43 programs listed in the official course catalog, spanning full-time masters, executive masters, master classes and an Executive PhD.",
+      "More than 20,000 alumni worldwide, connected through a strong international network.",
+      "Tagline: 'Opening minds to impact the world'."
+    ],
+    "library_details": {
+      "area_sqft": 0,
+      "e_resources": null,
+      "journals": 0,
+      "total_books": 0
+    },
+    "location": "Boogkeers 5, 2000 Antwerp, Belgium",
+    "recognition": "Internationally recognized triple-crown business school (AACSB, AMBA, EQUIS); master's programs accredited by NVAO, the Dutch-Flemish Accreditation Organization; part of the University of Antwerp; signatory of the UN-supported Principles for Responsible Management Education (PRME) since 2012.",
+    "short_name": "AMS",
+    "summary": "Founded in 1959 as IPO, Antwerp Management School is the University of Antwerp's autonomous postgraduate business school, with a campus at Boogkeers 5 in central Antwerp. It delivers full-time masters, executive masters, master classes and an Executive PhD (43 programs listed in its course catalog) in partnership with the Faculty of Business and Economics. AMS holds AACSB (since 2005, renewed 2025), AMBA (2015, renewed 2023) and EQUIS (2023) accreditations — the 'Triple Crown' held by only about 1% of business schools worldwide — and all its master's programs are accredited by the Dutch-Flemish accreditation organization NVAO. It is also a PRME signatory since 2012.",
+    "transport_details": {
+      "buses": 0,
+      "routes": null
+    },
+    "vision_mission": {
+      "mission": "Three mission pillars underpin all programs: Self Awareness (leads to stronger cooperation with others), Global Perspective (a developed global mindset to find better solutions to problems and complex issues), and Societal Consciousness (sustainability in essential economic processes, a fundamental value in business). AMS promotes responsible management, entrepreneurship, sustainability, leadership and professionalism: 'We don't want to educate the best leaders OF the world, but FOR the world.'",
+      "motto_or_vision": "Opening minds to impact the world — guided by the core values of a global mindset, social awareness and critical reflection.",
+      "vision": "Antwerp Management School wants to help its customers create sustainable value by cultivating talent to become Global Citizens, mastering the art of making decisions and leading people."
+    },
+    "website": "https://www.antwerpmanagementschool.be/en"
+  },
+  "total": 22
+}

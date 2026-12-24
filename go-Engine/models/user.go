@@ -20,33 +20,37 @@ type AdminPermissions struct {
 }
 
 type User struct {
-	ID                   string           `json:"id" bson:"_id,omitempty"`
-	Name                 string           `json:"name" bson:"name"`
-	Email                string           `json:"email" bson:"email"`
-	Password             string           `json:"-" bson:"password"`
-	Role                 string           `json:"role" bson:"role"`
-	AdminType            AdminType        `json:"adminType,omitempty" bson:"adminType,omitempty"`
-	PlatformAccess       PlatformAccess   `json:"platformAccess,omitempty" bson:"platformAccess,omitempty"`
-	Permissions          AdminPermissions `json:"permissions,omitempty" bson:"permissions,omitempty"`
-	IsActive             bool             `json:"isActive,omitempty" bson:"isActive,omitempty"`
-	AuthVersion          int64            `json:"-" bson:"authVersion,omitempty"`
-	RequirePasswordReset bool             `json:"requirePasswordReset,omitempty" bson:"requirePasswordReset,omitempty"`
-	CreatedBy            string           `json:"createdBy,omitempty" bson:"createdBy,omitempty"`
-	UpdatedBy            string           `json:"updatedBy,omitempty" bson:"updatedBy,omitempty"`
-	DateOfBirth          time.Time        `json:"date_of_birth" bson:"date_of_birth"`
-	Age                  int              `json:"age" bson:"age"`
-	StudentType          string           `json:"student_type" bson:"student_type"`
-	Country              string           `json:"country" bson:"country"`
-	Phone                string           `json:"phone" bson:"phone"`
-	GREAccess            bool             `json:"gre_access" bson:"gre_access"`
-	IELTSAccess          bool             `json:"ielts_access" bson:"ielts_access"`
-	IsVerified           bool             `json:"is_verified" bson:"is_verified"`
-	VerificationToken    string           `json:"-" bson:"verification_token"`
-	ResetToken           string           `json:"-" bson:"reset_token"`
-	ResetTokenExpiry     time.Time        `json:"-" bson:"reset_token_expiry"`
-	CreatedAt            time.Time        `json:"created_at" bson:"created_at"`
-	UpdatedAt            time.Time        `json:"updated_at" bson:"updated_at"`
-	LastLogin            time.Time        `json:"last_login" bson:"last_login"`
+	ID                      string           `json:"id" bson:"_id,omitempty"`
+	Name                    string           `json:"name" bson:"name"`
+	Email                   string           `json:"email" bson:"email"`
+	Password                string           `json:"-" bson:"password"`
+	Role                    string           `json:"role" bson:"role"`
+	AdminType               AdminType        `json:"adminType,omitempty" bson:"adminType,omitempty"`
+	PlatformAccess          PlatformAccess   `json:"platformAccess,omitempty" bson:"platformAccess,omitempty"`
+	Permissions             AdminPermissions `json:"permissions,omitempty" bson:"permissions,omitempty"`
+	IsActive                bool             `json:"isActive" bson:"isActive,omitempty"`
+	AuthVersion             int64            `json:"-" bson:"authVersion,omitempty"`
+	RequirePasswordReset    bool             `json:"requirePasswordReset,omitempty" bson:"requirePasswordReset,omitempty"`
+	CreatedBy               string           `json:"createdBy,omitempty" bson:"createdBy,omitempty"`
+	UpdatedBy               string           `json:"updatedBy,omitempty" bson:"updatedBy,omitempty"`
+	DateOfBirth             time.Time        `json:"date_of_birth" bson:"date_of_birth"`
+	Age                     int              `json:"age" bson:"age"`
+	StudentType             string           `json:"student_type" bson:"student_type"`
+	Country                 string           `json:"country" bson:"country"`
+	Phone                   string           `json:"phone" bson:"phone"`
+	GREAccess               bool             `json:"gre_access" bson:"gre_access"`
+	IELTSAccess             bool             `json:"ielts_access" bson:"ielts_access"`
+	ToeflAccess             bool             `json:"toefl_access" bson:"toefl_access"`
+	IsVerified              bool             `json:"is_verified" bson:"is_verified"`
+	VerificationToken       string           `json:"-" bson:"verification_token"`
+	VerificationTokenExpiry time.Time        `json:"-" bson:"verification_token_expiry"`
+	ResetToken              string           `json:"-" bson:"reset_token"`
+	ResetTokenExpiry        time.Time        `json:"-" bson:"reset_token_expiry"`
+	CreatedAt               time.Time        `json:"created_at" bson:"created_at"`
+	UpdatedAt               time.Time        `json:"updated_at" bson:"updated_at"`
+	LastLogin               time.Time        `json:"last_login" bson:"last_login"`
+	Disabled                bool             `json:"disabled,omitempty" bson:"is_disabled,omitempty"`
+	DeletedAt               *time.Time       `json:"-" bson:"deleted_at,omitempty"`
 }
 
 type LoginRequest struct {
@@ -63,6 +67,7 @@ type SignupRequest struct {
 	Phone       string `json:"phone"`
 	GREAccess   bool   `json:"gre_access"`
 	IELTSAccess bool   `json:"ielts_access"`
+	ToeflAccess bool   `json:"toefl_access"`
 }
 
 type StudentDetails struct {
@@ -76,6 +81,7 @@ type StudentDetails struct {
 	Phone       string    `json:"phone" bson:"phone"`
 	GREAccess   bool      `json:"gre_access" bson:"gre_access"`
 	IELTSAccess bool      `json:"ielts_access" bson:"ielts_access"`
+	ToeflAccess bool      `json:"toefl_access" bson:"toefl_access"`
 	CreatedAt   time.Time `json:"created_at" bson:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at" bson:"updated_at"`
 }

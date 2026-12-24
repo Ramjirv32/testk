@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import LoadingScreen from '@/components/LoadingScreen';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { sanitizeHtml } from '@/lib/sanitize';
 
 interface Blog {
   id: number;
@@ -392,11 +394,7 @@ export default function BlogDetailsPage() {
   }, [blogId]);
 
   if (loading) {
-    return (
-      <div className="container" style={{ padding: '100px 0', textAlign: 'center' }}>
-        <p>Loading...</p>
-      </div>
-    );
+    return <LoadingScreen label="Loading blog" />;
   }
 
   if (!blog) {
@@ -443,7 +441,7 @@ export default function BlogDetailsPage() {
                 </div>
                 <blockquote>" {blog.description} "</blockquote>
                 <div className="blog_detail_content">
-                  <div dangerouslySetInnerHTML={{ __html: blog.content }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(blog.content) }} />
                 </div>
 
                 {}

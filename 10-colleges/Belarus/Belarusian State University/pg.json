@@ -1,0 +1,1013 @@
+{
+  "country": "Belarus",
+  "courses": [
+    [
+      "Web Development and Internet Technologies",
+      "Master",
+      "2 years",
+      "Faculty of Mathematics and Mechanics - Mathematics and Computer Science",
+      null,
+      "USD 3,365/year (Russian-taught) / USD 4,200/year (English-taught)",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Mathematics",
+      "Master",
+      "2 years",
+      "Faculty of Mathematics and Mechanics - Mathematics and Computer Science",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Computer Mathematics and Systems Analysis",
+      "Master",
+      "2 years",
+      "Faculty of Mathematics and Mechanics - Mathematics and Computer Science",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Theoretical and Applied Mechanics",
+      "Master",
+      "2 years",
+      "Faculty of Mathematics and Mechanics - Mechanics and Mathematic Modeling",
+      null,
+      "USD 4,200/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Computer Data Analysis",
+      "Master",
+      "2 years",
+      "Faculty of Applied Mathematics and Computer Science - Applied Mathematics and Computer Science",
+      null,
+      "USD 4,700/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Materials and Technologies of Microwave and Microelectronic Systems",
+      "Master",
+      "2 years",
+      "Faculty of Radiophysics and Computer Technologies - Radiophysics and Information Technology",
+      null,
+      "USD 3,625/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Materials and Technologies of Microwave and Microelectronic Systems",
+      "Master",
+      "2 years",
+      "Faculty of Radiophysics and Computer Technologies - Radiophysics and Information Technology",
+      null,
+      "USD 4,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Cybersecurity Technologies and Hardware and Software",
+      "Master",
+      "2 years",
+      "Faculty of Radiophysics and Computer Technologies - Cybersecurity",
+      null,
+      "USD 3,625/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Cybersecurity Technologies and Hardware and Software",
+      "Master",
+      "2 years",
+      "Faculty of Radiophysics and Computer Technologies - Cybersecurity",
+      null,
+      "USD 4,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Design and Operation of Aircraft",
+      "Master",
+      "2 years",
+      "Faculty of Radiophysics and Computer Technologies - Aerospace Technologies",
+      null,
+      "USD 3,625/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Design and Operation of Aircraft",
+      "Master",
+      "2 years",
+      "Faculty of Radiophysics and Computer Technologies - Aerospace Technologies",
+      null,
+      "USD 4,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Laser Physics",
+      "Master",
+      "2 years",
+      "Faculty of Physics - Applied Physics",
+      null,
+      "USD 4,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Computational Physics",
+      "Master",
+      "1 year",
+      "Faculty of Physics - Physical and Mathematical Education",
+      null,
+      "USD 4,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Chemoinformatics",
+      "Master",
+      "2 years",
+      "Faculty of Chemistry - Chemistry",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Functional Biology",
+      "Master",
+      "2 years",
+      "Faculty of Biology - Biology",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Fundamental and Applied Biochemistry",
+      "Master",
+      "1 year",
+      "Faculty of Biology - Biochemistry",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Fundamental and Applied Microbiology",
+      "Master",
+      "1 year",
+      "Faculty of Biology - Microbiology",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Fundamental and Applied Bioinformatics",
+      "Master",
+      "1 year",
+      "Faculty of Biology - Bioinformatics",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Digital Geotechnologies",
+      "Master",
+      "2 years",
+      "Faculty of Geography and Geoinformatics - Geography",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Sustainable Development of Cities and Regions",
+      "Master",
+      "2 years",
+      "Faculty of Geography and Geoinformatics - Geography",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Remote Sensing and Spatial Analysis in Geoinformation Systems (GIS)",
+      "Master",
+      "2 years",
+      "Faculty of Geography and Geoinformatics - Geography",
+      null,
+      "USD 4,200/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Climate Risks and Water Resources Management",
+      "Master",
+      "1 year",
+      "Faculty of Geography and Geoinformatics - Hydrometeorology",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Water Resources Management and Climate Risks",
+      "Master",
+      "1 year",
+      "Faculty of Geography and Geoinformatics - Hydrometeorology",
+      null,
+      "USD 4,200/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Geomatics",
+      "Master",
+      "1 year",
+      "Faculty of Geography and Geoinformatics - Land Management, Cadastres, Geodesy and Geomatics",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Geodata Management Using Intelligent Systems",
+      "Master",
+      "1 year",
+      "Faculty of Geography and Geoinformatics - Land Management, Cadastres, Geodesy and Geomatics",
+      null,
+      "USD 4,200/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Environmental Management and Digital Ecomarketing",
+      "Master",
+      "1 year",
+      "Faculty of Geography and Geoinformatics - Applied Geoecology",
+      null,
+      "USD 4,200/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Economics and Enterprise Management",
+      "Master",
+      "1 year",
+      "Faculty of Economics - Economics",
+      null,
+      "USD 4,575/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Economics and Innovation Management of Enterprises",
+      "Master",
+      "1 year",
+      "Faculty of Economics - Economics",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Foreign Economic Policy",
+      "Master",
+      "1 year",
+      "Faculty of Economics - Economics",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Financial Technologies and Banking",
+      "Master",
+      "1 year",
+      "Faculty of Economics - Finance, Taxation and Credits",
+      null,
+      "USD 4,575/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Finance in Digital Economy",
+      "Master",
+      "1 year",
+      "Faculty of Economics - Finance, Taxation and Credits",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Innovation Management",
+      "Master",
+      "1 year",
+      "Faculty of Economics - Management",
+      null,
+      "USD 4,575/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Financial Management",
+      "Master",
+      "1 year",
+      "Faculty of Economics - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Educational Management",
+      "Master",
+      "1 year",
+      "Faculty of Economics - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Philosophy",
+      "Master",
+      "1 year",
+      "Faculty of Philosophy and Social Studies - Philosophy",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Psychological Counseling and Psychocorrection",
+      "Master",
+      "1 year",
+      "Faculty of Philosophy and Social Studies - Psychology",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Management Psychology",
+      "Master",
+      "1 year",
+      "Faculty of Philosophy and Social Studies - Psychology",
+      null,
+      "USD 4,350/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Social Psychology and Organizational Consulting",
+      "Master",
+      "1 year",
+      "Faculty of Philosophy and Social Studies - Psychology",
+      null,
+      null,
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught); tuition not published in catalogue",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Sociology of Management",
+      "Master",
+      "1 year",
+      "Faculty of Philosophy and Social Studies - Sociology",
+      null,
+      "USD 3,365/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Media Research and Social Analytics",
+      "Master",
+      "1 year",
+      "Faculty of Philosophy and Social Studies - Communications",
+      null,
+      "USD 3,470/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Social Communication Research",
+      "Master",
+      "1 year",
+      "Faculty of Philosophy and Social Studies - Communications",
+      null,
+      "USD 4,350/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Art Management and Museum Studies",
+      "Master",
+      "1 year",
+      "Faculty of History - Museum Studies and Cultural Heritage Conservation",
+      null,
+      "USD 4,350/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Public Science",
+      "Master",
+      "1 year",
+      "Faculty of Law - Political Science",
+      null,
+      "USD 4,470/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Jurisprudence",
+      "Master",
+      "1 year",
+      "Faculty of Law - Jurisprudence",
+      null,
+      "USD 4,470/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "International Commercial Law",
+      "Master",
+      "1 year",
+      "Faculty of Law - Jurisprudence",
+      null,
+      "USD 5,800/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Legal Regulation of Modern Society Digitalization",
+      "Master",
+      "1 year",
+      "Faculty of Law - Jurisprudence",
+      null,
+      "USD 5,800/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Legal Regulation of Security and Sustainable Development of Society",
+      "Master",
+      "1 year",
+      "Faculty of Law - Jurisprudence",
+      null,
+      "USD 5,800/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Russian as a Foreign Language",
+      "Master",
+      "2 years",
+      "Faculty of Philology - Linguistics",
+      null,
+      "USD 3,470/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Literary Studies",
+      "Master",
+      "1 year",
+      "Faculty of Philology - Literary Studies",
+      null,
+      "USD 3,415/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Linguodidactics (Linguistic Didactics)",
+      "Master",
+      "1 year",
+      "Faculty of Philology - Philological Education",
+      null,
+      "USD 3,680/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Applied Linguistics",
+      "Master",
+      "1 year",
+      "Faculty of Philology - Linguodidactics",
+      null,
+      "USD 4,500/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Global Trends of Contemporary China",
+      "Master",
+      "2 years",
+      "Faculty of International Relations - International Relations",
+      null,
+      "USD 4,730/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "International Trends and Global Politics",
+      "Master",
+      "2 years",
+      "Faculty of International Relations - International Relations",
+      null,
+      "USD 4,700/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "International Law",
+      "Master",
+      "1 year",
+      "Faculty of International Relations - Jurisprudence",
+      null,
+      "USD 4,730/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "International Business Law",
+      "Master",
+      "1 year",
+      "Faculty of International Relations - Jurisprudence",
+      null,
+      "USD 5,300/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "International Regulation of Digital Economy",
+      "Master",
+      "1 year",
+      "Faculty of International Relations - Jurisprudence",
+      null,
+      "USD 5,300/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "World Economics",
+      "Master",
+      "2 years",
+      "Faculty of International Relations - World Economics",
+      null,
+      "USD 4,200/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "International Trade (Economics, Politics, Law)",
+      "Master",
+      "2 years",
+      "Faculty of International Relations - World Economics",
+      null,
+      "USD 4,700/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Management of Mass Events",
+      "Master",
+      "1 year",
+      "Faculty of International Relations - Management",
+      null,
+      "USD 4,575/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "International Tourism and Hospitality",
+      "Master",
+      "1 year",
+      "Faculty of International Relations - Management",
+      null,
+      "USD 5,200/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "International Logistics",
+      "Master",
+      "1 year",
+      "Faculty of International Relations - Public Administration",
+      null,
+      "USD 4,730/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Creative Industries",
+      "Master",
+      "1 year",
+      "Faculty of Social and Cultural Communications - Cultural Studies",
+      null,
+      "USD 4,850/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Art History and Contemporary Art Practices",
+      "Master",
+      "1 year",
+      "Faculty of Social and Cultural Communications - Art History",
+      null,
+      "USD 3,945/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Art History and Contemporary Art Practices",
+      "Master",
+      "1 year",
+      "Faculty of Social and Cultural Communications - Art History",
+      null,
+      "USD 5,250/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Information and Analytical Support of Cross-cultural Communication",
+      "Master",
+      "1 year",
+      "Faculty of Social and Cultural Communications - Linguistic Support of Intercultural Communication",
+      null,
+      "USD 4,350/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "New Media",
+      "Master",
+      "1 year",
+      "Faculty of Journalism - Journalism",
+      null,
+      "USD 3,470/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "TV Journalism",
+      "Master",
+      "1 year",
+      "Faculty of Journalism - Journalism",
+      null,
+      "USD 4,350/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Media Technologies",
+      "Master",
+      "1 year",
+      "Faculty of Journalism - Journalism",
+      null,
+      "USD 4,350/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Government and Corporate Communications",
+      "Master",
+      "1 year",
+      "Faculty of Journalism - Communications",
+      null,
+      "USD 3,470/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Marketing and PR Communications in the Digital Space",
+      "Master",
+      "1 year",
+      "Faculty of Journalism - Communications",
+      null,
+      "USD 3,470/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Media Communications",
+      "Master",
+      "1 year",
+      "Faculty of Journalism - Communications",
+      null,
+      "USD 4,350/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Communication, Cultural and Media Studies",
+      "Master",
+      "1 year",
+      "Faculty of Journalism - Communications",
+      null,
+      "USD 4,350/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Cross-Cultural Education",
+      "Master",
+      "1 year",
+      "Department of Pedagogy and Education Development Problems - Education Research",
+      null,
+      "USD 3,470/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Urban Ecology",
+      "Master of Science",
+      "1 year",
+      "International Sakharov Environmental Institute of Belarusian State University - Ecology",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,450/year (English-taught)",
+      "Bachelor/specialist diploma; ecology oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Environmental Biotechnology",
+      "Master of Science",
+      "1 year",
+      "International Sakharov Environmental Institute of Belarusian State University - Ecology",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,450/year (English-taught)",
+      "Bachelor/specialist diploma; ecology oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Green Economy",
+      "Master of Science",
+      "1 year",
+      "International Sakharov Environmental Institute of Belarusian State University - Ecology",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,450/year (English-taught)",
+      "Bachelor/specialist diploma; ecology oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Environmental Management",
+      "Master of Science",
+      "1 year",
+      "International Sakharov Environmental Institute of Belarusian State University - Ecology",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,450/year (English-taught)",
+      "Bachelor/specialist diploma; ecology oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Applied Immunology",
+      "Master of Science",
+      "1 year",
+      "International Sakharov Environmental Institute of Belarusian State University - Medical and Biological Science",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,700/year (English-taught)",
+      "Bachelor/specialist diploma; biology oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Cytogenetics",
+      "Master of Science",
+      "1 year",
+      "International Sakharov Environmental Institute of Belarusian State University - Medical and Biological Science",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,700/year (English-taught)",
+      "Bachelor/specialist diploma; biology oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Medical Biochemistry",
+      "Master of Science",
+      "1 year",
+      "International Sakharov Environmental Institute of Belarusian State University - Medical and Biological Science",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,700/year (English-taught)",
+      "Bachelor/specialist diploma; biology oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Medical Physics",
+      "Master of Science",
+      "2 years",
+      "International Sakharov Environmental Institute of Belarusian State University - Applied Physics",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,700/year (English-taught)",
+      "Bachelor/specialist diploma; physics oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Bioinformatics",
+      "Master of Science",
+      "1 year",
+      "International Sakharov Environmental Institute of Belarusian State University - Bioinformatics",
+      null,
+      "USD 3,250/year (Russian-taught) / USD 4,450/year (English-taught)",
+      "Bachelor/specialist diploma; biology oral entrance exam; Russian proficiency (RU track) or English proficiency (EN track)",
+      "https://www.iseu.bsu.by/en/educational-programs"
+    ],
+    [
+      "Finance",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Finance, Taxation and Credit",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "HR Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "HR Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Investment Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Educational Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Project Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Innovation Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Financial Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Management",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Brand-marketing",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Marketing",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Logistics in International Trade",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Logistics",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Public Administration and Social Policy",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Public Administration",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Public Administration and Social Policy",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Public Administration",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Administrative Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Public Administration",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Administrative Management",
+      "Master",
+      "1 year",
+      "School of Business of BSU - Public Administration",
+      null,
+      "USD 5,600/year",
+      "Bachelor/specialist diploma; oral entrance exam; English proficiency (English-taught; no IELTS/TOEFL minimum published)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ],
+    [
+      "Business Administration",
+      "MBA",
+      "2 years",
+      "School of Business of BSU - Business Administration",
+      null,
+      "USD 9,500 (total programme, 2 years)",
+      "Bachelor/specialist diploma; oral entrance exam; Russian proficiency (Russian-taught)",
+      "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    ]
+  ],
+  "focus": "Postgraduate",
+  "notes": "Source is BSU's official international master's catalogue (list of master's degree specialties for the 2026-2027 academic year, the latest published; used as the basis for 2027 entry). Every distinct (Field of Study x Faculty/Institute/School) combination is listed as its own row; where the catalogue publishes separate Russian-taught and English-taught lines with different tuition, both are listed separately (e.g. Radiophysics, School of Business). Where the catalogue gives one line with two language tracks, one row is used with both fees noted. No standalone Postgraduate Diploma or Postgraduate Certificate awards were identified in BSU's postgraduate catalogue: BSU's post-master's level is the research aspirantura/doctorantura (Candidate of Science/PhD), which is research, not a taught award, and is therefore excluded; advanced/continuing-education courses at BSU carry no formal postgraduate award and are also excluded. Published tuition is per academic year in USD for foreign citizens; domestic (Belarusian) fees are set separately in BYN and are not published in this catalogue, hence null. No IELTS/TOEFL or TRKI minimum scores are published; language proficiency is stated as a requirement only. Fees for Social Psychology and Organizational Consulting were not published in the catalogue (null). The official site intermittently refused direct connections and was read through a rendering proxy. partial_list: false.",
+  "rankings": {
+    "qs": null,
+    "the": null,
+    "us_news": null
+  },
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "sources": [
+    "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en",
+    "https://bsu.by/en/obrazovanie/obrazovatelnyy-protsess/vysshee-obrazovanie-vtoraya-stupen-magistratura",
+    "https://www.iseu.bsu.by/en/educational-programs",
+    "https://fir.bsu.by/en/masters-programmes-en"
+  ],
+  "special_options_overview": [
+    "English-taught tracks available in most faculties (about 40 programmes) alongside Russian-taught tracks; language of instruction is published per programme in the official catalogue",
+    "Double-degree and joint programmes with partner universities in China, Germany, Russia, Norway, Tajikistan and others",
+    "Evening/part-time and correspondence (distance) study modes offered, notably at the International Sakharov Environmental Institute (Medical Physics evening 2.5 years; Medical and Biological Science correspondence 1.5 years; remote study available)",
+    "State-funded (budget) places plus paid (fee-paying) places for Belarusian citizens; the published USD tuition rates are those set for foreign citizens",
+    "Scholarships: Belarusian state scholarships for high-performing students and government quotas for foreign citizens; exchange and academic-mobility semesters via BSU international relations office",
+    "MBA and executive-type management programmes delivered by the School of Business of BSU",
+    "Entrance examination for master's study is an oral exam in the chosen specialty; bachelor's or specialist diploma accepted regardless of institution or graduation year"
+  ],
+  "total_courses": 97,
+  "university": "Belarusian State University",
+  "verification_date": "2026-11-29",
+  "total": 97
+}

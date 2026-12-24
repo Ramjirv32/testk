@@ -27,8 +27,10 @@ type StudentProfile struct {
 	ParentEmail      string    `json:"parent_email" bson:"parent_email"`
 	ParentPhone      string    `json:"parent_phone" bson:"parent_phone"`
 	EmergencyContact string    `json:"emergency_contact" bson:"emergency_contact"`
-	CreatedAt        time.Time `json:"created_at" bson:"created_at"`
-	UpdatedAt        time.Time `json:"updated_at" bson:"updated_at"`
+	// Academic survives between surveys so the wizard can prefill it.
+	Academic  *AcademicBackground `json:"academic,omitempty" bson:"academic,omitempty"`
+	CreatedAt time.Time           `json:"created_at" bson:"created_at"`
+	UpdatedAt time.Time           `json:"updated_at" bson:"updated_at"`
 }
 
 type UpdateProfileRequest struct {

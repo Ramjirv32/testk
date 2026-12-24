@@ -1,28 +1,43 @@
 package models
 
-import "time"
+import (
+	"math"
+	"time"
+)
 
 type CognitiveTestRegistration struct {
-	ID          string    `json:"id" bson:"_id,omitempty"`
-	UserID      string    `json:"user_id" bson:"user_id"`
-	Email       string    `json:"email" bson:"email"`
-	Name        string    `json:"name" bson:"name"`
-	Age         int       `json:"age" bson:"age"`
-	StudentType string    `json:"student_type" bson:"student_type"`
-	Status      string    `json:"status" bson:"status"`
-	Reason      string    `json:"reason,omitempty" bson:"reason,omitempty"`
-	CreatedAt   time.Time `json:"created_at" bson:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at" bson:"updated_at"`
-	ApprovedAt  time.Time `json:"approved_at,omitempty" bson:"approved_at,omitempty"`
-	ApprovedBy  string    `json:"approved_by,omitempty" bson:"approved_by,omitempty"`
+	AttemptID         string      `json:"attempt_id,omitempty" bson:"attempt_id,omitempty"`
+	ID                string      `json:"id" bson:"_id,omitempty"`
+	UserID            string      `json:"user_id" bson:"user_id"`
+	Email             string      `json:"email" bson:"email"`
+	Name              string      `json:"name" bson:"name"`
+	Age               int         `json:"age" bson:"age"`
+	StudentType       string      `json:"student_type" bson:"student_type"`
+	Status            string      `json:"status" bson:"status"`
+	Reason            string      `json:"reason,omitempty" bson:"reason,omitempty"`
+	CreatedAt         time.Time   `json:"created_at" bson:"created_at"`
+	UpdatedAt         time.Time   `json:"updated_at" bson:"updated_at"`
+	ApprovedAt        time.Time   `json:"approved_at,omitempty" bson:"approved_at,omitempty"`
+	ApprovedBy        string      `json:"approved_by,omitempty" bson:"approved_by,omitempty"`
+	StartedAt         time.Time   `json:"started_at,omitempty" bson:"started_at,omitempty"`
+	ExpiresAt         time.Time   `json:"expires_at,omitempty" bson:"expires_at,omitempty"`
+	SavedAnswers      map[int]int `json:"saved_answers,omitempty" bson:"saved_answers,omitempty"`
+	IntegrityFlags    []string    `json:"integrity_flags,omitempty" bson:"integrity_flags,omitempty"`
+	TabSwitches       int         `json:"tab_switches" bson:"tab_switches"`
+	ViolationCount    int         `json:"violation_count" bson:"violation_count"`
+	TerminatedAt      time.Time   `json:"terminated_at,omitempty" bson:"terminated_at,omitempty"`
+	TerminationReason string      `json:"termination_reason,omitempty" bson:"termination_reason,omitempty"`
+	ActiveTabID       string      `json:"-" bson:"active_tab_id,omitempty"`
+
+	ResultID string `json:"result_id,omitempty" bson:"result_id,omitempty"`
 }
 
 type CognitiveTestQuestion struct {
 	QuestionID    int      `json:"question_id" bson:"question_id"`
-	Question       string   `json:"question" bson:"question"`
-	Options        []string `json:"options" bson:"options"`
-	Category       string   `json:"category,omitempty" bson:"category,omitempty"`
-	CorrectAnswer  int      `json:"correct_answer,omitempty" bson:"correct_answer,omitempty"`
+	Question      string   `json:"question" bson:"question"`
+	Options       []string `json:"options" bson:"options"`
+	Category      string   `json:"category,omitempty" bson:"category,omitempty"`
+	CorrectAnswer int      `json:"-" bson:"correct_answer,omitempty"`
 }
 
 type CognitiveTestAnswer struct {
@@ -34,13 +49,14 @@ type CognitiveTestAnswer struct {
 }
 
 type CognitiveTestResult struct {
+	AttemptID           string                `json:"attempt_id,omitempty" bson:"attempt_id,omitempty"`
 	ID                  string                `json:"id" bson:"_id,omitempty"`
 	UserID              string                `json:"user_id" bson:"user_id"`
 	Email               string                `json:"email" bson:"email"`
 	Name                string                `json:"name" bson:"name"`
 	Age                 int                   `json:"age" bson:"age"`
 	StudentType         string                `json:"student_type" bson:"student_type"`
-	Answers             []CognitiveTestAnswer  `json:"answers" bson:"answers"`
+	Answers             []CognitiveTestAnswer `json:"answers" bson:"answers"`
 	CorrectAnswers      int                   `json:"correct_answers,omitempty" bson:"correct_answers,omitempty"`
 	TotalQuestions      int                   `json:"total_questions,omitempty" bson:"total_questions,omitempty"`
 	TotalScore          int                   `json:"total_score" bson:"total_score"`
@@ -71,7 +87,29 @@ type CognitiveTestSubmitRequest struct {
 		QuestionID     int `json:"question_id" binding:"required"`
 		SelectedOption int `json:"selected_option" binding:"required"`
 	} `json:"answers" binding:"required"`
+	AttemptID string `json:"attempt_id"`
 }
 
 type CognitiveTestRegistrationRequest struct {
+}
+
+// NormalizeScores repairs legacy rows where the scoring path wrote total_score
+// but left max_score/percentage at zero. Those rows are stored as a percentage
+// out of 100 (e.g. 47/60 correct -> total_score 78), so the honest display is
+// 78/100 rather than 78/0.
+func (r *CognitiveTestResult) NormalizeScores() {
+	if r == nil {
+		return
+	}
+	if r.MaxScore <= 0 {
+		r.MaxScore = 100
+		if r.TotalQuestions > 0 && r.CorrectAnswers > 0 {
+			r.Percentage = math.Round(float64(r.CorrectAnswers) / float64(r.TotalQuestions) * 100)
+		} else if r.TotalScore > 0 {
+			r.Percentage = float64(r.TotalScore)
+		}
+	}
+	if r.Percentage <= 0 && r.MaxScore > 0 {
+		r.Percentage = math.Round(float64(r.TotalScore) / float64(r.MaxScore) * 100)
+	}
 }

@@ -1,0 +1,756 @@
+{
+  "campus": {
+    "academic_and_labs": [
+      {
+        "capacity": 0,
+        "department": "Faculty of Science and Technology / Research",
+        "equipment": [
+          "GPU-based high-performance computing cluster",
+          "AI and deep learning workstations"
+        ],
+        "industry_partner": null,
+        "name": "AI Supercomputing Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Science and Technology",
+        "equipment": [
+          "Digital forensics workstations",
+          "Network security and penetration testing tools"
+        ],
+        "industry_partner": null,
+        "name": "Cyber Security and Digital Forensics Laboratory"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Arts and Social Sciences / Faculty of Science and Technology",
+        "equipment": [
+          "High-end graphics workstations",
+          "Animation and game development software",
+          "Rendering systems"
+        ],
+        "industry_partner": null,
+        "name": "Animation and Game Development Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "All faculties",
+        "equipment": [
+          "Desktop workstations",
+          "Virtual Desktop Infrastructure (VDI) with 1,200 virtual machines",
+          "Citrix and Microsoft Hyper-V",
+          "24 servers"
+        ],
+        "industry_partner": "Microsoft, Cisco, Oracle Academy",
+        "name": "Computer Labs (25 labs)"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Engineering",
+        "equipment": [
+          "Oscilloscopes",
+          "Signal generators",
+          "Electronic circuit trainers",
+          "Microcontroller kits"
+        ],
+        "industry_partner": null,
+        "name": "Electronics Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Engineering",
+        "equipment": [
+          "Manufacturing and production machinery",
+          "Materials testing equipment",
+          "Work study and ergonomics kits"
+        ],
+        "industry_partner": null,
+        "name": "Industrial and Production Engineering (IPE) Lab"
+      },
+      {
+        "capacity": 40,
+        "department": "Faculty of Arts and Social Sciences",
+        "equipment": [
+          "40 workstations",
+          "Audio-visual language learning systems",
+          "Headsets and consoles"
+        ],
+        "industry_partner": null,
+        "name": "Language Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Business Administration",
+        "equipment": [
+          "Front-office and housekeeping training setup",
+          "Food and beverage service training equipment"
+        ],
+        "industry_partner": null,
+        "name": "Tourism and Hospitality Management Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Health and Life Sciences",
+        "equipment": [
+          "Pharmaceutical compounding equipment",
+          "Dissolution and quality-control apparatus",
+          "Pharmacology lab instruments"
+        ],
+        "industry_partner": null,
+        "name": "Pharmacy Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Science and Technology / Faculty of Engineering",
+        "equipment": [
+          "Optics and mechanics experiment kits",
+          "Electricity and magnetism apparatus",
+          "Modern physics instruments"
+        ],
+        "industry_partner": null,
+        "name": "Physics Lab (4 labs)"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Health and Life Sciences",
+        "equipment": [
+          "Analytical chemistry apparatus",
+          "Spectrophotometers",
+          "Wet chemistry benches and fume hoods"
+        ],
+        "industry_partner": null,
+        "name": "Chemistry Lab (2 labs)"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Health and Life Sciences",
+        "equipment": [
+          "PCR machines",
+          "Electrophoresis units",
+          "Microscopes and centrifuges"
+        ],
+        "industry_partner": null,
+        "name": "Molecular Biology Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Health and Life Sciences",
+        "equipment": [
+          "Incubators",
+          "Autoclaves",
+          "Laminar flow hoods",
+          "Microscopes"
+        ],
+        "industry_partner": null,
+        "name": "Microbiology Lab"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Health and Life Sciences",
+        "equipment": [
+          "Bioinformatics workstations",
+          "Molecular modelling and sequence analysis software"
+        ],
+        "industry_partner": null,
+        "name": "Bioinformatics Laboratory"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Health and Life Sciences",
+        "equipment": [
+          "Cell culture facilities",
+          "Fermentation and bioprocess equipment",
+          "Sterile handling equipment"
+        ],
+        "industry_partner": null,
+        "name": "Biotechnology Laboratory"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Engineering (Architecture)",
+        "equipment": [
+          "Drafting tables",
+          "Architectural modelling equipment",
+          "Design presentation systems"
+        ],
+        "industry_partner": null,
+        "name": "Design Studios (10 studios)"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Arts and Social Sciences",
+        "equipment": [
+          "Professional cameras",
+          "Online editing suites",
+          "Live broadcasting equipment"
+        ],
+        "industry_partner": null,
+        "name": "Media Studio"
+      },
+      {
+        "capacity": 0,
+        "department": "Faculty of Arts and Social Sciences (Law)",
+        "equipment": [
+          "Courtroom simulation setup",
+          "Advocacy and recording equipment"
+        ],
+        "industry_partner": null,
+        "name": "Moot Court"
+      },
+      {
+        "capacity": 0,
+        "department": "IT Department",
+        "equipment": [
+          "25 servers",
+          "Citrix and Microsoft Hyper-V virtualization",
+          "1 Gbps internet and 10 Gbps campus backbone",
+          "Network incident monitoring and defense center"
+        ],
+        "industry_partner": "Microsoft, Citrix",
+        "name": "Tier 2 Data Center"
+      }
+    ],
+    "campus_overview": {
+      "campus_area": "44,043.71 sq m (about 10.9 acres; often cited as ~12 acres)",
+      "campus_setting": "Urban permanent campus at 408/1 (Old KA 66/1), Kuratoli Road, Kuril, Khilkhet, Dhaka 1229, beside Bashundhara Residential Area",
+      "facilities_summary": "Purpose-built urban campus of 12 buildings including the 10-storey D-Building (Engineering and Science) with a 1,000-seat auditorium and 10th-floor gymnasium, the 7-storey spherical C-Building housing the central library and administration, an 800 sq m two-storey cafeteria and food court, and Annex 1-8 buildings. Facilities include a 500-seat library, sports complex with full-length football field and courts, 11th-floor swimming pool, fitness centre, 6-bed medical centre with ambulance, bookstore, daycare, student lounges, amphitheatre, media studio, moot court, 25 computer labs, 19 engineering labs, 10 design studios, 4 physics labs, 2 chemistry labs, a 40-workstation language lab, Tier 2 data center with 1 Gbps internet and 10 Gbps campus backbone, facial-recognition access control, and a 2-storey automated underground parking facility (160 vehicles) plus outdoor parking (210 vehicles).",
+      "green_cover_percent": null
+    },
+    "data_sources": [
+      {
+        "title": "AIUB On Campus - Facilities, accommodation, library, medical centre and IT infrastructure",
+        "type": "official",
+        "url": "https://www.aiub.edu/onCampus"
+      },
+      {
+        "title": "AIUB Library",
+        "type": "official",
+        "url": "https://www.aiub.edu/library"
+      },
+      {
+        "title": "AIUB Sports",
+        "type": "official",
+        "url": "https://www.aiub.edu/oncampus/sports"
+      },
+      {
+        "title": "AIUB Campus Footprint, CO2 Emission and Race to Net-Zero",
+        "type": "official",
+        "url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "title": "AIUB Campus Building Footprint Report 2025",
+        "type": "official",
+        "url": "https://www.aiub.edu/Files/Uploads/aiub_campus_building_footprint_report.pdf"
+      },
+      {
+        "title": "AIUB Green Campus",
+        "type": "official",
+        "url": "https://www.aiub.edu/oncampus/green-campus"
+      },
+      {
+        "title": "AIUB Campus overview",
+        "type": "official",
+        "url": "https://www.aiub.edu/aiub-permanent-campus"
+      },
+      {
+        "title": "University Grants Commission of Bangladesh - AIUB profile",
+        "type": "government",
+        "url": "http://www.ugc-universities.gov.bd/university-detail/10"
+      }
+    ],
+    "digital_library": {
+      "e_journals_subscriptions": [
+        "68,000 e-journals",
+        "172,000 e-books",
+        "AIUB Library System (in-house library management software)",
+        "Online databases and e-resources"
+      ],
+      "features": [
+        "Located on the top floor of the spherical C-Building with 360-degree campus views",
+        "About 11,590 sq ft of library space",
+        "Common space on main floor and separate quiet zone on mezzanine floor",
+        "Open-shelf Dewey Decimal Classification (DDC) arrangement",
+        "India Corner and Philippines Corner special collections",
+        "Students may borrow 3 books at a time for up to 7 days; faculty may borrow 5 books for the semester",
+        "Student ID card doubles as library card",
+        "Covers more than 80 academic areas across arts, business, engineering, science, social science and technology"
+      ],
+      "name": "AIUB Central Library",
+      "print_volumes": 43318,
+      "seating_capacity": 500,
+      "timings": "Not published; open during campus working hours"
+    },
+    "facilities": [
+      {
+        "campus_location": "Main campus, Kuratoli",
+        "category": "Academic building",
+        "description": "10-storey academic building of about 3,700 sq m footprint and 37,000 sq m floor area housing engineering and science programmes, the auditorium, gymnasium and swimming pool",
+        "equipment": [
+          "Laboratory equipment",
+          "P3 LED projection systems"
+        ],
+        "facility_id": null,
+        "name": "D-Building (Engineering and Science)",
+        "opening_hours": null,
+        "services": [
+          "Engineering and science classrooms",
+          "Laboratories",
+          "Auditorium",
+          "Gymnasium",
+          "Swimming pool (11th floor)"
+        ],
+        "source_url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "campus_location": "Heart of campus",
+        "category": "Library and administrative building",
+        "description": "7-storey spherical glass-covered landmark building of about 3,605 sq m floor area housing the central library on the top floor and administrative offices",
+        "equipment": [
+          "Library shelving and study furniture",
+          "Library management system"
+        ],
+        "facility_id": null,
+        "name": "C-Building (Library and Administration)",
+        "opening_hours": "Campus working hours",
+        "services": [
+          "Central library",
+          "Administrative offices",
+          "Student services"
+        ],
+        "source_url": "https://www.aiub.edu/library"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Dining",
+        "description": "Two-storey, 800 sq m cafeteria and food court with in-house cafeteria and food carts offering breakfast, lunch and snacks",
+        "equipment": [
+          "Food service counters",
+          "Seating"
+        ],
+        "facility_id": null,
+        "name": "Cafeteria and Food Court",
+        "opening_hours": "Breakfast through afternoon/evening snack service",
+        "services": [
+          "In-house cafeteria",
+          "Food carts",
+          "Seating and social space"
+        ],
+        "source_url": "https://www.aiub.edu/onCampus"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Academic and health services",
+        "description": "Single-storey annex of about 1,432 sq m housing the AIUB Medical Center and academic space",
+        "equipment": [
+          "6 medical beds",
+          "Oxygen therapy and nebulization equipment",
+          "Blood glucose screening equipment"
+        ],
+        "facility_id": null,
+        "name": "Annex 1",
+        "opening_hours": "Weekdays 9:00 am-5:00 pm (medical centre)",
+        "services": [
+          "Medical centre",
+          "Academic facilities"
+        ],
+        "source_url": "https://www.aiub.edu/onCampus"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Academic building",
+        "description": "Two-storey annex of about 2,056 sq m floor area used for academic activities",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Annex 2",
+        "opening_hours": null,
+        "services": [
+          "Classrooms",
+          "Faculty offices"
+        ],
+        "source_url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Academic building",
+        "description": "Two-storey annex of about 1,800 sq m floor area used for academic activities",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Annex 3",
+        "opening_hours": null,
+        "services": [
+          "Classrooms",
+          "Laboratories"
+        ],
+        "source_url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Academic building",
+        "description": "Two-storey annex of about 1,500 sq m floor area used for academic activities",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Annex 4",
+        "opening_hours": null,
+        "services": [
+          "Classrooms",
+          "Faculty offices"
+        ],
+        "source_url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Academic building",
+        "description": "Single-storey annex of about 850 sq m used for academic and support activities",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Annex 5",
+        "opening_hours": null,
+        "services": [
+          "Classrooms",
+          "Support services"
+        ],
+        "source_url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Academic building",
+        "description": "Two-storey annex of about 1,680 sq m floor area used for academic activities",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Annex 6",
+        "opening_hours": null,
+        "services": [
+          "Classrooms",
+          "Laboratories"
+        ],
+        "source_url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Academic building",
+        "description": "Four-storey annex of about 1,600 sq m floor area used for academic and administrative activities",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Annex 7",
+        "opening_hours": null,
+        "services": [
+          "Classrooms",
+          "Offices"
+        ],
+        "source_url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Academic building",
+        "description": "Single-storey annex of about 420 sq m used for academic and support activities",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Annex 8",
+        "opening_hours": null,
+        "services": [
+          "Classrooms",
+          "Support services"
+        ],
+        "source_url": "https://www.aiub.edu/sustainability/aiub-campus-footprint-co2-emission-and-race-to-net-zero"
+      },
+      {
+        "campus_location": "D-Building",
+        "category": "Event venue",
+        "description": "State-of-the-art auditorium with built-in acoustics, world-class sound systems and P3 LED projection screens, seating around 1,000",
+        "equipment": [
+          "Built-in acoustics",
+          "P3 LED projection screens",
+          "Professional sound system"
+        ],
+        "facility_id": null,
+        "name": "Auditorium and Multipurpose Hall",
+        "opening_hours": null,
+        "services": [
+          "Convocations",
+          "Seminars",
+          "Cultural programmes"
+        ],
+        "source_url": "https://www.aiub.edu/onCampus"
+      },
+      {
+        "campus_location": "Campus open space",
+        "category": "Recreation and culture",
+        "description": "Open-space amphitheatre with high-quality sound system and seating for approximately 1,000, used for stage plays and musical performances",
+        "equipment": [
+          "High-quality sound system",
+          "Tiered seating"
+        ],
+        "facility_id": null,
+        "name": "Open-air Amphitheatre",
+        "opening_hours": null,
+        "services": [
+          "Cultural programmes",
+          "Outdoor performances"
+        ],
+        "source_url": "https://www.aiub.edu/onCampus"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Retail and academic support",
+        "description": "On-campus bookstore offering academic materials, textbooks, stationery, merchandise and technology accessories",
+        "equipment": [],
+        "facility_id": null,
+        "name": "AIUB Bookstore",
+        "opening_hours": "Campus working hours",
+        "services": [
+          "Textbook sales",
+          "Stationery",
+          "Technology accessories",
+          "Merchandise"
+        ],
+        "source_url": "https://www.aiub.edu/oncampus/aiub-bookstore"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Family support",
+        "description": "Safe and secured daycare facility for children of students and employees, enabling parents to balance study or work with childcare",
+        "equipment": [
+          "Child play equipment",
+          "Learning materials"
+        ],
+        "facility_id": null,
+        "name": "AIUB Daycare Facility",
+        "opening_hours": "Campus working hours",
+        "services": [
+          "Childcare",
+          "Learning and play areas"
+        ],
+        "source_url": "https://www.aiub.edu/oncampus/aiub-daycare-facilities"
+      },
+      {
+        "campus_location": "Several locations across campus",
+        "category": "Student space",
+        "description": "Several student lounges and social rooms with comfortable seating and board games for group study, relaxation and gatherings",
+        "equipment": [
+          "Comfortable seating",
+          "Board games"
+        ],
+        "facility_id": null,
+        "name": "Student Lounges / Social Rooms",
+        "opening_hours": "Campus working hours",
+        "services": [
+          "Group study",
+          "Relaxation",
+          "Board games"
+        ],
+        "source_url": "https://www.aiub.edu/oncampus/student-lounge"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Parking",
+        "description": "Two-storey automated underground parking facility with capacity for 160 vehicles and an open outdoor parking area for 210 vehicles, using RFID access control",
+        "equipment": [
+          "RFID access control",
+          "Automated entry and exit systems"
+        ],
+        "facility_id": null,
+        "name": "Automated Underground and Outdoor Parking",
+        "opening_hours": "24/7",
+        "services": [
+          "Secure vehicle parking",
+          "RFID access control"
+        ],
+        "source_url": "https://www.aiub.edu/onCampus"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "IT infrastructure",
+        "description": "Tier 2 data center with 1 Gbps internet, 10 Gbps campus backbone, super-fast WiFi, network incident monitoring and defense center, automated entry control and the in-house Virtual University Expert System (VUES)",
+        "equipment": [
+          "25 servers",
+          "Citrix and Microsoft Hyper-V virtualization",
+          "1,200 virtual machines",
+          "Tier 2 data center infrastructure"
+        ],
+        "facility_id": null,
+        "name": "IT Data Center",
+        "opening_hours": "24/7",
+        "services": [
+          "Campus network",
+          "Virtual Desktop Infrastructure",
+          "Online learning platform",
+          "Network security monitoring"
+        ],
+        "source_url": "https://www.aiub.edu/oncampus/aiub-it-infrastructure"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Religious facilities",
+        "description": "Secular prayer facilities including Muslim prayer rooms, a Christian chapel, a Hindu mandir and a Buddhist prayer room",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Prayer Facilities (Multi-faith)",
+        "opening_hours": "Campus working hours",
+        "services": [
+          "Muslim prayer rooms",
+          "Christian chapel",
+          "Hindu mandir",
+          "Buddhist prayer room"
+        ],
+        "source_url": "https://www.aiub.edu/onCampus"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Student support",
+        "description": "Centre providing support, resources and advocacy for minority employees, students and communities, including academic support, mental health resources and diversity training",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Equality, Diversity and Inclusion (EDI) Center",
+        "opening_hours": "Weekdays office hours",
+        "services": [
+          "Advocacy and support",
+          "Cultural programming",
+          "Diversity training",
+          "Conflict mediation"
+        ],
+        "source_url": "https://www.aiub.edu/oncampus/equality-diversity-and-inclusion-edi-center"
+      },
+      {
+        "campus_location": "Main campus",
+        "category": "Health and wellbeing",
+        "description": "On-campus mental health service with experienced professionals offering confidential individual counselling, psychoeducation and workshops for students, faculty and officials",
+        "equipment": [],
+        "facility_id": null,
+        "name": "wEvolve Mental Health Support Service",
+        "opening_hours": "Weekdays office hours; online sessions on weekends and holidays",
+        "services": [
+          "Individual counselling",
+          "Online counselling",
+          "Workshops and awareness sessions",
+          "Self-assessment tools"
+        ],
+        "source_url": "https://www.aiub.edu/oncampus/mental-health-support-service"
+      }
+    ],
+    "health_and_sustainability": {
+      "emergency": "On-campus air-conditioned ambulance equipped for emergency patient transport to hospitals; routine and emergency medical services at the Annex 1 medical centre; 24/7 outsourced security with CCTV surveillance, archway scanners, metal detectors, luggage scanners, facial-recognition flap gates and turnstiles; mental health support through wEvolve with on-campus counsellors and online weekend sessions",
+      "green_initiatives": [
+        {
+          "metric": "Scope 1, 2 and 3 emissions assessed for 2022 with outlook to 2024; Footprint Report 2025 and Campus Building Footprint Report 2025 published",
+          "title": "Campus greenhouse gas footprint assessment"
+        },
+        {
+          "metric": "44,043.71 sq m campus with green open spaces, landscaped areas and open-architecture design integrated with nature",
+          "title": "Green campus and open architecture"
+        },
+        {
+          "metric": "12 buildings, 55,043 sq m total floor area, 994.54 m campus perimeter tracked in the 2025 footprint report",
+          "title": "Building footprint and density monitoring"
+        },
+        {
+          "metric": "Tier 2 data center with 25 servers and Citrix/Hyper-V virtualization hosting 1,200 virtual machines, reducing physical desktop footprint",
+          "title": "Energy-efficient IT infrastructure"
+        },
+        {
+          "metric": "RFID-based automated 2-storey underground parking for 160 vehicles plus 210 outdoor spaces to reduce congestion and idling",
+          "title": "Sustainable mobility and parking management"
+        }
+      ],
+      "medical_center": "AIUB Medical Center located in Annex 1: fully equipped 6-bed medical centre open weekdays 9:00 am-5:00 pm, with full-time medical professionals, free medication and consultation for students and employees, routine and emergency services, monitoring of hypertensive and diabetic patients with blood glucose screening, oxygen therapy and nebulization, special care for pregnant and lactating women, free hygiene products, and regular deep-cleaning and disinfection of campus buildings"
+    },
+    "hostels_and_accommodation": {
+      "blocks": [],
+      "dining_mess": {
+        "menu_system": "Not published; dormitory mess arrangements handled by the outsourced dormitory operators",
+        "type": "No on-campus hostel blocks; AIUB outsources student accommodation in nearby areas through separate supervised male and female dormitories, arranged via the Office of Public Relations"
+      },
+      "total_capacity": 0
+    },
+    "key_metrics": {
+      "bus_fleet": null,
+      "library_volumes": "About 59,000 volumes in total, including 43,318 print books, 172,000 e-books and 68,000 e-journals",
+      "residential_beds": null,
+      "specialized_labs": "25 computer labs, 19 engineering labs, 10 design studios, 4 physics labs, 2 chemistry labs and 1 language lab with 40 workstations each",
+      "total_area": "44,043.71 sq m campus area; 55,043 sq m total building floor area; 994.54 m perimeter"
+    },
+    "sports_and_fitness": [
+      {
+        "amenities": [
+          "Office of Sports administration",
+          "Changing facilities",
+          "Spectator gallery",
+          "Tournament hosting"
+        ],
+        "facility": "AIUB Sports Complex",
+        "specifications": "Sprawling complex with a full-length football field, cricket practice pitch, basketball, tennis, badminton and volleyball courts, and an open gallery with seating for about 500",
+        "type": "Outdoor sports complex"
+      },
+      {
+        "amenities": [
+          "Chess boards",
+          "Carom boards",
+          "Billiard tables",
+          "Table tennis tables"
+        ],
+        "facility": "Indoor Sports Zone",
+        "specifications": "Indoor recreation area for chess, carom, billiard and table tennis",
+        "type": "Indoor games facility"
+      },
+      {
+        "amenities": [
+          "Steam bath (male and female)",
+          "Shower zones",
+          "Certified instructors",
+          "Lifeguard supervision"
+        ],
+        "facility": "Swimming Pool",
+        "specifications": "State-of-the-art swimming pool located on the 11th floor of D-Building, with segregated steam baths and shower zones for male and female users and designated male and female instructors",
+        "type": "Aquatic facility"
+      },
+      {
+        "amenities": [
+          "Modern cardio and strength equipment",
+          "Two fitness instructors",
+          "Separate male and female sessions",
+          "Access for students, faculty and officials"
+        ],
+        "facility": "Gymnasium",
+        "specifications": "Modern fitness equipment gymnasium on the 10th floor of D-Building with two instructors; three sessions daily including a women-only session (9:00 am-12:00 pm), men's session (12:00-4:30 pm) and faculty/officials session from 5:00 pm",
+        "type": "Fitness centre"
+      },
+      {
+        "amenities": [
+          "Professional sound system",
+          "Seating for about 1,000",
+          "Outdoor stage"
+        ],
+        "facility": "Amphitheatre",
+        "specifications": "Open-space amphitheatre with high-quality sound system and seating capacity of approximately 1,000 for stage plays, musical performances and cultural programmes",
+        "type": "Open-air cultural and recreation space"
+      },
+      {
+        "amenities": [
+          "Built-in acoustics",
+          "P3 LED projection screens",
+          "Professional sound system",
+          "Multipurpose hall"
+        ],
+        "facility": "Auditorium and Multipurpose Hall",
+        "specifications": "State-of-the-art auditorium with built-in acoustics, world-class sound systems and P3 LED projection screens, seating around 1,000",
+        "type": "Indoor auditorium"
+      }
+    ],
+    "transport_and_connectivity": {
+      "coverage": "No university bus fleet or shuttle routes are documented on the official pages consulted; the campus sits on Kuratoli Road near Kuril Flyover and Bashundhara Residential Area, with access via Dhaka city public transport, CNG auto-rickshaws and ride-sharing services. A 2-storey automated underground parking facility (160 vehicles) and an open outdoor parking area (210 vehicles) serve private vehicles.",
+      "fleet_count": null,
+      "nearest_transit": [
+        {
+          "distance": "Adjacent to campus",
+          "hub": "Kuril Flyover / Kuratoli Road, Dhaka"
+        },
+        {
+          "distance": "Not published",
+          "hub": "Hazrat Shahjalal International Airport"
+        }
+      ]
+    }
+  },
+  "college_name": "American International University-Bangladesh (AIUB)",
+  "country": "Bangladesh",
+  "total": 10
+}

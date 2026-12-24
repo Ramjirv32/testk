@@ -1,0 +1,430 @@
+{
+  "$comment": "Frontend data schema for the college-details page (app/college-details/[name]). Derived from types.ts, page.tsx, tabs/*.tsx and components/*.tsx. The page consumes a single `CollegeData` object built by flattening scraper/Go-Engine sections; each tab below lists the exact fields it renders.",
+  "tabs": [
+    "overview",
+    "rankings",
+    "admissions",
+    "placements",
+    "fees",
+    "campus",
+    "scholarships",
+    "departments",
+    "programs",
+    "student-statistics"
+  ],
+
+  "CollegeData": {
+    "college_name": "string",
+    "short_name": "string?",
+    "established": "number?",
+    "institution_type": "string?",
+    "country": "string",
+    "about": "string",
+    "location": "string",
+    "website": "string?",
+    "summary": "string",
+    "ug_programs": "string[]",
+    "pg_programs": "string[]",
+    "phd_programs": "string[]",
+    "departments": "string[] | Department[]",
+    "faculty_staff": "number",
+    "international_students": "number",
+    "student_gender_ratio": "GenderRatio",
+    "student_statistics": "StatisticItem[]",
+    "additional_details": "StatisticItem[]",
+    "global_ranking": "string | { qs_world?, the_world?, us_news_global?, arwu?, webometrics? }",
+    "rankings": "CollegeRankings?",
+    "student_statistics_detail": "StudentStatsDetail?",
+    "faculty_staff_detail": "FacultyStaffDetail?",
+    "placements": "PlacementInfo?",
+    "placement_comparison_last_3_years": "PlacementComp[]?",
+    "gender_based_placement_last_3_years": "GenderPlacement[]?",
+    "sector_wise_placement_last_3_years": "SectorPlacement[]?",
+    "top_recruiters": "string[]?",
+    "placement_highlights": "string?",
+    "fees": "FeesInfo",
+    "fees_by_year": "FeesYearInfo[]?",
+    "fees_note": "string?",
+    "scholarships": "string[]?",
+    "scholarships_detail": "ScholarshipItem[]?",
+    "infrastructure": "InfraItem[]?",
+    "hostel_details": "HostelDetails?",
+    "library_details": "LibraryDetails?",
+    "transport_details": "TransportDetails?",
+    "student_history": "StudentHistory?",
+    "accreditations": "Accreditation[]?",
+    "affiliations": "string[]?",
+    "recognition": "string?",
+    "campus_area": "string?",
+    "contact_info": "ContactInfo?",
+    "sources": "string[]",
+    "approval_status": "string",
+    "validation_warnings": "string[]?",
+    "raw_data": "object? - raw scraper sections (raw_data.rankings, raw_data.placements, raw_data.fees, raw_data.campus, raw_data.campus_life)",
+    "files": "object? - scraper file map e.g. files['placements_statistics.json'], files['student_statistics.json']",
+    "campus | campus_life | infrastructure_accommodations": "CampusData? - alternate campus payloads",
+    "programs_data": "object? - fallback container for student_statistics_detail",
+    "ranking_history | current_rankings | historical_rankings": "array? - raw 3-5yr ranking series [{ ranking_category, year, rank/rank_or_band, score }]"
+  },
+
+  "shared_interfaces": {
+    "StatisticItem": { "category": "string", "value": "any" },
+    "GenderRatio": { "male_percentage": "number", "female_percentage": "number" },
+    "GenderRatioDetail": { "total_male": "number", "total_female": "number", "male_percent": "number", "female_percent": "number" },
+    "Accreditation": { "body": "string", "grade": "any", "year": "any" },
+    "ContactInfo": { "phone": "string", "email": "string", "address": "string" }
+  },
+
+  "1_overview_tab": {
+    "component": "OverviewTab + inline section in page.tsx; props: { college: CollegeData }",
+    "fields_used": {
+      "college.college_name": "string",
+      "college.short_name": "string?",
+      "college.established | college.overview.institutional_identity.established_year": "number?",
+      "college.institution_type": "string?",
+      "college.country": "string",
+      "college.location": "string",
+      "college.website": "string?",
+      "college.about": "string",
+      "college.summary": "string",
+      "college.student_statistics_detail (or college.programs_data.student_statistics_detail)": {
+        "total_enrollment": "number?",
+        "ug_students": "number?",
+        "pg_students": "number?",
+        "phd_students": "number?",
+        "annual_intake": "number?",
+        "male_percent": "number?",
+        "female_percent": "number?",
+        "total_ug_courses": "number?",
+        "total_pg_courses": "number?",
+        "total_phd_courses": "number?",
+        "total_departments_count": "number? (extra field used via any-cast)",
+        "total_faculty_count": "number? (extra field used via any-cast)"
+      },
+      "college.faculty_staff_detail": {
+        "total_faculty": "number",
+        "student_faculty_ratio": "number",
+        "phd_faculty_percent": "number"
+      },
+      "college.student_history.student_gender_ratio": "GenderRatioDetail",
+      "college.student_gender_ratio": "GenderRatio { male_percentage, female_percentage }",
+      "college.student_history.student_count_comparison_last_3_years": "StudentCountEntry[] { year, total_enrolled, ug, pg, phd }",
+      "college.rankings": "CollegeRankings { nirf_2025?, nirf_2024?, qs_world?, qs_asia?, the_world?, national_rank?, state_rank? }",
+      "college.ranking_history | current_rankings | historical_rankings": "array [{ ranking_category, year, rank/rank_or_band, score }] - drives RankingComparisonChart",
+      "college.contact_info": "ContactInfo { phone, email, address }",
+      "college.accreditations": "Accreditation[] { body, grade, year }",
+      "college.affiliations": "string[]",
+      "college.recognition": "string",
+      "college.campus_area": "string?",
+      "college.student_statistics": "StatisticItem[]",
+      "college.additional_details": "StatisticItem[]"
+    }
+  },
+
+  "2_rankings_tab": {
+    "component": "RankingStatistics; props: { rankings: RankingsPayload, country }",
+    "source": "college.rankings | college.raw_data.rankings(.rankings) merged with derivedRankingHistory5Year, derivedRankingBreakdown, allNirfTrend, liveAccredBodies, data_sources",
+    "fields": {
+      "latest_year": "number?",
+      "nirf_rank_or_band": "string|null",
+      "nirf_score": "number|null",
+      "naac_grade": "string|null",
+      "naac_cgpa": "number|null",
+      "qs_world_rank": "string|null",
+      "the_world_rank": "string|null",
+      "national_rank": "string|null",
+      "state_rank": "string|null",
+      "ranking_summary": "string",
+      "five_year_ranking_path": [
+        {
+          "year": "number",
+          "ranking_body": "string",
+          "category": "string?",
+          "rank_or_band": "string",
+          "score": "number|null?",
+          "badge_type": "'gold'|'silver'|'certificate'|string?",
+          "naac_grade": "string|null?"
+        }
+      ],
+      "department_rankings": [
+        {
+          "department": "string",
+          "rank_or_band": "string",
+          "score": "number|null?",
+          "world_rank": "string|null?",
+          "national_rank": "string|null?",
+          "source": "string?"
+        }
+      ],
+      "research_citations": {
+        "total_publications": "number?",
+        "total_citations": "number?",
+        "h_index": "number?",
+        "top_departments": [{ "department": "string", "citations": "number?", "publications": "number?" }]
+      },
+      "global_footprint": {
+        "international_centers": "string[]?",
+        "collaborations": "string[]?",
+        "global_alumni_network": "string?"
+      },
+      "data_sources": [{ "title": "string", "url": "string", "type": "string?" }],
+      "derivedRankingHistory5Year": "any[] (derived in page.tsx)",
+      "derivedRankingBreakdown": "object? (per-body breakdown)",
+      "allNirfTrend": "any[] (multi-category NIRF trend)",
+      "liveAccredBodies": "any[] (accreditation bodies)"
+    }
+  },
+
+  "3_admissions_tab": {
+    "component": "AdmissionsTab; props: { admissions: Admission[], college }",
+    "Admission_object": {
+      "standardized_tests": {
+        "undergraduate": "string[]",
+        "postgraduate": "string[]",
+        "phd": "string[]"
+      },
+      "important_dates": [{ "event": "string", "date": "string", "description": "string?" }],
+      "admission_process_steps": [{ "step": "number|string", "title": "string", "description": "string" }],
+      "mandatory_documents": "string[]",
+      "additional_documents_pg": "string[]",
+      "payment_methods": "string[]",
+      "official_links": "object - map of linkName -> url",
+      "merit_criteria": {
+        "undergraduate": "object - stream -> { criterion: value }",
+        "postgraduate": "object - stream -> { criterion: value }"
+      },
+      "english_proficiency": "string|object",
+      "general_requirements": "string|object",
+      "application_fee": "string|number",
+      "application_fee_inr": "string|number",
+      "application_fee_usd": "string|number",
+      "application_fee_gbp": "string|number",
+      "application_portal_url": "string",
+      "guidelines_pdf_url": "string",
+      "data_sources": [{ "title": "string", "type": "string", "url": "string" }]
+    },
+    "also_uses": "college.sources (string[] | {title,type,url}[])"
+  },
+
+  "4_placements_tab": {
+    "component": "PlacementsTab; props: { college: CollegeData }",
+    "fields_used": {
+      "college.placements | files['placements_statistics.json'].placements | raw_data(.raw_data).placements(.placements)": {
+        "year": "number",
+        "highest_package": "number|string",
+        "average_package": "number|string",
+        "average_starting_salary": "number|string (alt key)",
+        "median_package": "number|string",
+        "median_starting_salary": "number|string (alt key)",
+        "package_currency": "string",
+        "placement_rate_percent": "number",
+        "employment_rate_percent": "number (alt key)",
+        "total_students_placed": "number",
+        "total_companies_visited | companies_visited": "number",
+        "graduate_outcomes_note": "string"
+      },
+      "college.placement_comparison_last_3_years": "PlacementComp[] { year, average_package, employment_rate_percent, package_currency }",
+      "college.gender_based_placement_last_3_years": "GenderPlacement[] { year, male_placed, female_placed, male_percent, female_percent }",
+      "college.sector_wise_placement_last_3_years": "SectorPlacement[] { year, sector, companies, percent }",
+      "college.top_recruiters": "string[]",
+      "college.placement_highlights": "string",
+      "college.validation_warnings": "string[]",
+      "college.country": "string (currency formatting)"
+    }
+  },
+
+  "5_fees_tab": {
+    "component": "FeeStructure + FeesTab; props: { fees, website, fees_by_year, programsCount, departmentsCount }",
+    "source": "college.fees | college.raw_data(.raw_data).fees(.fees)",
+    "fields": {
+      "fees": {
+        "UG": "FeeGroup { per_year, total_course, currency }",
+        "PG": "FeeGroup { per_year, total_course, currency }",
+        "PhD": "FeeGroup { per_year, total_course, currency } (extended in fees tab)",
+        "hostel_per_year": "number|string",
+        "hostel_currency": "string",
+        "fees_note": "string",
+        "ug_yearly_min": "number?", "ug_yearly_max": "number?",
+        "pg_yearly_min": "number?", "pg_yearly_max": "number?",
+        "phd_yearly_min": "number?", "phd_yearly_max": "number?"
+      },
+      "fees_by_year": [
+        {
+          "year": "string ('Year 1'..'Year 4')",
+          "program_type": "string (FeesYearInfo variant)",
+          "per_year_local": "string",
+          "total_course_local": "string",
+          "hostel_per_year_local": "string",
+          "currency": "string",
+          "UG": "FeeGroup", "PG": "FeeGroup", "PhD": "FeeGroup"
+        }
+      ]
+    }
+  },
+
+  "6_campus_tab": {
+    "component": "CampusLifeView (+CampusBentoGrid); props: { campusData, collegeName }",
+    "source": "college.campus | college.campus_life | college.infrastructure_accommodations | college.raw_data.campus | raw_data.campus_life | raw_data.infrastructure_accommodations",
+    "fields": {
+      "campus_overview": {
+        "facilities_summary": "string",
+        "campus_area": "string",
+        "campus_type": "string",
+        "setting": "string"
+      },
+      "key_metrics": {
+        "total_area": "string",
+        "specialized_labs": "string",
+        "residential_beds": "string|number",
+        "library_volumes": "string|number"
+      },
+      "academic_and_labs": [
+        {
+          "name": "string",
+          "department": "string",
+          "focus_area": "string",
+          "capacity": "string|number",
+          "equipment": "string",
+          "industry_partner": "string"
+        }
+      ],
+      "digital_library": {
+        "print_volumes": "string|number",
+        "e_journals_subscriptions": "string[]",
+        "seating_capacity": "string|number",
+        "timings": "string"
+      },
+      "hostels_and_accommodation": {
+        "total_capacity": "number",
+        "security": "string",
+        "dining_mess": { "type": "string" },
+        "blocks": [
+          {
+            "name": "string",
+            "room_types": "string[]|string",
+            "amenities": "string[]|string",
+            "fee_range_per_year": "string"
+          }
+        ]
+      },
+      "sports_and_fitness": [
+        { "type": "string", "facility": "string", "specifications": "string", "amenities": "string" }
+      ],
+      "transport_and_connectivity": {
+        "fleet_count": "string|number",
+        "coverage": "string",
+        "nearest_transit": [{ "hub": "string", "distance": "string" }]
+      },
+      "health_and_sustainability": {
+        "medical_center": "string|object",
+        "green_initiatives": "string[]"
+      },
+      "data_sources": [{ "title": "string", "url": "string", "type": "string?" }],
+      "facilities (infrastructure_accommodations variant)": [
+        {
+          "facility_id": "string",
+          "name": "string",
+          "category": "string",
+          "description": "string",
+          "equipment": "string",
+          "services": "string",
+          "opening_hours": "string",
+          "campus_location": "string",
+          "source_url": "string"
+        }
+      ],
+      "flat fallbacks": "campus_area, campus_type at root; also CollegeData.infrastructure (InfraItem[]{facility,details}), hostel_details {available,boys_capacity,girls_capacity,total_capacity,type}, library_details {total_books,journals,e_resources,area_sqft}, transport_details {buses,routes}"
+    }
+  },
+
+  "7_scholarships_tab": {
+    "component": "Scholarships; props: { scholarshipItems: ScholarshipEntry[], collegeName, website }",
+    "ScholarshipEntry": {
+      "scholarship_id": "string?",
+      "college_id": "string?",
+      "collection_name": "string?",
+      "name": "string? (alt: scholarship_name, title)",
+      "scholarship_name": "string?",
+      "title": "string?",
+      "amount": "string|number|null?",
+      "currency": "string?",
+      "type": "string? (need|merit|gov|spec|alumni|state|endowment keywords drive grouping)",
+      "coverage": "string?",
+      "eligibility": "string?",
+      "keywords": "string[]?"
+    },
+    "also_uses": "college.scholarships_detail (ScholarshipItem[] { name, amount, eligibility, provider }), college.scholarships (string[])"
+  },
+
+  "8_departments_tab": {
+    "component": "DepartmentsTab; props: { college, richDepartments: Department[] }",
+    "Department_item": {
+      "unit_id": "string (default DEP-<name>)",
+      "name": "string",
+      "slug": "string (derived)",
+      "tier": "string (default 'DEPARTMENT')",
+      "hod_name": "string",
+      "established_year": "string|number",
+      "faculty_count": "number|string",
+      "student_strength": "number|string"
+    },
+    "fallback": "college.departments (string[] - plain name list)"
+  },
+
+  "9_programs_tab": {
+    "component": "ProgramsTab; props: { college, ugCourses, pgCourses, phdCourses, onlineCourses, additionalCourses: Course[] }",
+    "Course": {
+      "course_id": "string?",
+      "college_id": "string?",
+      "collection_name": "string?",
+      "level": "string? (ug|pg|phd|online|additional)",
+      "level_keywords": "string[]?",
+      "title": "string? (alt: course_name, name)",
+      "course_name": "string?",
+      "name": "string?",
+      "department": "string? (alt: department_name)",
+      "department_name": "string?",
+      "mode": "string?",
+      "duration_months": "number?",
+      "duration": "string|number?",
+      "intake": "string[]?",
+      "deadline": "string?",
+      "tuition_fee": "{ amount: number, currency: string, fee_cycle: string } | any",
+      "curriculum_link": "string?"
+    },
+    "fallback": "college.ug_programs / pg_programs / phd_programs (string[] name lists)"
+  },
+
+  "10_student_statistics_tab": {
+    "component": "StudentStatistics; props: { studentHistory: StudentHistory, collegeName }",
+    "source": "college.student_history, files['student_statistics.json'], raw student_stats + 3-yr comparison list",
+    "StudentHistory": {
+      "student_count_comparison_last_3_years": [
+        { "year": "number", "total_enrolled": "number", "ug": "number", "pg": "number", "phd": "number" }
+      ],
+      "student_gender_ratio": "GenderRatioDetail { total_male, total_female, male_percent, female_percent }",
+      "international_students": {
+        "total_count": "number",
+        "countries_represented": "string[]",
+        "international_percent": "number"
+      },
+      "notable_faculty": [{ "name": "string", "designation": "string", "specialization": "string" }],
+      "faculty_achievements": "string"
+    },
+    "page_derived": "genderRatio3Yr { male_percentage, female_percentage } - 3-year averaged gender split"
+  },
+
+  "events_tab_optional": {
+    "note": "Rendered when eventsList non-empty (not in baseTabs by default)",
+    "Event_item": {
+      "event_id": "string",
+      "title": "string (alt: name)",
+      "name": "string",
+      "type": "string (cultural|sport|...)",
+      "month_or_date": "string (alt: start_date, start_time)",
+      "start_date": "string?", "start_time": "string?",
+      "description": "string",
+      "registration_link": "string"
+    }
+  }
+}

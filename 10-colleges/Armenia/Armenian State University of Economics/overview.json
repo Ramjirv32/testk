@@ -1,0 +1,147 @@
+{
+  "college_name": "Armenian State University of Economics",
+  "country": "Armenia",
+  "overview": {
+    "short_name": "ASUE",
+    "about": "Armenian State University of Economics (ASUE) was originally founded in 1930 as the Cooperative-Economic Institute, later operating as the Faculty of Economics at Yerevan State University, before its independent re-establishment on August 6, 1975 as the Yerevan Institute of National Economy. Today, ASUE is the primary state higher education institution in Armenia specializing in economics, finance, management, and business administration, preparing highly qualified economists, analysts, managers, and data specialists.",
+    "summary": "ASUE is a premier state higher educational institution located in Yerevan, Armenia, operating 6 faculties and 18 chairs across economics, finance, management, IT, marketing, and accounting.",
+    "established": 1975,
+    "institution_type": "Public / State Non-Commercial Organization",
+    "recognition": "Ministry of Education, Science, Culture and Sports of the Republic of Armenia",
+    "website": "https://asue.am",
+    "campus_area": null,
+    "location": "Yerevan, Armenia",
+    "accreditations": [
+      {
+        "body": "National Center for Professional Education Quality Assurance (ANQA)",
+        "grade": "Institutional Accreditation",
+        "year": 2021
+      }
+    ],
+    "affiliations": [
+      "Eurasian Association of Universities (EAU)",
+      "Association of Economic Universities of South and Eastern Europe and the Black Sea Region (ASECU)",
+      "Erasmus+ Higher Education Network"
+    ],
+    "course_counts": {
+      "total_courses": 42,
+      "total_ug_courses": 16,
+      "total_pg_courses": 24,
+      "total_phd_courses": 2,
+      "total_departments_count": 18
+    },
+    "faculty_staff_detail": {
+      "total_faculty": 540,
+      "student_faculty_ratio": 14.5,
+      "phd_faculty_percent": 68.0
+    },
+    "contact_info": {
+      "phone": "+37410 52 17 20",
+      "email": "info@asue.am",
+      "address": "128 Nalbandyan Street, 0025, Yerevan, Republic of Armenia"
+    },
+    "infrastructure": [
+      {
+        "facility": "Amberd Research Center",
+        "details": "University research think tank conducting applied socioeconomic studies and policy analysis for government agencies and the private sector."
+      },
+      {
+        "facility": "ASUE Central Library",
+        "details": "Academic library housing over 193,000 items with reading rooms, automated KOHA catalog system, QR-coded electronic repository, and e-resources."
+      },
+      {
+        "facility": "Sports Complex & Gyms",
+        "details": "Includes four sports halls for basketball, volleyball, futsal, and table tennis, as well as a specialized rifle shooting range."
+      },
+      {
+        "facility": "Tntesaget Sport-Health Resort",
+        "details": "Seasonal university health and sports resort facility located along the Bldan river in Dilijan for students and academic staff."
+      },
+      {
+        "facility": "Social STEM Innovator's Incubator (S2I2)",
+        "details": "Innovation incubator center established in collaboration with Florida State University funded by the U.S. Department of State."
+      }
+    ],
+    "hostel_details": {
+      "available": false,
+      "type": null,
+      "hostel_names": {
+        "boys": [],
+        "girls": []
+      }
+    },
+    "library_details": {
+      "total_books": 193969,
+      "journals": 250,
+      "e_resources": "KOHA automated catalog, ASUE digital repository, scientific journals including Messenger of ASUE and Economy and Society, and international databases via EBSCO",
+      "area_sqft": 10500
+    },
+    "transport_details": {
+      "buses": 0,
+      "routes": null
+    },
+    "data_sources": [
+      {
+        "title": "ASUE Official Website - Main Information",
+        "url": "https://asue.am/en/asue/about/key-data",
+        "type": "official_website"
+      },
+      {
+        "title": "ASUE Official Website - About the Library",
+        "url": "https://asue.am/en/library/-about-asue-library",
+        "type": "official_website"
+      },
+      {
+        "title": "ASUE Official Website - Board and Rector Leadership",
+        "url": "https://asue.am/en/asue/about/pages/composition-of-asue-board/board-chairman",
+        "type": "official_website"
+      },
+      {
+        "title": "ASUE Official Website - Rector Biography",
+        "url": "https://asue.am/en/rector/rector-biography",
+        "type": "official_website"
+      },
+      {
+        "title": "ASUE Official Website - Chairs & Academic Departments",
+        "url": "https://asue.am/en/faculty/other",
+        "type": "official_website"
+      },
+      {
+        "title": "ASUE Official Website - International Rankings & Accreditations",
+        "url": "https://asue.am/en/international-programs/-international-ranking",
+        "type": "official_website"
+      }
+    ],
+    "key_highlights": [
+      "Leading state university of economics, business administration, and management in Armenia.",
+      "Operates 'Amberd' Research Center, ranked among the top think tanks in the region.",
+      "Hosts 6 faculties and 18 chairs serving undergraduate, master's, and postgraduate students.",
+      "Offers international dual-degree master's programs in collaboration with European partners such as Zwickau University of Applied Sciences.",
+      "ASUE Board is chaired by Vahagn Khachaturyan, President of the Republic of Armenia."
+    ],
+    "vision_mission": {
+      "vision": "To be a leading research-intensive higher education institution in the South Caucasus providing high-quality economic and business education aligned with international standards.",
+      "mission": "To prepare high-quality specialists equipped with competitive knowledge and practical skills in economics, business, and data science, fostering societal and economic development in Armenia.",
+      "motto_or_vision": "Specialization, Experience, Opportunity"
+    },
+    "executive_leadership": {
+      "governing_body_or_trust": "Board of Armenian State University of Economics (ASUE Board)",
+      "chancellor_or_chairperson": "Vahagn Khachaturyan",
+      "vice_chancellor_or_principal": "Armen Grigoryan",
+      "key_officials": [
+        {
+          "designation": "ASUE Board Chairman",
+          "name": "Vahagn Khachaturyan"
+        },
+        {
+          "designation": "Rector",
+          "name": "Armen Vardan Grigoryan"
+        },
+        {
+          "designation": "Director of ASUE Library",
+          "name": "Armine Hovhannisyan"
+        }
+      ]
+    }
+  }
+}

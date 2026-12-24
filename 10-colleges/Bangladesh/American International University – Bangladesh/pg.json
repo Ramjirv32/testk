@@ -1,0 +1,210 @@
+{
+  "country": "Bangladesh",
+  "courses": [
+    [
+      "Master in Development Studies (MDS)",
+      "Master's (taught)",
+      "1 year intensive, minimum 3 semesters (40 credits)",
+      "Faculty of Arts and Social Sciences (FASS)",
+      "BDT 4,500 per credit hour (total program 40 credits = BDT 180,000 tuition) plus BDT 12,500 student activities fee per semester",
+      "BDT 4,500 per credit hour, paid in USD at transaction-date exchange rate (same rate as domestic students)",
+      "Bachelor's degree in any discipline with minimum CGPA 2.5/4.0 or 2nd class; minimum 2nd division or GPA 2.5 in SSC and HSC; A-level applicants need GPA 2.5 (O) and 2.0 (A); AIUB graduates with CGPA 3.0+ or GMAT/GRE 550+ are exempt from the written test",
+      "https://www.aiub.edu/faculties/fass/programs/graduate/masters-in-development-studies-mds"
+    ],
+    [
+      "Master of Laws (LL.M)",
+      "LLM",
+      "2 semesters (42 credits)",
+      "Faculty of Arts and Social Sciences (FASS), Department of Law",
+      "BDT 4,500 per credit hour (total program 42 credits = BDT 189,000 tuition) plus BDT 12,500 student activities fee per semester",
+      "BDT 4,500 per credit hour, paid in USD at transaction-date exchange rate",
+      "Minimum 3-year Bachelor of Laws (LL.B Hons); minimum 2nd division in SSC, HSC and LL.B, or GPA 2.5 in SSC/HSC and CGPA 2.5/4.0 in LL.B; A-level background accepted with GPA 2.5 (O) and 2.0 (A)",
+      "https://www.aiub.edu/faculties/fass/programs/graduate/llm-curriculum"
+    ],
+    [
+      "Master of Arts in English (MA in English)",
+      "MA",
+      "1.5 years full-time mixed mode for 4-year bachelor entrants (40 credits); 2 years for 3-year bachelor entrants (52 credits)",
+      "Faculty of Arts and Social Sciences (FASS), Department of English (streams: Literature and Cultural Studies; Applied Linguistics and TESOL)",
+      "BDT 4,500 per credit hour (total program 40 credits = BDT 180,000 tuition; 52-credit track = BDT 234,000) plus BDT 12,500 student activities fee per semester",
+      "BDT 4,500 per credit hour, paid in USD at transaction-date exchange rate",
+      "4-year BA in English, or at least 2nd class in a 3-year BA in English, or MA/MS in liberal arts/social sciences; minimum 2nd division in SSC/HSC or GPA 2.5 (SSC) and CGPA 2.5/4.0 in bachelor's; A-level applicants GPA 2.5 (O) and 2.0 (A)",
+      "https://www.aiub.edu/faculties/fass/dept-of-english/programs/master-of-arts-in-english-program"
+    ],
+    [
+      "Master of Business Administration (MBA, Regular)",
+      "MBA",
+      "4 semesters (60 credits)",
+      "Faculty of Business Administration (FBA); specializations: Accounting, Agri-business, Business Analytics, Business Economics, Entrepreneurship Development, Finance, General Management, Human Resource Management, Management Information System, Marketing, Tourism and Hospitality Management",
+      "BDT 6,000 per credit hour (total program 60 credits = BDT 360,000 tuition) plus BDT 12,500 student activities fee per semester",
+      "BDT 6,000 per credit hour, paid in USD at transaction-date exchange rate",
+      "Minimum 3-year bachelor's degree in any discipline; minimum 2nd division in SSC and HSC or GPA 2.5, and CGPA 2.5/4.0 in bachelor's; A-level applicants GPA 2.5 (O) and 2.0 (A); GMAT/GRE 550+, AIUB CGPA 3.0+ or 3 years supervisory work experience waive the written test",
+      "https://www.aiub.edu/faculties/fba/programs/graduate/master-of-business-administration-regular"
+    ],
+    [
+      "Executive Master of Business Administration (EMBA)",
+      "Executive MBA",
+      "4 semesters (40 credits); evening/weekend delivery for working executives",
+      "Faculty of Business Administration (FBA)",
+      "BDT 6,000 per credit hour (total program 40 credits = BDT 240,000 tuition) plus BDT 12,500 student activities fee per semester",
+      "BDT 6,000 per credit hour, paid in USD at transaction-date exchange rate",
+      "Bachelor's degree in any discipline with minimum 2nd division; at least 3 years working experience with a current permanent job (assessed case by case); 3 years work experience gives viva-only admission",
+      "https://www.aiub.edu/faculties/fba/programs/graduate/executive-master-of-business-administration-emba"
+    ],
+    [
+      "Master of Science / Master of Engineering in Electrical and Electronic Engineering (MEEE)",
+      "MSc Engg / MEngg",
+      "40 credits (thesis-based, project-based or course-based track)",
+      "Faculty of Engineering (FE), Department of Electrical and Electronic Engineering",
+      "BDT 4,500 per credit hour (total program 40 credits = BDT 180,000 tuition) plus BDT 12,500 student activities fee per semester",
+      "BDT 4,500 per credit hour, paid in USD at transaction-date exchange rate",
+      "4-year bachelor's degree in EEE, COE, ECE, ETE, CS, CSE, CIS, SE, CSSE, Applied Physics and Electronics, ICT, ICE, APEE, APECE or another science/technical discipline approved by the Program Director, with minimum CGPA 2.5/4.0; minimum 2nd division or GPA 2.5 in SSC and HSC",
+      "https://www.aiub.edu/faculties/engg/programs/graduate-programs/meee"
+    ],
+    [
+      "Master of Engineering in Telecommunications (MTel)",
+      "MEng",
+      "40 credits (thesis-based, project-based or course-based track)",
+      "Faculty of Engineering (FE), Department of Electrical and Electronic Engineering",
+      "BDT 4,500 per credit hour (total program 40 credits = BDT 180,000 tuition) plus BDT 12,500 student activities fee per semester",
+      "BDT 4,500 per credit hour, paid in USD at transaction-date exchange rate",
+      "4-year bachelor's degree in EEE, COE, ECE, ETE, CS, CSE, CIS, SE, CSSE, Applied Physics and Electronics, ICT, ICE, APEE, APECE or another science/technical discipline approved by the Program Director, with minimum CGPA 2.5/4.0; minimum 2nd division or GPA 2.5 in SSC and HSC",
+      "https://www.aiub.edu/faculties/engg/programs/graduate-programs/met"
+    ],
+    [
+      "Master of Science in Computer Science (MSc in CS / MSCS)",
+      "MSc",
+      "4 semesters (40 credits; research/thesis, project-based or course-based options)",
+      "Faculty of Science and Technology (FST), Department of Computer Science",
+      "BDT 4,500 per credit hour (total program 40 credits = BDT 180,000 tuition) plus BDT 12,500 student activities fee per semester",
+      "BDT 4,500 per credit hour, paid in USD at transaction-date exchange rate",
+      "4-year bachelor's degree in CS, CSE, CIS, SE, CSSE, EEE, COE, ECE, MIS, Electronics, Mathematics, Physics or another science/technical discipline approved by the Program Director, with minimum CGPA 2.5/4.0; up to 6 credits of remedial coursework may be required",
+      "https://www.aiub.edu/faculties/fst/programs/graduate/master-of-science-in-computer-science-msc-in-cs"
+    ],
+    [
+      "Master of Public Health (MPH)",
+      "MPH",
+      "16 months (4 semesters, 51 credits including capstone research project)",
+      "Faculty of Health and Life Sciences (FHLS), Department of Public Health",
+      "BDT 4,500 per credit hour (total program 51 credits = BDT 229,500 tuition) plus BDT 12,500 student activities fee per semester",
+      "BDT 4,500 per credit hour, paid in USD at transaction-date exchange rate",
+      "Bachelor's degree in any health science discipline, or any bachelor's degree with work experience in a health care organization; MBBS, BDS, MD or 3-4 year bachelor's degree accepted; no 3rd division (exceptions for substantial experience)",
+      "https://www.aiub.edu/faculties/fhls/programs/graduate-program/masters-in-public-health"
+    ],
+    [
+      "Postgraduate Diploma in Human Resource Management (PGD-HRM)",
+      "Postgraduate Diploma (PGD)",
+      "8 months (24 credits, 2 semesters); Friday classes, on campus",
+      "AIUB Institute of Continuing Education (ICE), in collaboration with BSHRM",
+      "BDT 60,000 total program",
+      "BDT 60,000 total program equivalent, paid in foreign currency at transaction-date exchange rate",
+      "Bachelor's degree plus AIUB ICE admission test/interview; professional experience considered",
+      "https://ice.aiub.edu/course/view/13/pgd-in-human-resource-management"
+    ],
+    [
+      "Postgraduate Diploma in Cybersecurity (PGD-Cybersecurity)",
+      "Postgraduate Diploma (PGD)",
+      "1 year; Friday classes, on campus",
+      "AIUB Institute of Continuing Education (ICE)",
+      "BDT 80,000 total program (female and alumni discount BDT 20,000 each where applicable)",
+      "BDT 80,000 total program equivalent, paid in foreign currency at transaction-date exchange rate",
+      "Bachelor's degree or equivalent professional background; AIUB ICE admission process",
+      "https://ice.aiub.edu/course/view/12/pgd-in-cybersecurity"
+    ],
+    [
+      "Postgraduate Diploma in Information and Communications Technology (PGD-ICT)",
+      "Postgraduate Diploma (PGD)",
+      "1 year, on campus",
+      "AIUB Institute of Continuing Education (ICE)",
+      "BDT 80,000 total program",
+      "BDT 80,000 total program equivalent, paid in foreign currency at transaction-date exchange rate",
+      "Bachelor's degree or equivalent professional background; AIUB ICE admission process",
+      "https://ice.aiub.edu/course/view/11/pgd-in-information-and-communications-technology"
+    ],
+    [
+      "Postgraduate Diploma in Tax Management (PGD-Tax Management)",
+      "Postgraduate Diploma (PGD)",
+      "8 months; Friday classes, on campus",
+      "AIUB Institute of Continuing Education (ICE)",
+      "BDT 48,000 total program (early-bird BDT 45,600 for first 20 payees)",
+      "BDT 48,000 total program equivalent, paid in foreign currency at transaction-date exchange rate",
+      "Bachelor's degree in any discipline; AIUB ICE admission test/interview",
+      "https://ice.aiub.edu/course/view/16/pgd-in-tax-management"
+    ],
+    [
+      "Postgraduate Diploma in Digital Marketing (PGD-Digital Marketing)",
+      "Postgraduate Diploma (PGD)",
+      null,
+      "AIUB Institute of Continuing Education (ICE)",
+      null,
+      null,
+      "Bachelor's degree or relevant professional experience; AIUB ICE admission process (fees and schedule published per batch)",
+      "https://ice.aiub.edu/course/view/15/pgd-in-digital-marketing"
+    ]
+  ],
+  "focus": "Postgraduate",
+  "notes": "Complete taught postgraduate portfolio: 9 master's-level awards (FASS 3, FBA 2, FE 2, FHLS 1, FST 1) confirmed against AIUB's official program listings and its Fall 2026-27 tuition table, plus 5 standalone Postgraduate Diplomas (PGD) awarded by AIUB's Institute of Continuing Education. No standalone postgraduate certificates are offered. Fees are published per credit hour in BDT; totals shown are tuition only (exact credits x published rate) and exclude one-time admission fee BDT 25,000, verification fee BDT 2,000 and BDT 12,500 per-semester student activities/facilities fee. International students pay the same BDT rates converted to USD at the transaction-date exchange rate (no separate international fee schedule published); IELTS/TOEFL/GMAT/GRE scores or a Medium of Instruction certificate are required for applicants whose first language is not English. Mode variants (full-time/part-time, thesis/project/course-based) are merged into single rows per program; MBA specializations are noted within one row because they are delivered by the same school. US News ranking not verified in this session, so left null.",
+  "rankings": {
+    "qs": "#1401+ (QS World University Rankings 2027)",
+    "the": "#801-1000 (THE World University Rankings 2027)",
+    "us_news": null
+  },
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "sources": [
+    "https://www.aiub.edu/tuition-fee",
+    "https://www.aiub.edu/admission",
+    "https://www.aiub.edu/about/general-information",
+    "https://www.aiub.edu/faculties/fass/programs/graduate",
+    "https://www.aiub.edu/faculties/fass/programs/graduate/masters-in-development-studies-mds",
+    "https://www.aiub.edu/faculties/fass/programs/graduate/masters-in-development-studies-mds/program-educational-objectives-peos",
+    "https://www.aiub.edu/faculties/fass/programs/graduate/llm-curriculum",
+    "https://www.aiub.edu/faculties/fass/dept-of-english/programs/master-of-arts-in-english-program",
+    "https://www.aiub.edu/faculties/fba/programs",
+    "https://www.aiub.edu/faculties/fba/programs/graduate/master-of-business-administration-regular",
+    "https://www.aiub.edu/faculties/fba/programs/graduate/executive-master-of-business-administration-emba",
+    "https://www.aiub.edu/faculties/engg/programs",
+    "https://www.aiub.edu/faculties/engg/programs/graduate-programs/meee",
+    "https://www.aiub.edu/faculties/engg/programs/graduate-programs/met",
+    "https://www.aiub.edu/faculties/fst/programs",
+    "https://www.aiub.edu/faculties/fst/programs/graduate/master-of-science-in-computer-science-msc-in-cs",
+    "https://www.aiub.edu/faculties/fhls/programs",
+    "https://www.aiub.edu/faculties/fhls/programs/graduate-program/masters-in-public-health",
+    "https://aiub.edu/admission/international-students",
+    "https://ice.aiub.edu/",
+    "https://ice.aiub.edu/course/view/11/pgd-in-information-and-communications-technology",
+    "https://ice.aiub.edu/course/view/12/pgd-in-cybersecurity",
+    "https://ice.aiub.edu/course/view/13/pgd-in-human-resource-management",
+    "https://ice.aiub.edu/course/view/15/pgd-in-digital-marketing",
+    "https://ice.aiub.edu/course/view/16/pgd-in-tax-management",
+    "https://ice.aiub.edu/course/offers/130/postgraduate-diploma-in-human-resource-management-batch-8",
+    "https://ice.aiub.edu/course/offers/124/postgraduate-diploma-in-cybersecurity-batch-5",
+    "https://ice.aiub.edu/course/offers/85/postgraduate-diploma-in-information-and-communications-technology-batch-2",
+    "https://ice.aiub.edu/course/offers/83/postgraduate-diploma-in-tax-management-batch-2",
+    "https://www.topuniversities.com/universities/american-international-university-bangladesh-aiub",
+    "https://aiub.edu/aiub-secures-top-position-in-bangladesh-in-the-world-university-rankings-2027",
+    "https://aiub.edu/aiub-is-qs-ranked-4th-among-private-and-9th-among-all-universities-in-bangladesh"
+  ],
+  "special_options_overview": [
+    "Merit scholarships and tuition waivers for high-achieving students, plus dedicated scholarships for female students, students with disabilities and underrepresented groups",
+    "AIUB 4+1 Accelerated U.S. Master's Pathway with Florida International University (eligible students apply in senior year after 75-90 credits with GPA 3.2+)",
+    "MBA offered with 11 specialization streams; EMBA designed for working executives with evening/weekend delivery; part-time and trimester (Spring/Summer/Fall) entry options",
+    "MSCS, MEEE and MTel offer thesis/research, project-based and course-based tracks; remedial/pre-requisite coursework available for applicants from adjacent disciplines",
+    "Institute of Continuing Education (ICE) delivers standalone professional postgraduate diplomas (HRM, Cybersecurity, ICT, Tax Management, Digital Marketing) with vendor/professional-body partnerships (Cisco, Microsoft, AWS, SAP, ISC2-style bodies, BSHRM)",
+    "Admission test waivers for AIUB graduates with CGPA 3.0+, GMAT/GRE 550+, or specified supervisory work experience; on-campus written test plus viva for most programs"
+  ],
+  "total_courses": 14,
+  "university": "American International University-Bangladesh (AIUB)",
+  "verification_date": "2026-11-29",
+  "total": 14
+}

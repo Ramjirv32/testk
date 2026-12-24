@@ -1,0 +1,126 @@
+{
+  "college_name": "Badji Mokhtar University – Annaba",
+  "country": "Algeria",
+  "overview": {
+    "about": "Badji Mokhtar University – Annaba (Université Badji Mokhtar-Annaba, UBMA) is one of the largest public universities in Algeria, located in Annaba on the northeastern Mediterranean coast. It was created by Ordinance 28/75 of April 29, 1975, on the infrastructure of the former Institute of Mines and Metallurgy of Annaba. It is named after Badji Mokhtar, an Algerian independence activist and one of the 22 historical leaders who launched the Algerian War of Independence. Since 1999 the university has been organized into faculties and departments distributed across four university campuses: Sidi Amar (Rectorate, Sciences, Technology/Engineering, Earth Sciences), Ahmed El Bouni (Law, Medicine, Letters, Human and Social Sciences), Sidi Achour (Economic Sciences and Management), and the Annaba city-center campus (former INESM, Faculty of Medicine). UBMA was among the pioneers in adopting the LMD (Licence–Master–Doctorate) system and maintains a strong tradition in both technology and the humanities.",
+    "accreditations": [],
+    "affiliations": [
+      "Ministry of Higher Education and Scientific Research (MESRS), Algeria",
+      "Agence universitaire de la Francophonie (AUF)",
+      "Téthys Consortium of Mediterranean Universities",
+      "Erasmus+ partner institutions"
+    ],
+    "campus_area": null,
+    "contact_info": {
+      "address": "Université Badji Mokhtar-Annaba, B.P. 12, Annaba, 23000, Algérie",
+      "email": "contact@univ-annaba.dz",
+      "phone": "+213 (0) 38 57 02 05"
+    },
+    "course_counts": {
+      "total_courses": 326,
+      "total_departments_count": 39,
+      "total_pg_courses": 109,
+      "total_phd_courses": 127,
+      "total_ug_courses": 90
+    },
+    "data_sources": [
+      {
+        "title": "Université Badji Mokhtar-Annaba — Official Website",
+        "type": "official",
+        "url": "https://www.univ-annaba.dz/"
+      },
+      {
+        "title": "L'UBMA en Bref / en Chiffres — Official statistics page",
+        "type": "official",
+        "url": "https://www.univ-annaba.dz/lubma-en-bref/"
+      },
+      {
+        "title": "Badji Mokhtar Annaba University — Wikipedia",
+        "type": "third-party",
+        "url": "https://en.wikipedia.org/wiki/Badji_Mokhtar_Annaba_University"
+      },
+      {
+        "title": "Ministère de l'Enseignement Supérieur et de la Recherche Scientifique (MESRS) — Universities of Algeria",
+        "type": "government",
+        "url": "https://www.mesrs.dz/universites"
+      }
+    ],
+    "established": 1975,
+    "executive_leadership": {
+      "chancellor_or_chairperson": null,
+      "governing_body_or_trust": "University Council (Conseil d'Université) and Scientific Council (Conseil Scientifique d'Université)",
+      "key_officials": [
+        {
+          "designation": "Rector",
+          "name": "Prof. Mohamed Manaa"
+        }
+      ],
+      "vice_chancellor_or_principal": "Prof. Mohamed Manaa (Rector)"
+    },
+    "faculty_staff_detail": {
+      "phd_faculty_percent": null,
+      "student_faculty_ratio": 17.4,
+      "total_faculty": 2500
+    },
+    "hostel_details": {
+      "available": true,
+      "hostel_names": {
+        "boys": [],
+        "girls": []
+      },
+      "type": "University residence halls (résidences universitaires), mixed-gender city-wide network"
+    },
+    "infrastructure": [
+      {
+        "details": "Four university campuses: Sidi Amar (Rectorate, Sciences, Technology, Earth Sciences), Ahmed El Bouni (Law, Medicine, Letters, Human and Social Sciences), Sidi Achour (Economics and Management), and Annaba City Center (former INESM, Faculty of Medicine)",
+        "facility": "Campuses"
+      },
+      {
+        "details": "8 faculties: Sciences, Technology, Earth Sciences, Medicine, Law and Political Science, Letters and Languages, Human and Social Sciences, and Economic, Commercial and Management Sciences",
+        "facility": "Faculties"
+      },
+      {
+        "details": "Over 89 research laboratories and 172+ ongoing research projects, ranking it among the largest research universities in Algeria",
+        "facility": "Research laboratories"
+      },
+      {
+        "details": "One research center in environmental studies, one distance learning center, one intensive language learning center (CEIL), a University Publications Directorate, and a business incubator",
+        "facility": "Research and learning centers"
+      },
+      {
+        "details": "14 student dormitories across the city offering over 38,000 beds",
+        "facility": "Student residences"
+      }
+    ],
+    "institution_type": "Public university",
+    "key_highlights": [
+      "Founded in 1975 on the former Institute of Mines and Metallurgy of Annaba",
+      "Over 43,000 students including ~3,900 doctoral candidates and 747 international students from 32 nationalities",
+      "8 faculties and 39 departments across four campuses in Annaba",
+      "More than 89 research laboratories; ranked 2nd in Algeria for scientific production (URAP 2019–2020, 1688th worldwide)",
+      "199 Licence and Master programs and 127 doctoral programs under the LMD system",
+      "27+ international partnership agreements with universities in Europe, Africa, and North America"
+    ],
+    "library_details": {
+      "area_sqft": null,
+      "e_resources": "Digital library (Bibliothèque Numérique UBMA, bibres.univ-annaba.dz), DSpace institutional repository, and access to the National System of Online Documentation (SNDL/CERIST)",
+      "journals": null,
+      "total_books": null
+    },
+    "location": "Annaba, Algeria",
+    "recognition": "Recognized by the Algerian Ministry of Higher Education and Scientific Research (MESRS); member of the Agence universitaire de la Francophonie (AUF) and the Téthys Consortium of Mediterranean Universities",
+    "short_name": "UBMA",
+    "summary": "Public research university in Annaba, Algeria, established in 1975; comprises 8 faculties, 39 departments, 89+ research laboratories, serving over 43,000 students across four campuses.",
+    "transport_details": {
+      "buses": null,
+      "routes": null
+    },
+    "vision_mission": {
+      "mission": "Provide quality higher education and research across all fields of knowledge under the LMD system, train graduates and doctoral researchers, and contribute to scientific, economic, and social development",
+      "motto_or_vision": null,
+      "vision": "To be a leading multidisciplinary university in Algeria, fostering interdisciplinarity and close interaction with its social and industrial environment"
+    },
+    "website": "https://www.univ-annaba.dz"
+  },
+  "total": 22
+}

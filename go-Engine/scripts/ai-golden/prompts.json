@@ -1,0 +1,128 @@
+[
+  {
+    "id": "psg-overview",
+    "group": "college-topic",
+    "prompt": "tell me about PSG College of Technology",
+    "expect": { "answerNotEmpty": true, "minBlocks": 1 }
+  },
+  {
+    "id": "psg-fees",
+    "group": "college-topic",
+    "prompt": "fees of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "psg-placements",
+    "group": "college-topic",
+    "prompt": "placements of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "psg-rankings",
+    "group": "college-topic",
+    "prompt": "rankings of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "psg-admissions",
+    "group": "college-topic",
+    "prompt": "admissions of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "psg-programs",
+    "group": "college-topic",
+    "prompt": "courses of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "psg-scholarships",
+    "group": "college-topic",
+    "prompt": "scholarships of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "psg-campus",
+    "group": "college-topic",
+    "prompt": "campus facilities of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "psg-student-stats",
+    "group": "college-topic",
+    "prompt": "student statistics of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "psg-departments",
+    "group": "college-topic",
+    "prompt": "departments of PSG College of Technology",
+    "expect": { "answerNotEmpty": true }
+  },
+  {
+    "id": "qs-2026-top5",
+    "group": "qs",
+    "prompt": "QS top 5 universities 2026",
+    "expect": { "answerIncludes": ["2026"], "minBlocks": 1, "minRows": 5, "maxRows": 5 }
+  },
+  {
+    "id": "qs-2027-top10-ties",
+    "group": "qs",
+    "prompt": "QS top 10 universities 2027",
+    "expect": { "answerIncludes": ["2027"], "minBlocks": 1, "minRows": 10, "maxRows": 10, "requireDuplicateRank": true }
+  },
+  {
+    "id": "qs-2035-missing",
+    "group": "qs",
+    "prompt": "QS top 5 universities 2035",
+    "expect": { "answerMatches": "(?i)2035" }
+  },
+  {
+    "id": "list-india-5",
+    "group": "list",
+    "prompt": "now give me list of collges in india just 5 alone",
+    "expect": { "minBlocks": 1, "minRows": 5, "maxRows": 5, "rowsContainField": { "country": "India" } }
+  },
+  {
+    "id": "geo-london",
+    "group": "geo",
+    "prompt": "top 10 universities in London",
+    "expect": { "minBlocks": 1, "minRows": 1, "rowsContainField": { "city": "London" } }
+  },
+  {
+    "id": "geo-uk",
+    "group": "geo",
+    "prompt": "top 10 universities in UK",
+    "expect": { "minBlocks": 1, "minRows": 5, "rowsContainField": { "country": "United Kingdom" } }
+  },
+  {
+    "id": "geo-europe",
+    "group": "geo",
+    "prompt": "top 10 universities in Europe",
+    "expect": { "minBlocks": 1, "minRows": 5 }
+  },
+  {
+    "id": "ambiguous-iit",
+    "group": "edge",
+    "prompt": "IIT placements",
+    "expect": { "answerMatches": "(?i)(which|specify|campus|did you mean|iit)" }
+  },
+  {
+    "id": "greeting",
+    "group": "edge",
+    "prompt": "Hello!",
+    "expect": { "answerRegex": "(?i)(ask me about|hello|hi|help)" }
+  },
+  {
+    "id": "count",
+    "group": "edge",
+    "prompt": "how many colleges do you have?",
+    "expect": { "answerRegex": "\\d+" }
+  },
+  {
+    "id": "guest-personal-refusal",
+    "group": "security",
+    "prompt": "recommend universities in Australia based on my IELTS and GRE score",
+    "expect": { "answerRegex": "(?i)(sign in|log in|login)", "maxBlocks": 0 }
+  }
+]

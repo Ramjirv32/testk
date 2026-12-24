@@ -20,6 +20,11 @@ import (
 
 var ErrAccountTypeConflict = errors.New("GRE account has a conflicting role")
 
+// ErrGREAdminMustUseGREPanel is returned when a GRE Training administrator
+// (an adminType not eligible for the TRU admin panel) attempts to authenticate
+// here. Such accounts belong on the GRE Learning Hub.
+var ErrGREAdminMustUseGREPanel = errors.New("this administrator must sign in through the GRE Learning Hub")
+
 func hashResetToken(token string) string {
 	digest := sha256.Sum256([]byte(token))
 	return hex.EncodeToString(digest[:])
@@ -178,16 +183,21 @@ func SyncStudentToGREDB(ctx context.Context, user *models.User) error {
 
 	now := time.Now().UTC()
 	_, err = collection.InsertOne(ctx, bson.M{
-		"_id":                  primitive.NewObjectID(),
-		"email":                email,
-		"username":             userUsername(email),
-		"name":                 user.Name,
-		"password":             user.Password,
-		"country":              user.Country,
-		"phone":                user.Phone,
-		"role":                 "student",
+		"_id":      primitive.NewObjectID(),
+		"email":    email,
+		"username": userUsername(email),
+		"name":     user.Name,
+		"password": user.Password,
+		"country":  user.Country,
+		"phone":    user.Phone,
+		"role":     "student",
+		// Login treats a missing isActive as active, and the admin panel reads
+		// the field directly. Write it explicitly so a new signup is not shown
+		// as "Disabled" or rejected by allocation checks.
+		"isActive":             true,
 		"gre_access":           user.GREAccess,
 		"ielts_access":         user.IELTSAccess,
+		"toefl_access":         user.ToeflAccess,
 		"request_status":       "NONE",
 		"requirePasswordReset": false,
 		"createdAt":            now,
@@ -255,6 +265,25 @@ func studentSignupRoleError(role string, activeValue interface{}) error {
 
 func adminMayAuthenticate(user *models.User) bool {
 	return user != nil && (user.Role != "admin" || user.IsActive)
+}
+
+// adminPanelLoginError returns ErrInactiveAdmin for a disabled administrator and
+// ErrGREAdminMustUseGREPanel for an administrator whose adminType is not eligible
+// for the TRU admin panel (e.g. gre_training_admin). Students always pass.
+func adminPanelLoginError(user *models.User) error {
+	if user == nil || user.Role != "admin" {
+		return nil
+	}
+	if !user.IsActive {
+		return ErrInactiveAdmin
+	}
+	if user.AdminType == models.AdminTypeSuperAdmin {
+		return nil
+	}
+	if user.AdminType == models.AdminTypeTestTrainingAdmin && user.PlatformAccess.TestTraining {
+		return nil
+	}
+	return ErrGREAdminMustUseGREPanel
 }
 
 func studentSyncRoleError(role string, activeValue interface{}) error {

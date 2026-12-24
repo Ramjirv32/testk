@@ -1,0 +1,168 @@
+package aichat
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"testing"
+)
+
+func TestProtectedAcronymCollisions(t *testing.T) {
+	// Monterrey Institute of Technology derives the initialism "mit" — a user
+	// typing "MIT" must never be routed to Monterrey.
+	if !isProtectedAcronymCollision("MIT", "monterrey-institute-of-technology", "Monterrey Institute of Technology") {
+		t.Fatalf("expected MIT->Monterrey to be rejected as a protected-acronym collision")
+	}
+	if isProtectedAcronymCollision("MIT", "massachusetts-institute-of-technology", "Massachusetts Institute of Technology") {
+		t.Fatalf("expected the real MIT to be allowed")
+	}
+	if isProtectedAcronymCollision("PSG", "psg-college-of-technology", "PSG College of Technology") {
+		t.Fatalf("expected PSG College of Technology to be allowed")
+	}
+	if isProtectedAcronymCollision("VIT", "vit-university", "VIT University") {
+		t.Fatalf("expected VIT University to be allowed")
+	}
+	// Non-protected aliases are untouched.
+	if isProtectedAcronymCollision("kpriet", "kpriet", "KPRIET") {
+		t.Fatalf("unexpected collision flag for non-protected acronym")
+	}
+}
+
+func TestCoaching_DifferentCollegeCue(t *testing.T) {
+	ref := CollegeRef{Name: "PSG College of Technology", Slug: "psg-college-of-technology"}
+	if !hasDifferentCollegeCue("fees of MIT", ref) {
+		t.Fatalf("expected a different-college cue for MIT while on PSG context")
+	}
+	if hasDifferentCollegeCue("and its fees?", ref) {
+		t.Fatalf("follow-up without a new college must keep context")
+	}
+	// Casual/typo follow-up phrasings must not be treated as a new college.
+	for _, msg := range []string{
+		"tell come para about now",
+		"tell me a paragraph about it",
+		"what about now?",
+		"please give a brief summary",
+		"can you tell me more",
+	} {
+		if hasDifferentCollegeCue(msg, ref) {
+			t.Fatalf("follow-up %q must keep PSG context, but was flagged as a new college", msg)
+		}
+	}
+}
+
+func TestCoaching_TypoOfPreviousCollegeKeepsContext(t *testing.T) {
+	ref := CollegeRef{Name: "University of Melbourne", ShortName: "Melbourne", Slug: "university-of-melbourne", Location: "Parkville, Victoria", Country: "Australia"}
+	msg := "now give me 50 pg course on university of melboune now list in tab  course name alone fine"
+	if hasDifferentCollegeCue(msg, ref) {
+		t.Fatalf("typo of the same college must keep Melbourne context")
+	}
+	// A genuinely different college must still be detected.
+	if !hasDifferentCollegeCue("fees of Stanford University", ref) {
+		t.Fatalf("different college must still trigger a different-college cue")
+	}
+}
+
+func TestShapeProgramTables_LimitAndNamesOnly(t *testing.T) {
+	rows := make([]map[string]string, 70)
+	for i := range rows {
+		rows[i] = map[string]string{
+			"course_name": fmt.Sprintf("Course %d", i+1),
+			"degree_type": "Master",
+		}
+	}
+	blocks := []Block{{
+		Type:    "table",
+		Section: "programs",
+		Title:   "PG Programmes (showing 70 of 424)",
+		Columns: []TableCol{
+			{Header: "Course", Key: "course_name"},
+			{Header: "Degree", Key: "degree_type"},
+		},
+		Rows: rows,
+	}}
+	msg := "now give me 50 pg course on university of melboune now list in tab  course name alone fine"
+	if got := requestedProgramLimit(msg); got != 50 {
+		t.Fatalf("requestedProgramLimit(%q)=%d, want 50", msg, got)
+	}
+	if !wantsProgramNamesOnly(msg) {
+		t.Fatalf("expected names-only request to be detected")
+	}
+	out := shapeProgramTables(blocks, msg)
+	if len(out) != 1 {
+		t.Fatalf("expected 1 block, got %d", len(out))
+	}
+	b := out[0]
+	if len(b.Rows) != 50 {
+		t.Fatalf("rows=%d, want 50", len(b.Rows))
+	}
+	if len(b.Columns) != 1 || b.Columns[0].Key != "course_name" {
+		t.Fatalf("columns=%+v, want only course_name", b.Columns)
+	}
+	if len(b.Rows[0]) != 1 || b.Rows[0]["course_name"] != "Course 1" {
+		t.Fatalf("row not trimmed to course name: %+v", b.Rows[0])
+	}
+	if b.Title != "PG Programmes (showing 50 of 424)" {
+		t.Fatalf("title=%q", b.Title)
+	}
+}
+
+func TestQueryMatchTokens_RequestMetaWordsAreFiller(t *testing.T) {
+	// "bro show first 7 ug courses of amrita in table names only" must reduce
+	// to the single identifying token so coverage is not diluted.
+	got := queryMatchTokens("bro show first 7 ug courses of amrita in table names only")
+	if len(got) != 1 || got[0] != "amrita" {
+		t.Fatalf("queryMatchTokens=%v, want [amrita]", got)
+	}
+	// With only the identifying token left, Amrita is a confident fuzzy match.
+	ref := CollegeRef{Name: "Amrita Vishwa Vidyapeetham", Slug: "amrita-vishwa-vidyapeetham"}
+	if s := ScoreCollegeMatch("bro show first 7 ug courses of amrita in table names only", ref); s < 70 {
+		t.Fatalf("ScoreCollegeMatch(amrita slang)=%d, want >=70", s)
+	}
+}
+
+func TestMultiTask_GuardRejectsPlainCompare(t *testing.T) {
+	// No trailing list clause -> not a multi-task shape (falls through).
+	if _, ok := multiTaskAnswer(context.Background(), "compare fees of PSG College of Technology and Amrita", "fees"); ok {
+		t.Fatalf("plain compare must not trigger multi-task")
+	}
+	// No comparison at all -> never multi-task.
+	if _, ok := multiTaskAnswer(context.Background(), "list 5 pg courses of Amrita in table names alone", "programs"); ok {
+		t.Fatalf("single list request must not trigger multi-task")
+	}
+}
+
+func TestSecondTaskRegex_SplitsCompareAndList(t *testing.T) {
+	msg := "compare fees of PSG College of Technology and Amrita, and list 5 pg courses of Amrita in table names alone"
+	loc := secondTaskRe.FindStringIndex(msg)
+	if loc == nil {
+		t.Fatalf("second-task clause not found in %q", msg)
+	}
+	compareClause := strings.TrimSpace(msg[:loc[0]])
+	if !strings.Contains(strings.ToLower(compareClause), "compare fees") {
+		t.Fatalf("compareClause=%q", compareClause)
+	}
+	listClause := strings.TrimSpace(msg[loc[0]+3:])
+	if !strings.HasPrefix(strings.ToLower(listClause), "list 5 pg") {
+		t.Fatalf("listClause=%q", listClause)
+	}
+}
+
+func TestSuggestionNameCore_KAISTVariants(t *testing.T) {
+	want := "korea advanced institute of science and technology"
+	for _, name := range []string{
+		"KAIST - Korea Advanced Institute of Science & Technology",
+		"Korea Advanced Institute of Science and Technology",
+		"Korea Advanced Institute of Science and Technology (KAIST)",
+	} {
+		if got := suggestionNameCore(name); got != want {
+			t.Fatalf("suggestionNameCore(%q) = %q, want %q", name, got, want)
+		}
+	}
+	// Distinct institutions must not collapse together.
+	if suggestionNameCore("PSG College of Technology") == suggestionNameCore("Amrita Vishwa Vidyapeetham") {
+		t.Fatalf("distinct colleges must have distinct cores")
+	}
+	if suggestionNameCore("Korea Advanced Institute of Science and Technology") == suggestionNameCore("Korea Aerospace University") {
+		t.Fatalf("KAIST and Korea Aerospace University must not collapse")
+	}
+}

@@ -1,0 +1,39 @@
+{
+  "country": "Belgium",
+  "courses": [],
+  "focus": "Undergraduate",
+  "notes": "Entry year 2027 requested. Extensive consultation of the official Antwerp Management School programmes page (antwerpmanagementschool.be/en/program) and the official University of Antwerp UAntwerp Business School page confirms that AMS offers no standalone undergraduate courses, so the undergraduate course list is empty. Official explanation from the university: 'Through the Faculty of Business and Economics (FBE): Bachelor's and Master's programmes, PhDs. Through Antwerp Management School (AMS): Advanced master's programmes for young potentials, Executive master's programmes and executive education for experienced professionals, Executive PhDs.' AMS is described as 'the postgraduate and executive school in the business administration domain within the University of Antwerp'. No sub-degrees were included and no multi-campus or joint-institute undergraduate items were merged, because none exist under AMS. This is a complete (not partial) result: total_courses 0 exactly matches the zero entries in courses. Fees, duration, entry requirements and per-program teaching language are null because there are no undergraduate programs to which they apply.",
+  "rankings": {
+    "qs": null,
+    "the": null,
+    "us_news": null
+  },
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "sources": [
+    "https://www.antwerpmanagementschool.be/en",
+    "https://www.antwerpmanagementschool.be/en/program",
+    "https://www.uantwerpen.be/en/about-uantwerp/faculties/faculty-of-business-and-economics/about-fbe/uantwerp-business-school/",
+    "https://www.uantwerpen.be/en/study/programmes/bachelors/"
+  ],
+  "special_options_overview": [
+    "Antwerp Management School is the postgraduate and executive business school within the University of Antwerp and does not deliver any bachelor or other undergraduate award in its own name.",
+    "Its catalogue consists only of full-time masters (Management, Global Management, Finance and Investments, People and Change Management, Sustainable Innovation and Entrepreneurship, Global Supply Chain Management, Maritime Transport Management, Air Transport Management), executive masters and executive education, masterclasses, and a PhD programme for executives; none of these are undergraduate programs.",
+    "Within the integrated UAntwerp Business School model, bachelor level teaching in economics, business economics and business engineering is provided by the Faculty of Business and Economics of the University of Antwerp, a legally distinct entity from AMS; those bachelor degrees are therefore not attributed to AMS here.",
+    "No honours, double degrees, integrated masters, associate degrees, diplomas or undergraduate research pathways are offered directly by Antwerp Management School."
+  ],
+  "total_courses": 0,
+  "university": "Antwerp Management School",
+  "verification_date": "2026-11-29",
+  "total": 0
+}

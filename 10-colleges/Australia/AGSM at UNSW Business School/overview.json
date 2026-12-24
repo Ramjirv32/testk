@@ -1,0 +1,170 @@
+{
+  "college_name": "AGSM at UNSW Business School",
+  "country": "Australia",
+  "overview": {
+    "short_name": "AGSM",
+    "about": "The Australian Graduate School of Management (AGSM) at UNSW Business School is Australia's premier postgraduate management school, located in Sydney, New South Wales. Established in 1977, AGSM offers world-class, globally ranked Master of Business Administration (MBA), executive MBA, specialized online MBA (MBAX), graduate certificate, and executive education programs. Operating under the University of New South Wales (UNSW Sydney), AGSM consistently ranks as the leading business school in Australia and among the top business schools globally across Financial Times, QS World University Rankings, and AFR BOSS rankings. With an alumni community of over 18,000 global business leaders and elite partnerships across international networks including PIM and GNAM, AGSM prepares purpose-led, modern leaders to thrive and make an impact in an accelerating, AI-enabled world.",
+    "summary": "AGSM at UNSW Business School is Australia's top-ranked postgraduate management institution, renowned for its Full-Time MBA, MBA (Executive), MBAX online degrees, and executive development programs. Accredited by AACSB and EQUIS, AGSM is based on UNSW's Kensington and Sydney CBD campuses, offering high-impact leadership education backed by world-class faculty and global partner networks.",
+    "established": 1977,
+    "institution_type": "Public",
+    "recognition": "Tertiary Education Quality and Standards Agency (TEQSA PRV12055), CRICOS Provider Code 00098G",
+    "website": "https://www.business.unsw.edu.au/our-schools/agsm",
+    "campus_area": "38 hectares (UNSW Kensington Campus)",
+    "location": "Kensington, Sydney, New South Wales, Australia",
+    "accreditations": [
+      {
+        "body": "AACSB International (Association to Advance Collegiate Schools of Business)",
+        "grade": "Accredited (5-year re-accreditation)",
+        "year": 2024
+      },
+      {
+        "body": "EQUIS (European Quality Improvement System - EFMD)",
+        "grade": "Accredited (5-year re-accreditation)",
+        "year": 2025
+      },
+      {
+        "body": "PRME (Principles for Responsible Management Education - United Nations)",
+        "grade": "Advanced Signatory",
+        "year": 2010
+      }
+    ],
+    "affiliations": [
+      "University of New South Wales (UNSW Sydney)",
+      "Group of Eight (Go8) Australia",
+      "Universitas 21",
+      "Global Network for Advanced Management (GNAM)",
+      "Partnership in International Management (PIM)",
+      "Association of Pacific Rim Universities (APRU)",
+      "PLuS Alliance"
+    ],
+    "course_counts": {
+      "total_courses": 16,
+      "total_ug_courses": 0,
+      "total_pg_courses": 15,
+      "total_phd_courses": 1,
+      "total_departments_count": 8
+    },
+    "faculty_staff_detail": {
+      "total_faculty": 350,
+      "student_faculty_ratio": 16.5,
+      "phd_faculty_percent": 92.0
+    },
+    "contact_info": {
+      "phone": "+61 2 9931 9490",
+      "email": "admissions@agsm.edu.au",
+      "address": "AGSM Building (G27), Gate 11, Botany Street, UNSW Sydney, Kensington NSW 2033, Australia"
+    },
+    "infrastructure": [
+      {
+        "facility": "AGSM Building (G27)",
+        "details": "Dedicated postgraduate business facility on the Kensington campus equipped with tiered lecture theatres, collaborative seminar suites, breakout discussion rooms, and executive lounge spaces."
+      },
+      {
+        "facility": "UNSW Sydney CBD Campus",
+        "details": "Modern executive teaching campus at 1 O'Connell Street / PolyCentre in Sydney's Central Business District providing premium corporate learning suites and meeting rooms for working executives."
+      },
+      {
+        "facility": "Career Accelerator @ AGSM",
+        "details": "Comprehensive career development and coaching center offering individualized mentorship, executive coaching, job board access, and corporate recruitment partnerships."
+      },
+      {
+        "facility": "Business Insights Institute & Research Hubs",
+        "details": "Dedicated research institutes supporting industry engagement, translational research, and executive workshops across data analytics, AI, and climate risk."
+      }
+    ],
+    "hostel_details": {
+      "available": true,
+      "type": "Co-ed residential colleges and modern university apartments",
+      "hostel_names": {
+        "boys": [],
+        "girls": []
+      }
+    },
+    "library_details": {
+      "total_books": 2000000,
+      "journals": 150000,
+      "e_resources": "Extensive business databases including Bloomberg Terminals, Capital IQ, Factiva, WRDS, Morningstar, EBSCO, and ScienceDirect",
+      "area_sqft": 247000
+    },
+    "transport_details": {
+      "buses": 0,
+      "routes": "Served directly by Sydney Light Rail (L2 Randwick Line and L3 Kingsford Line at UNSW High Street and UNSW Anzac Parade stops) and multiple Transport for NSW bus routes"
+    },
+    "data_sources": [
+      {
+        "title": "AGSM @ UNSW Business School Official Portal",
+        "url": "https://www.business.unsw.edu.au/our-schools/agsm",
+        "type": "Official Website"
+      },
+      {
+        "title": "AGSM About Us - UNSW Business School",
+        "url": "https://www.business.unsw.edu.au/our-schools/agsm/about-us",
+        "type": "Official Website"
+      },
+      {
+        "title": "AGSM Contact Details - UNSW Sydney",
+        "url": "https://www.business.unsw.edu.au/our-schools/agsm/about-us/contact-us",
+        "type": "Official Website"
+      },
+      {
+        "title": "UNSW Business School Accreditations & PRME",
+        "url": "https://www.business.unsw.edu.au/about-us/accreditation",
+        "type": "Official Website"
+      },
+      {
+        "title": "UNSW Business School Faculty Leadership",
+        "url": "https://www.business.unsw.edu.au/about-us/faculty-leadership",
+        "type": "Official Website"
+      },
+      {
+        "title": "Australian Graduate School of Management - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Australian_Graduate_School_of_Management",
+        "type": "Secondary Source"
+      },
+      {
+        "title": "TEQSA National Register of Higher Education Providers - UNSW Sydney",
+        "url": "https://www.teqsa.gov.au/national-register/provider/university-new-south-wales",
+        "type": "Government Portal"
+      }
+    ],
+    "key_highlights": [
+      "Ranked #1 MBA program in Australia by Financial Times (UK) and QS Global MBA Rankings",
+      "Ranked #1 Online MBA in Australia and top 10 globally for AGSM MBAX in QS Online MBA Rankings",
+      "Dual international 'Double Crown' accreditation from AACSB International and EQUIS (EFMD)",
+      "Sole Australian member business school of the prestigious Global Network for Advanced Management (GNAM)",
+      "Dynamic global alumni network exceeding 18,000 senior executives and business entrepreneurs across over 60 countries"
+    ],
+    "vision_mission": {
+      "vision": "To be recognized as a world-leading business school and postgraduate management institute preparing agile, modern, and ethical leaders who make positive societal and economic impact.",
+      "mission": "To equip ambitious leaders to make an impact in an accelerating world by delivering innovative, experiential, and research-led management education.",
+      "motto_or_vision": "Empowering leaders to make an impact in an accelerating world"
+    },
+    "executive_leadership": {
+      "governing_body_or_trust": "UNSW Council & UNSW Business School Advisory Council",
+      "chancellor_or_chairperson": "David Gonski AC (Chancellor) / Warwick Negus",
+      "vice_chancellor_or_principal": "Professor Attila Brungs (Vice-Chancellor and President)",
+      "key_officials": [
+        {
+          "designation": "Dean, UNSW Business School",
+          "name": "Professor Paul Andon"
+        },
+        {
+          "designation": "Head of School & Director, AGSM",
+          "name": "Associate Professor Michele Roberts"
+        },
+        {
+          "designation": "Senior Deputy Dean (Research & Enterprise)",
+          "name": "Professor Karin Sanders"
+        },
+        {
+          "designation": "Senior Deputy Dean (Impact and Partnerships)",
+          "name": "Professor Barney Tan"
+        },
+        {
+          "designation": "Faculty Executive Director",
+          "name": "Melinda Tunbridge"
+        }
+      ]
+    }
+  }
+}

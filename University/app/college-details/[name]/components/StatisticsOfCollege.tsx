@@ -34,13 +34,26 @@ interface StatisticsOfCollegeProps {
         phd_faculty_percent?: number;
     };
     collegeName?: string;
+    // Fallbacks from the actual program lists, used when student_statistics
+    // does not carry total_*_courses.
+    ugCount?: number;
+    pgCount?: number;
+    phdCount?: number;
 }
 
 export default function StatisticsOfCollege({
     studentStatistics,
     facultyStaff,
     collegeName,
+    ugCount,
+    pgCount,
+    phdCount,
 }: StatisticsOfCollegeProps) {
+    const pickCount = (reported: number | undefined, fallback: number | undefined) =>
+        typeof reported === 'number' && reported > 0 ? reported : (fallback || 0);
+    const ugCourseCount = pickCount(studentStatistics?.total_ug_courses, ugCount);
+    const pgCourseCount = pickCount(studentStatistics?.total_pg_courses, pgCount);
+    const phdCourseCount = pickCount(studentStatistics?.total_phd_courses, phdCount);
     const statsChartRef = useRef<Chart | null>(null);
     const coursesChartRef = useRef<Chart | null>(null);
     const chartIdPrefix = collegeName?.replace(/\s+/g, '-') || 'college';
@@ -54,7 +67,14 @@ export default function StatisticsOfCollege({
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        const totalEnrollment = studentStatistics?.total_enrollment || 0;
+        // Some sources only publish the level breakdown. Deriving the total
+        // keeps the doughnut and the "Total Enrollment" row from reading "-"
+        // when UG+PG+PhD are known.
+        const totalEnrollment =
+            studentStatistics?.total_enrollment ||
+            (studentStatistics?.ug_students || 0) +
+                (studentStatistics?.pg_students || 0) +
+                (studentStatistics?.phd_students || 0);
         const ugStudents = studentStatistics?.ug_students || 0;
         const pgStudents = studentStatistics?.pg_students || 0;
         const phdStudents = studentStatistics?.phd_students || 0;
@@ -117,7 +137,7 @@ export default function StatisticsOfCollege({
         return () => {
             if (statsChartRef.current) statsChartRef.current.destroy();
         };
-    }, [studentStatistics, facultyStaff, chartIdPrefix]);
+    }, [studentStatistics, facultyStaff, chartIdPrefix, ugCourseCount, pgCourseCount, phdCourseCount]);
 
     // Create Courses Semi-Circle Doughnut Chart
     useEffect(() => {
@@ -128,9 +148,9 @@ export default function StatisticsOfCollege({
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        const ugCourses = studentStatistics?.total_ug_courses || 0;
-        const pgCourses = studentStatistics?.total_pg_courses || 0;
-        const phdCourses = studentStatistics?.total_phd_courses || 0;
+        const ugCourses = ugCourseCount;
+        const pgCourses = pgCourseCount;
+        const phdCourses = phdCourseCount;
         
         // Check if there's any data to display
         const hasData = ugCourses > 0 || pgCourses > 0 || phdCourses > 0;
@@ -240,7 +260,14 @@ export default function StatisticsOfCollege({
                         <tbody>
                             <tr>
                                 <td>Total Enrollment</td>
-                                <td>{formatValue(studentStatistics?.total_enrollment)}</td>
+                                <td>
+                                    {formatValue(
+                                        studentStatistics?.total_enrollment ||
+                                            (studentStatistics?.ug_students || 0) +
+                                                (studentStatistics?.pg_students || 0) +
+                                                (studentStatistics?.phd_students || 0)
+                                    )}
+                                </td>
                             </tr>
                             <tr>
                                 <td>UG Students</td>
@@ -288,15 +315,15 @@ export default function StatisticsOfCollege({
                         <tbody>
                             <tr>
                                 <td style={{ padding: '8px 12px' }}>UG Courses</td>
-                                <td style={{ padding: '8px 12px' }}>{formatValue(studentStatistics?.total_ug_courses)}</td>
+                                <td style={{ padding: '8px 12px' }}>{formatValue(ugCourseCount)}</td>
                             </tr>
                             <tr>
                                 <td style={{ padding: '8px 12px' }}>PG Courses</td>
-                                <td style={{ padding: '8px 12px' }}>{formatValue(studentStatistics?.total_pg_courses)}</td>
+                                <td style={{ padding: '8px 12px' }}>{formatValue(pgCourseCount)}</td>
                             </tr>
                             <tr>
                                 <td style={{ padding: '8px 12px' }}>PhD Courses</td>
-                                <td style={{ padding: '8px 12px' }}>{formatValue(studentStatistics?.total_phd_courses)}</td>
+                                <td style={{ padding: '8px 12px' }}>{formatValue(phdCourseCount)}</td>
                             </tr>
                         </tbody>
                     </table>

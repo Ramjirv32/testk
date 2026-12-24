@@ -1,0 +1,367 @@
+{
+  "university": "Badji Mokhtar University – Annaba",
+  "country": "Algeria",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 32,
+  "programs": [
+    [
+      "Doctorat en Électronique (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Electronics & Embedded Systems",
+      "3-4 years",
+      "Department of Electronics, Faculty of Technology",
+      "Tuition-free (state-funded Algerian public university). Selected full-time doctoral researchers receive a national research grant/scholarship (Bourse doctorale ~12,000 to 15,000 DZD/month) or appointment as teaching assistant / researcher via ministry allocations; nominal registration fees apply (~200 DZD/year).",
+      "Master degree (Master 2) in Electronics / Electrical Engineering, clearance on the national PROGRES portal, and success in the competitive written entrance examination (Concours national de Doctorat).",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Électrotechnique (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Electrical Engineering & Renewable Energy Systems",
+      "3-4 years",
+      "Department of Electrical Engineering, Faculty of Technology",
+      "Tuition-free (state-funded Algerian public university). Doctoral researchers are eligible for state scholarship support (bourse de 3ème cycle) and university laboratory funding.",
+      "Master degree in Electrotechnics / Electrical Engineering, competitive written entrance exam (Concours de doctorat via PROGRES).",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Électromécanique (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Electromechanical Engineering & Industrial Maintenance",
+      "3-4 years",
+      "Department of Electromechanics, Faculty of Technology",
+      "Tuition-free; government-funded. Doctoral research allocation available for qualified Algerian researchers.",
+      "Master degree in Electromechanics or related mechanical/electrical field, national entrance examination.",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Génie Mécanique (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Mechanical Engineering & Energetics",
+      "3-4 years",
+      "Department of Mechanical Engineering, Faculty of Technology",
+      "Tuition-free; public Algerian university funding / research laboratory allowance.",
+      "Master degree in Mechanical Engineering, national doctoral entrance contest (Concours doctorat).",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Génie Civil (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Civil Engineering & Structural Materials",
+      "3-4 years",
+      "Department of Civil Engineering, Faculty of Technology",
+      "Tuition-free; state funding and lab research allocation.",
+      "Master degree in Civil Engineering, competitive national examination.",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Métallurgie et Génie des Matériaux (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Metallurgical Engineering & Materials Science",
+      "3-4 years",
+      "Department of Metallurgy and Materials Engineering, Faculty of Technology",
+      "Tuition-free; government research scholarship / industry collaboration opportunities (e.g., Sider El Hadjar).",
+      "Master degree in Materials Science, Metallurgy, or related engineering discipline, doctoral entrance contest.",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Génie des Procédés (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Chemical & Process Engineering",
+      "3-4 years",
+      "Department of Process Engineering, Faculty of Technology",
+      "Tuition-free; public funding.",
+      "Master degree in Process Engineering / Chemical Engineering, national concours exam.",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Hydraulique (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Hydraulic Engineering & Water Resources",
+      "3-4 years",
+      "Department of Hydraulics, Faculty of Technology",
+      "Tuition-free; state funding.",
+      "Master degree in Hydraulics / Water Engineering, national competitive exam.",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Informatique (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Computer Science & Artificial Intelligence",
+      "3-4 years",
+      "Department of Computer Science, Faculty of Technology",
+      "Tuition-free; state doctoral allocations / laboratory research grants.",
+      "Master degree in Computer Science (Software Engineering, AI, Networks & Security, or Information Systems), national competitive examination.",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Télécommunications (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Telecommunications & Signal Processing",
+      "3-4 years",
+      "Department of Electronics / Faculty of Technology",
+      "Tuition-free; state scholarship support.",
+      "Master degree in Telecommunications / Signal Processing, national entrance examination.",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Automatique (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Automation & Industrial Systems",
+      "3-4 years",
+      "Faculty of Technology",
+      "Tuition-free; government funded.",
+      "Master degree in Automation, Control Systems, or Robotics, national entrance exam.",
+      "https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Mathématiques (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Pure & Applied Mathematics",
+      "3-4 years",
+      "Department of Mathematics, Faculty of Science",
+      "Tuition-free; public research stipend / MESRS allowance.",
+      "Master degree in Mathematics or Applied Mathematics, ranking in national written exam.",
+      "https://facsc.univ-annaba.dz/departements/mathematiques/post-graduation-et-recherche-3/doctorants-lmd/"
+    ],
+    [
+      "Doctorat en Physique (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Physics & Materials Physics",
+      "3-4 years",
+      "Department of Physics, Faculty of Science",
+      "Tuition-free; funded research laboratories.",
+      "Master degree in Physics (Condensed Matter, Theoretical Physics, Renewable Energies), national concours.",
+      "https://facsc.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Chimie (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Chemistry (Organic, Physical & Analytical)",
+      "3-4 years",
+      "Department of Chemistry, Faculty of Science",
+      "Tuition-free; state funding.",
+      "Master degree in Chemistry or Chemical Sciences, national doctoral entrance test.",
+      "https://facsc.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Biologie (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Biological Sciences & Molecular Biology",
+      "3-4 years",
+      "Department of Biology, Faculty of Science",
+      "Tuition-free; public doctoral grant eligibility.",
+      "Master degree in Biology / Life Sciences, competitive entrance examination.",
+      "https://facsc.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Biochimie (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Biochemistry & Applied Toxicology",
+      "3-4 years",
+      "Department of Biochemistry, Faculty of Science",
+      "Tuition-free; state research grant support.",
+      "Master degree in Biochemistry, Cellular Biology, or Biotechnology, national concours.",
+      "https://facsc.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Sciences de la Mer (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Marine Sciences & Coastal Oceanography",
+      "3-4 years",
+      "Department of Marine Sciences, Faculty of Science",
+      "Tuition-free; laboratory project funding.",
+      "Master degree in Marine Sciences, Aquatic Biology, or Marine Ecology, competitive exam.",
+      "https://facsc.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Écologie et Environnement (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Ecology, Biodiversity & Environmental Management",
+      "3-4 years",
+      "Faculty of Science",
+      "Tuition-free; state-supported research.",
+      "Master degree in Ecology, Environmental Sciences, or Biodiversity, national entrance exam.",
+      "https://facsc.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/"
+    ],
+    [
+      "Doctorat en Géologie (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Geology & Georesources",
+      "3-4 years",
+      "Department of Geology, Faculty of Earth Sciences",
+      "Tuition-free; state doctoral support.",
+      "Master degree in Geology / Earth Sciences, national competitive examination.",
+      "https://facsct.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Génie Minier (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Mining Engineering & Mineral Extraction",
+      "3-4 years",
+      "Department of Mines, Faculty of Earth Sciences",
+      "Tuition-free; research allocation via national projects.",
+      "Master degree in Mining Engineering or related georesources, national concours.",
+      "https://facsct.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Aménagement du Territoire (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Spatial Planning, Urban Planning & Environment",
+      "3-4 years",
+      "Department of Spatial Planning, Faculty of Earth Sciences",
+      "Tuition-free; government fellowship eligible.",
+      "Master degree in Spatial Planning, Geography, or Regional Development, national exam.",
+      "https://facsct.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Architecture (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Architecture, Built Heritage & Urbanism",
+      "3-4 years",
+      "Department of Architecture, Faculty of Earth Sciences",
+      "Tuition-free; university research funding.",
+      "Master degree in Architecture / Urban Design, national entrance examination.",
+      "https://facsct.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Droit Privé (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Private Law & Business Law",
+      "3-4 years",
+      "Department of Private Law, Faculty of Law and Political Sciences",
+      "Tuition-free; national doctoral scholarship quota.",
+      "Master degree in Private Law, Business Law, or Civil Law, national competitive written examination.",
+      "https://facdr.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Droit Public (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Public Law, Administrative Law & International Law",
+      "3-4 years",
+      "Department of Public Law, Faculty of Law and Political Sciences",
+      "Tuition-free; public funding.",
+      "Master degree in Public Law, Human Rights, or Administrative Law, national entrance concours.",
+      "https://facdr.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Sciences Politiques (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Political Science & International Relations",
+      "3-4 years",
+      "Department of Political Science, Faculty of Law and Political Sciences",
+      "Tuition-free; government research scholarship eligibility.",
+      "Master degree in Political Science or International Relations, national written concours.",
+      "https://facdr.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Sciences Économiques (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Economics & International Economics",
+      "3-4 years",
+      "Department of Economics, Faculty of Economics, Commercial and Management Sciences",
+      "Tuition-free; state funded.",
+      "Master degree in Economics, national competitive examination via PROGRES.",
+      "https://facsceg.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Sciences de Gestion (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Management & Business Administration",
+      "3-4 years",
+      "Department of Management Sciences, Faculty of Economics, Commercial and Management Sciences",
+      "Tuition-free; research laboratory funding.",
+      "Master degree in Management / Business Administration, national competitive exam.",
+      "https://facsceg.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Sciences Commerciales et Financières (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Finance, Accounting & Commercial Sciences",
+      "3-4 years",
+      "Department of Financial Sciences, Faculty of Economics, Commercial and Management Sciences",
+      "Tuition-free; state support.",
+      "Master degree in Finance, Accounting, or Marketing/Commerce, national entrance contest.",
+      "https://facsceg.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Sociologie (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Sociology & Social Organization",
+      "3-4 years",
+      "Department of Sociology, Faculty of Humanities and Social Sciences",
+      "Tuition-free; state doctoral support.",
+      "Master degree in Sociology, national written exam.",
+      "https://facschs.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Histoire (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "History (Modern & Contemporary)",
+      "3-4 years",
+      "Department of History, Faculty of Humanities and Social Sciences",
+      "Tuition-free; government-funded.",
+      "Master degree in History or Historical Sciences, national competitive exam.",
+      "https://facschs.univ-annaba.dz/"
+    ],
+    [
+      "Doctorat en Langue et Littérature Arabes (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "Arabic Language & Literature",
+      "3-4 years",
+      "Department of Arabic Language and Literature, Faculty of Letters and Languages",
+      "Tuition-free; public funding.",
+      "Master degree in Arabic Literature / Linguistics, national written examination.",
+      "https://facll.univ-annaba.dz/departements-fll/"
+    ],
+    [
+      "Doctorat en Lettres et Langue Française (Doctorat 3ème cycle LMD)",
+      "PhD",
+      "French Literature & Linguistics / Didactics",
+      "3-4 years",
+      "Department of French Language and Literature, Faculty of Letters and Languages",
+      "Tuition-free; public funding.",
+      "Master degree in French Studies / Didactics / Linguistics, national competitive exam.",
+      "https://facll.univ-annaba.dz/departements-fll/"
+    ]
+  ],
+  "funding_overview": [
+    "Under Algerian national legislation (Decree Executive No. 08-265 and Executive Decree 98-254), doctoral education at public universities including Badji Mokhtar University – Annaba is fully tuition-free for domestic and state-sponsored candidates; nominal administrative enrollment fees are approximately 200 DZD per academic year.",
+    "Enrolled doctoral researchers (Doctorat 3ème cycle LMD) registered via the national PROGRES portal are eligible for the national third-cycle stipend/scholarship (~12,000–15,000 DZD/month) distributed through the Ministry of Higher Education and Scientific Research (MESRS).",
+    "Doctoral researchers affiliated with recognized university research laboratories (PRFU/PNR projects) often receive research travel subsidies, publication assistance, and short-term study grants abroad (stages de perfectionnement à l'étranger)."
+  ],
+  "sources": [
+    "[Priority 1 - Official] Badji Mokhtar University official portal: https://www.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Doctoral Portal & Notices: https://www.univ-annaba.dz/formation-doctorale/ and https://www.univ-annaba.dz/doctorat-2021-2022/",
+    "[Priority 1 - Official] UBMA Faculty of Technology: https://factec.univ-annaba.dz/post-graduation-et-recherche/formation-doctorale/",
+    "[Priority 1 - Official] UBMA Faculty of Science: https://facsc.univ-annaba.dz/departements/",
+    "[Priority 1 - Official] UBMA Faculty of Earth Sciences: https://facsct.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Medicine: https://facscm.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Letters and Languages: https://facll.univ-annaba.dz/departements-fll/",
+    "[Priority 1 - Official] UBMA Faculty of Economics & Management: https://facsceg.univ-annaba.dz/departements/",
+    "[Priority 1 - Official] UBMA Faculty of Law & Political Science: https://facdr.univ-annaba.dz/",
+    "[Priority 1 - Official] UBMA Faculty of Humanities & Social Sciences: https://facschs.univ-annaba.dz/",
+    "[Priority 2 - National Application Portal] Ministry of Higher Education and Scientific Research (MESRS) PROGRES doctoral application platform: https://progres.mesrs.dz/doctorat_visibilite/",
+    "[Priority 3 - Rankings] Times Higher Education World University Rankings (Badji Mokhtar University – Annaba): https://www.timeshighereducation.com/world-university-rankings/badji-mokhtar-university-annaba",
+    "[Priority 3 - Rankings] QS World University Rankings / Arab Region Rankings: https://www.topuniversities.com/universities/badji-mokhtar-annaba-university",
+    "[Priority 3 - Rankings] US News Best Global Universities: https://www.usnews.com/education/best-global-universities/universite-badji-mokhtar-annaba-529722"
+  ],
+  "rankings": {
+    "qs": "161-170 (QS Arab Region Rankings 2026/2027); Unranked globally",
+    "us_news": "1960 (Global Universities 2026/2027)",
+    "the": "1601-1800th (THE World University Rankings 2027)"
+  }
+}

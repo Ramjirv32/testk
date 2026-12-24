@@ -1,0 +1,215 @@
+{
+  "admissions": {
+    "acceptance_rate": "Approximately 41% (third-party estimate; AMS does not publish an official acceptance rate)",
+    "accepted_exams": [
+      "AMS online general ability assessment (numerical, inductive and deductive reasoning)",
+      "GMAT (optional; accepted in place of the AMS test, subject to AMS conditions)",
+      "GRE (optional; accepted in place of the AMS test, subject to AMS conditions)",
+      "TOEFL iBT",
+      "IELTS Academic",
+      "Duolingo English Test",
+      "PTE Academic",
+      "TOEIC",
+      "Cambridge English Advanced (CAE)"
+    ],
+    "admission_steps": [
+      {
+        "description": "Register on the AMS application portal (study.antwerpmanagementschool.be), select the programme, complete the online application form, upload the required documents and pay the non-refundable €50 application fee.",
+        "step": 1,
+        "title": "Create a profile and submit the online application"
+      },
+      {
+        "description": "After the dossier is complete, candidates are invited to take two short online surveys/assessments with no preparation needed, including the AMS general ability test covering numerical, inductive and deductive reasoning (GMAT/GRE scores may be accepted instead).",
+        "step": 2,
+        "title": "Complete the online assessments"
+      },
+      {
+        "description": "An interview held online or face-to-face at the Antwerp campus, assessing motivation, personality, perseverance, leadership potential and English proficiency.",
+        "step": 3,
+        "title": "Attend the personal interview"
+      },
+      {
+        "description": "AMS aims to communicate the outcome within about one week of the completed application and interview. Successful candidates receive an offer of a place.",
+        "step": 4,
+        "title": "Receive the admission decision"
+      },
+      {
+        "description": "Accept by paying a non-refundable €3,000 deposit within 15 days (within two weeks for scholarship recipients); the remaining tuition balance must be settled before the programme starts. The deposit is refundable only in cases of force majeure such as visa refusal.",
+        "step": 5,
+        "title": "Accept the offer and pay the deposit"
+      },
+      {
+        "description": "Non-EU/EEA students apply for a Belgian student visa (scholarship recipients by 1 May 2027) and complete city registration and enrolment before the September start.",
+        "step": 6,
+        "title": "Arrange visa and enrolment formalities"
+      }
+    ],
+    "application_fee": "€50 per application (non-refundable; no fee waivers offered)",
+    "application_portal": "https://study.antwerpmanagementschool.be/my/applications — AMS online application portal (create a profile, select programme, complete the non-binding application form and upload documents)",
+    "counselling_code": null,
+    "data_sources": [
+      {
+        "title": "Antwerp Management School — How to apply for a full-time master's program (requirements, English tests, steps, deadlines, fee)",
+        "type": "official",
+        "url": "https://www.antwerpmanagementschool.be/en/overview-ftm/how-to-apply"
+      },
+      {
+        "title": "Antwerp Management School — Master in Management: eligibility, application and financing",
+        "type": "official",
+        "url": "https://www.antwerpmanagementschool.be/en/program/master-management"
+      },
+      {
+        "title": "Antwerp Management School — Master in Global Management: eligibility and application",
+        "type": "official",
+        "url": "https://www.antwerpmanagementschool.be/en/program/master-global-management"
+      },
+      {
+        "title": "Antwerp Management School — Full-time master's programmes overview",
+        "type": "official",
+        "url": "https://www.antwerpmanagementschool.be/en/program/full-time-masters-programs"
+      },
+      {
+        "title": "Antwerp Management School — Executive MBA admission procedure and requirements",
+        "type": "official",
+        "url": "https://www.antwerpmanagementschool.be/en/program/executive-mba/admission-procedure"
+      },
+      {
+        "title": "Antwerp Management School — PhD Program for Executives: entry requirements and application procedure",
+        "type": "official",
+        "url": "https://www.antwerpmanagementschool.be/en/program/executive-phd-program"
+      },
+      {
+        "title": "Antwerp Management School — Full-Time Master's Scholarship (eligibility and deadlines)",
+        "type": "official",
+        "url": "https://www.antwerpmanagementschool.be/en/scholarships"
+      },
+      {
+        "title": "Yocket — Antwerp Management School admission and acceptance rate (third-party estimate)",
+        "type": "portal",
+        "url": "https://yocket.com/universities/antwerp-management-school-4824"
+      }
+    ],
+    "documents_required": [
+      "Completed online application form",
+      "CV / résumé",
+      "Diploma(s) of bachelor's and/or master's degree",
+      "Academic transcripts / grade lists",
+      "Proof of English proficiency (TOEFL, IELTS, Duolingo, PTE, TOEIC or CAE) unless exempt",
+      "GMAT or GRE score report (optional, only if requesting a waiver of the AMS general ability test)",
+      "Motivation letter (required for scholarship applicants)",
+      "Proof of academic performance and financial need for scholarship applicants (e.g. tax returns, study-grant or scholarship letters, university social-service letter)",
+      "Application fee payment of €50"
+    ],
+    "eligibility_criteria": "Full-time master's (MSc) programmes: applicants who studied at a Flemish higher-education institution need a master's degree or equivalent; all other applicants need a master's degree OR a three- or four-year bachelor's degree from a recognised institution (final-year students may apply while completing their studies). Work experience is welcome but not required. Programme-specific rules: Master in Finance \u0026 Investments requires an economics/business background and a strong foundation in statistics; Master in Maritime \u0026 Air Transport Management requires a master's degree (Flemish applicants), or a master's/4-year academic bachelor's plus at least six months of post-graduation work experience for EU/EEA applicants, and a master's/4-year academic bachelor's for non-EU/EEA applicants. Executive MBA: master's or bachelor's degree plus at least 5 years of work experience and thorough working knowledge of English. Executive PhD: an MBA or master's degree from an accredited institution, extensive managerial experience, strong intrinsic motivation for academic research, and excellent written/spoken English. Admission is rolling and selective, with a limited number of places per programme.",
+    "english_proficiency": "Required for all English-taught programmes. Accepted proof: TOEFL iBT overall 79–93, IELTS overall band 6.5, Duolingo 110, PTE 56, TOEIC 685, or Cambridge CAE 176. Exempt: native English speakers, applicants who completed their higher education in English, and graduates of master's programmes in Belgium; the admissions committee may still request a test based on interview performance.",
+    "english_proficiency_requirements": [
+      {
+        "minimum_overall_score": "6.5",
+        "minimum_section_scores": {},
+        "notes": "Overall band score of 6.5; no individual band minimums published",
+        "test_name": "IELTS Academic"
+      },
+      {
+        "minimum_overall_score": "79–93",
+        "minimum_section_scores": {},
+        "notes": "AMS accepts an overall TOEFL iBT score between 79 and 93",
+        "test_name": "TOEFL iBT"
+      },
+      {
+        "minimum_overall_score": "110",
+        "minimum_section_scores": {},
+        "notes": null,
+        "test_name": "Duolingo English Test"
+      },
+      {
+        "minimum_overall_score": "56",
+        "minimum_section_scores": {},
+        "notes": null,
+        "test_name": "PTE Academic"
+      },
+      {
+        "minimum_overall_score": "685",
+        "minimum_section_scores": {},
+        "notes": null,
+        "test_name": "TOEIC"
+      },
+      {
+        "minimum_overall_score": "176",
+        "minimum_section_scores": {},
+        "notes": null,
+        "test_name": "Cambridge English Advanced (CAE)"
+      }
+    ],
+    "important_dates": [
+      {
+        "date_range": "Rolling basis; applications reviewed as received from the 2026–2027 cycle onwards — apply early as places are limited",
+        "event": "Applications open for the 2027–2028 full-time master's intake (rolling admissions)"
+      },
+      {
+        "date_range": "31 May 2027",
+        "event": "Application deadline — non-EU/EEA applicants requiring a Belgian student visa"
+      },
+      {
+        "date_range": "31 August 2027",
+        "event": "Application deadline — EU/EEA applicants not requiring a visa"
+      },
+      {
+        "date_range": "1 April 2027 (admission interview must be completed before this date)",
+        "event": "AMS partial scholarship deadline (EU and non-EU applicants)"
+      },
+      {
+        "date_range": "30 June 2027",
+        "event": "AMS partial scholarship deadline (EU applicants only, subject to availability)"
+      },
+      {
+        "date_range": "1 May 2027",
+        "event": "Student visa application deadline for non-EU/EEA scholarship recipients"
+      },
+      {
+        "date_range": "Within 15 days of the offer (within 2 weeks for scholarship offers)",
+        "event": "Deposit payment to secure a place"
+      },
+      {
+        "date_range": "6 September 2027 (programmes run to 31 August 2028)",
+        "event": "Start of full-time master's programmes (2027–2028)"
+      },
+      {
+        "date_range": "6 October 2027",
+        "event": "Start of Executive PhD 2027–2031 cohort"
+      }
+    ],
+    "merit_selection_criteria": {
+      "doctoral": {
+        "criteria": "Executive PhD (4 years, part-time, with the University of Antwerp): an MBA or master's degree from an accredited academic institution, extensive managerial experience, strong intrinsic motivation and eagerness to contribute to academic research, and excellent written and verbal English. Selection is based on application review and an in-depth intake interview covering prior study/work experience, research motivation and fit with the target group; Stage 1 leads to a PhD research proposal, Stage 2 to supervised research and doctoral defence.",
+        "entrance_exam": "No standardised entrance exam; non-native English speakers may be required to take TOEFL. Assessment via dossier review and in-depth intake interview (on campus or via Teams/Zoom).",
+        "interview_required": true,
+        "streams": {
+          "executive_phd": "MBA/master's + extensive managerial experience; €3,000 deposit on acceptance; 2027–2031 cohort starts 6 October 2027"
+        },
+        "weightings": {}
+      },
+      "postgraduate": {
+        "criteria": "Holistic, rolling selection: recognised master's degree, or a three- or four-year bachelor's degree (Flemish applicants need a master's or equivalent); academic record and rigour; motivation and fit with the cohort; personality, perseverance and leadership potential; English proficiency. Some programmes add requirements — Finance \u0026 Investments requires an economics background and strong statistics; Maritime \u0026 Air Transport Management requires a master's/4-year bachelor's plus six months' post-graduation work experience for EU/EEA applicants. Executive MBA requires at least five years of work experience. Places are limited per programme.",
+        "entrance_exam": "AMS online general ability assessment (numerical, inductive and deductive reasoning), free of charge; GMAT or GRE accepted in place of the AMS test under AMS waiver conditions — GMAT/GRE is not mandatory",
+        "interview_required": true,
+        "streams": {
+          "executive_mba": "Master's or bachelor's degree plus ≥5 years of work experience; classes every third Friday",
+          "finance_investments": "Economics/business background plus strong statistics foundation required",
+          "full_time_msc": "Master's or 3–4-year bachelor's degree; no work experience required; 1-year English-taught MSc",
+          "maritime_air_transport": "Master's or 4-year academic bachelor's; EU/EEA applicants need ≥6 months post-graduation work experience"
+        },
+        "weightings": {}
+      },
+      "undergraduate": {
+        "criteria": "Not applicable — Antwerp Management School does not offer bachelor/undergraduate programmes; its portfolio begins at master's level.",
+        "entrance_exam": null,
+        "interview_required": null,
+        "streams": {},
+        "weightings": {}
+      }
+    }
+  },
+  "college_name": "Antwerp Management School",
+  "country": "Belgium",
+  "total": 13
+}

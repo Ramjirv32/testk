@@ -1,0 +1,195 @@
+{
+  "university": "Central European University",
+  "country": "Austria",
+  "focus": "Departments & Faculties",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "unit_fields": [
+      "unit_name",
+      "unit_type",
+      "parent_unit",
+      "unit_link"
+    ]
+  },
+  "total_units": 28,
+  "organization": [
+    [
+      "School of Undergraduate Studies",
+      "school",
+      null,
+      "https://www.ceu.edu/departments/undergraduate-studies"
+    ],
+    [
+      "Department of Cognitive Science",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/cognitive-science"
+    ],
+    [
+      "Department of Economics",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/economics"
+    ],
+    [
+      "Department of Environmental Sciences and Policy",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/environmental-sciences-policy"
+    ],
+    [
+      "Department of Gender Studies",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/gender-studies"
+    ],
+    [
+      "Department of Historical Studies",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/historical-studies"
+    ],
+    [
+      "Department of International Relations",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/international-relations"
+    ],
+    [
+      "Department of Legal Studies",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/legal-studies"
+    ],
+    [
+      "Department of Network and Data Science",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/network-data-science"
+    ],
+    [
+      "Department of Philosophy",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/philosophy"
+    ],
+    [
+      "Department of Political Science",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/political-science"
+    ],
+    [
+      "Department of Public Policy",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/public-policy"
+    ],
+    [
+      "Department of Sociology and Social Anthropology",
+      "department",
+      "School of Undergraduate Studies",
+      "https://www.ceu.edu/departments/sociology-social-anthropology"
+    ],
+    [
+      "Doctoral School of Political Science, Public Policy, and International Relations",
+      "school",
+      null,
+      "https://www.ceu.edu/departments/doctoral-school-political-science"
+    ],
+    [
+      "Blinken OSA Archivum",
+      "institute",
+      null,
+      "https://www.ceu.edu/unit/osa"
+    ],
+    [
+      "Center for Belief Updating and Debiasing (CEU De-Bias Center)",
+      "center",
+      null,
+      "https://www.ceu.edu/units/center-belief-updating-and-debiasing-ceu-de-bias-center"
+    ],
+    [
+      "Center for Cognitive Computation",
+      "center",
+      "Department of Cognitive Science",
+      "https://www.ceu.edu/unit/ccc"
+    ],
+    [
+      "Center for Eastern Mediterranean Studies",
+      "center",
+      null,
+      "https://www.ceu.edu/unit/cems"
+    ],
+    [
+      "Center for Ethics and Law in Biomedicine",
+      "center",
+      null,
+      "https://www.ceu.edu/unit/celab"
+    ],
+    [
+      "Center for Religious Studies",
+      "center",
+      null,
+      "https://www.ceu.edu/unit/religion"
+    ],
+    [
+      "CEU Democracy Institute",
+      "institute",
+      null,
+      "https://www.ceu.edu/unit/ceu-democracy-institute"
+    ],
+    [
+      "Cognitive Development Center",
+      "center",
+      "Department of Cognitive Science",
+      "https://www.ceu.edu/unit/cognitive-development-center-department-cognitive-science"
+    ],
+    [
+      "Institute for Advanced Study",
+      "institute",
+      null,
+      "https://www.ceu.edu/unit/ias"
+    ],
+    [
+      "Pasts Inc., Center for Historical Studies",
+      "center",
+      "Department of Historical Studies",
+      "https://www.ceu.edu/unit/pasts"
+    ],
+    [
+      "Social Mind Center",
+      "center",
+      "Department of Cognitive Science",
+      "https://www.ceu.edu/unit/socialmind"
+    ],
+    [
+      "The Shattuck Center for Human Rights",
+      "center",
+      "Department of Public Policy",
+      "https://www.ceu.edu/unit/shattuck-center"
+    ],
+    [
+      "Yehuda Elkana Center for Teaching, Learning, and Higher Education Research",
+      "center",
+      null,
+      "https://www.ceu.edu/unit/elkanacenter"
+    ]
+  ],
+  "research_institutes": [
+    "Blinken OSA Archivum",
+    "CEU Democracy Institute",
+    "Institute for Advanced Study"
+  ],
+  "notes": "CEU is a graduate-focused, US- and Austria-accredited private university in Vienna (with a Budapest site); its academic structure is organized as 14 academic departments and schools rather than the traditional faculty/college hierarchy common in European universities. Twelve master's/doctoral teaching units are listed as departments plus two cross-cutting schools: the School of Undergraduate Studies (which hosts CEU's three bachelor's programs) and the Doctoral School of Political Science, Public Policy, and International Relations. Reported departments are parented to the School of Undergraduate Studies where CEU organizes them at that level; the 13 research centers/institutes are administratively distinct research units complementing department teaching. Official site is in English. Entry year 2027 structure reflects current (2026) published organization.",
+  "sources": [
+    "Tier 1 (Official): https://www.ceu.edu/departments",
+    "Tier 1 (Official): https://www.ceu.edu/research/centers",
+    "Tier 1 (Official): https://www.ceu.edu/academics"
+  ],
+  "rankings": {
+    "qs": "Top 250 in the World (QS World University Rankings 2027); Top 50 in Politics and International Studies (QS by Subject 2026)",
+    "us_news": null,
+    "the": null
+  }
+}

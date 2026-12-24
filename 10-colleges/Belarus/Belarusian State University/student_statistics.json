@@ -1,0 +1,150 @@
+{
+  "college_name": "Belarusian State University",
+  "country": "Belarus",
+  "student_statistics": {
+    "canonical_name": "Belarusian State University",
+    "country": "Belarus",
+    "data": {
+      "student_demographics": {
+        "demographics_history_3yr": [
+          {
+            "phd_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "postgraduate_students": null,
+            "total_students": 23000,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "undergraduate_students": null,
+            "year": 2026
+          },
+          {
+            "phd_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "undergraduate_students": null,
+            "year": 2025
+          },
+          {
+            "phd_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "undergraduate_students": null,
+            "year": 2024
+          }
+        ],
+        "full_time_students": null,
+        "gender_breakdown_by_level": {
+          "phd_researchers": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "postgraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "undergraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          }
+        },
+        "gender_ratio": {
+          "female_percent": null,
+          "male_percent": null
+        },
+        "part_time_students": null,
+        "phd_researchers": null,
+        "postgraduate_students": null,
+        "state_diversity": {
+          "in_state": null,
+          "international": 21.6,
+          "out_of_state": null
+        },
+        "total_students": 23000,
+        "undergraduate_students": null
+      }
+    },
+    "data_sources": [
+      "https://bsu.by/bgu-segodnya/bgu-v-tsifrakh.php",
+      "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82",
+      "https://en.wikipedia.org/wiki/Belarusian_State_University",
+      "https://www.unirank.org/by/uni/belarusian-state-university/"
+    ],
+    "notes": {
+      "detail": "Official 'BSU in figures' page (bsu.by) was unreachable; latest verified figures (~23,000 students, 4,972 international students as of the 2026-checked institutional data cited from that official page) were taken from the Russian Wikipedia infobox citing it, cross-checked against uniRank's 20,000-24,999 enrollment band. No year-by-year 2024/2025 detailed breakdowns, gender splits, or level-specific counts are published in the consulted sources, so those fields are null. Older figures (e.g., 44,877 total / 2,365 international on English Wikipedia; 17,129 full-time in 2017) were not used for current-year metrics.",
+      "partial_list": true
+    },
+    "official_website": "https://www.bsu.by",
+    "resolution_status": "resolved",
+    "tab": "student_statistics"
+  },
+  "total": 8
+}

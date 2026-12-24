@@ -44,8 +44,10 @@ func TestStablePipelineIDKeepsDifferentCollegesDistinct(t *testing.T) {
 func TestPipelineTaskSpecsHaveUniqueDurableIdentity(t *testing.T) {
 	pipelineID := stableID("college", "2026", defaultPipelineVersion, "1")
 	specs := pipelineTaskSpecs("College", "college", "India", pipelineID, 2026, 1)
-	if len(specs) != 18 {
-		t.Fatalf("expected 18 initial tasks, got %d", len(specs))
+	// India: 1 studyportals + placement/student_stats/about + 5 portals.
+	// Official crawlers are intentionally disabled (see pipelineTaskSpecs).
+	if len(specs) != 9 {
+		t.Fatalf("expected 9 initial tasks, got %d", len(specs))
 	}
 	unique := map[string]struct{}{}
 	for index, spec := range specs {

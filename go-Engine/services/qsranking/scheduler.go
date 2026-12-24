@@ -48,7 +48,7 @@ func GetScheduleStatus(ctx context.Context, now time.Time) (ScheduleStatus, erro
 }
 
 func CheckAnnualRefresh(ctx context.Context) {
-	if !AnnualRefreshEnabled() || GetRunStatus().Running {
+	if !AnnualRefreshEnabled() || GetGoScraperStatus().Running {
 		return
 	}
 	status, err := GetScheduleStatus(ctx, time.Now().UTC())
@@ -58,12 +58,7 @@ func CheckAnnualRefresh(ctx context.Context) {
 		}
 		return
 	}
-	settings, err := EnsureSettings(ctx)
-	if err != nil {
-		log.Printf(" QS annual refresh settings failed: %v", err)
-		return
-	}
-	if _, err := StartOrchestrator(settings); err != nil && err != ErrAlreadyRunning {
+	if _, err := StartGoScraper(GoRunRequest{Kind: "ranking"}); err != nil && err != ErrGoScraperAlreadyRunning {
 		log.Printf(" QS annual refresh start failed: %v", err)
 		return
 	}
@@ -92,7 +87,7 @@ func GetDirectoryScheduleStatus(ctx context.Context, now time.Time) (ScheduleSta
 }
 
 func CheckAnnualDirectoryRefresh(ctx context.Context) {
-	if !AnnualRefreshEnabled() || GetDirectoryRunStatus().Running {
+	if !AnnualRefreshEnabled() || GetGoScraperStatus().Running {
 		return
 	}
 	status, err := GetDirectoryScheduleStatus(ctx, time.Now().UTC())
@@ -102,12 +97,7 @@ func CheckAnnualDirectoryRefresh(ctx context.Context) {
 		}
 		return
 	}
-	settings, err := EnsureDirectorySettings(ctx)
-	if err != nil {
-		log.Printf(" QS directory annual refresh settings failed: %v", err)
-		return
-	}
-	if _, err := StartDirectoryOrchestrator(settings); err != nil && err != ErrDirectoryAlreadyRunning {
+	if _, err := StartGoScraper(GoRunRequest{Kind: "directory"}); err != nil && err != ErrGoScraperAlreadyRunning {
 		log.Printf(" QS directory annual refresh start failed: %v", err)
 		return
 	}

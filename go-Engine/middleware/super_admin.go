@@ -20,11 +20,11 @@ func ActiveSuperAdminMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		userID, ok := r.Context().Value(UserIDKey).(string)
 		if !ok || userID == "" {
-			utils.RespondJSON(w, http.StatusForbidden, map[string]string{"error": "Active Super Admin access required"})
+			utils.RespondError(w, http.StatusForbidden, utils.CodeForbidden, "Super Admin access is required for this page.")
 			return
 		}
 		if config.UserCollection == nil {
-			utils.RespondJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "User store unavailable"})
+			utils.RespondError(w, http.StatusServiceUnavailable, utils.CodeServiceUnavailable, "The service is temporarily unavailable. Please try again in a few minutes.")
 			return
 		}
 
@@ -34,14 +34,14 @@ func ActiveSuperAdminMiddleware(next http.Handler) http.Handler {
 		err := config.UserCollection.FindOne(ctx, bson.M{"_id": userID}).Decode(&current)
 		if err != nil {
 			if errors.Is(err, mongo.ErrNoDocuments) {
-				utils.RespondJSON(w, http.StatusForbidden, map[string]string{"error": "Active Super Admin access required"})
+				utils.RespondError(w, http.StatusForbidden, utils.CodeForbidden, "Super Admin access is required for this page.")
 			} else {
-				utils.RespondJSON(w, http.StatusServiceUnavailable, map[string]string{"error": "Unable to verify administrator"})
+				utils.RespondError(w, http.StatusServiceUnavailable, utils.CodeServiceUnavailable, "We couldn't verify your access right now. Please try again in a few minutes.")
 			}
 			return
 		}
 		if !isActiveSuperAdmin(current) {
-			utils.RespondJSON(w, http.StatusForbidden, map[string]string{"error": "Active Super Admin access required"})
+			utils.RespondError(w, http.StatusForbidden, utils.CodeForbidden, "Super Admin access is required for this page.")
 			return
 		}
 

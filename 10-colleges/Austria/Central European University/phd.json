@@ -1,0 +1,163 @@
+{
+  "university": "Central European University",
+  "country": "Austria",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 11,
+  "programs": [
+    [
+      "Doctor of Juridical Science / Doctor iuris",
+      "SJD (PhD-equivalent)",
+      "Legal Studies (comparative, transnational and international law)",
+      "4 years (residence-based; 240 ECTS / 120 US credits)",
+      "Department of Legal Studies",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship (stipend EUR 2,002 gross/month); stipends taxable, SVS registration required",
+      "Qualifying law degree (bar-eligible) OR LLM from accredited university; research proposal (max 3,000 words); writing sample; 2 recommendation letters; CEU LLM applicants need GPA >= 3.33; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-juridical-science"
+    ],
+    [
+      "Doctor of Philosophy in Cognitive Science",
+      "PhD",
+      "Cognitive Science",
+      "4 years (60 months max standard; 240 ECTS / 120 US credits)",
+      "Department of Cognitive Science",
+      "Full tuition coverage and stipend support for 4 years (48 months); research and travel funds available",
+      "Master's degree or equivalent in cognitive-science-related disciplines (linguistics, learning/development, AI); comparable social science/humanities degree considered with excellent record; exceptional bachelor's-only cases may be considered; research proposal (1,000-2,000 words); 2 recommendation letters; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-cognitive-science"
+    ],
+    [
+      "Doctor of Philosophy in Comparative Gender Studies",
+      "PhD",
+      "Gender Studies (interdisciplinary)",
+      "4 years (240 ECTS / 120 US credits)",
+      "Department of Gender Studies",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship",
+      "Master's degree or equivalent in a related discipline; research proposal; 2 recommendation letters; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-comparative-gender-studies"
+    ],
+    [
+      "Doctor of Philosophy in Comparative History",
+      "PhD",
+      "Comparative History",
+      "4 years (240 ECTS / 120 US credits)",
+      "Department of Historical Studies",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship",
+      "Master's degree or equivalent in historical studies or related discipline; research proposal (1,000-1,500 words); writing sample in English (10-25 pages); 2 recommendation letters; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-comparative-history"
+    ],
+    [
+      "Doctor of Philosophy in Economics",
+      "PhD",
+      "Economics",
+      "4 years (240 ECTS / 120 US credits)",
+      "Department of Economics",
+      "Full tuition coverage and stipend support for 4 years (48 months); part of Vienna Economics Graduate Center (CEU, Univ. of Vienna, WU)",
+      "Master's degree or equivalent; applicants build on bachelor's/master's; research proposal; 2 recommendation letters; GRE may be required (Dept. of Economics and Business); English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-economics"
+    ],
+    [
+      "Doctor of Philosophy in Environmental Sciences and Policy",
+      "PhD",
+      "Environmental Sciences and Policy",
+      "4 years (240 ECTS / 120 US credits)",
+      "Department of Environmental Sciences and Policy",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship; awards both US and Austrian PhD",
+      "Master's degree or equivalent in environment-related field (natural/social sciences, engineering, economics, law, management); research proposal (max 2,000 words); statement of purpose (max 500 words); 2 recommendation letters; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-environmental-sciences-policy"
+    ],
+    [
+      "Doctor of Philosophy in Late Antique, Medieval and Early Modern Studies",
+      "PhD",
+      "Late Antique, Medieval and Early Modern Studies",
+      "4 years (240 ECTS / 120 US credits)",
+      "Department of Historical Studies",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship (LAMS program offers full funding for 4 years)",
+      "Master's degree or equivalent in history, literature, art history or related discipline; research proposal (1,000-1,500 words); writing sample in English (10-25 pages); 2 recommendation letters; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-late-antique-medieval-early-modern-studies"
+    ],
+    [
+      "Doctor of Philosophy in Network Science",
+      "PhD",
+      "Network Science (interdisciplinary, data-driven)",
+      "4 years (240 ECTS / 120 US credits)",
+      "Department of Network and Data Science",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship; awards both US and Austrian PhD",
+      "Master's degree or equivalent in related discipline (physics, mathematics, computer science, sociology, political science, economics); statement of purpose (max 1,500 words); 2 recommendation letters; pre-term advanced mathematics course may be required; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-network-science"
+    ],
+    [
+      "Doctor of Philosophy in Philosophy",
+      "PhD",
+      "Philosophy",
+      "4 years (240 ECTS / 120 US credits)",
+      "Department of Philosophy",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship; awards both US and Austrian PhD",
+      "Master's degree or equivalent in philosophy with background in history of European philosophy and logic (propositional and predicate); statement of purpose (2-4 pages); essay (max 4,000 words); 2-3 recommendation letters; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-philosophy"
+    ],
+    [
+      "Doctor of Philosophy in Political Science",
+      "PhD",
+      "Political Science (5 tracks: Comparative & International Political Economy; Comparative Politics; International Relations; Political Theory; Public Policy)",
+      "4 years / 12 terms (240 ECTS / 120 US credits)",
+      "Doctoral School of Political Science, Public Policy, and International Relations (with Dept. of Political Science, International Relations, Public Policy)",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship; awards both US and Austrian PhD",
+      "MA or equivalent in political science or related discipline; statement of purpose (max 500 words); research proposal (max 1,500 words); MA thesis summary (max 500 words); single-authored writing sample (max 10,000 words); 2 recommendation letters; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-political-science"
+    ],
+    [
+      "Doctor of Philosophy in Sociology and Social Anthropology",
+      "PhD",
+      "Sociology and Social Anthropology",
+      "4 years (240 ECTS / 120 US credits)",
+      "Department of Sociology and Social Anthropology",
+      "Full tuition coverage and stipend support for 4 years (48 months) via CEU Doctoral Scholarship; 1-year extension possible for fieldwork-based dissertations",
+      "Master's degree or equivalent in a social science discipline (background in sociology/anthropology an advantage); research proposal (max 3 pages) + short bibliography; academic writing sample (1,500-2,000 words); statement of purpose (max 500 words); 3 recommendation letters; English: TOEFL 100/IELTS 7.0",
+      "https://www.ceu.edu/academics/degrees/phd-sociology-social-anthropology"
+    ]
+  ],
+  "funding_overview": [
+    "CEU Doctoral Scholarship: candidates applying by the financial-aid deadline (January 15) are automatically considered; it covers full cost of tuition plus a monthly stipend for housing and living costs, awarded for 48 months total.",
+    "Doctoral Stipend is EUR 2,002 gross/month for 48 months (entry year 2027). Stipends are taxable in Austria; treated as self-employed income, students must register with SVS health insurance and pay social security contributions.",
+    "All 11 doctoral programs offer full tuition coverage and stipend support for the standard four-year duration; both a US and an Austrian PhD are awarded (dual accreditation by MSCHE and AQ Austria).",
+    "Additional Doctoral Research and Travel Funds and a Stipend Supplement are available for enrolled students; applicants are encouraged to pursue external and country-specific scholarships.",
+    "Application fee is EUR 30 per candidate (non-refundable); registration fee of EUR 500 due upon accepting an offer."
+  ],
+  "notes": "CEU uses named, field-based doctoral programs rather than generic 'PhD by research' faculty routes: 11 doctoral programs confirmed via the official CEU degree-programs catalog and the 2026/27 official fact sheet and general brochure. All full-time, on-site (Vienna) and fully funded. DE-DUPLICATION: the PhD in Political Science is a single program with five specialization tracks (CIPE, Comparative Politics, International Relations, Political Theory, Public Policy) offered under the Doctoral School of Political Science, Public Policy, and International Relations (with the Departments of Political Science, International Relations, and Public Policy) - listed once with tracks noted. The Doctor of Juridical Science / Doctor iuris (SJD) is CEU's law doctorate, listed once. The Department of Historical Studies hosts two distinct doctoral programs (Comparative History; Late Antique, Medieval and Early Modern Studies). NOTE: QS TopUniversities lists a 'PhD in Business Administration' for CEU, but this is NOT confirmed by CEU's official catalog/fact sheet and is excluded (no named business-administration doctorate exists; the Department of Economics and Business offers the PhD in Economics). CEU also runs a non-degree 'Doctoral Support Program (DSP)' for visiting non-CEU PhD students - excluded as it is not a CEU degree. Entry year 2027: application deadline January 15, 2027; admission decisions April 1-30, 2027. All doctoral applicants generally need 300 ECTS accumulated (bachelor's + master's) or equivalent, assessed by the Admissions Office. General English requirement: TOEFL iBT 100, IELTS Academic 7.0, or equivalent (exemptions for English-medium degrees). Official site is in English. partial_list: false.",
+  "sources": [
+    "https://www.ceu.edu/academics/degrees",
+    "https://www.ceu.edu/sites/default/files/media/document/2026-08/ceufactsheet20262027.pdf",
+    "https://www.ceu.edu/sites/default/files/media/document/2026-08/brochuregeneral20262027.pdf",
+    "https://www.ceu.edu/academics/degrees/phd-juridical-science",
+    "https://www.ceu.edu/academics/degrees/phd-cognitive-science",
+    "https://www.ceu.edu/academics/degrees/phd-comparative-gender-studies",
+    "https://www.ceu.edu/academics/degrees/phd-comparative-history",
+    "https://www.ceu.edu/academics/degrees/phd-economics",
+    "https://www.ceu.edu/academics/degrees/phd-environmental-sciences-policy",
+    "https://www.ceu.edu/academics/degrees/phd-late-antique-medieval-and-early-modern-studies",
+    "https://www.ceu.edu/academics/degrees/phd-network-science",
+    "https://www.ceu.edu/academics/degrees/phd-philosophy",
+    "https://www.ceu.edu/academics/degrees/phd-political-science",
+    "https://www.ceu.edu/academics/degrees/phd-sociology-and-social-anthropology",
+    "https://www.ceu.edu/admissions/doctoral",
+    "https://www.ceu.edu/admissions/financial-aid",
+    "https://www.topuniversities.com/universities/central-european-university"
+  ],
+  "rankings": {
+    "qs": "#239 (QS World University Rankings 2027); #45 QS WUR by Subject (Politics & International Studies); Top 51-100 QS by Subject (Philosophy)",
+    "us_news": null,
+    "the": null
+  }
+}

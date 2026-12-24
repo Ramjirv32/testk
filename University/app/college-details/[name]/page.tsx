@@ -1,72 +1,38 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
-import {
-  Chart,
-  ArcElement,
-  DoughnutController,
-  BarController,
-  BarElement,
-  LineController,
-  LineElement,
-  PointElement,
-  CategoryScale,
-  LinearScale,
-  Tooltip,
-  Legend,
-  Filler,
-} from "chart.js";
+import type { Chart as ChartInstance } from "chart.js";
 import Link from "next/link";
 import "./styles.css";
-import { SCRAPER_API_URL, SERPER_API_URL, API_URL, WS_URL } from "@/lib/config";
-import StudentStatistics from "./components/StudentStatistics";
-import ProgramDistribution from "./components/ProgramDistribution";
-import StatisticsOfCollege from "./components/StatisticsOfCollege";
-import FeeStructure from "./components/FeeStructure";
-import PlacementStatistics from "./components/PlacementStatistics";
-import RankingStatistics from "./components/RankingStatistics";
-import Scholarships from "./components/Scholarships";
-import Departments from "./components/Departments";
-import ProgramsTab from "./tabs/ProgramsTab";
-import AdmissionsTab from "./tabs/AdmissionsTab";
-import DepartmentsTab from "./tabs/DepartmentsTab";
-import CampusLifeView from "./components/CampusLifeView";
-import OverviewView from "./components/OverviewView";
+import { SCRAPER_API_URL, API_URL, WS_URL } from "@/lib/config";
+const StudentStatistics = dynamic(() => import("./components/StudentStatistics"), { ssr: false });
+const StatisticsOfCollege = dynamic(() => import("./components/StatisticsOfCollege"), { ssr: false });
+const RankingStatistics = dynamic(() => import("./components/RankingStatistics"), { ssr: false });
+const Scholarships = dynamic(() => import("./components/Scholarships"), { ssr: false });
+const ProgramsTab = dynamic(() => import("./tabs/ProgramsTab"), { ssr: false });
+const AdmissionsTab = dynamic(() => import("./tabs/AdmissionsTab"), { ssr: false });
+const DepartmentsTab = dynamic(() => import("./tabs/DepartmentsTab"), { ssr: false });
+const PlacementsTab = dynamic(() => import("./tabs/PlacementsTab"), { ssr: false });
+const FeesTab = dynamic(() => import("./tabs/FeesTab"), { ssr: false });
+const SectionHistory = dynamic(() => import("./components/SectionHistory"), { ssr: false });
+const CampusLifeView = dynamic(() => import("./components/CampusLifeView"), { ssr: false });
 import { getCurrencySymbol } from "./types";
+import { smartHeadline } from "./components/ranking-utils";
+import { dsCampus, dsScholarships } from "./deepseek-types";
 import {
-  Trophy,
-  Award,
-  TrendingUp,
-  ShieldCheck,
-  Flame,
-  Medal,
-  Star,
   FileText,
   ExternalLink,
 } from "lucide-react";
 
-const RankingComparisonChart = dynamic(
-  () => import("./charts/RankingComparisonChart"),
-  { ssr: false },
-);
+// Default timeout for all data-service calls in this page so a hung backend
+// shows the error state instead of an infinite spinner.
+const FETCH_TIMEOUT_MS = 15000;
+const fetchWithTimeout = (input: string, init?: RequestInit) =>
+  fetch(input, { ...init, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
 
-Chart.register(
-  ArcElement,
-  DoughnutController,
-  BarController,
-  BarElement,
-  LineController,
-  LineElement,
-  PointElement,
-  CategoryScale,
-  LinearScale,
-  Tooltip,
-  Legend,
-  Filler,
-);
 
 // 
 // Legacy CollegeData interfaces (kept for backward-compat with sub-components)
@@ -538,7 +504,15 @@ const formatCollegeOfficialName = (rawName: string): string => {
 export default function CollegeDetailsPage() {
   const params = useParams();
   const router = useRouter();
-  const collegeName = decodeURIComponent(params.name as string);
+  // The segment can arrive still percent-encoded ("Antwerp%20Management…").
+  // Pass it through exactly once so the API is not queried with "%2520".
+  const rawParam = String(params.name ?? "");
+  let collegeName = rawParam;
+  try {
+    collegeName = decodeURIComponent(rawParam);
+  } catch {
+    collegeName = rawParam;
+  }
 
   // Legacy state
   const [collegeData, setCollegeData] = useState<CollegeData | null>(null);
@@ -569,6 +543,7 @@ export default function CollegeDetailsPage() {
   );
   const [eventsList, setEventsList] = useState<CollegeEvent[]>([]);
   const [richDepartments, setRichDepartments] = useState<RichDepartment[]>([]);
+  const [departmentsFile, setDepartmentsFile] = useState<any>(null);
   const [currentRankings, setCurrentRankings] = useState<CurrentRanking[]>([]);
   const [historicalRankings, setHistoricalRankings] = useState<
     HistoricalRanking[]
@@ -750,7 +725,37 @@ export default function CollegeDetailsPage() {
         }))
       : [];
 
-  const genderChartRef = useRef<Chart | null>(null);
+  const genderChartRef = useRef<ChartInstance | null>(null);
+
+  // Provide instant fallback data instead of blocking when not fully scraped
+  const effectiveCollegeData: any = collegeData || {
+    college_name: collegeName.replace(/_/g, ' ').replace(/\b[a-z]\w*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1)),
+    short_name: collegeName.split('_').map((w) => w[0]?.toUpperCase()).join(''),
+    established: 0,
+    institution_type: 'Higher Education Institution',
+    country: 'India',
+    location: '',
+    website: '',
+    about: '',
+    summary: '',
+    departments: [],
+    ug_programs: [],
+    pg_programs: [],
+    phd_programs: [],
+    approval_status: 'approved',
+    faculty_staff: 0,
+    international_students: 0,
+    global_ranking: '',
+    student_gender_ratio: { male_percentage: 0, female_percentage: 0 },
+  };
+
+  const activeCollegeData = collegeData || effectiveCollegeData;
+  // Raw DeepSeek scholarships.json items (see deepseek-types.ts) - must be called before conditional returns
+  const deepseekScholarships = useMemo(
+    () => dsScholarships(activeCollegeData) as ScholarshipEntry[],
+    [activeCollegeData],
+  );
+  const currentCollege = activeCollegeData;
 
   //  Helpers 
 
@@ -870,10 +875,11 @@ export default function CollegeDetailsPage() {
 
       //  1. Try scraper API (rich per-college JSON files) 
       let usedScraper = false;
-      try {
-        const scraperRes = await fetch(
-          `${SCRAPER_API_URL}/api/find-college?name=${encodeURIComponent(collegeName)}`,
-        );
+      if (SCRAPER_API_URL && !SCRAPER_API_URL.includes("4300")) {
+        try {
+          const scraperRes = await fetchWithTimeout(
+            `${SCRAPER_API_URL}/api/find-college?name=${encodeURIComponent(collegeName)}`,
+          );
         if (scraperRes.ok) {
           const scraperData = await scraperRes.json();
           if (scraperData.found && (scraperData.sections || scraperData.files)) {
@@ -1071,7 +1077,7 @@ export default function CollegeDetailsPage() {
             setPgCourses(pgRaw?.courses || pgRaw?.items || pgRaw?.data || (Array.isArray(pgRaw) ? pgRaw : []));
 
             const phdRaw = sections.phd || files["phd.json"];
-            setPhdCourses(phdRaw?.courses || phdRaw?.items || phdRaw?.data || (Array.isArray(phdRaw) ? phdRaw : []));
+            setPhdCourses(phdRaw?.programs || phdRaw?.courses || phdRaw?.items || phdRaw?.data || (Array.isArray(phdRaw) ? phdRaw : []));
 
             const onlineRaw = sections.online || files["online.json"];
             setOnlineCourses(onlineRaw?.courses || onlineRaw?.items || onlineRaw?.data || (Array.isArray(onlineRaw) ? onlineRaw : []));
@@ -1286,12 +1292,36 @@ export default function CollegeDetailsPage() {
 
             // Hydrate any missing fields (overview, rankings, placements, fees, admissions, campus) directly from Go Engine database
             try {
-              const statusResp = await fetch(`${API_URL}/api/college/section-status?college_name=${encodeURIComponent(collegeName)}`);
+              const [statusResp, goResp] = await Promise.all([
+                fetchWithTimeout(`${API_URL}/api/college/section-status?college_name=${encodeURIComponent(collegeName)}`),
+                fetchWithTimeout(`${API_URL}/api/college-statistics?college_name=${encodeURIComponent(collegeName)}`),
+              ]);
               if (statusResp.ok) {
                 const statusJson = await statusResp.json();
                 const dbDoc = statusJson.data;
                 if (dbDoc) {
                   // 1. Placements
+                  // files["placements.json"] keeps the complete placements
+                  // schema (lowest package, eligible/graduating counts,
+                  // internship data, definitions, conflicts, etc.). The
+                  // `placements` object below is only a reduced projection.
+                  const placementFile = dbDoc.files?.['placements.json'];
+                  if (placementFile && typeof placementFile === 'object') {
+                    (flattenedData as any).placement_file = placementFile;
+                  }
+                  const feeFile = dbDoc.files?.['fees.json'];
+                  if (feeFile && typeof feeFile === 'object') {
+                    (flattenedData as any).fee_file = feeFile;
+                  }
+                  const departmentsFileData = dbDoc.files?.['departments.json'];
+                  if (departmentsFileData && typeof departmentsFileData === 'object') {
+                    (flattenedData as any).departments_file = departmentsFileData;
+                    setDepartmentsFile(departmentsFileData);
+                  }
+                  const scholarshipsFile = dbDoc.files?.['scholarships.json'];
+                  if (scholarshipsFile && typeof scholarshipsFile === 'object') {
+                    (flattenedData as any).scholarship_file = scholarshipsFile;
+                  }
                   if (dbDoc.placements && typeof dbDoc.placements === 'object') {
                     flattenedData.placements = { ...(flattenedData.placements || {}), ...dbDoc.placements };
                   }
@@ -1369,7 +1399,6 @@ export default function CollegeDetailsPage() {
                 }
               }
 
-              const goResp = await fetch(`${API_URL}/api/college-statistics?college_name=${encodeURIComponent(collegeName)}`);
               if (goResp.ok) {
                 const goData = await goResp.json();
                 if (goData && !goData.error) {
@@ -1383,19 +1412,19 @@ export default function CollegeDetailsPage() {
                   flattenedData.country = goData.country || flattenedData.country;
                   flattenedData.campus_area = goData.campus_area || flattenedData.campus_area;
                   if (goData.rankings && Object.keys(goData.rankings).length > 0) {
-                    flattenedData.rankings = { ...goData.rankings, ...flattenedData.rankings };
+                    flattenedData.rankings = { ...flattenedData.rankings, ...goData.rankings };
                   }
                   if (goData.placements && Object.keys(goData.placements).length > 0) {
-                    flattenedData.placements = { ...goData.placements, ...flattenedData.placements };
+                    flattenedData.placements = { ...flattenedData.placements, ...goData.placements };
                   }
                   if (goData.fees && Object.keys(goData.fees).length > 0) {
-                    flattenedData.fees = { ...goData.fees, ...flattenedData.fees };
+                    flattenedData.fees = { ...flattenedData.fees, ...goData.fees };
                   }
                   if (goData.fees_by_year?.length) {
                     flattenedData.fees_by_year = goData.fees_by_year;
                   }
                   if (goData.student_statistics_detail) {
-                    flattenedData.student_statistics_detail = { ...goData.student_statistics_detail, ...flattenedData.student_statistics_detail };
+                    flattenedData.student_statistics_detail = { ...flattenedData.student_statistics_detail, ...goData.student_statistics_detail };
                   }
                   if (goData.student_statistics) {
                     flattenedData.student_statistics = goData.student_statistics;
@@ -1422,25 +1451,27 @@ export default function CollegeDetailsPage() {
             setCollegeData(flattenedData as CollegeData);
           }
         }
-      } catch (scraperErr) {
-        console.warn(
-          " Scraper API failed, falling back to Go engine:",
-          scraperErr,
-        );
+      } catch {
+        // Scraper port is optional, seamlessly fall back to Go engine
+      }
       }
 
       //  2. Fall back to Go engine if scraper didn't work 
       if (!usedScraper) {
         try {
           setDataSource("go-engine");
-          const response = await fetch(
+          const response = await fetchWithTimeout(
             `${API_URL}/api/college-statistics?college_name=${encodeURIComponent(collegeName)}`,
           );
           if (!response.ok)
             throw new Error(`Go Engine returned ${response.status}`);
           const data = await response.json();
 
-          if (data.error || data.status === 'scraping_started' || (!data.website && !data.about && !data.established)) {
+          const hasInstitutionalRecord =
+            data.website || data.about || data.established ||
+            data.fees || data.placements || data.rankings ||
+            data.programs || data.programs_data || data.serper_sections;
+          if (data.error || data.status === 'scraping_started' || !hasInstitutionalRecord) {
             setError(data.error || 'No official website or institutional record found for this college.');
             setCollegeData(null);
           } else {
@@ -1599,20 +1630,28 @@ export default function CollegeDetailsPage() {
 
             // Populate rich detailed hooks from go-engine source
             const getFileContent = (key: string) => {
+              const altKey = key === "ranking" ? "rankings" : (key === "rankings" ? "ranking" : (key === "placements_statistics" ? "placements" : (key === "placements" ? "placements_statistics" : (key === "infrastructure_accommodations" ? "campus" : (key === "campus" ? "infrastructure_accommodations" : key)))));
               return (
                 source[key] ||
                 source[key + ".json"] ||
-                (source.sections && (source.sections[key] || source.sections[key + ".json"])) ||
-                (source.files && (source.files[key] || source.files[key + ".json"])) ||
-                (data.sections && (data.sections[key] || data.sections[key + ".json"])) ||
-                (data.files && (data.files[key] || data.files[key + ".json"]))
+                source[altKey] ||
+                source[altKey + ".json"] ||
+                source.deepseek?.[key] ||
+                source.deepseek?.[altKey] ||
+                data.deepseek?.[key] ||
+                data.deepseek?.[altKey] ||
+                (source.sections && (source.sections[key] || source.sections[key + ".json"] || source.sections[altKey] || source.sections[altKey + ".json"])) ||
+                (source.files && (source.files[key] || source.files[key + ".json"] || source.files[altKey] || source.files[altKey + ".json"])) ||
+                (data.sections && (data.sections[key] || data.sections[key + ".json"] || data.sections[altKey] || data.sections[altKey + ".json"])) ||
+                (data.files && (data.files[key] || data.files[key + ".json"] || data.files[altKey] || data.files[altKey + ".json"]))
               );
             };
 
             // Direct file fetch from Python scraper as ultimate fallback
             const fetchFileDirectly = async (fileName: string) => {
+              if (!SCRAPER_API_URL || SCRAPER_API_URL.includes("4300")) return null;
               try {
-                const response = await fetch(
+                const response = await fetchWithTimeout(
                   `${SCRAPER_API_URL}/api/file?college_name=${encodeURIComponent(collegeName)}&file=${fileName}`,
                 );
                 if (response.ok) {
@@ -1631,7 +1670,7 @@ export default function CollegeDetailsPage() {
             setPgCourses(pgData?.courses || pgData?.items || pgData?.data || (Array.isArray(pgData) ? pgData : []));
 
             const phdData = getFileContent("phd");
-            setPhdCourses(phdData?.courses || phdData?.items || phdData?.data || (Array.isArray(phdData) ? phdData : []));
+            setPhdCourses(phdData?.programs || phdData?.courses || phdData?.items || phdData?.data || (Array.isArray(phdData) ? phdData : []));
 
             const onlineData = getFileContent("online");
             setOnlineCourses(onlineData?.courses || []);
@@ -1643,7 +1682,8 @@ export default function CollegeDetailsPage() {
 // obscuraRaw and nestedRaw already defined above
 
             const admissionsData = getFileContent("admissions");
-            const obscuraAdmissions = nestedRaw.admissions || obscuraRaw.admissions;
+            const rawAdmObj = (admissionsData && typeof admissionsData === "object" && !Array.isArray(admissionsData) && !admissionsData.data) ? admissionsData : null;
+            const obscuraAdmissions = nestedRaw.admissions || obscuraRaw.admissions || rawAdmObj;
             let finalAdmissionsList: any[] = [];
             if (admissionsData?.data) {
               finalAdmissionsList = admissionsData.data;
@@ -1653,42 +1693,50 @@ export default function CollegeDetailsPage() {
               finalAdmissionsList = [
                 {
                   counselling_code: obscuraAdmissions.counselling_code,
-                  admission_process_steps: (obscuraAdmissions.admission_steps || []).map((s: any) => ({
-                    step_number: s.step,
+                  admission_process_steps: (obscuraAdmissions.admission_steps || obscuraAdmissions.admission_process_steps || []).map((s: any) => ({
+                    step_number: s.step || s.step_number,
                     title: s.title,
                     description: s.description,
                   })),
-                  mandatory_documents: obscuraAdmissions.documents_required || [],
+                  mandatory_documents: obscuraAdmissions.documents_required || obscuraAdmissions.mandatory_documents || [],
                   important_dates: (obscuraAdmissions.important_dates || []).map((d: any) => ({
                     event: d.event,
-                    date: d.date_range,
+                    date: d.date_range || d.date,
                     highlight: true,
                   })),
-                  standardized_tests: {
+                  standardized_tests: obscuraAdmissions.standardized_tests || {
                     undergraduate: obscuraAdmissions.accepted_exams || [],
                     postgraduate: [],
                     phd: [],
                   },
-                  merit_criteria: {
+                  merit_criteria: obscuraAdmissions.merit_criteria || {
                     undergraduate: {
                       criteria: obscuraAdmissions.eligibility_criteria || "",
                     },
                   },
-                  official_links: {
+                  official_links: obscuraAdmissions.official_links || {
                     official_website: flattenedData.website || "",
                     admissions_page: flattenedData.website ? `${flattenedData.website.replace(/\/$/, "")}/admission` : "",
+                    application_portal: obscuraAdmissions.application_portal || "",
                   },
+                  application_fee: obscuraAdmissions.application_fee,
+                  application_fee_inr: obscuraAdmissions.application_fee_inr,
+                  application_fee_usd: obscuraAdmissions.application_fee_usd,
+                  application_fee_gbp: obscuraAdmissions.application_fee_gbp,
+                  ielts_score: obscuraAdmissions.ielts_score,
+                  toefl_score: obscuraAdmissions.toefl_score,
                 },
               ];
             }
             setAdmissions(finalAdmissionsList);
 
             const scholarshipsData = getFileContent("scholarships");
-            // Prioritize file-based full data (140 scholarships) over stale serper_sections cache (3 scholarships)
             const finalScholarships =
+              data.files?.["scholarships.json"]?.scholarships ||
               data.files?.["scholarships.json"]?.data ||
+              scholarshipsData?.scholarships ||
               scholarshipsData?.data ||
-              [];
+              (Array.isArray(scholarshipsData) ? scholarshipsData : []);
             setScholarshipItems(finalScholarships);
 
             const eventsData = getFileContent("events");
@@ -1704,12 +1752,15 @@ export default function CollegeDetailsPage() {
             const deptsData = getFileContent("departments");
             setRichDepartments(deptsData?.departments || []);
 
-            const rankingData = getFileContent("ranking");
-            let finalRankingData = data.files?.["ranking.json"] || rankingData;
+            const rankingData = getFileContent("rankings") || getFileContent("ranking");
+            let finalRankingData = data.files?.["rankings.json"] || data.files?.["ranking.json"] || rankingData;
+            if (finalRankingData?.rankings && typeof finalRankingData.rankings === "object") {
+              finalRankingData = { ...finalRankingData.rankings, ...finalRankingData };
+            }
             
             if (!finalRankingData && collegeName) {
-              const directRanking = await fetchFileDirectly("ranking.json");
-              finalRankingData = directRanking || rankingData;
+              const directRanking = (await fetchFileDirectly("rankings.json")) || (await fetchFileDirectly("ranking.json"));
+              finalRankingData = directRanking?.rankings ? { ...directRanking.rankings, ...directRanking } : directRanking || rankingData;
             }
 
             const obscuraRankingHistory =
@@ -1719,7 +1770,21 @@ export default function CollegeDetailsPage() {
                   ? nestedRaw.ranking_history_5yr
                   : [];
 
-            if (obscuraRankingHistory.length > 0 && (!finalRankingData || !finalRankingData.ranking_history_5_year?.length)) {
+            const fiveYearPath = finalRankingData?.five_year_ranking_path || finalRankingData?.ranking_history_5_year || [];
+            if (fiveYearPath.length > 0) {
+              setRankingHistory5Year(
+                fiveYearPath.map((r: any) => ({
+                  year: r.year,
+                  ranking_body: r.ranking_body,
+                  category: r.category || "Overall",
+                  rank: r.rank_or_band || r.rank,
+                  rank_band: r.rank_or_band || r.rank,
+                  score: r.score !== "N/A" && r.score !== null ? r.score : "-",
+                  badge_type: r.badge_type,
+                  naac_grade: r.naac_grade,
+                }))
+              );
+            } else if (obscuraRankingHistory.length > 0) {
               setRankingHistory5Year(
                 obscuraRankingHistory.map((r: any) => ({
                   year: r.year,
@@ -1731,7 +1796,7 @@ export default function CollegeDetailsPage() {
                 }))
               );
             } else {
-              setRankingHistory5Year(finalRankingData?.ranking_history_5_year || []);
+              setRankingHistory5Year([]);
             }
             
             setCurrentRankings(finalRankingData?.current_rankings || []);
@@ -1752,74 +1817,121 @@ export default function CollegeDetailsPage() {
               finalStudentStatsData = directStats || studentStatsData;
             }
 
-            const obscuraStudentStats = nestedRaw.student_statistics || {};
-            if (obscuraStudentStats.demographics_history_3yr?.length) {
-              const maleRatio = (obscuraStudentStats.gender_ratio?.male_percent || 65) / 100;
-              const femaleRatio = (obscuraStudentStats.gender_ratio?.female_percent || 35) / 100;
+            const rawDemographics =
+              finalStudentStatsData?.data?.student_demographics ||
+              finalStudentStatsData?.student_demographics ||
+              nestedRaw.student_statistics ||
+              {};
+            const history3yr =
+              rawDemographics.demographics_history_3yr ||
+              rawDemographics.student_demographics_last_3_years ||
+              finalStudentStatsData?.student_demographics_last_3_years ||
+              [];
+
+            if (history3yr.length > 0) {
+              const maleRatio = (rawDemographics.gender_ratio?.male_percent || 65) / 100;
+              const femaleRatio = (rawDemographics.gender_ratio?.female_percent || 35) / 100;
 
               setStudentDemographics(
-                obscuraStudentStats.demographics_history_3yr.map((d: any) => {
-                  const ugTotal = d.ug || 0;
-                  const pgTotal = d.pg || 0;
-                  const phdTotal = d.phd || 0;
+                history3yr.map((d: any) => {
+                  const ugTotal = d.undergraduate_students?.total ?? d.undergraduate_students ?? d.ug ?? 0;
+                  const pgTotal = d.postgraduate_students?.total ?? d.postgraduate_students ?? d.pg ?? 0;
+                  const phdTotal = d.phd_researchers ?? d.phd_students?.total ?? d.phd_students ?? d.phd ?? 0;
+                  const total = d.total_students ?? d.total ?? (ugTotal + pgTotal + phdTotal);
                   return {
                     year: d.year,
-                    total_students: d.total,
+                    total_students: total,
                     undergraduate: ugTotal,
                     postgraduate: pgTotal,
                     phd: phdTotal,
                     undergraduate_students: {
                       total: ugTotal,
-                      male: Math.round(ugTotal * maleRatio),
-                      female: Math.round(ugTotal * femaleRatio),
+                      male: d.undergraduate_students?.male ?? Math.round(ugTotal * maleRatio),
+                      female: d.undergraduate_students?.female ?? Math.round(ugTotal * femaleRatio),
                     },
                     postgraduate_students: {
                       total: pgTotal,
-                      male: Math.round(pgTotal * maleRatio),
-                      female: Math.round(pgTotal * femaleRatio),
+                      male: d.postgraduate_students?.male ?? Math.round(pgTotal * maleRatio),
+                      female: d.postgraduate_students?.female ?? Math.round(pgTotal * femaleRatio),
                     },
                     phd_students: {
                       total: phdTotal,
-                      male: Math.round(phdTotal * maleRatio),
-                      female: Math.round(phdTotal * femaleRatio),
+                      male: d.phd_students?.male ?? Math.round(phdTotal * maleRatio),
+                      female: d.phd_students?.female ?? Math.round(phdTotal * femaleRatio),
                     },
                   } as any;
                 })
               );
+            } else if (
+              (rawDemographics.total_students && rawDemographics.total_students > 0) ||
+              (rawDemographics.undergraduate_students && (rawDemographics.undergraduate_students.total > 0 || rawDemographics.undergraduate_students > 0)) ||
+              (rawDemographics.postgraduate_students && (rawDemographics.postgraduate_students.total > 0 || rawDemographics.postgraduate_students > 0))
+            ) {
+              const ugTotal = Number(rawDemographics.undergraduate_students?.total ?? rawDemographics.undergraduate_students ?? 0) || 0;
+              const pgTotal = Number(rawDemographics.postgraduate_students?.total ?? rawDemographics.postgraduate_students ?? 0) || 0;
+              const phdTotal = Number(rawDemographics.phd_researchers ?? rawDemographics.phd_students?.total ?? 0) || 0;
+              const total = Number(rawDemographics.total_students) || (ugTotal + pgTotal + phdTotal);
+              setStudentDemographics([
+                {
+                  year: "Current",
+                  total_students: total,
+                  undergraduate: ugTotal,
+                  postgraduate: pgTotal,
+                  phd: phdTotal,
+                  undergraduate_students: {
+                    total: ugTotal,
+                    male: Math.round(ugTotal * 0.5),
+                    female: Math.round(ugTotal * 0.5),
+                  },
+                  postgraduate_students: {
+                    total: pgTotal,
+                    male: Math.round(pgTotal * 0.5),
+                    female: Math.round(pgTotal * 0.5),
+                  },
+                  phd_students: {
+                    total: phdTotal,
+                    male: Math.round(phdTotal * 0.5),
+                    female: Math.round(phdTotal * 0.5),
+                  },
+                } as any,
+              ]);
             } else {
-              setStudentDemographics(
-                finalStudentStatsData?.student_demographics_last_3_years || [],
-              );
+              setStudentDemographics([]);
             }
 
-            if (obscuraStudentStats.gender_ratio) {
+            const rawGenderRatio =
+              rawDemographics.gender_ratio ||
+              finalStudentStatsData?.overall_gender_ratio_3_year_average ||
+              null;
+            if (rawGenderRatio) {
               setGenderRatio3Yr({
-                male_percentage: obscuraStudentStats.gender_ratio.male_percent,
-                female_percentage: obscuraStudentStats.gender_ratio.female_percent,
+                male_percentage: rawGenderRatio.male_percent ?? rawGenderRatio.male_percentage ?? 0,
+                female_percentage: rawGenderRatio.female_percent ?? rawGenderRatio.female_percentage ?? 0,
               });
             } else {
-              setGenderRatio3Yr(
-                finalStudentStatsData?.overall_gender_ratio_3_year_average || null,
-              );
+              setGenderRatio3Yr(null);
             }
 
-            const placementsStatsData = getFileContent("placements_statistics");
+            const placementsStatsData = getFileContent("placements") || getFileContent("placements_statistics");
             let finalPlacementsStatsData =
-              data.files?.["placements_statistics.json"] || placementsStatsData;
+              data.files?.["placements.json"] ||
+              data.files?.["placements_statistics.json"] ||
+              placementsStatsData;
             
             if (!finalPlacementsStatsData && collegeName) {
-              const directPlacements = await fetchFileDirectly("placements_statistics.json");
+              const directPlacements = (await fetchFileDirectly("placements.json")) || (await fetchFileDirectly("placements_statistics.json"));
               finalPlacementsStatsData = directPlacements || placementsStatsData;
             }
 
-            const obscuraPlacements = nestedRaw.placements?.placements || flattenedData.placements || {};
-            if (Array.isArray(obscuraPlacements.salary_comparison) && obscuraPlacements.salary_comparison.length > 0) {
-              setNewPlacementStats(obscuraPlacements.salary_comparison);
-            } else {
-              setNewPlacementStats(
-                finalPlacementsStatsData?.placement_comparison_last_3_years || [],
-              );
-            }
+            const rawPlDirect = finalPlacementsStatsData?.placements || finalPlacementsStatsData || {};
+            const obscuraPlacements = nestedRaw.placements?.placements || flattenedData.placements || rawPlDirect || {};
+            const salaryComp =
+              rawPlDirect.salary_comparison ||
+              obscuraPlacements.salary_comparison ||
+              finalPlacementsStatsData?.placement_comparison_last_3_years ||
+              rawPlDirect.placement_comparison_last_3_years ||
+              [];
+            setNewPlacementStats(salaryComp);
 
             // Overview data
             let overviewDataDirect = getFileContent("overview") || (data.files?.["overview.json"]?.overview || data.files?.["overview.json"]);
@@ -1913,31 +2025,46 @@ export default function CollegeDetailsPage() {
   useEffect(() => {
     fetchCollegeDetails();
 
-    // Check live section statuses via Go Engine
+    // Check live section statuses via Go Engine. Polling is bounded: it stops
+    // when every section is done, after 20 polls (~80s), or after three polls
+    // with no progress. Without the bounds a section that never completes kept
+    // the page fetching forever ("it keeps loading even after it loaded").
     let pollInterval: any = null;
     let lastCompletedCount = 0;
+    let stagnantPolls = 0;
+    let polls = 0;
+    const stopPolling = () => {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+    };
     const checkSectionStatuses = async () => {
+      polls++;
       try {
-        const resp = await fetch(`${API_URL}/api/college/section-status?college_name=${encodeURIComponent(collegeName)}`);
+        const resp = await fetchWithTimeout(`${API_URL}/api/college/section-status?college_name=${encodeURIComponent(collegeName)}`);
         if (resp.ok) {
           const data = await resp.json();
           if (data.sections_status) {
             setSectionStatuses(data.sections_status);
-            const completedCount = Object.values(data.sections_status).filter(Boolean).length;
+            const values = Object.values(data.sections_status) as boolean[];
+            const completedCount = values.filter(Boolean).length;
             if (completedCount > lastCompletedCount) {
               lastCompletedCount = completedCount;
+              stagnantPolls = 0;
               fetchCollegeDetails(true);
+            } else {
+              stagnantPolls++;
             }
-            // If all sections are done, stop polling
-            const allDone = Object.values(data.sections_status).every(Boolean);
-            if (allDone && pollInterval) {
-              clearInterval(pollInterval);
-              pollInterval = null;
+            const allDone = values.length > 0 && values.every(Boolean);
+            if (allDone || stagnantPolls >= 3 || polls >= 20) {
+              stopPolling();
             }
           }
         }
       } catch (err) {
         console.warn("Failed checking section status:", err);
+        if (polls >= 3) stopPolling();
       }
     };
 
@@ -1974,11 +2101,9 @@ export default function CollegeDetailsPage() {
       "scholarships",
       "departments",
       "programs",
-      "student-statistics",
       "events",
       "reviews",
       "alumni",
-      "online",
     ];
     const derivedAllTabs = baseTabs;
 
@@ -1992,10 +2117,12 @@ export default function CollegeDetailsPage() {
     const streamingFlag = sessionStorage.getItem("_streaming_college");
     if (!streamingFlag) return;
     const flaggedSlug = streamingFlag
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .toUpperCase()
       .replace(/[^A-Z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
     const currentSlug = collegeName
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .toUpperCase()
       .replace(/[^A-Z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
@@ -2099,21 +2226,43 @@ export default function CollegeDetailsPage() {
 
   useEffect(() => {
     if (collegeData && activeTab === "overview") {
-      setTimeout(() => {
-        createGenderChart();
-      }, 300);
-    }
-    return () => {
+        const timer = window.setTimeout(() => {
+          void createGenderChart();
+        }, 300);
+        return () => {
+          window.clearTimeout(timer);
+          if (genderChartRef.current) genderChartRef.current.destroy();
+        };
+      }
       if (genderChartRef.current) genderChartRef.current.destroy();
-    };
+    return undefined;
   }, [collegeData, activeTab, genderRatio3Yr]);
 
-  const createGenderChart = () => {
+  const createGenderChart = async () => {
     const canvas = document.getElementById("genderChart") as HTMLCanvasElement;
     if (!canvas || !collegeData) return;
     if (genderChartRef.current) genderChartRef.current.destroy();
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    // Chart.js is only needed on the overview tab. Loading it on demand keeps
+    // every other college tab and the initial route chunk lighter.
+    const chartJs = await import("chart.js");
+    if (!canvas.isConnected) return;
+    chartJs.Chart.register(
+      chartJs.ArcElement,
+      chartJs.DoughnutController,
+      chartJs.BarController,
+      chartJs.BarElement,
+      chartJs.LineController,
+      chartJs.LineElement,
+      chartJs.PointElement,
+      chartJs.CategoryScale,
+      chartJs.LinearScale,
+      chartJs.Tooltip,
+      chartJs.Legend,
+      chartJs.Filler,
+    );
 
     // Prefer 3-yr average from student_statistics.json, then student_history, then legacy
     const maleP =
@@ -2127,7 +2276,7 @@ export default function CollegeDetailsPage() {
       collegeData.student_gender_ratio?.female_percentage ||
       50;
 
-    genderChartRef.current = new Chart(ctx, {
+    genderChartRef.current = new chartJs.Chart(ctx, {
       type: "doughnut",
       data: {
         labels: ["Male", "Female"],
@@ -2275,7 +2424,7 @@ export default function CollegeDetailsPage() {
   const isStreamingOrInFlight = Boolean(
     loading ||
     Boolean(scrapingStatus) ||
-    (sectionStatuses && Object.values(sectionStatuses).some((v) => v === true || v === false)) ||
+    (sectionStatuses && Object.values(sectionStatuses).some((v) => v === true)) ||
     (collegeData && (collegeData as any).in_flight)
   );
 
@@ -2292,6 +2441,85 @@ export default function CollegeDetailsPage() {
       (aboutStr.length > 80)
     ))
   );
+
+  // A fetch/service failure must never be shown as "college not found" —
+  // they are completely different situations with different user actions.
+  if (error && !collegeData && !/no official website|institutional record/i.test(error)) {
+    return (
+      <div style={{
+        minHeight: '80vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        padding: '40px 20px',
+        backgroundColor: '#f8fafc',
+        fontFamily: 'inherit'
+      }}>
+        <div role="status" style={{
+          maxWidth: '520px',
+          backgroundColor: '#ffffff',
+          border: '1px solid #e2e8f0',
+          borderRadius: '12px',
+          padding: '28px',
+        }}>
+          <div style={{
+            width: '56px',
+            height: '56px',
+            borderRadius: '50%',
+            backgroundColor: '#eef2ff',
+            color: '#4834d4',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '26px',
+            fontWeight: 700,
+            margin: '0 auto 14px',
+          }} aria-hidden>?</div>
+          <h1 style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', marginBottom: '10px' }}>
+            We couldn't load this institution
+          </h1>
+          <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.6, marginBottom: '20px' }}>
+            {error}
+          </p>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+            <button
+              onClick={() => { setError(''); window.location.reload(); }}
+              style={{
+                padding: '12px 24px',
+                backgroundColor: '#4834d4',
+                color: '#ffffff',
+                borderRadius: '10px',
+                fontSize: '15px',
+                fontWeight: 600,
+                border: 'none',
+                cursor: 'pointer',
+              }}
+            >
+              Try again
+            </button>
+            <Link
+              href="/"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '12px 24px',
+                backgroundColor: '#e2e8f0',
+                color: '#0f172a',
+                borderRadius: '10px',
+                fontSize: '15px',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
+            >
+              ← Back to Home
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!hasRealData) {
     return (
@@ -2310,15 +2538,16 @@ export default function CollegeDetailsPage() {
           width: '72px',
           height: '72px',
           borderRadius: '50%',
-          backgroundColor: '#fee2e2',
-          color: '#ef4444',
+          backgroundColor: '#eef2ff',
+          color: '#4834d4',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           fontSize: '32px',
+          fontWeight: 700,
           marginBottom: '24px'
         }}>
-          ⚠️
+          ?
         </div>
         <h1 style={{ fontSize: '28px', fontWeight: 800, color: '#0f172a', marginBottom: '12px' }}>
           No Official Website or College Found
@@ -2351,31 +2580,6 @@ export default function CollegeDetailsPage() {
     );
   }
 
-  // Provide instant fallback data instead of blocking when not fully scraped
-  const effectiveCollegeData: any = collegeData || {
-    college_name: collegeName.replace(/_/g, ' ').replace(/ \w/g, l => l.toUpperCase()),
-    short_name: collegeName.split('_').map(w => w[0]?.toUpperCase()).join(''),
-    established: 0,
-    institution_type: 'Higher Education Institution',
-    country: 'India',
-    location: '',
-    website: '',
-    about: '',
-    summary: '',
-    departments: [],
-    ug_programs: [],
-    pg_programs: [],
-    phd_programs: [],
-    approval_status: 'approved',
-    faculty_staff: 0,
-    international_students: 0,
-    global_ranking: '',
-    student_gender_ratio: { male_percentage: 0, female_percentage: 0 },
-  };
-
-  const activeCollegeData = collegeData || effectiveCollegeData;
-  const currentCollege = activeCollegeData;
-
   //  Tab list 
   const baseTabs = [
     "overview",
@@ -2387,7 +2591,6 @@ export default function CollegeDetailsPage() {
     "scholarships",
     "departments",
     "programs",
-    "student-statistics",
   ];
   const allTabs = baseTabs;
 
@@ -2399,7 +2602,7 @@ export default function CollegeDetailsPage() {
     const totalDepts =
       richDepartments.length || activeCollegeData.departments?.length || 0;
     const totalScholarships =
-      scholarshipItems.length || activeCollegeData.scholarships_detail?.length || 0;
+      deepseekScholarships.length || scholarshipItems.length || activeCollegeData.scholarships_detail?.length || 0;
     const totalReviews = reviewsList.length || 0;
     const totalFaqs = faqList.length || 0;
     const totalAlumni = alumniList.length || 0;
@@ -2408,8 +2611,6 @@ export default function CollegeDetailsPage() {
       return `Programs (${totalPrograms})`;
     if (t === "departments" && totalDepts > 0)
       return `Departments (${totalDepts})`;
-    if (t === "online" && onlineCourses.length > 0)
-      return `Online (${onlineCourses.length})`;
     if (t === "scholarships" && totalScholarships > 0)
       return `Scholarships (${totalScholarships})`;
     if (t === "reviews") {
@@ -2420,7 +2621,6 @@ export default function CollegeDetailsPage() {
       return "Reviews & FAQ";
     }
     if (t === "alumni" && totalAlumni > 0) return `Alumni (${totalAlumni})`;
-    if (t === "student-statistics") return "Student Statistics";
     if (t === "rankings") return "Rankings";
     return t.charAt(0).toUpperCase() + t.slice(1);
   };
@@ -2690,9 +2890,10 @@ export default function CollegeDetailsPage() {
               if (currentRankings.length > 0) {
                 currentRankings.forEach((r) => {
                   if (r.rank !== null && isNotMinusOne(r.rank)) {
+                    const smart = smartHeadline(r.rank ?? r.rank_band);
                     cardsToRender.push({
                       label: `${r.ranking_body} ${r.ranking_category ? `(${r.ranking_category})` : ""}`,
-                      value: `#${r.rank}`,
+                      value: smart?.main ?? `#${r.rank}`,
                       icon: "",
                     });
                   }
@@ -2700,8 +2901,8 @@ export default function CollegeDetailsPage() {
               } else {
                 const rk = activeCollegeData.rankings || {};
                 const legacyRanks = [
-                  { label: "QS World", value: rk.qs_world, icon: "" },
-                  { label: "THE World", value: rk.the_world, icon: "" },
+                  { label: "QS World", value: rk.qs_world ?? rk.qs_world_rank, icon: "" },
+                  { label: "THE World", value: rk.the_world ?? rk.the_world_rank, icon: "" },
                   {
                     label: "National Rank",
                     value: rk.national_rank,
@@ -2711,15 +2912,35 @@ export default function CollegeDetailsPage() {
                 ];
                 legacyRanks.forEach((card) => {
                   if (isRealRank(card.value) && isNotMinusOne(card.value)) {
-                    cardsToRender.push(card);
+                    const smart = smartHeadline(card.value);
+                    cardsToRender.push({
+                      ...card,
+                      value: smart?.main ?? card.value,
+                    });
                   }
                 });
               }
 
               return cardsToRender.map((card, idx) => {
                 const valStr = String(card.value || "");
+                // Numeric ranks/scores can stay large. Anything with words
+                // (e.g. "1st in Argentina (THE World University Rankings
+                // 2026)") needs a much smaller font so every card can be
+                // vertically centred in the blue stat strip.
+                const hasWords = /[a-z]/i.test(valStr);
                 const isLong = valStr.length > 25;
                 const isMedium = valStr.length > 12;
+                const valueStyle: React.CSSProperties = hasWords
+                  ? {
+                      fontSize: isLong ? 12 : 13,
+                      lineHeight: 1.35,
+                      fontWeight: 600,
+                      wordBreak: "break-word",
+                      textAlign: "center",
+                    }
+                  : isMedium
+                    ? { fontSize: 16, lineHeight: 1.25, textAlign: "center" }
+                    : { textAlign: "center" };
                 return (
                   <div
                     className="stat-card"
@@ -2727,16 +2948,7 @@ export default function CollegeDetailsPage() {
                     style={isLong ? { minWidth: "200px", maxWidth: "340px", padding: "10px 14px" } : {}}
                   >
                     <span className="stat-icon">{card.icon}</span>
-                    <span
-                      className="stat-value"
-                      style={
-                        isLong
-                          ? { fontSize: "13px", lineHeight: "1.35", fontWeight: 600, wordBreak: "break-word" }
-                          : isMedium
-                            ? { fontSize: "16px", lineHeight: "1.25" }
-                            : {}
-                      }
-                    >
+                    <span className="stat-value" style={valueStyle}>
                       {card.value}
                     </span>
                     <span className="stat-label">{card.label}</span>
@@ -2818,14 +3030,27 @@ export default function CollegeDetailsPage() {
             </section>
 
             {/* Vision & Mission / Motto */}
-            {((activeCollegeData as any).motto_or_vision || (activeCollegeData as any).overview?.institutional_identity?.motto_or_vision) && (
-              <section className="content-section">
-                <h2 className="section-title"> Vision & Mission</h2>
-                <div style={{ background: '#f8fafc', borderLeft: '4px solid #1e3a8a', padding: '14px 18px', borderRadius: '4px', fontSize: '14px', color: '#334155', lineHeight: 1.6 }}>
-                  {(activeCollegeData as any).motto_or_vision || (activeCollegeData as any).overview?.institutional_identity?.motto_or_vision}
-                </div>
-              </section>
-            )}
+            {(() => {
+              const vm = (activeCollegeData as any).vision_mission || (activeCollegeData as any).overview?.institutional_identity || {};
+              const motto = (activeCollegeData as any).motto_or_vision || vm.motto_or_vision || "";
+              const mission = vm.mission || "";
+              const vision = vm.vision || "";
+              const values = Array.isArray(vm.core_values) ? vm.core_values : [];
+              if (!motto && !mission && !vision && values.length === 0) return null;
+              return (
+                <section className="content-section">
+                  <h2 className="section-title"> Vision &amp; Mission</h2>
+                  <div style={{ background: '#f8fafc', borderLeft: '4px solid #1e3a8a', padding: '14px 18px', borderRadius: '4px', fontSize: '14px', color: '#334155', lineHeight: 1.6 }}>
+                    {motto && <p style={{ margin: '0 0 10px', fontStyle: 'italic', fontWeight: 600 }}>&ldquo;{motto}&rdquo;</p>}
+                    {vision && <p style={{ margin: '0 0 10px' }}><strong>Vision: </strong>{vision}</p>}
+                    {mission && <p style={{ margin: 0 }}><strong>Mission: </strong>{mission}</p>}
+                    {values.length > 0 && (
+                      <p style={{ margin: '10px 0 0' }}><strong>Core values: </strong>{values.join(', ')}</p>
+                    )}
+                  </div>
+                </section>
+              );
+            })()}
 
             {/* Quick Facts */}
             {(activeCollegeData.established ||
@@ -2854,6 +3079,21 @@ export default function CollegeDetailsPage() {
                         <td>{activeCollegeData.established || (activeCollegeData as any).overview?.institutional_identity?.established_year}</td>
                       </tr>
                     ) : null}
+                    {((activeCollegeData as any).course_counts) ? (() => {
+                      const cc = (activeCollegeData as any).course_counts;
+                      const parts: string[] = [];
+                      if (cc.total_courses != null) parts.push(`${cc.total_courses} total`);
+                      if (cc.total_ug_courses != null) parts.push(`${cc.total_ug_courses} UG`);
+                      if (cc.total_pg_courses != null) parts.push(`${cc.total_pg_courses} PG`);
+                      if (cc.total_phd_courses != null) parts.push(`${cc.total_phd_courses} PhD`);
+                      if (parts.length === 0) return null;
+                      return (
+                        <tr>
+                          <td>Courses</td>
+                          <td>{parts.join(' · ')}</td>
+                        </tr>
+                      );
+                    })() : null}
                     {activeCollegeData.institution_type || (activeCollegeData as any).overview?.institutional_identity?.institution_type ? (
                       <tr>
                         <td>Institution Type</td>
@@ -2998,6 +3238,9 @@ export default function CollegeDetailsPage() {
               studentStatistics={activeCollegeData.student_statistics_detail}
               facultyStaff={activeCollegeData.faculty_staff_detail}
               collegeName={formatCollegeOfficialName(activeCollegeData.college_name)}
+              ugCount={ugCourses.length || activeCollegeData.ug_programs?.length || 0}
+              pgCount={pgCourses.length || activeCollegeData.pg_programs?.length || 0}
+              phdCount={phdCourses.length || activeCollegeData.phd_programs?.length || 0}
             />
 
             {/* Student Demographics (rich 3-year table from student_statistics.json) */}
@@ -3129,6 +3372,25 @@ export default function CollegeDetailsPage() {
               const sh = activeCollegeData.student_history || {};
               let comparisonList = (sh as any).student_count_comparison_last_3_years;
 
+              if (!comparisonList || !Array.isArray(comparisonList) || comparisonList.length === 0) {
+                // The scraper stores the year-by-year demographics in
+                // student_statistics.data.student_demographics; map it to the
+                // shape the chart/table component expects.
+                const dem = (activeCollegeData as any).student_statistics?.data?.student_demographics;
+                const hist = Array.isArray(dem?.demographics_history_3yr) ? dem.demographics_history_3yr : [];
+                if (hist.length > 0) {
+                  comparisonList = hist
+                    .filter((h: any) => h && typeof h.year === 'number')
+                    .map((h: any) => ({
+                      year: h.year,
+                      total_enrolled: h.total_students ?? ((h.undergraduate_students || 0) + (h.postgraduate_students || 0) + (h.phd_researchers || 0)),
+                      ug: h.undergraduate_students ?? null,
+                      pg: h.postgraduate_students ?? null,
+                      phd: h.phd_researchers ?? null,
+                    }))
+                    .sort((a: any, b: any) => a.year - b.year);
+                }
+              }
               if (!comparisonList || !Array.isArray(comparisonList) || comparisonList.length === 0) {
                 const sd = activeCollegeData.student_statistics_detail || (activeCollegeData as any).overview?.key_stats || {};
                 const tot = sd.total_enrollment || sd.total_students || 0;
@@ -3385,7 +3647,7 @@ export default function CollegeDetailsPage() {
                       Verified Data Sources & Official Disclosures
                     </h2>
                   </div>
-                  <table className="data-table">
+                  <table className="data-table sources-table">
                     <thead>
                       <tr>
                         <th>Document / Source Title</th>
@@ -3395,7 +3657,7 @@ export default function CollegeDetailsPage() {
                     </thead>
                     <tbody>
                       {overviewSources.map((src, idx) => (
-                        <tr key={idx}>
+                        <tr key={src.url || idx}>
                           <td>
                             <strong>{src.title}</strong>
                           </td>
@@ -3456,42 +3718,56 @@ export default function CollegeDetailsPage() {
         )}
 
         {/* 
-                    STUDENT STATISTICS TAB
+                    RANKINGS TAB
                  */}
         {activeTab === "rankings" && (
-          <div
-            className="tab-content"
-            style={{ display: "flex", flexDirection: "column", gap: 32 }}
-          >
-            {!sectionStatuses.rankings && !activeCollegeData.rankings && (
-              <div style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '12px',
-                padding: '24px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '16px'
-              }}>
-                <div className="loading-spinner" style={{ width: '24px', height: '24px', border: '3px solid #e2e8f0', borderTop: '3px solid #3b82f6', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '15px', color: '#1e293b', fontWeight: 600 }}>Gathering Global & National Rankings (2027)...</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748b' }}>Pulling verified QS, THE, NIRF, and subject rankings from national authorities. Please wait.</p>
-                </div>
-              </div>
-            )}
+          <div className="tab-content">
             {(() => {
-              const rawRk = activeCollegeData.raw_data?.rankings?.rankings || activeCollegeData.raw_data?.rankings;
-              const directRk = (activeCollegeData.rankings && (activeCollegeData.rankings as any).five_year_ranking_path) ? activeCollegeData.rankings : null;
-              const liveRankings = (directRk || rawRk || activeCollegeData.rankings || {}) as any;
+              const liveRk = (activeCollegeData as any).rankings || {};
+
+              const firstRank = (body: RegExp, category?: RegExp) => {
+                const row: any = (currentRankings || []).find((r: any) => {
+                  const bodyOk = body.test(String(r?.ranking_body || ""));
+                  const catOk = !category || category.test(String(r?.ranking_category || ""));
+                  return bodyOk && catOk;
+                });
+                if (!row) return null;
+                return row.rank !== undefined && row.rank !== null && row.rank !== ""
+                  ? `#${row.rank}`
+                  : row.rank_band || null;
+              };
 
               const adaptedRankings = {
-                ...liveRankings,
+                ...liveRk,
+                latest_year: liveRk.latest_year || new Date().getFullYear(),
+                qs_world_rank:
+                  liveRk.qs_world_rank ||
+                  liveRk.qs_world ||
+                  firstRank(/QS/i, /world/i),
+                the_world_rank:
+                  liveRk.the_world_rank ||
+                  liveRk.the_world ||
+                  firstRank(/THE/i),
+                national_rank: liveRk.national_rank || firstRank(/THE/i, /national/i),
+                state_rank: liveRk.state_rank,
+                ranking_summary: liveRk.ranking_summary || liveRk.summary,
+                five_year_ranking_path:
+                  liveRk.five_year_ranking_path ||
+                  liveRk.ranking_history_5_year ||
+                  null,
+                department_rankings:
+                  liveRk.department_rankings ||
+                  liveRk.subject_rankings ||
+                  null,
+                research_citations: liveRk.research_citations,
+                global_footprint: liveRk.global_footprint,
+                data_sources: liveRk.data_sources?.length
+                  ? liveRk.data_sources
+                  : dataSources,
                 derivedRankingHistory5Year,
                 derivedRankingBreakdown,
                 allNirfTrend,
                 liveAccredBodies,
-                data_sources: liveRankings.data_sources?.length ? liveRankings.data_sources : dataSources,
               };
 
               return (
@@ -3532,6 +3808,7 @@ export default function CollegeDetailsPage() {
           <DepartmentsTab
             college={collegeData as any}
             richDepartments={richDepartments}
+            departmentsFile={departmentsFile}
           />
         )}
 
@@ -3539,171 +3816,18 @@ export default function CollegeDetailsPage() {
                     PLACEMENTS TAB
                  */}
         {activeTab === "placements" && (
-          <div className="tab-content">
-            {(() => {
-              const rawPl = (activeCollegeData.placements || {}) as any;
-              const nestedPl = (activeCollegeData.raw_data?.raw_data?.placements?.placements || activeCollegeData.raw_data?.placements || {}) as any;
-              
-              const parsePkg = (val: any) => {
-                if (typeof val === 'number') return val;
-                if (!val) return 0;
-                const m = String(val).replace(/,/g, '').match(/([0-9.]+)/);
-                return m ? parseFloat(m[1]) : 0;
-              };
-
-              const highest = parsePkg(rawPl.highest_package || nestedPl.highest_package);
-              const avgRaw = parsePkg(rawPl.average_package || nestedPl.average_package || rawPl.average_starting_salary || nestedPl.average_starting_salary);
-              const medianRaw = parsePkg(rawPl.median_package || nestedPl.median_package || rawPl.median_starting_salary || nestedPl.median_starting_salary);
-              const avg = avgRaw || medianRaw;
-              const median = medianRaw || avgRaw;
-              const rate = rawPl.placement_rate_percent || nestedPl.placement_rate_percent || rawPl.employment_rate_percent || nestedPl.employment_rate_percent || 0;
-              const companies = rawPl.total_companies_visited || nestedPl.companies_visited || 0;
-              const placedStudents = rawPl.total_students_placed || nestedPl.total_students_placed || rawPl.graduates_employed || nestedPl.graduates_employed || 0;
-              const totalOffers = nestedPl.total_offers || rawPl.total_offers || placedStudents;
-              const registered = nestedPl.total_registered_students || rawPl.total_registered_students || rawPl.graduates_surveyed || nestedPl.graduates_surveyed || 0;
-              
-              const recruiters = (rawPl.top_recruiters?.length ? rawPl.top_recruiters : (rawPl.top_employers?.length ? rawPl.top_employers : (nestedPl.top_recruiters || nestedPl.top_employers))) || [];
-              const stats3yr = nestedPl.placement_statistics_3year || rawPl.placement_statistics_3year || rawPl.employment_statistics_3year || nestedPl.employment_statistics_3year || [];
-              const salaryComparison = nestedPl.salary_comparison || rawPl.placement_comparison_last_3_years || rawPl.salary_comparison || [];
-              const sectorBreakdown = nestedPl.sector_breakdown || rawPl.sector_wise_placement_last_3_years || rawPl.sector_breakdown || rawPl.career_destinations || [];
-              const genderPlacements = nestedPl.gender_based_placements || rawPl.gender_based_placement_last_3_years || [];
-              const highlights = nestedPl.highlights_summary || rawPl.placement_highlights || rawPl.highlights_summary || "";
-              const notableCallout = nestedPl.notable_achievements_callout || "";
-              const dataSources = nestedPl.data_sources || rawPl.data_sources || [];
-              const currency = rawPl.salary_currency || nestedPl.salary_currency || rawPl.package_currency || (activeCollegeData.country === "United Kingdom" ? "GBP" : (activeCollegeData.country === "United States" ? "USD" : "INR"));
-
-              const adaptedPlacements = {
-                year: rawPl.year || (nestedPl.latest_year ? parseInt(nestedPl.latest_year) : undefined),
-                highest_package: highest,
-                average_package: avg,
-                median_package: median,
-                placement_rate_percent: rate,
-                total_students_placed: placedStudents,
-                total_companies_visited: companies,
-                total_offers: totalOffers,
-                total_registered_students: registered,
-                package_currency: currency,
-                placement_highlights: highlights,
-                notable_achievements_callout: notableCallout,
-                top_recruiters: recruiters,
-                placement_statistics_3year: stats3yr,
-                placement_comparison_last_3_years: salaryComparison,
-                sector_wise_placement_last_3_years: sectorBreakdown,
-                gender_based_placement_last_3_years: genderPlacements,
-                data_sources: dataSources,
-              };
-
-              return (
-                <PlacementStatistics
-                  placements={adaptedPlacements as any}
-                  country={activeCollegeData.country}
-                />
-              );
-            })()}
-          </div>
+          <PlacementsTab college={activeCollegeData} />
         )}
 
         {/* 
                     FEES TAB
                  */}
         {activeTab === "fees" && (
-          <div className="tab-content">
-            {!sectionStatuses.fees && !activeCollegeData.fees?.UG?.per_year && !activeCollegeData.fees_by_year?.length && (
-              <div style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '12px',
-                padding: '24px',
-                marginBottom: '24px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '16px'
-              }}>
-                <div className="loading-spinner" style={{ width: '24px', height: '24px', border: '3px solid #e2e8f0', borderTop: '3px solid #3b82f6', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '15px', color: '#1e293b', fontWeight: 600 }}>Retrieving Tuition & Fee Structures (2027)...</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748b' }}>Extracting domestic & international undergraduate, postgraduate, and hostel fees. Please wait.</p>
-                </div>
-              </div>
-            )}
-            {(() => {
-              const rawFeesObj = (activeCollegeData.raw_data?.raw_data?.fees?.fees || activeCollegeData.fees || {}) as any;
-              const parseNum = (val: any) => {
-                if (typeof val === 'number') return val;
-                if (!val) return 0;
-                const m = String(val).match(/([0-9,]+)/);
-                return m ? parseInt(m[1].replace(/,/g, ''), 10) : 0;
-              };
-
-              const ugYearly = parseNum(rawFeesObj.UG?.per_year);
-              const ugTotal = parseNum(rawFeesObj.UG?.total_course) || (ugYearly ? ugYearly * 4 : 0);
-              const pgYearly = parseNum(rawFeesObj.PG?.per_year);
-              const pgTotal = parseNum(rawFeesObj.PG?.total_course) || (pgYearly ? pgYearly * 2 : 0);
-              const phdYearly = parseNum(rawFeesObj.PhD?.per_year);
-              const phdTotal = parseNum(rawFeesObj.PhD?.total_course) || (phdYearly ? phdYearly * 3 : 0);
-              const hostelYearly = parseNum(rawFeesObj.hostel_per_year);
-              const feeCurrency = rawFeesObj.UG?.currency || rawFeesObj.PG?.currency || rawFeesObj.PhD?.currency || rawFeesObj.currency || (activeCollegeData.country === "United Kingdom" ? "GBP" : (activeCollegeData.country === "United States" ? "USD" : "INR"));
-
-              const adaptedFees = {
-                UG: {
-                  per_year: ugYearly,
-                  total_course: ugTotal,
-                  currency: ugYearly > 0 ? feeCurrency : "",
-                },
-                PG: {
-                  per_year: pgYearly,
-                  total_course: pgTotal,
-                  currency: pgYearly > 0 ? feeCurrency : "",
-                },
-                PhD: {
-                  per_year: phdYearly,
-                  total_course: phdTotal,
-                  currency: phdYearly > 0 ? feeCurrency : "",
-                },
-                hostel_per_year: hostelYearly,
-                hostel_currency: hostelYearly > 0 ? feeCurrency : "",
-                fees_note: rawFeesObj.fees_note || rawFeesObj.note || "",
-              };
-
-              const hasRealFees = ugYearly > 0 || pgYearly > 0 || phdYearly > 0 || hostelYearly > 0;
-              const feesByYear = hasRealFees ? [
-                {
-                  year: "Year 1",
-                  UG: { per_year: ugYearly, total_course: ugTotal, currency: feeCurrency },
-                  PG: { per_year: pgYearly, total_course: pgTotal, currency: feeCurrency },
-                  PhD: { per_year: phdYearly, total_course: phdTotal, currency: feeCurrency },
-                },
-                {
-                  year: "Year 2",
-                  UG: { per_year: ugYearly, total_course: ugTotal, currency: feeCurrency },
-                  PG: { per_year: pgYearly, total_course: pgTotal, currency: feeCurrency },
-                  PhD: { per_year: phdYearly, total_course: phdTotal, currency: feeCurrency },
-                },
-                {
-                  year: "Year 3",
-                  UG: { per_year: ugYearly, total_course: ugTotal, currency: feeCurrency },
-                  PG: { per_year: pgYearly, total_course: pgTotal, currency: feeCurrency },
-                  PhD: { per_year: phdYearly, total_course: phdTotal, currency: feeCurrency },
-                },
-                {
-                  year: "Year 4",
-                  UG: { per_year: ugYearly, total_course: ugTotal, currency: feeCurrency },
-                  PG: { per_year: pgYearly, total_course: pgTotal, currency: feeCurrency },
-                  PhD: { per_year: phdYearly, total_course: phdTotal, currency: feeCurrency },
-                },
-              ] : [];
-
-              return (
-                <FeeStructure
-                  fees={adaptedFees as any}
-                  website={activeCollegeData.website}
-                  fees_by_year={feesByYear as any}
-                  programsCount={(activeCollegeData.ug_programs?.length || 0) + (activeCollegeData.pg_programs?.length || 0)}
-                  departmentsCount={activeCollegeData.departments?.length || 0}
-                />
-              );
-            })()}
-          </div>
+          <FeesTab
+            college={activeCollegeData}
+            programsCount={(activeCollegeData.ug_programs?.length || 0) + (activeCollegeData.pg_programs?.length || 0)}
+            departmentsCount={activeCollegeData.departments?.length || 0}
+          />
         )}
 
         {/* 
@@ -3712,7 +3836,7 @@ export default function CollegeDetailsPage() {
         {activeTab === "scholarships" && (
           <div className="tab-content">
             <Scholarships
-              scholarshipItems={scholarshipItems}
+              scholarshipItems={deepseekScholarships.length ? deepseekScholarships : scholarshipItems}
               collegeName={activeCollegeData.college_name}
               website={activeCollegeData.website}
             />
@@ -3724,26 +3848,8 @@ export default function CollegeDetailsPage() {
                  */}
         {activeTab === "campus" && (
           <div className="tab-content">
-            {!sectionStatuses.campus && !activeCollegeData.campus_area && !campusDataState && (
-              <div style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '12px',
-                padding: '24px',
-                marginBottom: '24px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '16px'
-              }}>
-                <div className="loading-spinner" style={{ width: '24px', height: '24px', border: '3px solid #e2e8f0', borderTop: '3px solid #3b82f6', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
-                <div>
-                  <h4 style={{ margin: 0, fontSize: '15px', color: '#1e293b', fontWeight: 600 }}>Loading Campus Facilities & Infrastructure...</h4>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748b' }}>Pulling campus area, hostel capacity, labs, and green initiatives. Please wait.</p>
-                </div>
-              </div>
-            )}
             <CampusLifeView
-              campusData={campusDataState || (activeCollegeData as any)?.campus || (activeCollegeData as any)?.raw_data?.campus || (activeCollegeData as any)?.campus_life || (activeCollegeData as any)?.raw_data?.campus_life || (activeCollegeData as any)?.infrastructure_accommodations || (activeCollegeData as any)?.raw_data?.infrastructure_accommodations}
+              campusData={dsCampus(activeCollegeData) || campusDataState || (activeCollegeData as any)?.campus || (activeCollegeData as any)?.raw_data?.campus || (activeCollegeData as any)?.campus_life || (activeCollegeData as any)?.raw_data?.campus_life || (activeCollegeData as any)?.infrastructure_accommodations || (activeCollegeData as any)?.raw_data?.infrastructure_accommodations}
               collegeName={activeCollegeData?.college_name}
             />
           </div>
@@ -4191,59 +4297,6 @@ export default function CollegeDetailsPage() {
           </div>
         )}
 
-        {/* 
-                    ONLINE TAB (conditional — only shown when courses exist)
-                 */}
-        {activeTab === "online" && onlineCourses.length > 0 && (
-          <div className="tab-content">
-            <section className="content-section">
-              <h2 className="section-title">
-                 Online Courses ({onlineCourses.length})
-              </h2>
-              {(() => {
-                const groups = groupByDepartment(onlineCourses);
-                const deptKeys = Object.keys(groups);
-                if (deptKeys.length > 1) {
-                  return deptKeys.map((dept) => (
-                    <div key={dept} style={{ marginBottom: 20 }}>
-                      <h3
-                        style={{
-                          fontSize: 15,
-                          color: "#333",
-                          marginBottom: 8,
-                          fontWeight: 600,
-                        }}
-                      >
-                         {dept}
-                      </h3>
-                      <div className="programs-grid">
-                        {groups[dept].map((c, i) => (
-                          <CourseCard
-                            key={c.course_id || i}
-                            course={c}
-                            level="Online"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  ));
-                }
-                return (
-                  <div className="programs-grid">
-                    {onlineCourses.map((c, i) => (
-                      <CourseCard
-                        key={c.course_id || i}
-                        course={c}
-                        level="Online"
-                      />
-                    ))}
-                  </div>
-                );
-              })()}
-            </section>
-          </div>
-        )}
-
         {/* Data Sources */}
         {activeCollegeData.sources && activeCollegeData.sources.length > 0 && (
           <section className="content-section sources-section">
@@ -4251,7 +4304,7 @@ export default function CollegeDetailsPage() {
             <div className="sources-list">
               {activeCollegeData.sources.map((source: any, idx: number) => (
                 <a
-                  key={idx}
+                  key={source || idx}
                   href={source}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -4264,6 +4317,31 @@ export default function CollegeDetailsPage() {
             </div>
           </section>
         )}
+
+        {/* Year-wise edition history (7-year data stored by the course-search pipeline) */}
+        {(activeTab === "overview"
+          ? [
+              { section: "overview", label: "Overview Edition History" },
+              { section: "student_statistics", label: "Student Statistics Edition History" },
+            ]
+          : activeTab === "admissions"
+            ? [{ section: "admissions", label: "Admissions Edition History" }]
+            : activeTab === "campus"
+              ? [{ section: "campus", label: "Campus Edition History" }]
+              : activeTab === "fees"
+                ? [{ section: "fees", label: "Fees Edition History" }]
+                : activeTab === "rankings"
+                    ? [{ section: "rankings", label: "Rankings Edition History" }]
+                    : []
+        ).map((item) => (
+          <SectionHistory
+            key={item.section}
+            collegeName={activeCollegeData.college_name}
+            country={activeCollegeData.country}
+            section={item.section}
+            label={item.label}
+          />
+        ))}
       </main>
 
       {/*  Footer  */}

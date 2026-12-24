@@ -1,0 +1,117 @@
+{
+  "college_name": "Belarusian State University",
+  "country": "Belarus",
+  "overview": {
+    "about": "Belarusian State University (BSU; Belarusian: Беларускі дзяржаўны ўніверсітэт) is a public, non-profit research university in Minsk, Belarus. It was founded on 30 October 1921 (with the founding resolution dating to 25 February 1919) and is one of the country's oldest and largest higher education institutions. The university began with three faculties (Workers, Medicine and Humanities) and about 1,390 students; today it comprises 16 faculties and 4 educational institutes, along with numerous research institutes, centres and experimental enterprises. BSU offers higher education, magister's (master's) and doctoral programs across arts and humanities, language and cultural studies, business and social sciences, science and technology, and engineering. Its main campus is in central Minsk, with additional facilities and student accommodation in the Student Village on the southwestern outskirts of the city. The university is officially recognized by the Ministry of Education of the Republic of Belarus and is an individual full member of the European University Association. Notable alumni include 2015 Nobel laureate in Literature Svetlana Alexievich.",
+    "accreditations": [
+      {
+        "body": "Ministry of Education of the Republic of Belarus",
+        "grade": null,
+        "year": 2004
+      }
+    ],
+    "affiliations": [
+      "Ministry of Education of the Republic of Belarus",
+      "European University Association (EUA)"
+    ],
+    "campus_area": "4.58 hectares (11.3 acres) for the main campus in central Minsk, plus additional buildings across the city",
+    "contact_info": {
+      "address": "4 Nezalezhnosci Avenue, Minsk 220030, Belarus",
+      "email": null,
+      "phone": "(17) 209 5044"
+    },
+    "course_counts": {
+      "total_courses": 250,
+      "total_departments_count": 16,
+      "total_pg_courses": 48,
+      "total_phd_courses": 0,
+      "total_ug_courses": 56
+    },
+    "data_sources": [
+      "https://bsu.by/en/history-of-bsu.php",
+      "https://www.bsu.by",
+      "https://en.wikipedia.org/wiki/Belarusian_State_University",
+      "https://www.unirank.org/by/uni/belarusian-state-university/"
+    ],
+    "established": 1921,
+    "executive_leadership": {
+      "chancellor_or_chairperson": null,
+      "governing_body_or_trust": "Ministry of Education of the Republic of Belarus",
+      "key_officials": [
+        {
+          "designation": "Rector",
+          "name": "Andrei Korol"
+        }
+      ],
+      "vice_chancellor_or_principal": "Andrei Korol (Rector, since 2017)"
+    },
+    "faculty_staff_detail": {
+      "phd_faculty_percent": 0,
+      "student_faculty_ratio": 0,
+      "total_faculty": 2500
+    },
+    "hostel_details": {
+      "available": true,
+      "hostel_names": {
+        "boys": [],
+        "girls": []
+      },
+      "type": "University dormitories / Student Village (southwestern Minsk); mostly shared rooms with common kitchen and sanitary facilities"
+    },
+    "infrastructure": [
+      {
+        "details": "Study buildings equipped with classrooms, seminar rooms and reading lounges; a main campus in the city centre with additional buildings throughout Minsk",
+        "facility": "Academic buildings"
+      },
+      {
+        "details": "70 computer laboratories and 4 media classrooms",
+        "facility": "Computer and media facilities"
+      },
+      {
+        "details": "820 reader places, 140 staff, 9 home-loan departments and 17 departmental and specialised reading rooms; OPAC, electronic document delivery, licensed databases, digitised collections and virtual exhibitions",
+        "facility": "Fundamental Library"
+      },
+      {
+        "details": "25 research centres, 115 scientific laboratories, 4 research institutes (Nuclear Problems, Physical and Chemical Problems, Applied Physical Problems, Applied Mathematics and Informatics) and national research centres",
+        "facility": "Research facilities"
+      },
+      {
+        "details": "Training and health-improving complexes and sports facilities available to students and staff",
+        "facility": "Sports and recreation"
+      },
+      {
+        "details": "11 student dormitories, including accommodation in the Student Village; about 65% of housing consists of rooms shared by 3–4 persons with common kitchen and sanitary facilities",
+        "facility": "Student housing"
+      }
+    ],
+    "institution_type": "Public (non-profit) university",
+    "key_highlights": [
+      "Founded on 30 October 1921; one of Belarus's oldest and largest universities",
+      "16 faculties and 4 educational institutes offering 56 specialities and more than 250 specialisations",
+      "Around 44,900 students, including roughly 2,365 international students from over 100 countries",
+      "Officially accredited by the Ministry of Education of the Republic of Belarus and a full member of the European University Association",
+      "Alma mater of 2015 Nobel Prize in Literature laureate Svetlana Alexievich"
+    ],
+    "library_details": {
+      "area_sqft": 0,
+      "e_resources": "Open Public Access Catalog (OPAC), Electronic Document Delivery Service, licensed local and external databases, digitised collections and virtual exhibitions",
+      "journals": 0,
+      "total_books": 0
+    },
+    "location": "4 Nezalezhnosci Avenue, Minsk 220030, Belarus",
+    "recognition": "Officially recognized and institutionally accredited by the Ministry of Education of the Republic of Belarus (first recognition/accreditation recorded 30 April 2004); full member of the European University Association",
+    "short_name": "BSU",
+    "summary": "BSU is a leading public university in Minsk, Belarus, established in 1921, with 16 faculties, 4 educational institutes, roughly 44,900 students (including about 2,365 international students) and an academic staff of about 2,500–2,999. It is accredited by the Belarusian Ministry of Education, offers bachelor's, master's and doctoral degrees in 56 specialities/250+ specialisations, and is a member of the European University Association.",
+    "transport_details": {
+      "buses": 0,
+      "routes": null
+    },
+    "vision_mission": {
+      "mission": null,
+      "motto_or_vision": null,
+      "vision": null
+    },
+    "website": "https://www.bsu.by"
+  },
+  "total": 22
+}

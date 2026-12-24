@@ -1,0 +1,257 @@
+{
+  "average_package": null,
+  "average_starting_salary": null,
+  "branch_or_program_breakdown": [],
+  "career_destinations": [],
+  "companies_visited": null,
+  "conflicts": [
+    "No primary or secondary source in this session reports any placement rate, salary, recruiter count, or sector split for Belarusian State University; all such fields are therefore null rather than estimated.",
+    "Student enrollment figures conflict across consulted sources (about 23,000 on the Russian Wikipedia profile citing BSU's official figures page, 44,877 on English Wikipedia, 20,000-24,999 on uniRank, and 21,624 on the archived QS profile), so no placement percentage could be derived from headcount data.",
+    "The QS Graduate Employability Rankings band #251-300 is an employability ranking, not a graduate employment rate, and is not used to populate any employment-rate field."
+  ],
+  "country": "Belarus",
+  "data_as_of": null,
+  "data_sources": [
+    "https://bsu.by/en/career-center.php",
+    "https://career.bsu.by/",
+    "https://bsu.by/bgu-segodnya/bgu-v-tsifrakh.php",
+    "https://web.archive.org/web/20260216094258/https://www.topuniversities.com/universities/belarusian-state-university",
+    "https://www.unirank.org/by/uni/belarusian-state-university/"
+  ],
+  "employment_rate_percent": null,
+  "employment_statistics_3year": [],
+  "graduates_employed": null,
+  "graduates_surveyed": null,
+  "highest_package": null,
+  "highlights_summary": "No verified placement or graduate-employment statistics are published in the sources consulted for Belarusian State University. Official career-service pages were blocked or unavailable, and no government graduate-outcomes disclosure exists in the consulted material. Placement rate, salary, recruiter, and sector fields are null; the only related verified datum is QS Graduate Employability Rankings #251-300 on the university's QS profile archived 16 Feb 2026.",
+  "institution_name": "Belarusian State University",
+  "institution_type": "Public university",
+  "latest_year": 2026,
+  "lowest_package": null,
+  "median_package": null,
+  "median_starting_salary": null,
+  "multi_year_history": [],
+  "new_recruiters": null,
+  "notes": {
+    "partial_list": true,
+    "reason": "Official BSU career/placement pages returned 404, transport errors, or no content within the tool budget; no verifiable placement data was available, so all metric fields are null and all breakdown arrays are empty."
+  },
+  "pg_students": null,
+  "phd_students": null,
+  "placement_definition": null,
+  "placement_rate_percent": null,
+  "placement_season": "Not published by the institution",
+  "placement_statistics_3year": [
+    {
+      "average_package": null,
+      "companies_count": null,
+      "highest_package": null,
+      "median_package": null,
+      "mode": null,
+      "placement_rate_percent": null,
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2026
+    },
+    {
+      "average_package": null,
+      "companies_count": null,
+      "highest_package": null,
+      "median_package": null,
+      "mode": null,
+      "placement_rate_percent": null,
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2025
+    },
+    {
+      "average_package": null,
+      "companies_count": null,
+      "highest_package": null,
+      "median_package": null,
+      "mode": null,
+      "placement_rate_percent": null,
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2024
+    }
+  ],
+  "placements": {
+    "average_package": null,
+    "average_starting_salary": null,
+    "branch_or_program_breakdown": [],
+    "career_destinations": [],
+    "companies_visited": null,
+    "data_sources": [
+      {
+        "title": "Belarusian State University official site - career center (unavailable, 404)",
+        "type": "official",
+        "url": "https://bsu.by/en/career-center.php"
+      },
+      {
+        "title": "BSU career subdomain (transport error)",
+        "type": "official",
+        "url": "https://career.bsu.by/"
+      },
+      {
+        "title": "Belarusian State University in figures - official institutional statistics page (no content returned)",
+        "type": "official",
+        "url": "https://bsu.by/bgu-segodnya/bgu-v-tsifrakh.php"
+      },
+      {
+        "title": "QS university profile for Belarusian State University, archived 16 Feb 2026 - graduate employability band only",
+        "type": "ranking",
+        "url": "https://web.archive.org/web/20260216094258/https://www.topuniversities.com/universities/belarusian-state-university"
+      },
+      {
+        "title": "uniRank directory profile for Belarusian State University - no placement data present",
+        "type": "aggregator",
+        "url": "https://www.unirank.org/by/uni/belarusian-state-university/"
+      }
+    ],
+    "employment_rate_percent": null,
+    "employment_statistics_3year": [
+      {
+        "employment_rate_percent": null,
+        "graduates_employed": null,
+        "graduates_surveyed": null,
+        "year": 2026
+      },
+      {
+        "employment_rate_percent": null,
+        "graduates_employed": null,
+        "graduates_surveyed": null,
+        "year": 2025
+      },
+      {
+        "employment_rate_percent": null,
+        "graduates_employed": null,
+        "graduates_surveyed": null,
+        "year": 2024
+      }
+    ],
+    "gender_based_placements": [],
+    "graduates_employed": null,
+    "graduates_surveyed": null,
+    "highest_package": null,
+    "highlights_summary": "No official campus-placement report, graduate salary survey, or government graduate-outcomes disclosure for Belarusian State University was retrievable in this session. The institution's career-service pages were blocked, unavailable, or returned no content, and the consulted institutional and directory pages contain no verified placement rate, placed-student count, recruiter list, sector split, or salary figure. The only verified employability-related datum is the QS Graduate Employability Rankings band #251-300 printed on the QS university profile archived 16 Feb 2026; it is a ranking band, not a placement or salary statistic. No placement figures have been estimated or invented.",
+    "latest_year": 2026,
+    "median_package": null,
+    "median_starting_salary": null,
+    "multi_year_history": [
+      {
+        "average_package": null,
+        "companies_count": null,
+        "highest_package": null,
+        "placement_rate_percent": null,
+        "students_placed": null,
+        "year": 2026
+      },
+      {
+        "average_package": null,
+        "companies_count": null,
+        "highest_package": null,
+        "placement_rate_percent": null,
+        "students_placed": null,
+        "year": 2025
+      },
+      {
+        "average_package": null,
+        "companies_count": null,
+        "highest_package": null,
+        "placement_rate_percent": null,
+        "students_placed": null,
+        "year": 2024
+      }
+    ],
+    "placement_rate_percent": null,
+    "placement_statistics_3year": [
+      {
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2026
+      },
+      {
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2025
+      },
+      {
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2024
+      }
+    ],
+    "salary_comparison": [
+      {
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "year": 2026
+      },
+      {
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "year": 2025
+      },
+      {
+        "average_package": null,
+        "highest_package": null,
+        "median_package": null,
+        "year": 2024
+      }
+    ],
+    "salary_currency": null,
+    "sector_breakdown": [],
+    "top_employers": [],
+    "top_recruiters": [],
+    "total_offers": null,
+    "total_registered_students": null,
+    "total_students_placed": null
+  },
+  "primary_source": null,
+  "reporting_batch_or_year": "2026",
+  "salary_comparison": [],
+  "salary_currency": null,
+  "salary_definition": null,
+  "sector_breakdown": [],
+  "state": "Minsk",
+  "students_entrepreneurship": null,
+  "students_higher_studies": null,
+  "students_opted_out": null,
+  "top_employers": [],
+  "top_recruiters": [],
+  "total_eligible_students": null,
+  "total_graduating_students": null,
+  "total_offers": null,
+  "total_registered_students": null,
+  "total_students_placed": null,
+  "ug_pg_breakdown": [],
+  "ug_students": null,
+  "total": 3
+}

@@ -1,0 +1,179 @@
+{
+  "average_package": null,
+  "average_starting_salary": null,
+  "branch_or_program_breakdown": [],
+  "career_destinations": [],
+  "companies_visited": null,
+  "conflicts": [],
+  "country": "Bahrain",
+  "data_as_of": "2026-11-30",
+  "data_sources": [
+    {
+      "title": "Arabian Gulf University - Deanship of Student Affairs",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/"
+    },
+    {
+      "title": "Arabian Gulf University - Alumni Unit",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/alumni/"
+    },
+    {
+      "title": "Arabian Gulf University - Why Study at AGU",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/en/why-study-at-agu/"
+    },
+    {
+      "title": "Arabian Gulf University - Facts and Figures",
+      "type": "official",
+      "url": "https://www.agu.edu.bh/en/about/facts-figures/"
+    }
+  ],
+  "employment_rate_percent": null,
+  "employment_statistics_3year": [],
+  "gender_based_placements": [],
+  "graduates_employed": null,
+  "graduates_surveyed": null,
+  "highest_package": null,
+  "highlights_summary": "No official or credible third-party placement statistics are published for Arabian Gulf University; all placement, employment, salary and recruiter fields are therefore null or empty rather than estimated.",
+  "institution_name": "Arabian Gulf University",
+  "institution_type": "Public regional university governed by the Gulf Cooperation Council",
+  "internship_data": {},
+  "latest_year": 2026,
+  "lowest_package": null,
+  "median_package": null,
+  "median_starting_salary": null,
+  "multi_year_history": [],
+  "new_recruiters": null,
+  "notable_achievements_callout": null,
+  "notes": {
+    "explanation": "Searches of the official institution website, Bahrain Ministry of Education and third-party directories returned no placement report, graduate employment rate, salary distribution, recruiter list, program-level or sector-level breakdown. Data is unavailable and has not been invented.",
+    "partial_list": true
+  },
+  "pg_students": null,
+  "phd_students": null,
+  "placement_definition": null,
+  "placement_rate_percent": null,
+  "placement_season": "2025-2026",
+  "placement_statistics_3year": [],
+  "placements": {
+    "average_package": null,
+    "average_starting_salary": null,
+    "branch_or_program_breakdown": [],
+    "career_destinations": [],
+    "companies_visited": null,
+    "data_sources": [
+      {
+        "title": "Arabian Gulf University - Deanship of Student Affairs",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/"
+      },
+      {
+        "title": "Arabian Gulf University - Alumni Unit",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/alumni/"
+      },
+      {
+        "title": "Arabian Gulf University - Why Study at AGU",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/why-study-at-agu/"
+      },
+      {
+        "title": "Arabian Gulf University - Facts and Figures",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/about/facts-figures/"
+      }
+    ],
+    "employment_rate_percent": null,
+    "employment_statistics_3year": [],
+    "gender_based_placements": [],
+    "graduates_employed": null,
+    "graduates_surveyed": null,
+    "highest_package": null,
+    "highlights_summary": "No published placement or graduate-employment statistics were found for Arabian Gulf University. The official Deanship of Student Affairs page describes student support, a Student Leadership Program, and a STAR skills transcript, but publishes no placement rate, students placed, salary package, recruiter count or employer list. The Alumni Unit page states that a dedicated alumni portal is still under preparation. No Bahrain government graduate-outcomes disclosure and no credible third-party placement dataset with verified figures were located in this session.",
+    "latest_year": 2026,
+    "median_package": null,
+    "median_starting_salary": null,
+    "multi_year_history": [],
+    "partial_list": true,
+    "placement_rate_percent": null,
+    "placement_statistics_3year": [
+      {
+        "academic_year": "2025-2026",
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "notes": "No placement statistics published on the official site.",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2026
+      },
+      {
+        "academic_year": "2024-2025",
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "notes": "No placement statistics published on the official site.",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2025
+      },
+      {
+        "academic_year": "2023-2024",
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "notes": "No placement statistics published on the official site.",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2024
+      }
+    ],
+    "salary_comparison": [],
+    "salary_currency": null,
+    "sector_breakdown": [],
+    "top_employers": [],
+    "top_recruiters": [],
+    "total_offers": null,
+    "total_registered_students": null,
+    "total_students_placed": null
+  },
+  "primary_source": "https://www.agu.edu.bh/en/deanship-of-student-affairs/",
+  "reporting_batch_or_year": "2026",
+  "salary_comparison": [],
+  "salary_currency": null,
+  "salary_definition": null,
+  "sector_breakdown": [],
+  "state": "Manama",
+  "students_entrepreneurship": null,
+  "students_higher_studies": null,
+  "students_opted_out": null,
+  "top_employers": [],
+  "top_recruiters": [],
+  "total_eligible_students": null,
+  "total_graduating_students": null,
+  "total_offers": null,
+  "total_registered_students": null,
+  "total_students_placed": null,
+  "ug_pg_breakdown": [],
+  "ug_students": null,
+  "total": 3
+}

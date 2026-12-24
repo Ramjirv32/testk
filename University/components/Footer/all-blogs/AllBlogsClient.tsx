@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './allBlogs.module.css';
+import { API_URL } from '@/lib/config';
 
-const categories = [
+const fallbackCategories = [
   {
     id: 1,
     name: 'New Technology / Research',
@@ -33,7 +34,7 @@ const categories = [
   }
 ];
 
-const allBlogs = [
+const fallbackBlogs = [
   { id: 1, title: 'How University Rankings Influence Students\' Study Abroad Decisions', slug: 'university-rankings-influence-study-abroad', category_id: 1, image: '/images/blog-1.jpg', date: '2024-10-07' },
   { id: 2, title: 'AI and Machine Learning: Transforming Education', slug: 'ai-machine-learning-transforming-education', category_id: 1, image: '/images/blog-2.jpg', date: '2024-10-15' },
   { id: 3, title: 'Best Medical Colleges in the World | Admission Info', slug: 'best-medical-colleges-world-admission', category_id: 2, image: '/images/blog-3.jpg', date: '2025-11-10' },
@@ -46,15 +47,74 @@ const allBlogs = [
   { id: 10, title: 'Global Education Trends 2025', slug: 'global-education-trends-2025', category_id: 4, image: '/images/blog-5.jpg', date: '2024-10-25' },
 ];
 
+interface BlogCard {
+  id: string | number;
+  title: string;
+  slug: string;
+  category_id: number;
+  image: string;
+  date: string;
+  description?: string;
+}
+
+// Bundled demo posts are opt-in. Production shows the empty state until the
+// CMS has real articles instead of publishing fabricated content.
+const BLOG_FALLBACK_ENABLED = process.env.NEXT_PUBLIC_BLOG_FALLBACK === 'true';
+
 export default function AllBlogsClient() {
   const router = useRouter();
+  const [blogs, setBlogs] = useState<BlogCard[]>(BLOG_FALLBACK_ENABLED ? fallbackBlogs : []);
+  const [categories, setCategories] = useState(BLOG_FALLBACK_ENABLED ? fallbackCategories : []);
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
-  const [visibleBlogs, setVisibleBlogs] = useState<boolean[]>(new Array(allBlogs.length).fill(false));
-  const [hoveredBlog, setHoveredBlog] = useState<number | null>(null);
+  const [visibleBlogs, setVisibleBlogs] = useState<boolean[]>(new Array(blogs.length).fill(false));
+  const [hoveredBlog, setHoveredBlog] = useState<string | number | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const [blogsRes, categoriesRes] = await Promise.all([
+          fetch(`${API_URL}/api/blogs`),
+          fetch(`${API_URL}/api/blog-categories`),
+        ]);
+        if (blogsRes.ok) {
+          const data = await blogsRes.json();
+          const list = (Array.isArray(data?.blogs) ? data.blogs : []).map((b: Record<string, unknown>, idx: number) => ({
+            id: String(b.id || b.slug || `blog-${idx}`),
+            title: String(b.title ?? ''),
+            slug: String(b.slug ?? ''),
+            category_id: Number(b.category_id || 0),
+            image: String(b.image || '/images/blog-1.jpg'),
+            date: String(b.date || ''),
+            description: String(b.description || ''),
+          }));
+          if (list.length > 0) setBlogs(list);
+        }
+        if (categoriesRes.ok) {
+          const data = await categoriesRes.json();
+          const list = (Array.isArray(data?.categories) ? data.categories : [])
+            .filter((c: Record<string, unknown>) => c.status !== 'inactive')
+            .map((c: Record<string, unknown>, idx: number) => ({
+              // A missing/duplicate numeric id used to collapse every category
+              // to key 0. Negative fallbacks stay unique.
+              id: Number(c.id) || -(idx + 1),
+              name: String(c.name ?? ''),
+              image: String(c.image || '/images/blog-1.jpg'),
+              href: `/innerblog/home/blog-category/${c.id}`,
+            }));
+          if (list.length > 0) setCategories(list);
+        }
+      } catch {
+        if (BLOG_FALLBACK_ENABLED) {
+          setBlogs(fallbackBlogs);
+          setCategories(fallbackCategories);
+        }
+      }
+    })();
+  }, []);
 
   const filteredBlogs = useMemo(() => {
-    return allBlogs.filter(blog => {
+    return blogs.filter(blog => {
       const matchesSearch = blog.title.toLowerCase().includes(query.toLowerCase());
       const matchesCategory = !selectedCategory || blog.category_id === selectedCategory;
       return matchesSearch && matchesCategory;
@@ -68,7 +128,7 @@ export default function AllBlogsClient() {
           if (entry.isIntersecting) {
             setVisibleBlogs((prev) => {
               const newVisible = [...prev];
-              newVisible[allBlogs.findIndex(b => b.id === blog.id)] = true;
+              newVisible[blogs.findIndex(b => b.id === blog.id)] = true;
               return newVisible;
             });
           }
@@ -137,14 +197,14 @@ export default function AllBlogsClient() {
             <div className="col-12">
               <h3 className={styles.sectionTitle}>EXPLORE BY CATEGORY</h3>
               <div className={styles.categoryGrid}>
-                {categories.map((category) => (
+                {categories.map((category, index) => (
                   <Link
-                    key={category.id}
+                    key={`cat-${category.id}-${index}`}
                     href={category.href}
                     className={`${styles.categoryCard} ${selectedCategory === category.id ? styles.categoryActive : ''}`}
                   >
                     <Image
-                      src={category.image}
+                      src={category.image || '/images/blog-1.jpg'}
                       alt={category.name}
                       width={420}
                       height={300}
@@ -171,7 +231,7 @@ export default function AllBlogsClient() {
               </h3>
               {filteredBlogs.length === 0 ? (
                 <div className={styles.emptyState}>
-                  <p>No blogs found matching your search.</p>
+                  <p>{query || selectedCategory ? 'No blogs found matching your search.' : 'No articles have been published yet.'}</p>
                   <button
                     className={styles.resetBtn}
                     onClick={() => {
@@ -184,18 +244,18 @@ export default function AllBlogsClient() {
                 </div>
               ) : (
                 <div className={styles.blogsGrid}>
-                  {filteredBlogs.map((blog) => (
+                  {filteredBlogs.map((blog, index) => (
                     <div
-                      key={blog.id}
+                      key={`blog-${blog.id}-${index}`}
                       id={`blog-card-${blog.id}`}
-                      className={`${styles.blogCard} ${visibleBlogs[allBlogs.findIndex(b => b.id === blog.id)] ? styles.blogVisible : ''}`}
+                      className={`${styles.blogCard} ${visibleBlogs[blogs.findIndex(b => b.id === blog.id)] ? styles.blogVisible : ''}`}
                       onMouseEnter={() => setHoveredBlog(blog.id)}
                       onMouseLeave={() => setHoveredBlog(null)}
                       onClick={() => router.push(`/blog/${blog.slug}`)}
                     >
                       <div className={styles.blogImageWrapper}>
                         <Image
-                          src={blog.image}
+                          src={blog.image || '/images/blog-1.jpg'}
                           alt={blog.title}
                           width={400}
                           height={250}

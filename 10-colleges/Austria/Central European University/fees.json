@@ -1,0 +1,190 @@
+{
+  "college_name": "Central European University (CEU) Private University, Vienna",
+  "country": "Austria",
+  "data_sources": [
+    {
+      "title": "Tuition and Other Fees at CEU (official AY 2025/26 tuition, registration, enrollment and ÖH fee tables)",
+      "type": "official",
+      "url": "https://www.ceu.edu/admissions/tuition-fees"
+    },
+    {
+      "title": "Annual Cost of Attendance - CEU Undergraduate Admissions (historical UG fee breakdown)",
+      "type": "official",
+      "url": "https://ceu.edu/admission/undergraduate/tuition-fees/cost-of-attendance"
+    },
+    {
+      "title": "Apply to a Bachelor's Program at CEU (500 EUR registration fee, 30 EUR application fee)",
+      "type": "official",
+      "url": "https://ceu.edu/admissions/bachelor"
+    },
+    {
+      "title": "Accommodation - CEU Student Life (Vienna dormitory monthly costs)",
+      "type": "official",
+      "url": "https://www.ceu.edu/student-life/arriving/accommodation"
+    },
+    {
+      "title": "Funding Your Studies at CEU - Financial Aid (tuition waivers and doctoral stipend)",
+      "type": "official",
+      "url": "https://www.ceu.edu/admissions/financial-aid"
+    },
+    {
+      "title": "CEU Financial Aid Regulations, November 2025 (one-time registration fee EUR 500)",
+      "type": "official",
+      "url": "https://documents.ceu.edu/file/13368/download?token=o_zq02HA"
+    },
+    {
+      "title": "CEU Austria Annual Report 2024-25 (tuition per year by degree program)",
+      "type": "official",
+      "url": "https://ceu.edu/sites/default/files/media/document/2026-07/aq-austria-annual-report-2024-25revised.pdf"
+    },
+    {
+      "title": "CEU - Tuition And Other Fees (archived fee tables, historical comparison)",
+      "type": "official",
+      "url": "https://ceu.edu/node/13731"
+    },
+    {
+      "title": "Central European University (CEU), Austria - tuition cross-check",
+      "type": "portal",
+      "url": "https://study.eu/university/central-european-university-ceu"
+    },
+    {
+      "title": "Central European University (CEU) PhD tuition cross-check",
+      "type": "portal",
+      "url": "https://www.phdportal.com/universities/79/central-european-university.html"
+    }
+  ],
+  "fees": {
+    "PG": {
+      "breakdown": [
+        {
+          "amount": "12,000 EUR per academic year (6,000 EUR per installment)",
+          "category": "Tuition - standard master's degree programs"
+        },
+        {
+          "amount": "13,000 EUR per academic year (6,500 EUR per installment)",
+          "category": "Tuition - master's programs in Legal Studies"
+        },
+        {
+          "amount": "14,500 EUR per academic year (7,250 EUR per installment)",
+          "category": "Tuition - Master of Public Administration"
+        },
+        {
+          "amount": "15,000 EUR per academic year (7,500 EUR per installment)",
+          "category": "Tuition - MS in Business Analytics"
+        },
+        {
+          "amount": "15,000 EUR per academic year (7,500 EUR per installment)",
+          "category": "Tuition - MS in Finance, Data \u0026 AI / MS in Finance"
+        },
+        {
+          "amount": "500 EUR",
+          "category": "Registration fee (one-time, non-refundable)"
+        },
+        {
+          "amount": "200 EUR per academic year",
+          "category": "Student Enrollment Fee"
+        },
+        {
+          "amount": "52.40 EUR per academic year (26.20 EUR per semester)",
+          "category": "Austrian Student Union (ÖH) fee"
+        }
+      ],
+      "currency": "EUR",
+      "domestic_per_year": "12,000-15,000 EUR per academic year (same rate for EU/EEA and non-EU students)",
+      "international_per_year": "12,000-15,000 EUR per academic year (same rate for EU/EEA and non-EU students)",
+      "per_year": "12,000 EUR per academic year for most master's programs (6,000 EUR per installment); 13,000 EUR Legal Studies; 14,500 EUR Master of Public Administration; 15,000 EUR MS in Business Analytics and MS in Finance, Data \u0026 AI; 15,000 EUR MS in Finance",
+      "total_course": "12,000-30,000 EUR depending on program length (1-year or 2-year master's); e.g., 24,000 EUR for a standard 2-year program"
+    },
+    "PhD": {
+      "breakdown": [
+        {
+          "amount": "15,000 EUR per academic year (7,500 EUR per installment)",
+          "category": "Tuition - doctoral programs, year 1"
+        },
+        {
+          "amount": "5,000 EUR per academic year (2,500 EUR per installment)",
+          "category": "Tuition - doctoral programs after comprehensive examination (years 2, 3, 4)"
+        },
+        {
+          "amount": "500 EUR",
+          "category": "Registration fee (one-time, non-refundable)"
+        },
+        {
+          "amount": "200 EUR per academic year",
+          "category": "Student Enrollment Fee"
+        },
+        {
+          "amount": "52.40 EUR per academic year (26.20 EUR per semester)",
+          "category": "Austrian Student Union (ÖH) fee"
+        }
+      ],
+      "currency": "EUR",
+      "domestic_per_year": "15,000 EUR year 1 / 5,000 EUR years 2-4 (same rate for all students)",
+      "international_per_year": "15,000 EUR year 1 / 5,000 EUR years 2-4 (same rate for all students)",
+      "per_year": "15,000 EUR in year 1 (7,500 EUR per installment); 5,000 EUR per year (2,500 EUR per installment) after the comprehensive examination (years 2, 3 and 4)",
+      "total_course": "30,000 EUR over the standard 4 years (15,000 EUR year 1 + 5,000 EUR x years 2-4)"
+    },
+    "UG": {
+      "breakdown": [
+        {
+          "amount": "8,000 EUR per academic year / 4,000 EUR per semester",
+          "category": "Tuition fee (bachelor's programs)"
+        },
+        {
+          "amount": "500 EUR",
+          "category": "Registration fee (one-time, non-refundable, credited toward tuition)"
+        },
+        {
+          "amount": "200 EUR per academic year",
+          "category": "Student Enrollment Fee"
+        },
+        {
+          "amount": "52.40 EUR per academic year (26.20 EUR per semester)",
+          "category": "Austrian Student Union (ÖH) fee"
+        },
+        {
+          "amount": "30 EUR per applicant (non-refundable)",
+          "category": "Application fee"
+        }
+      ],
+      "currency": "EUR",
+      "domestic_per_year": "8,000 EUR",
+      "international_per_year": "8,000 EUR",
+      "per_year": "8,000 EUR per academic year (4,000 EUR per semester)",
+      "total_course": "24,000 EUR for the 3-year bachelor's degree (3 x 8,000 EUR)"
+    },
+    "hostel_per_year": "CEU does not publish a fixed university hostel tariff; Vienna dormitory rooms start at approx. 350 EUR/month and most cost around 600 EUR/month, i.e. approx. 4,200-7,200 EUR per 12 months",
+    "pg_yearly_max": 15000,
+    "pg_yearly_min": 12000,
+    "ug_yearly_max": 8000,
+    "ug_yearly_min": 8000
+  },
+  "fees_by_year": [
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": "Approx. 4,200-7,200 EUR (350-600 EUR/month in Vienna dormitories)",
+      "per_year_local": "8,000 EUR per academic year (4,000 EUR per semester)",
+      "program_type": "Bachelor's (UG)",
+      "total_course_local": "24,000 EUR (3 years)",
+      "year": 2025
+    },
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": "Approx. 4,200-7,200 EUR (350-600 EUR/month in Vienna dormitories)",
+      "per_year_local": "12,000 EUR standard; 13,000 EUR Legal Studies; 14,500 EUR MPA; 15,000 EUR Business Analytics / Finance, Data \u0026 AI",
+      "program_type": "Master's (PG)",
+      "total_course_local": "12,000-30,000 EUR depending on 1-year or 2-year program",
+      "year": 2025
+    },
+    {
+      "currency": "EUR",
+      "hostel_per_year_local": "Approx. 4,200-7,200 EUR (350-600 EUR/month in Vienna dormitories)",
+      "per_year_local": "15,000 EUR year 1; 5,000 EUR per year after comprehensive examination (years 2-4)",
+      "program_type": "Doctoral (PhD)",
+      "total_course_local": "30,000 EUR over 4 years",
+      "year": 2025
+    }
+  ],
+  "fees_note": "All amounts in EUR. The official CEU fee schedule labels these rates as Academic Year 2025/26, payable in two installments, and explicitly excludes the Student Enrollment Fee and living expenses. Tuition is identical for domestic/EU and international/non-EU students. Additional mandatory charges from the current official fee page: one-time registration fee 500 EUR (bachelor's offer acceptance; credited toward tuition), Student Enrollment Fee 200 EUR/academic year, Austrian Student Union (ÖH) fee 52.40 EUR/academic year (26.20 EUR/semester), and a 30 EUR non-refundable application fee. Older CEU pages (cost-of-attendance) list historical amounts of 7,000 EUR/year UG tuition, 100 EUR registration fee and 40 EUR/year ÖH fee; the newer main fee schedule and 2025 regulations supersede them with 8,000 EUR, 500 EUR and 52.40 EUR respectively. Historical CEU documents list 7,500 EUR/year for doctoral years 2-3, while the current schedule lists 5,000 EUR for years 2-4. Financial support: bachelor's students may receive partial tuition awards up to 50% (max 4,000 EUR/year); master's students may receive waivers up to 80% plus stipends up to 750 EUR/month; doctoral candidates are automatically eligible for the CEU Doctoral Scholarship (full tuition waiver plus a gross monthly stipend of approx. 1,880-2,002 EUR for up to 48 months). Accommodation is arranged through Vienna dormitories/private housing rather than a fixed CEU campus hostel fee; official CEU guidance quotes roughly 350 EUR/month for some dorms and around 600 EUR/month for most.",
+  "total": 3
+}

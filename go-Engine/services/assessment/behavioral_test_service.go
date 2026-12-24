@@ -14,6 +14,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 var (
@@ -53,17 +54,28 @@ func (s *BehavioralTestService) GetBehavioralQuestions() []models.TestQuestion {
 	}
 }
 
+func (s *BehavioralTestService) GetBehavioralQuestionsForAttempt(userID, attemptID string) ([]models.TestQuestion, error) {
+	registration, err := s.GetRegistrationByID(userID, attemptID)
+	if err != nil || (registration.Status != "approved" && registration.Status != "in_progress") {
+		return nil, errors.New("approved attempt not found")
+	}
+	return s.GetBehavioralQuestions(), nil
+}
+
 func (s *BehavioralTestService) RegisterForTest(userID, email string) error {
 	ctx := context.Background()
+
+	// Reconcile stale states first so an expired approval never blocks re-registration.
+	FinalizeExpiredForUser("behavioral", userID)
 
 	var existing models.PsychometricRegistration
 	err := behavioralRegistrationCollection.FindOne(ctx, bson.M{
 		"user_id": userID,
-		"status":  bson.M{"$in": []string{"pending", "approved"}},
+		"status":  bson.M{"$in": []string{"pending", "approved", "in_progress"}},
 	}).Decode(&existing)
 
 	if err == nil {
-		return errors.New("you already have a pending or approved registration")
+		return NewUserError("you already have a pending or approved registration")
 	}
 
 	user, err := authsvc.GetUserByID(userID)
@@ -71,7 +83,7 @@ func (s *BehavioralTestService) RegisterForTest(userID, email string) error {
 		return errors.New("failed to fetch user details")
 	}
 
-	if user.Age > 15 {
+	if authsvc.EffectiveAge(user) > 15 {
 		return errors.New("behavioral test is only available for students aged 15 and below")
 	}
 
@@ -94,30 +106,53 @@ func (s *BehavioralTestService) RegisterForTest(userID, email string) error {
 		UserID:      userID,
 		Email:       email,
 		Name:        name,
-		Age:         user.Age,
+		Age:         authsvc.EffectiveAge(user),
 		StudentType: studentType,
 		Status:      "pending",
 		CreatedAt:   time.Now(),
 		UpdatedAt:   time.Now(),
 	}
 
+	registration.AttemptID = registration.ID
 	_, err = behavioralRegistrationCollection.InsertOne(ctx, registration)
 	return err
 }
 
-func (s *BehavioralTestService) GetUserRegistration(userID string) (*models.PsychometricRegistration, error) {
+func (s *BehavioralTestService) GetUserRegistrationsPaged(userID, status, query string, page, limit int) ([]*models.PsychometricRegistration, int64, error) {
+	FinalizeExpiredForUser("behavioral", userID)
+	return FindHistoryPage[models.PsychometricRegistration](behavioralRegistrationCollection, userID, status, query, page, limit)
+}
+
+func (s *BehavioralTestService) GetUserRegistrations(userID string) ([]*models.PsychometricRegistration, error) {
+	FinalizeExpiredForUser("behavioral", userID)
 	ctx := context.Background()
-	var registration models.PsychometricRegistration
-
-	err := behavioralRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-	}).Decode(&registration)
-
+	var registrations []*models.PsychometricRegistration
+	cursor, err := behavioralRegistrationCollection.Find(ctx, bson.M{"user_id": userID}, options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &registrations); err != nil {
+		return nil, err
+	}
+	return registrations, nil
+}
 
-	return &registration, nil
+func (s *BehavioralTestService) GetRegistrationByID(userID, attemptID string) (*models.PsychometricRegistration, error) {
+	var registration models.PsychometricRegistration
+	err := behavioralRegistrationCollection.FindOne(context.Background(), bson.M{"user_id": userID, "_id": attemptID}).Decode(&registration)
+	return &registration, err
+}
+
+func (s *BehavioralTestService) GetUserRegistration(userID string) (*models.PsychometricRegistration, error) {
+	registrations, err := s.GetUserRegistrations(userID)
+	if err != nil {
+		return nil, err
+	}
+	if len(registrations) == 0 {
+		return nil, mongo.ErrNoDocuments
+	}
+	return registrations[0], nil
 }
 
 func (s *BehavioralTestService) GetAllRegistrations(status string) ([]models.PsychometricRegistration, error) {
@@ -125,7 +160,9 @@ func (s *BehavioralTestService) GetAllRegistrations(status string) ([]models.Psy
 	var registrations []models.PsychometricRegistration
 
 	filter := bson.M{}
-	if status != "" {
+	if status == "approved" {
+		filter["status"] = bson.M{"$in": []string{"approved", "in_progress"}}
+	} else if status != "" {
 		filter["status"] = status
 	}
 
@@ -168,6 +205,7 @@ func (s *BehavioralTestService) ApproveRegistration(registrationID, adminEmail s
 	}
 
 	realtime.BroadcastBehavioralApproval(registration.UserID)
+	notifyDecision("behavioral_registrations", registrationID, "Behavioral Test", true, "")
 	return nil
 }
 
@@ -186,6 +224,9 @@ func (s *BehavioralTestService) RejectRegistration(registrationID, reason string
 		},
 	)
 
+	if err == nil {
+		notifyDecision("behavioral_registrations", registrationID, "Behavioral Test", false, reason)
+	}
 	return err
 }
 
@@ -193,29 +234,40 @@ func (s *BehavioralTestService) SubmitTest(userID, email string, req models.Beha
 	ctx := context.Background()
 
 	var registration models.PsychometricRegistration
-	err := behavioralRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-		"status":  "approved",
-	}).Decode(&registration)
+	filter := bson.M{"user_id": userID, "status": bson.M{"$in": []string{"approved", "in_progress"}}}
+	if req.AttemptID != "" {
+		filter["_id"] = req.AttemptID
+	}
+	err := behavioralRegistrationCollection.FindOne(ctx, filter, options.FindOne().SetSort(bson.D{{Key: "created_at", Value: -1}})).Decode(&registration)
 
 	if err != nil {
-		return nil, errors.New("you must have an approved registration to take the test")
-	}
-
-	var existing models.BehavioralTestResult
-	err = behavioralResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&existing)
-
-	if err == nil {
-		return nil, errors.New("you have already completed this test")
+		return nil, NewUserError("you must have an approved registration to take the test")
 	}
 
 	questions := s.GetBehavioralQuestions()
 	questionMap := make(map[int]models.TestQuestion)
 	for _, q := range questions {
 		questionMap[q.QuestionID] = q
+	}
+
+	submitPairs := make([][2]int, 0, len(req.Answers))
+	for _, a := range req.Answers {
+		submitPairs = append(submitPairs, [2]int{a.QuestionID, a.SelectedOption})
+	}
+	if err := ValidateSubmitAnswers("behavioral", submitPairs); err != nil {
+		return nil, err
+	}
+	if !req.AutoSubmit {
+		if len(req.Answers) < len(questions) {
+			return nil, NewUserError(fmt.Sprintf("answer all %d questions before submitting the Behavioral test (%d/%d answered)", len(questions), len(req.Answers), len(questions)))
+		}
+	} else if len(req.Answers) == 0 {
+		return nil, NewUserError("no answers were recorded before the timer expired")
+	}
+
+	// Atomically claim the attempt so a concurrent double-submit cannot score twice.
+	if err := claimAttempt(behavioralRegistrationCollection, registration.ID); err != nil {
+		return nil, err
 	}
 
 	totalScore := 0
@@ -227,7 +279,7 @@ func (s *BehavioralTestService) SubmitTest(userID, email string, req models.Beha
 			return nil, fmt.Errorf("invalid question ID: %d", answer.QuestionID)
 		}
 
-		score := 5 - answer.SelectedOption
+		score := 6 - answer.SelectedOption
 
 		totalScore += score
 
@@ -243,10 +295,16 @@ func (s *BehavioralTestService) SubmitTest(userID, email string, req models.Beha
 	maxScore := 75
 	percentage := (float64(totalScore) / float64(maxScore)) * 100
 	interpretation := s.getInterpretation(totalScore)
+	answeredCount := len(userAnswers)
+	incomplete := answeredCount < len(questions)
+	if incomplete {
+		interpretation = fmt.Sprintf("%s Provisional result: %d/%d questions answered before time expired.", interpretation, answeredCount, len(questions))
+	}
 
 	result := models.BehavioralTestResult{
 		ID:             primitive.NewObjectID(),
 		UserID:         userID,
+		AttemptID:      registration.ID,
 		UserName:       registration.Name,
 		UserEmail:      email,
 		Age:            registration.Age,
@@ -255,6 +313,8 @@ func (s *BehavioralTestService) SubmitTest(userID, email string, req models.Beha
 		MaxScore:       maxScore,
 		Percentage:     percentage,
 		Interpretation: interpretation,
+		Incomplete:     incomplete,
+		AnsweredCount:  answeredCount,
 		Answers:        userAnswers,
 		TotalTimeSpent: req.TotalTimeSpent,
 		IsCompleted:    true,
@@ -262,6 +322,11 @@ func (s *BehavioralTestService) SubmitTest(userID, email string, req models.Beha
 	}
 
 	_, err = behavioralResultCollection.InsertOne(ctx, result)
+	if err != nil {
+		releaseAttemptClaim(behavioralRegistrationCollection, registration.ID)
+		return nil, err
+	}
+	_, err = behavioralRegistrationCollection.UpdateOne(ctx, bson.M{"_id": registration.ID}, bson.M{"$set": bson.M{"status": "completed", "result_id": behavioralResultID(&result), "updated_at": time.Now()}})
 	if err != nil {
 		return nil, err
 	}
@@ -281,23 +346,29 @@ func (s *BehavioralTestService) getInterpretation(score int) string {
 	}
 }
 
-func (s *BehavioralTestService) GetUserResult(userID string) (*models.BehavioralTestResult, error) {
+func (s *BehavioralTestService) GetUserResults(userID string) ([]*models.BehavioralTestResult, error) {
 	ctx := context.Background()
-	var result models.BehavioralTestResult
-
-	err := behavioralResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&result)
-
+	var results []*models.BehavioralTestResult
+	cursor, err := behavioralResultCollection.Find(ctx, bson.M{"user_id": userID, "is_completed": true}, options.Find().SetSort(bson.D{{Key: "completed_at", Value: -1}}))
 	if err != nil {
-		if err == mongo.ErrNoDocuments {
-			return nil, errors.New("no test result found")
-		}
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &results); err != nil {
+		return nil, err
+	}
+	return results, nil
+}
 
-	return &result, nil
+// ListAllRegistrationsPaged powers the admin approval table: status filter,
+// identity search and paging all run in MongoDB.
+func (s *BehavioralTestService) ListAllRegistrationsPaged(status, query string, page, limit int) ([]*models.PsychometricRegistration, int64, error) {
+	return FindAdminRegistrationsPage[models.PsychometricRegistration](behavioralRegistrationCollection, status, query, page, limit)
+}
+
+// ListAllResultsPaged powers the admin results table.
+func (s *BehavioralTestService) ListAllResultsPaged(query string, page, limit int) ([]*models.BehavioralTestResult, int64, error) {
+	return FindAdminResultsPage[models.BehavioralTestResult](behavioralResultCollection, query, page, limit)
 }
 
 func (s *BehavioralTestService) GetAllResults() ([]models.BehavioralTestResult, error) {

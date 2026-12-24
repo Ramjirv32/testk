@@ -11,6 +11,7 @@ import (
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 	authsvc "gobackend/services/auth"
 	"gobackend/services/realtime"
 )
@@ -41,7 +42,7 @@ func (s *CognitiveService) GetCognitiveQuestions() []models.CognitiveTestQuestio
 		{QuestionID: 4, Category: "Numerical", Question: "What is the sum of the first 10 natural numbers?", Options: []string{"45", "55", "60", "75"}, CorrectAnswer: 1},
 		{QuestionID: 5, Category: "Numerical", Question: "If a book costs Rs. 250 and is sold at 20% discount, what is the selling price?", Options: []string{"Rs. 150", "Rs. 175", "Rs. 200", "Rs. 225"}, CorrectAnswer: 2},
 		{QuestionID: 6, Category: "Numerical", Question: "What is the area of a circle with radius 5 cm?", Options: []string{"78.5 sq cm", "87.5 sq cm", "90 sq cm", "100 sq cm"}, CorrectAnswer: 0},
-		{QuestionID: 7, Category: "Numerical", Question: "If 3 workers can complete a job in 12 days, how many days will 6 workers take?", Options: []string{"4 days", "6 days", "8 days", "10 days"}, CorrectAnswer: 0},
+		{QuestionID: 7, Category: "Numerical", Question: "If 3 workers can complete a job in 12 days, how many days will 6 workers take?", Options: []string{"4 days", "6 days", "8 days", "10 days"}, CorrectAnswer: 1},
 		{QuestionID: 8, Category: "Numerical", Question: "What is the average of 10, 20, 30, 40, and 50?", Options: []string{"25", "30", "35", "40"}, CorrectAnswer: 1},
 		{QuestionID: 9, Category: "Numerical", Question: "A square has an area of 64 sq m. What is its perimeter?", Options: []string{"16 m", "24 m", "32 m", "48 m"}, CorrectAnswer: 2},
 		{QuestionID: 10, Category: "Numerical", Question: "If A = 2 and B = 3, what is A³ + B²?", Options: []string{"15", "16", "17", "18"}, CorrectAnswer: 2},
@@ -55,7 +56,7 @@ func (s *CognitiveService) GetCognitiveQuestions() []models.CognitiveTestQuestio
 		{QuestionID: 17, Category: "Verbal", Question: "Antonym of 'Fragile':", Options: []string{"Weak", "Strong", "Delicate", "Brittle"}, CorrectAnswer: 1},
 		{QuestionID: 18, Category: "Verbal", Question: "What is the meaning of 'Benevolent'?", Options: []string{"Cruel", "Generous", "Selfish", "Unkind"}, CorrectAnswer: 1},
 		{QuestionID: 19, Category: "Verbal", Question: "Complete the analogy: Book is to Author as Painting is to ___", Options: []string{"Gallery", "Artist", "Canvas", "Color"}, CorrectAnswer: 1},
-		{QuestionID: 20, Category: "Verbal", Question: "Which word is spelled correctly?", Options: []string{"Occurance", "Occurence", "Occurrence", "Occurance"}, CorrectAnswer: 2},
+		{QuestionID: 20, Category: "Verbal", Question: "Which word is spelled correctly?", Options: []string{"Occurance", "Occurence", "Occurrence", "Ocurrence"}, CorrectAnswer: 2},
 		{QuestionID: 21, Category: "Verbal", Question: "Synonym of 'Meticulous':", Options: []string{"Careless", "Careful", "Slow", "Detailed"}, CorrectAnswer: 3},
 		{QuestionID: 22, Category: "Verbal", Question: "Antonym of 'Optimistic':", Options: []string{"Pessimistic", "Realistic", "Hopeful", "Positive"}, CorrectAnswer: 0},
 		{QuestionID: 23, Category: "Verbal", Question: "What does 'Ephemeral' mean?", Options: []string{"Permanent", "Temporary", "Eternal", "Lasting"}, CorrectAnswer: 1},
@@ -64,9 +65,9 @@ func (s *CognitiveService) GetCognitiveQuestions() []models.CognitiveTestQuestio
 		{QuestionID: 25, Category: "Logical", Question: "If all dogs are animals, and all animals eat food, then dogs eat food. This is:", Options: []string{"Invalid", "Valid", "Uncertain", "Paradoxical"}, CorrectAnswer: 1},
 		{QuestionID: 26, Category: "Logical", Question: "Which number comes next in the series: 2, 4, 8, 16, ___?", Options: []string{"24", "32", "40", "48"}, CorrectAnswer: 1},
 		{QuestionID: 27, Category: "Logical", Question: "If A > B and B > C, then A > C. This principle is called:", Options: []string{"Contradiction", "Transitivity", "Negation", "Induction"}, CorrectAnswer: 1},
-		{QuestionID: 28, Category: "Logical", Question: "Which pattern comes next?       ___?", Options: []string{"", "", "", ""}, CorrectAnswer: 0},
+		{QuestionID: 28, Category: "Logical", Question: "Which number comes next in the series: 3, 6, 12, 24, ___?", Options: []string{"36", "42", "48", "30"}, CorrectAnswer: 2},
 		{QuestionID: 29, Category: "Logical", Question: "If John is taller than Mike, and Mike is taller than Lisa, who is the shortest?", Options: []string{"John", "Mike", "Lisa", "Cannot determine"}, CorrectAnswer: 2},
-		{QuestionID: 30, Category: "Logical", Question: "Which letter comes next: A, C, E, G, ___?", Options: []string{"H", "I", "J", "K"}, CorrectAnswer: 2},
+		{QuestionID: 30, Category: "Logical", Question: "Which letter comes next: A, C, E, G, ___?", Options: []string{"H", "I", "J", "K"}, CorrectAnswer: 1},
 		{QuestionID: 31, Category: "Logical", Question: "Complete the series: 1, 1, 2, 3, 5, 8, ___", Options: []string{"11", "12", "13", "14"}, CorrectAnswer: 2},
 		{QuestionID: 32, Category: "Logical", Question: "If X means +, Y means -, Z means ×, what is 5 X 3 Z 2?", Options: []string{"13", "14", "15", "16"}, CorrectAnswer: 3},
 		{QuestionID: 33, Category: "Logical", Question: "Which shape is different? Triangle, Square, Pentagon, Cube", Options: []string{"Triangle", "Square", "Pentagon", "Cube"}, CorrectAnswer: 3},
@@ -74,18 +75,18 @@ func (s *CognitiveService) GetCognitiveQuestions() []models.CognitiveTestQuestio
 		{QuestionID: 35, Category: "Logical", Question: "What comes next: 2, 6, 12, 20, ___?", Options: []string{"28", "30", "32", "36"}, CorrectAnswer: 1},
 		{QuestionID: 36, Category: "Logical", Question: "If ROSE is coded as 6954, then RICE is coded as:", Options: []string{"6940", "6954", "6492", "6549"}, CorrectAnswer: 2},
 
-		{QuestionID: 37, Category: "Abstract", Question: "Which figure is different from the rest?", Options: []string{"A", "B", "C", "D"}, CorrectAnswer: 2},
+		{QuestionID: 37, Category: "Abstract", Question: "Which shape is different from the rest? Triangle, Square, Circle, Rectangle", Options: []string{"Triangle", "Square", "Circle", "Rectangle"}, CorrectAnswer: 2},
 		{QuestionID: 38, Category: "Abstract", Question: "Find the missing number in the matrix: 3, 9, 27 / 2, 6, 18 / 4, __, 36", Options: []string{"10", "12", "14", "16"}, CorrectAnswer: 1},
-		{QuestionID: 39, Category: "Abstract", Question: "What is the next figure in the sequence?", Options: []string{"A", "B", "C", "D"}, CorrectAnswer: 0},
+		{QuestionID: 39, Category: "Abstract", Question: "If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely:", Options: []string{"Lazzies", "Razzies only", "Neither", "Cannot be determined"}, CorrectAnswer: 0},
 		{QuestionID: 40, Category: "Abstract", Question: "Odd one out: Circle, Square, Triangle, Water", Options: []string{"Circle", "Square", "Triangle", "Water"}, CorrectAnswer: 3},
 		{QuestionID: 41, Category: "Abstract", Question: "Which pattern completes the grid?", Options: []string{"A", "B", "C", "D"}, CorrectAnswer: 1},
 		{QuestionID: 42, Category: "Abstract", Question: "What is the position of the missing piece?", Options: []string{"Top", "Right", "Bottom", "Left"}, CorrectAnswer: 2},
 		{QuestionID: 43, Category: "Abstract", Question: "Which shape is the odd one?", Options: []string{"Pentagon", "Hexagon", "Octagon", "Semicircle"}, CorrectAnswer: 3},
-		{QuestionID: 44, Category: "Abstract", Question: "Complete the pattern:    ___", Options: []string{"", "", "", ""}, CorrectAnswer: 1},
+		{QuestionID: 44, Category: "Abstract", Question: "Complete the sequence: Z, X, V, T, ___?", Options: []string{"S", "R", "Q", "P"}, CorrectAnswer: 1},
 		{QuestionID: 45, Category: "Abstract", Question: "Which piece fits the empty space?", Options: []string{"A", "B", "C", "D"}, CorrectAnswer: 0},
 		{QuestionID: 46, Category: "Abstract", Question: "What replaces the question mark?", Options: []string{"3", "4", "5", "6"}, CorrectAnswer: 1},
 		{QuestionID: 47, Category: "Abstract", Question: "Find the pattern and choose the next:", Options: []string{"A", "B", "C", "D"}, CorrectAnswer: 2},
-		{QuestionID: 48, Category: "Abstract", Question: "The odd figure is:", Options: []string{"A", "B", "C", "D"}, CorrectAnswer: 3},
+		{QuestionID: 48, Category: "Abstract", Question: "Which unit does NOT measure length? Inch, Meter, Kilogram, Mile", Options: []string{"Inch", "Meter", "Kilogram", "Mile"}, CorrectAnswer: 2},
 
 		{QuestionID: 49, Category: "Spatial", Question: "If a cube is rotated, which face is opposite to the top?", Options: []string{"Bottom", "Left", "Right", "Front"}, CorrectAnswer: 0},
 		{QuestionID: 50, Category: "Spatial", Question: "How many faces does a rectangular pyramid have?", Options: []string{"4", "5", "6", "7"}, CorrectAnswer: 1},
@@ -93,26 +94,37 @@ func (s *CognitiveService) GetCognitiveQuestions() []models.CognitiveTestQuestio
 		{QuestionID: 52, Category: "Spatial", Question: "If I face North and turn 90 clockwise, I face:", Options: []string{"South", "East", "West", "South-East"}, CorrectAnswer: 1},
 		{QuestionID: 53, Category: "Spatial", Question: "How many cubes are in this structure?", Options: []string{"5", "6", "7", "8"}, CorrectAnswer: 1},
 		{QuestionID: 54, Category: "Spatial", Question: "If you fold this net, which faces will be adjacent to the top face?", Options: []string{"All except bottom", "Left, Right, Front", "Front, Back, Right", "All except one"}, CorrectAnswer: 0},
-		{QuestionID: 55, Category: "Spatial", Question: "What is the mirror image of the given figure?", Options: []string{"A", "B", "C", "D"}, CorrectAnswer: 1},
+		{QuestionID: 55, Category: "Spatial", Question: "A sheet of paper is folded in half twice and one hole is punched through all layers. How many holes appear when unfolded?", Options: []string{"1", "2", "4", "8"}, CorrectAnswer: 2},
 		{QuestionID: 56, Category: "Spatial", Question: "How many vertices does a triangular prism have?", Options: []string{"4", "6", "8", "10"}, CorrectAnswer: 1},
 		{QuestionID: 57, Category: "Spatial", Question: "If I'm facing South and turn 45 counter-clockwise, I face:", Options: []string{"South-East", "South-West", "North-West", "East"}, CorrectAnswer: 1},
-		{QuestionID: 58, Category: "Spatial", Question: "Which shape, when rotated 180, looks the same?", Options: []string{"Triangle", "Square", "Pentagon", "Hexagon"}, CorrectAnswer: 1},
+		{QuestionID: 58, Category: "Spatial", Question: "Which shape, when rotated 180 degrees, looks the same?", Options: []string{"Triangle", "Square", "Pentagon", "Heptagon"}, CorrectAnswer: 1},
 		{QuestionID: 59, Category: "Spatial", Question: "How many edges does a cube have?", Options: []string{"8", "10", "12", "14"}, CorrectAnswer: 2},
-		{QuestionID: 60, Category: "Spatial", Question: "What is the next figure in the 3D rotation sequence?", Options: []string{"A", "B", "C", "D"}, CorrectAnswer: 0},
+		{QuestionID: 60, Category: "Spatial", Question: "A cube has 6 faces. How many edges does it have?", Options: []string{"8", "10", "12", "14"}, CorrectAnswer: 2},
 	}
+}
+
+func (s *CognitiveService) GetCognitiveQuestionsForAttempt(userID, attemptID string) ([]models.CognitiveTestQuestion, error) {
+	registration, err := s.GetRegistrationByID(userID, attemptID)
+	if err != nil || (registration.Status != "approved" && registration.Status != "in_progress") {
+		return nil, errors.New("approved attempt not found")
+	}
+	return s.GetCognitiveQuestions(), nil
 }
 
 func (s *CognitiveService) RegisterForTest(userID, email string, req models.CognitiveTestRegistrationRequest) error {
 	ctx := context.Background()
 
+	// Reconcile stale states first so an expired approval never blocks re-registration.
+	FinalizeExpiredForUser("cognitive", userID)
+
 	var existing models.CognitiveTestRegistration
 	err := cognitiveRegistrationCollection.FindOne(ctx, bson.M{
 		"user_id": userID,
-		"status":  bson.M{"$in": []string{"pending", "approved"}},
+		"status":  bson.M{"$in": []string{"pending", "approved", "in_progress"}},
 	}).Decode(&existing)
 
 	if err == nil {
-		return errors.New("you already have a pending or approved registration")
+		return NewUserError("you already have a pending or approved registration")
 	}
 
 	user, err := authsvc.GetUserByID(userID)
@@ -120,7 +132,7 @@ func (s *CognitiveService) RegisterForTest(userID, email string, req models.Cogn
 		return errors.New("failed to fetch user details")
 	}
 
-	if user.Age >= 18 {
+	if authsvc.EffectiveAge(user) >= 18 {
 		return errors.New("you must be under 18 years old to take the Cognitive test")
 	}
 
@@ -133,7 +145,7 @@ func (s *CognitiveService) RegisterForTest(userID, email string, req models.Cogn
 		name = profile.FullName
 	}
 
-	age := user.Age
+	age := authsvc.EffectiveAge(user)
 	studentType := user.StudentType
 
 	if studentType == "" {
@@ -152,23 +164,46 @@ func (s *CognitiveService) RegisterForTest(userID, email string, req models.Cogn
 		UpdatedAt:   time.Now(),
 	}
 
+	registration.AttemptID = registration.ID
 	_, err = cognitiveRegistrationCollection.InsertOne(ctx, registration)
 	return err
 }
 
-func (s *CognitiveService) GetUserRegistration(userID string) (*models.CognitiveTestRegistration, error) {
+func (s *CognitiveService) GetUserRegistrationsPaged(userID, status, query string, page, limit int) ([]*models.CognitiveTestRegistration, int64, error) {
+	FinalizeExpiredForUser("cognitive", userID)
+	return FindHistoryPage[models.CognitiveTestRegistration](cognitiveRegistrationCollection, userID, status, query, page, limit)
+}
+
+func (s *CognitiveService) GetUserRegistrations(userID string) ([]*models.CognitiveTestRegistration, error) {
+	FinalizeExpiredForUser("cognitive", userID)
 	ctx := context.Background()
-	var registration models.CognitiveTestRegistration
-
-	err := cognitiveRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-	}).Decode(&registration)
-
+	var registrations []*models.CognitiveTestRegistration
+	cursor, err := cognitiveRegistrationCollection.Find(ctx, bson.M{"user_id": userID}, options.Find().SetSort(bson.D{{Key: "created_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &registrations); err != nil {
+		return nil, err
+	}
+	return registrations, nil
+}
 
-	return &registration, nil
+func (s *CognitiveService) GetRegistrationByID(userID, attemptID string) (*models.CognitiveTestRegistration, error) {
+	var registration models.CognitiveTestRegistration
+	err := cognitiveRegistrationCollection.FindOne(context.Background(), bson.M{"user_id": userID, "_id": attemptID}).Decode(&registration)
+	return &registration, err
+}
+
+func (s *CognitiveService) GetUserRegistration(userID string) (*models.CognitiveTestRegistration, error) {
+	registrations, err := s.GetUserRegistrations(userID)
+	if err != nil {
+		return nil, err
+	}
+	if len(registrations) == 0 {
+		return nil, mongo.ErrNoDocuments
+	}
+	return registrations[0], nil
 }
 
 func (s *CognitiveService) GetAllRegistrations(status string) ([]models.CognitiveTestRegistration, error) {
@@ -176,7 +211,9 @@ func (s *CognitiveService) GetAllRegistrations(status string) ([]models.Cognitiv
 	var registrations []models.CognitiveTestRegistration
 
 	filter := bson.M{}
-	if status != "" {
+	if status == "approved" {
+		filter["status"] = bson.M{"$in": []string{"approved", "in_progress"}}
+	} else if status != "" {
 		filter["status"] = status
 	}
 
@@ -221,6 +258,7 @@ func (s *CognitiveService) ApproveRegistration(registrationID, adminEmail string
 
 	realtime.BroadcastCognitiveApproval(registration.UserID)
 
+	notifyDecision("cognitive_registrations", registrationID, "Cognitive Test", true, "")
 	return nil
 }
 
@@ -239,6 +277,9 @@ func (s *CognitiveService) RejectRegistration(registrationID, reason string) err
 		},
 	)
 
+	if err == nil {
+		notifyDecision("cognitive_registrations", registrationID, "Cognitive Test", false, reason)
+	}
 	return err
 }
 
@@ -246,23 +287,14 @@ func (s *CognitiveService) SubmitTest(userID, email string, req models.Cognitive
 	ctx := context.Background()
 
 	var registration models.CognitiveTestRegistration
-	err := cognitiveRegistrationCollection.FindOne(ctx, bson.M{
-		"user_id": userID,
-		"status":  "approved",
-	}).Decode(&registration)
+	filter := bson.M{"user_id": userID, "status": bson.M{"$in": []string{"approved", "in_progress"}}}
+	if req.AttemptID != "" {
+		filter["_id"] = req.AttemptID
+	}
+	err := cognitiveRegistrationCollection.FindOne(ctx, filter, options.FindOne().SetSort(bson.D{{Key: "created_at", Value: -1}})).Decode(&registration)
 
 	if err != nil {
-		return nil, errors.New("you must have an approved registration to take the test")
-	}
-
-	var existing models.CognitiveTestResult
-	err = cognitiveResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&existing)
-
-	if err == nil {
-		return nil, errors.New("you have already completed this test")
+		return nil, NewUserError("you must have an approved registration to take the test")
 	}
 
 	questions := s.GetCognitiveQuestions()
@@ -286,6 +318,19 @@ func (s *CognitiveService) SubmitTest(userID, email string, req models.Cognitive
 		"Logical":   0,
 		"Abstract":  0,
 		"Spatial":   0,
+	}
+
+	submitPairs := make([][2]int, 0, len(req.Answers))
+	for _, a := range req.Answers {
+		submitPairs = append(submitPairs, [2]int{a.QuestionID, a.SelectedOption})
+	}
+	if err := ValidateSubmitAnswers("cognitive", submitPairs); err != nil {
+		return nil, err
+	}
+
+	// Atomically claim the attempt so a concurrent double-submit cannot score twice.
+	if err := claimAttempt(cognitiveRegistrationCollection, registration.ID); err != nil {
+		return nil, err
 	}
 
 	for _, ans := range req.Answers {
@@ -312,17 +357,34 @@ func (s *CognitiveService) SubmitTest(userID, email string, req models.Cognitive
 	}
 
 	totalScore := (correctCount * 100) / 60
-	numericalPercentage := (categoryScores["Numerical"] * 100) / categoryTotal["Numerical"]
-	verbalPercentage := (categoryScores["Verbal"] * 100) / categoryTotal["Verbal"]
-	logicalPercentage := (categoryScores["Logical"] * 100) / categoryTotal["Logical"]
-	abstractPercentage := (categoryScores["Abstract"] * 100) / categoryTotal["Abstract"]
-	spatialPercentage := (categoryScores["Spatial"] * 100) / categoryTotal["Spatial"]
+	// Category percentages are over ALL questions in the category, not only
+	// answered ones — the UI tells students unanswered questions score as
+	// wrong, and the per-category bars must agree with that. (Previously a
+	// student answering 2/12 correctly in one category showed 100%.)
+	categoryQuestionTotals := map[string]int{}
+	for _, q := range questions {
+		categoryQuestionTotals[q.Category]++
+	}
+	_ = categoryTotal // answered-count bookkeeping retained for audit fields
+	pctOf := func(cat string) int {
+		total := categoryQuestionTotals[cat]
+		if total <= 0 {
+			return 0
+		}
+		return (categoryScores[cat] * 100) / total
+	}
+	numericalPercentage := pctOf("Numerical")
+	verbalPercentage := pctOf("Verbal")
+	logicalPercentage := pctOf("Logical")
+	abstractPercentage := pctOf("Abstract")
+	spatialPercentage := pctOf("Spatial")
 
 	interpretation := s.getCognitiveInterpretation(totalScore)
 
 	result := models.CognitiveTestResult{
 		ID:                  primitive.NewObjectID().Hex(),
 		UserID:              userID,
+		AttemptID:           registration.ID,
 		Email:               email,
 		Name:                registration.Name,
 		Age:                 registration.Age,
@@ -331,6 +393,8 @@ func (s *CognitiveService) SubmitTest(userID, email string, req models.Cognitive
 		CorrectAnswers:      correctCount,
 		TotalQuestions:      60,
 		TotalScore:          totalScore,
+		MaxScore:            100,
+		Percentage:          float64(totalScore),
 		NumericalScore:      categoryScores["Numerical"],
 		NumericalPercentage: numericalPercentage,
 		VerbalScore:         categoryScores["Verbal"],
@@ -351,6 +415,11 @@ func (s *CognitiveService) SubmitTest(userID, email string, req models.Cognitive
 
 	_, err = cognitiveResultCollection.InsertOne(ctx, result)
 	if err != nil {
+		releaseAttemptClaim(cognitiveRegistrationCollection, registration.ID)
+		return nil, err
+	}
+	_, err = cognitiveRegistrationCollection.UpdateOne(ctx, bson.M{"_id": registration.ID}, bson.M{"$set": bson.M{"status": "completed", "result_id": result.ID, "updated_at": time.Now()}})
+	if err != nil {
 		return nil, err
 	}
 
@@ -370,20 +439,29 @@ func (s *CognitiveService) getCognitiveInterpretation(score int) string {
 	return "Significant challenges identified. Consider seeking additional support in cognitive skill development and problem-solving."
 }
 
-func (s *CognitiveService) GetUserResult(userID string) (*models.CognitiveTestResult, error) {
+func (s *CognitiveService) GetUserResults(userID string) ([]*models.CognitiveTestResult, error) {
 	ctx := context.Background()
-	var result models.CognitiveTestResult
-
-	err := cognitiveResultCollection.FindOne(ctx, bson.M{
-		"user_id":      userID,
-		"is_completed": true,
-	}).Decode(&result)
-
+	var results []*models.CognitiveTestResult
+	cursor, err := cognitiveResultCollection.Find(ctx, bson.M{"user_id": userID, "is_completed": true}, options.Find().SetSort(bson.D{{Key: "completed_at", Value: -1}}))
 	if err != nil {
 		return nil, err
 	}
+	defer cursor.Close(ctx)
+	if err := cursor.All(ctx, &results); err != nil {
+		return nil, err
+	}
+	return results, nil
+}
 
-	return &result, nil
+// ListAllRegistrationsPaged powers the admin approval table: status filter,
+// identity search and paging all run in MongoDB.
+func (s *CognitiveService) ListAllRegistrationsPaged(status, query string, page, limit int) ([]*models.CognitiveTestRegistration, int64, error) {
+	return FindAdminRegistrationsPage[models.CognitiveTestRegistration](cognitiveRegistrationCollection, status, query, page, limit)
+}
+
+// ListAllResultsPaged powers the admin results table.
+func (s *CognitiveService) ListAllResultsPaged(query string, page, limit int) ([]*models.CognitiveTestResult, int64, error) {
+	return FindAdminResultsPage[models.CognitiveTestResult](cognitiveResultCollection, query, page, limit)
 }
 
 func (s *CognitiveService) GetAllResults() ([]models.CognitiveTestResult, error) {

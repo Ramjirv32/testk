@@ -1,12 +1,14 @@
 'use client';
 
 import AdminLayout from '@/components/admin/AdminLayout';
-import QSAdminDashboard from '@/components/admin/QSAdminDashboard';
+import QSEnginePanel from '@/components/admin/QSEnginePanel';
+import QSRankingData from '@/components/admin/QSRankingData';
 
 export default function QSRankingAdminPage() {
     return (
         <AdminLayout>
-            <QSAdminDashboard kind="ranking" />
+            <QSEnginePanel kind="ranking" />
+            <QSRankingData />
         </AdminLayout>
     );
 }

@@ -1,0 +1,166 @@
+{
+  "college_name": "Badji Mokhtar University – Annaba",
+  "country": "Algeria",
+  "student_statistics": {
+    "canonical_name": "Université Badji Mokhtar-Annaba (UBMA)",
+    "official_website": "https://www.univ-annaba.dz",
+    "country": "Algeria",
+    "resolution_status": "resolved",
+    "tab": "student_statistics",
+    "data": {
+      "student_demographics": {
+        "total_students": 39916,
+        "undergraduate_students": 26114,
+        "postgraduate_students": 10898,
+        "phd_researchers": 2904,
+        "full_time_students": 39916,
+        "part_time_students": null,
+        "gender_ratio": {
+          "male_percent": 27.9,
+          "female_percent": 72.1
+        },
+        "state_diversity": {
+          "in_state": null,
+          "out_of_state": null,
+          "international": 747
+        },
+        "demographics_history_3yr": [
+          {
+            "year": 2026,
+            "total_students": 39916,
+            "undergraduate_students": 26114,
+            "postgraduate_students": 10898,
+            "phd_researchers": 2904,
+            "undergraduate_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            },
+            "postgraduate_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            },
+            "phd_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            }
+          },
+          {
+            "year": 2025,
+            "total_students": 33857,
+            "undergraduate_students": null,
+            "postgraduate_students": null,
+            "phd_researchers": 2904,
+            "undergraduate_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            },
+            "postgraduate_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            },
+            "phd_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            }
+          },
+          {
+            "year": 2024,
+            "total_students": 38030,
+            "undergraduate_students": null,
+            "postgraduate_students": null,
+            "phd_researchers": null,
+            "undergraduate_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            },
+            "postgraduate_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            },
+            "phd_gender_breakdown": {
+              "total": null,
+              "male": null,
+              "female": null,
+              "male_percent": null,
+              "female_percent": null
+            }
+          }
+        ],
+        "gender_breakdown_by_level": {
+          "undergraduate": {
+            "total": null,
+            "male": null,
+            "female": null,
+            "male_percent": null,
+            "female_percent": null
+          },
+          "postgraduate": {
+            "total": null,
+            "male": null,
+            "female": null,
+            "male_percent": null,
+            "female_percent": null
+          },
+          "phd_researchers": {
+            "total": null,
+            "male": null,
+            "female": null,
+            "male_percent": null,
+            "female_percent": null
+          }
+        }
+      }
+    },
+    "data_sources": [
+      {
+        "title": "Université Badji Mokhtar-Annaba – Official Website (L'UBMA en Chiffres / UBMA in Numbers)",
+        "url": "https://www.univ-annaba.dz/en/lubma-en-bref",
+        "type": "official_institution"
+      },
+      {
+        "title": "Faculté des Lettres et des Langues, UBMA – Effectifs Étudiants 2025-2026",
+        "url": "https://facll.univ-annaba.dz/faculte/effectifs/etudiants",
+        "type": "official_institution"
+      },
+      {
+        "title": "Times Higher Education – Badji Mokhtar University – Annaba World University Rankings (Key Student Statistics)",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/badji-mokhtar-university-annaba",
+        "type": "ranking_directory"
+      },
+      {
+        "title": "QS TopUniversities – Badji Mokhtar-Annaba University Profile",
+        "url": "https://www.topuniversities.com/universities/badji-mokhtar-annaba-university",
+        "type": "ranking_directory"
+      },
+      {
+        "title": "Wikipedia – Badji Mokhtar Annaba University (Enrollment & Staff)",
+        "url": "https://en.wikipedia.org/wiki/Badji_Mokhtar_Annaba_University",
+        "type": "encyclopedia"
+      }
+    ]
+  }
+}

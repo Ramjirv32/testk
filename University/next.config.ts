@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const projectRoot = __dirname;
 
 const nextConfig: NextConfig = {
+  // Docker images run the traced standalone server (see Dockerfile).
+  output: 'standalone',
 
   reactCompiler: true,
   poweredByHeader: false,
@@ -23,16 +25,57 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
-      {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '8000',
-        pathname: '/storage/**',
-      },
     ],
+  },
+  async headers() {
+    const securityHeaders = [
+      { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' },
+      {
+        key: 'Content-Security-Policy-Report-Only',
+        value: [
+          "default-src 'self'",
+          "img-src 'self' data: https:",
+          "style-src 'self' 'unsafe-inline'",
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+          "connect-src 'self' https: wss: http://localhost:7500 http://localhost:4300 ws://localhost:7500 ws://localhost:4300",
+          "font-src 'self' data: https:",
+          "frame-ancestors 'self'",
+        ].join('; '),
+      },
+    ];
+    const staticCache = [
+      // Public assets are content-addressed by path; a week is safe and avoids
+      // re-downloading the vendor bundle / images on every navigation.
+      { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
+    ];
+    // HTML must never be cached for a year: after a deploy, a stale document
+    // references chunks that no longer exist and client navigation hangs.
+    // Hashed assets keep their long cache below.
+    const noStoreHtml = [{ key: 'Cache-Control', value: 'no-store, must-revalidate' }];
+    return [
+      { source: '/(.*)', headers: securityHeaders },
+      {
+        source: '/((?!_next|images|css|js|fonts|vendor|uploads|favicon.ico).*)',
+        headers: noStoreHtml,
+      },
+      { source: '/vendor/:path*', headers: staticCache },
+      { source: '/images/:path*', headers: staticCache },
+      { source: '/css/:path*', headers: staticCache },
+      { source: '/js/:path*', headers: staticCache },
+      { source: '/fonts/:path*', headers: staticCache },
+    ];
   },
   async redirects() {
     return [
+      // Approved Colleges was merged into the Universities control page.
+      { source: '/admin/approved', destination: '/admin/universities?status=approved', permanent: true },
+      { source: '/allblogs', destination: '/all-blogs', permanent: true },
+      { source: '/footer/all-blogs', destination: '/all-blogs', permanent: true },
+      { source: '/innerblog/home/all-blogs', destination: '/all-blogs', permanent: true },
       {
         source: '/learning_hub',
         destination: 'https://learning.toprankinguniversity.com',
@@ -48,55 +91,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
 
-      {
-        source: '/blog/university-rankings-influence-study-abroad',
-        destination: '/blog/university-rankings-influence-study-abroad',
-      },
-      {
-        source: '/blog/ai-machine-learning-transforming-education',
-        destination: '/blog/ai-machine-learning-transforming-education',
-      },
-      {
-        source: '/blog/best-medical-colleges-world-admission',
-        destination: '/blog/best-medical-colleges-world-admission',
-      },
-      {
-        source: '/blog/top-engineering-universities-worldwide',
-        destination: '/blog/top-engineering-universities-worldwide',
-      },
-      {
-        source: '/blog/business-schools-global-mba-rankings',
-        destination: '/blog/business-schools-global-mba-rankings',
-      },
-      {
-        source: '/blog/computer-science-best-universities',
-        destination: '/blog/computer-science-best-universities',
-      },
-      {
-        source: '/blog/law-schools-excellence-international',
-        destination: '/blog/law-schools-excellence-international',
-      },
-      {
-        source: '/blog/psychology-social-sciences-programs',
-        destination: '/blog/psychology-social-sciences-programs',
-      },
-      {
-        source: '/blog/industry-partnerships-higher-education',
-        destination: '/blog/industry-partnerships-higher-education',
-      },
-      {
-        source: '/blog/global-education-trends-2025',
-        destination: '/blog/global-education-trends-2025',
-      },
-
-      {
-        source: '/all-blogs',
-        destination: '/footer/all-blogs',
-      },
-      {
-        source: '/allblogs',
-        destination: '/footer/all-blogs',
-      },
       {
         source: '/academic_institution',
         destination: '/footer/academic_institution',
@@ -124,19 +118,19 @@ const nextConfig: NextConfig = {
 
       {
         source: '/blogs/category/new-technology',
-        destination: '/footer/all-blogs',
+        destination: '/all-blogs',
       },
       {
         source: '/blogs/category/education',
-        destination: '/footer/all-blogs',
+        destination: '/all-blogs',
       },
       {
         source: '/blogs/category/industry-connect',
-        destination: '/footer/all-blogs',
+        destination: '/all-blogs',
       },
       {
         source: '/blogs/category/no-message',
-        destination: '/footer/all-blogs',
+        destination: '/all-blogs',
       },
     ];
   },

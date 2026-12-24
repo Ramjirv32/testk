@@ -1,0 +1,4 @@
+<!DOCTYPE html><html><body><button id="b" style="padding:30px;font-size:20px">fs</button>
+<script>
+b.onclick=()=>{document.documentElement.requestFullscreen().then(()=>document.title='IN-FS').catch(e=>document.title='REJ:'+e.message)};
+</script></body></html>

@@ -1,0 +1,168 @@
+{
+  "college_name": "Azerbaijan State University of Economics",
+  "country": "Azerbaijan",
+  "overview": {
+    "about": "Azerbaijan State University of Economics (UNEC; Azerbaijani: Azərbaycan Dövlət İqtisad Universiteti), also known as ASUE, is a public university in Baku, Azerbaijan, founded on 19 June 1930 as the Trade-Cooperative Institute. It is one of the largest and oldest higher education institutions in the South Caucasus (Transcaucasia) and the only fully economics-profiled university in Azerbaijan. Originally part of Baku State University, it became independent in 1930, was renamed the Azerbaijan Social-Economic Institute named after Karl Marx in 1933, the Azerbaijan National Economic Institute in 1944 and again in 1966, the Finance-Economic Institute in 1987, and finally adopted its present name in 2000 by act of the Azerbaijani government. UNEC employs more than 1,000 academic staff, including around 120 professors and 600 associate professors, and serves approximately 22,000 students across 14 faculties and branches in Baku, Zagatala and Derbent. It is distinguished as the only university in Azerbaijan delivering economics and business programs in four languages: Azerbaijani, English, Russian and Turkish.",
+    "accreditations": [
+      {
+        "body": "EFMD (European Foundation for Management Development)",
+        "grade": "Full member (Business School UNEC) - first in Azerbaijan",
+        "year": 2015
+      },
+      {
+        "body": "FIBAA (Foundation for International Business Administration Accreditation)",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "European Quality Award",
+        "grade": "European quality",
+        "year": 2007
+      }
+    ],
+    "affiliations": [
+      "European University Association (EUA)",
+      "Bologna Process",
+      "Erasmus Programme",
+      "Federation of the Universities of the Islamic World (FUIW)",
+      "FIBAA",
+      "Eurasian Association of Universities",
+      "University Council of the Organization of the Black Sea Economic Cooperation"
+    ],
+    "campus_area": null,
+    "contact_info": {
+      "address": "Istiglaliyyat Street, Baku, Azerbaijan",
+      "email": null,
+      "phone": "+994 55 764 25 64"
+    },
+    "course_counts": {
+      "total_courses": 57,
+      "total_departments_count": 13,
+      "total_pg_courses": 18,
+      "total_phd_courses": 14,
+      "total_ug_courses": 25
+    },
+    "data_sources": [
+      {
+        "title": "UNEC - About Us (official institution site; access blocked by Cloudflare)",
+        "type": "official",
+        "url": "https://unec.edu.az/en/about-unec/"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - Wikipedia",
+        "type": "third-party directory",
+        "url": "https://en.wikipedia.org/wiki/Azerbaijan_State_University_of_Economics"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - International Sustainable Campus Network",
+        "type": "third-party directory",
+        "url": "https://international-sustainable-campus-network.org/membership/azerbaijan-state-university-of-economics"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - Educations.com",
+        "type": "third-party directory",
+        "url": "https://www.educations.com/institutions/azerbaijan-state-university-of-economics"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - Alchetron",
+        "type": "third-party directory",
+        "url": "https://alchetron.com/Azerbaijan-State-University-of-Economics"
+      },
+      {
+        "title": "Partner Search Form - Azerbaijan State University of Economics (Erasmus+)",
+        "type": "third-party directory",
+        "url": "https://www.erasmusplus.org.il/sites/erasmus2/UserContent/files/Azerbaijan%20State%20University%20of%20Economics%20.pdf"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - Grokipedia",
+        "type": "third-party directory",
+        "url": "https://grokipedia.com/page/Azerbaijan_State_University_of_Economics"
+      }
+    ],
+    "established": 1930,
+    "executive_leadership": {
+      "chancellor_or_chairperson": null,
+      "governing_body_or_trust": null,
+      "key_officials": [
+        {
+          "designation": "Rector",
+          "name": "Prof. Adalat Muradov"
+        },
+        {
+          "designation": "Vice-Rector for International Relations and Programs",
+          "name": "Shahin Bayramov"
+        }
+      ],
+      "vice_chancellor_or_principal": "Prof. Adalat Muradov (Rector)"
+    },
+    "faculty_staff_detail": {
+      "phd_faculty_percent": 60,
+      "student_faculty_ratio": 22,
+      "total_faculty": 1000
+    },
+    "hostel_details": {
+      "available": false,
+      "hostel_names": {
+        "boys": [],
+        "girls": []
+      },
+      "type": null
+    },
+    "infrastructure": [
+      {
+        "details": "Opened in 2007; the main building on Istiglaliyyat Street has operated a 24/7 open library since 2018, the first in Azerbaijan.",
+        "facility": "Library and Information Center"
+      },
+      {
+        "details": "Started functioning at UNEC in 2007.",
+        "facility": "Student Career Center"
+      },
+      {
+        "details": "A new seven-floor educational building meeting high international standards opened in 2007; the historic main building is on Istiglaliyyat Street, Baku.",
+        "facility": "Educational buildings"
+      },
+      {
+        "details": "Seven campuses, 28 educational laboratories and 48 research centers across Baku, Zagatala and Derbent.",
+        "facility": "Campuses and laboratories"
+      },
+      {
+        "details": "University museum maintained by UNEC.",
+        "facility": "Museum"
+      },
+      {
+        "details": "Dedicated centre studying Azerbaijan's historical roots of multiculturalism and contemporary legal, political and economic aspects.",
+        "facility": "Multiculturalism Centre"
+      }
+    ],
+    "institution_type": "Public university",
+    "key_highlights": [
+      "Founded on 19 June 1930 as the Trade-Cooperative Institute; one of the oldest and largest higher education institutions in the South Caucasus.",
+      "The only fully economics-profiled university in Azerbaijan.",
+      "Serves approximately 22,000 students across 14 faculties and 5 branches in Baku, Zagatala and Derbent.",
+      "More than 1,000 academic staff, including about 120 professors and 600 associate professors.",
+      "Only university in Azerbaijan offering economics and business programs in Azerbaijani, English, Russian and Turkish.",
+      "Full member of the European University Association and the Federation of the Universities of the Islamic World."
+    ],
+    "library_details": {
+      "area_sqft": 0,
+      "e_resources": "Library and Information Center with a 24/7 open library (since 2018)",
+      "journals": 0,
+      "total_books": 0
+    },
+    "location": "Baku, Azerbaijan",
+    "recognition": "Public (state) higher education institution under the Ministry of Education of the Republic of Azerbaijan",
+    "short_name": "UNEC",
+    "summary": "Public state university in Baku, Azerbaijan, established in 1930; one of the largest and oldest institutions in the South Caucasus with about 22,000 students, 14 faculties and 5 branches. Full member of the European University Association, the Bologna Process, Erasmus Programme, Federation of the Universities of the Islamic World, FIBAA and the Eurasian Association of Universities.",
+    "transport_details": {
+      "buses": 0,
+      "routes": null
+    },
+    "vision_mission": {
+      "mission": null,
+      "motto_or_vision": null,
+      "vision": null
+    },
+    "website": "https://unec.edu.az/"
+  },
+  "total": 22
+}

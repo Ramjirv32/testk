@@ -1,0 +1,241 @@
+{
+  "university": "Universidad Austral (Austral University)",
+  "country": "Argentina",
+  "focus": "Undergraduate",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "course_fields": [
+      "course_name",
+      "degree_type",
+      "duration",
+      "department_faculty",
+      "domestic_fee_per_year",
+      "international_fee_per_year",
+      "typical_entry_requirements",
+      "course_link"
+    ]
+  },
+  "total_courses": 20,
+  "courses": [
+    [
+      "Law (Abogacía)",
+      "Abogado/a (Grado / Bachelor equivalent)",
+      "5 years",
+      "Facultad de Derecho y Escuela de Gobierno",
+      "ARS 17,232,000/yr (approx. ARS 1,436,000/month plus registration)",
+      "ARS 17,232,000/yr (approx. ARS 1,436,000/month plus registration)",
+      "Secondary school completion certificate (Título secundario); admission entrance course (Curso de Ingreso) or qualifying transfer/IB/AICE diploma; personal admission interview",
+      "https://www.austral.edu.ar/carreras-de-grado/derecho/abogacia/"
+    ],
+    [
+      "Political Science (Ciencia Política)",
+      "Licenciado/a en Ciencia Política",
+      "4 years",
+      "Facultad de Derecho y Escuela de Gobierno",
+      "ARS 14,000,000/yr - ARS 17,232,000/yr (approx. ARS 1,150,000 - ARS 1,436,000/month)",
+      "ARS 14,000,000/yr - ARS 17,232,000/yr (approx. ARS 1,150,000 - ARS 1,436,000/month)",
+      "Secondary school completion certificate; admission entrance course or recognized direct entrance qualification; personal admission interview",
+      "https://www.austral.edu.ar/admisiones/"
+    ],
+    [
+      "International Relations (Relaciones Internacionales)",
+      "Licenciado/a en Relaciones Internacionales",
+      "4 years",
+      "Facultad de Derecho y Escuela de Gobierno",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school completion certificate; admission entrance course or direct academic pass; personal admission interview",
+      "https://www.austral.edu.ar/carreras-de-grado/derecho/relaciones-internacionales/"
+    ],
+    [
+      "Business Administration (Administración de Empresas)",
+      "Licenciado/a en Administración de Empresas",
+      "4 years",
+      "Facultad de Ciencias Empresariales",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school completion certificate; admission entrance course or qualifying high school agreement/IB; personal interview",
+      "https://www.austral.edu.ar/carreras-de-grado/cienciasempresariales/administracion-de-empresas/"
+    ],
+    [
+      "Public Accounting (Contador Público)",
+      "Contador Público",
+      "4.5 to 5 years",
+      "Facultad de Ciencias Empresariales",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school completion certificate; admission entrance course; personal admission interview",
+      "https://www.austral.edu.ar/carreras-de-grado/cienciasempresariales/contador-publico/"
+    ],
+    [
+      "Business Economics (Economía Empresarial)",
+      "Licenciado/a en Economía Empresarial",
+      "4 years",
+      "Facultad de Ciencias Empresariales",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school completion certificate; admission entrance course; personal admission interview",
+      "https://www.austral.edu.ar/wp-content/uploads/2023/01/Carreras_Grado_2026-2027_FINAL_V4.pdf"
+    ],
+    [
+      "Digital Business (Negocios Digitales)",
+      "Licenciado/a en Negocios Digitales",
+      "4 years",
+      "Facultad de Ciencias Empresariales",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school completion certificate; admission entrance course; personal admission interview",
+      "https://www.austral.edu.ar/wp-content/uploads/2023/01/Carreras_Grado_2026-2027_FINAL_V4.pdf"
+    ],
+    [
+      "Agribusiness (Agronegocios)",
+      "Licenciado/a en Agronegocios",
+      "4 years",
+      "Facultad de Ciencias Empresariales (Sede Rosario)",
+      "ARS 14,000,000/yr - ARS 16,800,000/yr (approx. ARS 1,150,000 - ARS 1,400,000/month)",
+      "ARS 14,000,000/yr - ARS 16,800,000/yr (approx. ARS 1,150,000 - ARS 1,400,000/month)",
+      "Secondary school completion certificate; admission entrance course; personal admission interview",
+      "https://www.austral.edu.ar/wp-content/uploads/2023/01/Carreras_Grado_2026-2027_FINAL_V4.pdf"
+    ],
+    [
+      "Marketing & Management",
+      "Licenciado/a en Marketing",
+      "4 years",
+      "Facultad de Ciencias Empresariales",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school completion certificate; admission entrance course; personal admission interview",
+      "https://www.austral.edu.ar/carreras-de-grado/cienciasempresariales/marketing-management/"
+    ],
+    [
+      "Marketing with Major in Communication & Design",
+      "Licenciado/a en Marketing con orientación en Comunicación y Diseño",
+      "4 years",
+      "Facultad de Ciencias Empresariales / Comunicación",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school completion certificate; admission entrance course; personal admission interview",
+      "https://www.austral.edu.ar/wp-content/uploads/2023/01/Carreras_Grado_2026-2027_FINAL_V4.pdf"
+    ],
+    [
+      "Industrial Engineering (Ingeniería Industrial)",
+      "Ingeniero/a Industrial",
+      "5 years",
+      "Facultad de Ingeniería",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school certificate; mathematics & physics entrance examination/course; interview (waiver available for technical schools GPA >= 7 or IB/AICE)",
+      "https://www.austral.edu.ar/carreras-de-grado/ingenieria/carrera-de-ingenieria/"
+    ],
+    [
+      "Computer Engineering (Ingeniería en Informática)",
+      "Ingeniero/a en Informática",
+      "5 years",
+      "Facultad de Ingeniería",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school certificate; engineering entrance course; interview",
+      "https://www.austral.edu.ar/carreras-de-grado/ingenieria/carrera-de-ingenieria/"
+    ],
+    [
+      "Biomedical Engineering (Ingeniería Biomédica)",
+      "Ingeniero/a Biomédico/a",
+      "5 years",
+      "Facultad de Ingeniería / Ciencias Biomédicas",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school certificate; engineering admission entrance exam or IB Diploma >= 30 points; personal interview",
+      "https://www.austral.edu.ar/carreras-de-grado/ingenieria/ingenieria-biomedica/"
+    ],
+    [
+      "Data Science / AI & Data (Ciencia de Datos / IA & Datos)",
+      "Licenciado/a en Ciencia de Datos",
+      "4 years",
+      "Facultad de Ingeniería",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "ARS 16,800,000/yr - ARS 17,232,000/yr (approx. ARS 1,400,000/month)",
+      "Secondary school certificate; engineering entrance course or direct academic pass; personal admission interview",
+      "https://www.austral.edu.ar/carreras-de-grado/ingenieria/ciencia-de-datos/"
+    ],
+    [
+      "Medicine (Medicina)",
+      "Médico/a",
+      "6 years",
+      "Facultad de Ciencias Biomédicas",
+      "ARS 17,500,000/yr - ARS 19,000,000/yr (approx. ARS 1,450,000 - ARS 1,600,000/month)",
+      "ARS 17,500,000/yr - ARS 19,000,000/yr (approx. ARS 1,450,000 - ARS 1,600,000/month)",
+      "Secondary school certificate; mandatory biomedical entrance course (Curso de Ingreso en Ciencias Biomédicas); competitive admission evaluation",
+      "https://www.austral.edu.ar/carreras-de-grado/cienciasbiomedicas/medicina/"
+    ],
+    [
+      "Nursing (Licenciatura en Enfermería)",
+      "Licenciado/a en Enfermería",
+      "4.5 years",
+      "Facultad de Ciencias Biomédicas",
+      "ARS 4,500,000/yr - ARS 6,000,000/yr (approx. ARS 375,000 - ARS 500,000/month)",
+      "ARS 4,500,000/yr - ARS 6,000,000/yr (approx. ARS 375,000 - ARS 500,000/month)",
+      "Secondary school certificate; approval of nursing entrance cycle; personal interview",
+      "https://www.austral.edu.ar/wp-content/uploads/2025/01/Folleto_General_2025_-_Para_web-2.pdf"
+    ],
+    [
+      "Nutrition (Licenciatura en Nutrición)",
+      "Licenciado/a en Nutrición",
+      "5 years",
+      "Facultad de Ciencias Biomédicas",
+      "ARS 5,000,000/yr - ARS 7,000,000/yr (approx. ARS 420,000 - ARS 580,000/month)",
+      "ARS 5,000,000/yr - ARS 7,000,000/yr (approx. ARS 420,000 - ARS 580,000/month)",
+      "Secondary school certificate; biomedical admission course; personal interview",
+      "https://www.austral.edu.ar/carreras-de-grado/cienciasbiomedicas/nutricion/"
+    ],
+    [
+      "Psychology (Licenciatura en Psicología)",
+      "Licenciado/a en Psicología",
+      "5 years",
+      "Facultad de Ciencias Biomédicas",
+      "ARS 7,500,000/yr - ARS 9,500,000/yr (approx. ARS 625,000 - ARS 790,000/month)",
+      "ARS 7,500,000/yr - ARS 6,000,000/yr (approx. ARS 625,000 - ARS 790,000/month)",
+      "Secondary school certificate; admission entrance course; personal interview",
+      "https://www.austral.edu.ar/wp-content/uploads/2025/01/Folleto_General_2025_-_Para_web-2.pdf"
+    ],
+    [
+      "Communication (Comunicación Social)",
+      "Licenciado/a en Comunicación Social",
+      "4 years",
+      "Facultad de Comunicación",
+      "ARS 14,000,000/yr - ARS 16,800,000/yr (approx. ARS 1,150,000 - ARS 1,400,000/month)",
+      "ARS 14,000,000/yr - ARS 16,800,000/yr (approx. ARS 1,150,000 - ARS 1,400,000/month)",
+      "Secondary school certificate; admission entrance course; personal interview",
+      "https://www.austral.edu.ar/wp-content/uploads/2025/01/Folleto_General_2025_-_Para_web-2.pdf"
+    ],
+    [
+      "Design (Licenciatura en Diseño)",
+      "Licenciado/a en Diseño",
+      "4 years",
+      "Facultad de Comunicación",
+      "ARS 14,000,000/yr - ARS 16,800,000/yr (approx. ARS 1,150,000 - ARS 1,400,000/month)",
+      "ARS 14,000,000/yr - ARS 16,800,000/yr (approx. ARS 1,150,000 - ARS 1,400,000/month)",
+      "Secondary school certificate; admission entrance course; personal interview",
+      "https://www.austral.edu.ar/carreras-de-grado/comunicacion/diseno/"
+    ]
+  ],
+  "special_options_overview": [
+    "Double Degree (Doble Titulación): Shared foundational core allowing simultaneous or sequential dual degrees across Business Administration, Public Accounting, Business Economics, and Digital Business, as well as Political Science and International Relations.",
+    "Academic Quarter System: The academic calendar for engineering and law is divided into 4 quarters (three academic terms and one dedicated to internships, international study tours, or remedial exams).",
+    "Quarter/Semester Abroad & International Exchange: Agreements with prestigious partner universities across the Americas, Europe, and Asia without delaying regular degree completion.",
+    "Minor and Track Customization: Engineering degree scheme integrates a 2-year common foundational core plus a major and over 20 customizable specialization tracks and minors.",
+    "Mandatory Supervised Professional Internships (Práctica Profesional Supervisada): Embedded real-world clinical rotations at the JCI-accredited Hospital Universitario Austral for health sciences, and corporate placements for business, law, and engineering.",
+    "Institutional Scholarship & Financial Aid Scheme: Performance scholarships (Beca a la Excelencia Académica 60%, Beca al Mérito Académico 30%), need-based financial aid (Beca Austral up to 100%), interest-free deferred tuition student loans (Préstamo Universitario up to 70%), and Beca Federal (20% for students residing >120 km from campus)."
+  ],
+  "sources": [
+    "[Priority 1 - Official Institution Website] Universidad Austral official degree portal (https://www.austral.edu.ar, https://www.austral.edu.ar/admisiones/, https://www.austral.edu.ar/carreras-de-grado/)",
+    "[Priority 1 - Official Prospectus & Regulations] Guía de Carreras de Grado 2026-2027 & Folleto General Oficial (https://www.austral.edu.ar/wp-content/uploads/2023/01/Carreras_Grado_2026-2027_FINAL_V4.pdf, https://www.austral.edu.ar/wp-content/uploads/2025/01/Folleto_General_2025_-_Para_web-2.pdf)",
+    "[Priority 1 - Official Scholarship Regulations] Reglamento General del Plan de Becas, Ayudas e Incentivos a los Estudios Universitarios (Res. CPCS-3/22) (https://www.austral.edu.ar/wp-content/uploads/2023/03/reg-plan-becas-y-ayuda-universitaria-ua-cpcs-3-22-0323.pdf)",
+    "[Priority 1 - Official Rankings & Accreditations Newsroom] Universidad Austral Institutional Communication Directorate (https://www.austral.edu.ar/ranking/, https://www.austral.edu.ar/ranking-qs-world-university-2027/, https://www.austral.edu.ar/en/novedades/ranking-mundial-times-higher-education-wur-2026/)",
+    "[Priority 3 - Global Ranking Organizations] QS World University Rankings 2027 (https://www.topuniversities.com/universities/universidad-austral), Times Higher Education (THE) World University Rankings & Latin America Rankings"
+  ],
+  "rankings": {
+    "qs": "=530 (QS World University Rankings 2027) / #1 Private University in Argentina",
+    "us_news": null,
+    "the": "1001-1200 (THE World University Rankings 2026) / #82 (THE Latin America University Rankings 2026)"
+  }
+}

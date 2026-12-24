@@ -77,9 +77,9 @@ export class AuditLogger {
       };
 
       const response = await fetch(`${this.apiUrl}/api/admin/audit-trail`, {
+                credentials: 'include',
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${this.token}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(entry),
@@ -350,9 +350,8 @@ export class AuditLogger {
       const response = await fetch(
         `${this.apiUrl}/api/admin/audit-trail?${params.toString()}`,
         {
-          headers: {
-            'Authorization': `Bearer ${this.token}`,
-          },
+                credentials: 'include',
+          headers: {},
         }
       );
 

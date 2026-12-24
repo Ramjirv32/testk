@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
+import AdminPagination from '@/components/admin/AdminPagination';
 import { API_URL } from '@/lib/config';
 import { formatAdminDateTime } from '@/lib/admin-time';
 import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
@@ -20,31 +21,38 @@ interface Toast {
 }
 
 export default function RedisManagementPage() {
-    const { user, token, isAdmin, isLoading: authLoading } = useAuth();
+    const { user, token, canAccessAdmin, isLoading: authLoading } = useAuth();
     const router = useRouter();
     const [stats, setStats] = useState<RedisStats | null>(null);
     const [cachedColleges, setCachedColleges] = useState<string[]>([]);
+    const [collegesLoading, setCollegesLoading] = useState(true);
     const [filteredColleges, setFilteredColleges] = useState<string[]>([]);
+    const [page, setPage] = useState(1);
+    const pageSize = 50;
     const [loading, setLoading] = useState(true);
     const [statsLoadError, setStatsLoadError] = useState('');
     const [collegesLoadError, setCollegesLoadError] = useState('');
     const [actionLoading, setActionLoading] = useState(false);
     const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
+    const [syncLoading, setSyncLoading] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
     const [toast, setToast] = useState<Toast | null>(null);
 
     useEffect(() => {
-        if (!authLoading && (!user || !isAdmin())) {
+        if (!authLoading && (!user || !canAccessAdmin())) {
             router.push('/login');
         }
-    }, [user, authLoading, isAdmin, router]);
+    }, [user, authLoading, canAccessAdmin, router]);
 
     useEffect(() => {
-        if (token && isAdmin()) {
-            fetchRedisStats();
-            fetchCachedColleges();
+        if (token && canAccessAdmin()) {
+            // Keep page navigation responsive: the stats card can paint as soon
+            // as its small response returns; the optional full cache list does
+            // not wait behind it.
+            void fetchRedisStats();
+            void fetchCachedColleges();
         }
-    }, [token]);
+    }, [token, canAccessAdmin]);
 
     useEffect(() => {
         if (toast) {
@@ -61,7 +69,11 @@ export default function RedisManagementPage() {
         } else {
             setFilteredColleges(cachedColleges);
         }
+        setPage(1);
     }, [searchQuery, cachedColleges]);
+
+    const collegeTotalPages = Math.max(1, Math.ceil(filteredColleges.length / pageSize));
+    const pagedColleges = filteredColleges.slice((page - 1) * pageSize, page * pageSize);
 
     const showToast = (message: string, type: 'success' | 'error' | 'info') => {
         setToast({ message, type });
@@ -72,9 +84,8 @@ export default function RedisManagementPage() {
         setStatsLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/redis/stats`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                credentials: 'include',
+                headers: {},
             });
 
             if (!response.ok) {
@@ -91,12 +102,12 @@ export default function RedisManagementPage() {
     };
 
     const fetchCachedColleges = async () => {
+        setCollegesLoading(true);
         setCollegesLoadError('');
         try {
             const response = await fetch(`${API_URL}/api/admin/redis/colleges`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                credentials: 'include',
+                headers: {},
             });
 
             if (!response.ok) {
@@ -108,6 +119,8 @@ export default function RedisManagementPage() {
             }
         } catch {
             setCollegesLoadError('Could not load cached colleges. Please check your connection and try again.');
+        } finally {
+            setCollegesLoading(false);
         }
     };
 
@@ -119,10 +132,9 @@ export default function RedisManagementPage() {
         setActionLoading(true);
         try {
             const response = await fetch(`${API_URL}/api/admin/redis/populate`, {
+                credentials: 'include',
                 method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {
@@ -130,7 +142,6 @@ export default function RedisManagementPage() {
                 showToast(`Successfully populated Redis with ${data.count} colleges!`, 'success');
                 fetchRedisStats();
                 fetchCachedColleges();
-                window.location.reload();
             } else {
                 showToast(safeApiErrorMessage(response.status), 'error');
             }
@@ -149,17 +160,15 @@ export default function RedisManagementPage() {
         setActionLoading(true);
         try {
             const response = await fetch(`${API_URL}/api/admin/redis/clear`, {
+                credentials: 'include',
                 method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {
                 showToast('Redis cache cleared successfully!', 'success');
                 fetchRedisStats();
                 fetchCachedColleges();
-                window.location.reload();
             } else {
                 showToast(safeApiErrorMessage(response.status), 'error');
             }
@@ -167,6 +176,24 @@ export default function RedisManagementPage() {
             showToast('Could not clear the cache. Please check your connection and try again.', 'error');
         } finally {
             setActionLoading(false);
+        }
+    };
+
+    const handleSyncCached = async (collegeName: string) => {
+        setSyncLoading(collegeName);
+        try {
+            const res = await fetch(`${API_URL}/api/admin/redis/sync/${encodeURIComponent(collegeName)}`, {
+                method: 'POST',
+                credentials: 'include',
+            });
+            const body = await res.json().catch(() => null);
+            if (!res.ok) { setToast({ message: body?.error || safeApiErrorMessage(res.status), type: 'error' }); return; }
+            setToast({ message: body?.message || `${collegeName} synced.`, type: 'success' });
+            setCachedColleges((rows) => [...rows]);
+        } catch {
+            setToast({ message: 'Could not sync the college.', type: 'error' });
+        } finally {
+            setSyncLoading(null);
         }
     };
 
@@ -178,17 +205,15 @@ export default function RedisManagementPage() {
         setDeleteLoading(collegeName);
         try {
             const response = await fetch(`${API_URL}/api/admin/redis/delete/${encodeURIComponent(collegeName)}`, {
+                credentials: 'include',
                 method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {
                 showToast(`${collegeName} deleted from cache!`, 'success');
                 fetchRedisStats();
                 fetchCachedColleges();
-                window.location.reload();
             } else {
                 showToast(safeApiErrorMessage(response.status), 'error');
             }
@@ -212,7 +237,7 @@ export default function RedisManagementPage() {
         );
     }
 
-    if (!user || !isAdmin()) {
+    if (!user || !canAccessAdmin()) {
         return null;
     }
 
@@ -324,7 +349,7 @@ export default function RedisManagementPage() {
                                 <button
                                     onClick={handleClearRedis}
                                     className="btn"
-                                    disabled={actionLoading}
+                                    disabled={actionLoading || (stats?.total_colleges || 0) === 0}
                                     style={{
                                         backgroundColor: '#ef4444',
                                         color: 'white',
@@ -403,7 +428,12 @@ export default function RedisManagementPage() {
                     </div>
 
                     {}
-                    {filteredColleges.length === 0 ? (
+                    {collegesLoading ? (
+                        <div className="text-center py-4">
+                            <div className="spinner-border spinner-border-sm text-muted" role="status"><span className="visually-hidden">Loading…</span></div>
+                            <p className="text-muted mb-0" style={{ fontSize: '13px' }}>Loading cached colleges…</p>
+                        </div>
+                    ) : filteredColleges.length === 0 ? (
                         <div className="text-center py-4">
                             <i className="fas fa-inbox fa-2x mb-2" style={{ color: '#d1d5db' }}></i>
                             <p className="text-muted mb-0" style={{ fontSize: '13px' }}>
@@ -421,10 +451,10 @@ export default function RedisManagementPage() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredColleges.map((college, index) => (
+                                    {pagedColleges.map((college, index) => (
                                         <tr key={college} style={{ borderBottom: '1px solid #f3f4f6' }}>
                                             <td style={{ padding: '14px 16px', color: '#6b7280', verticalAlign: 'middle' }}>
-                                                {index + 1}
+                                                {(page - 1) * pageSize + index + 1}
                                             </td>
                                             <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
                                                 <div style={{ fontWeight: '500', color: '#111827' }}>
@@ -432,6 +462,15 @@ export default function RedisManagementPage() {
                                                 </div>
                                             </td>
                                             <td style={{ padding: '14px 16px', verticalAlign: 'middle', textAlign: 'center' }}>
+                                                <button
+                                                    onClick={() => void handleSyncCached(college)}
+                                                    disabled={syncLoading === college}
+                                                    className="btn btn-sm btn-outline-primary me-2"
+                                                    style={{ fontSize: '12px', fontWeight: '500' }}
+                                                    title="Re-sync this college from the database"
+                                                >
+                                                    {syncLoading === college ? <span className="spinner-border spinner-border-sm"></span> : <><i className="fas fa-rotate me-1"></i>Sync</>}
+                                                </button>
                                                 <button
                                                     onClick={() => handleDeleteCached(college)}
                                                     disabled={deleteLoading === college}
@@ -463,6 +502,7 @@ export default function RedisManagementPage() {
                             </table>
                         </div>
                     )}
+                    <AdminPagination page={page} totalPages={collegeTotalPages} total={filteredColleges.length} onChange={setPage} itemLabel="colleges" />
                 </div>
             </div>
 

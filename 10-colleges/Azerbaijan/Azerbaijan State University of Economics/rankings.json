@@ -1,0 +1,157 @@
+{
+  "college_name": "Azerbaijan State University of Economics",
+  "country": "Azerbaijan",
+  "iso_alpha_2": "AZ",
+  "iso_alpha_3": "AZE",
+  "rankings": {
+    "academic_reputation_score": null,
+    "arwu_shanghai_rank": null,
+    "data_sources": [
+      {
+        "title": "QS World University Rankings - Azerbaijan State University of Economics (UNEC) profile",
+        "type": "ranking",
+        "url": "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec"
+      },
+      {
+        "title": "Times Higher Education - Azerbaijan State University of Economics profile",
+        "type": "ranking",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/azerbaijan-state-university-economics"
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "Business and Economics",
+        "rank": "501-600",
+        "ranking_body": "THE",
+        "year": 2026
+      },
+      {
+        "department": "Social Sciences",
+        "rank": "501-600",
+        "ranking_body": "THE",
+        "year": 2026
+      },
+      {
+        "department": "Physical Sciences",
+        "rank": "601-800",
+        "ranking_body": "THE",
+        "year": 2026
+      },
+      {
+        "department": "Engineering",
+        "rank": "801-1000",
+        "ranking_body": "THE",
+        "year": 2026
+      }
+    ],
+    "employer_reputation_score": null,
+    "five_year_ranking_path": [
+      {
+        "category": "QS World University Rankings",
+        "rank_or_band": "=634",
+        "ranking_body": "QS World",
+        "year": 2027
+      },
+      {
+        "category": "QS World University Rankings",
+        "rank_or_band": "801-850",
+        "ranking_body": "QS World",
+        "year": 2026
+      },
+      {
+        "category": "QS World University Rankings",
+        "rank_or_band": "1001-1200",
+        "ranking_body": "QS World",
+        "year": 2025
+      },
+      {
+        "category": "World University Rankings",
+        "rank_or_band": "701-800th",
+        "ranking_body": "THE",
+        "year": 2027
+      }
+    ],
+    "global_footprint": {
+      "collaborations": [
+        "Partnerships with almost 100 universities from 32 countries"
+      ]
+    },
+    "latest_year": 2027,
+    "national_accreditations": [
+      {
+        "body": "CFA Institute",
+        "country_scope": "AZ",
+        "grade_or_status": "Accredited - graduate and undergraduate Finance programs",
+        "year": null
+      },
+      {
+        "body": "ACCA",
+        "country_scope": "AZ",
+        "grade_or_status": "ACCA exemption - graduate and undergraduate Accounting programs",
+        "year": null
+      },
+      {
+        "body": "QS Stars Rating System",
+        "country_scope": null,
+        "grade_or_status": "5 stars",
+        "year": null
+      }
+    ],
+    "national_rank": null,
+    "qs_regional_rank": null,
+    "qs_world_rank": "=634 (QS World University Rankings 2027)",
+    "ranking_applicability": {
+      "arwu": false,
+      "naac": false,
+      "nirf": false,
+      "other_national": false,
+      "qs_world": true,
+      "tef": false,
+      "the_world": true,
+      "us_news": false
+    },
+    "ranking_dimensions": [
+      {
+        "dimension": "QS Stars - Teaching",
+        "maximum_score": null,
+        "score": "5 stars",
+        "source_url": "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec",
+        "year": null
+      },
+      {
+        "dimension": "QS Stars - Employability",
+        "maximum_score": null,
+        "score": "5 stars",
+        "source_url": "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec",
+        "year": null
+      },
+      {
+        "dimension": "QS Stars - Social Impact",
+        "maximum_score": null,
+        "score": "5 stars",
+        "source_url": "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec",
+        "year": null
+      },
+      {
+        "dimension": "QS Stars - Global Engagement",
+        "maximum_score": null,
+        "score": "4 stars",
+        "source_url": "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec",
+        "year": null
+      },
+      {
+        "dimension": "QS Stars - Specialist Criteria: Accounting \u0026 Finance",
+        "maximum_score": null,
+        "score": "5 stars",
+        "source_url": "https://www.topuniversities.com/universities/azerbaijan-state-university-economics-unec",
+        "year": null
+      }
+    ],
+    "ranking_summary": "Azerbaijan State University of Economics is ranked =634 in the QS World University Rankings 2027 and 701-800th in the Times Higher Education World University Rankings 2027. The QS profile also lists 201-250 in its subject ranking, =582 in the QS Sustainability Ranking and =65 in the QS International Trade Ranking for Masters and MBA. THE's 2026 subject editions place the institution at 501-600 in Business and Economics and in Social Sciences, 601-800 in Physical Sciences and 801-1000 in Engineering. It holds a 5-star QS Stars rating, and the QS profile states CFA accreditation for Finance programs and ACCA exemptions for Accounting programs. No official Azerbaijani national league table, national rank or state rank was verified from a primary source in this session, so national_rank and state_rank are null. ARWU and U.S. News global ranks were not verified from their own tables and are null.",
+    "state_rank": null,
+    "the_world_rank": "701-800th (Times Higher Education World University Rankings 2027)",
+    "us_news_global_rank": null
+  },
+  "short_name": "UNEC",
+  "total": 18
+}

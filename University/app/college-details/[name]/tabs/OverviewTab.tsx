@@ -7,6 +7,8 @@ import {
   TrendingUp, School,
 } from 'lucide-react';
 import { CollegeData, formatValue, isRealRank, isRealValue } from '../types';
+import { smartHeadline } from '../components/ranking-utils';
+import { dsOverview, dsDemographics } from '../deepseek-types';
 import { useInView } from '../hooks';
 
 const EnrollmentAreaChart = dynamic(() => import('../charts/EnrollmentAreaChart'), { ssr: false });
@@ -45,16 +47,25 @@ export default function OverviewTab({ college }: Props) {
   const fd = college.faculty_staff_detail;
   const sh = college.student_history;
 
+  //  DeepSeek overview.json + student_statistics.json 
+  const dsOv = dsOverview(college);
+  const dsDem = dsDemographics(college);
+  const dsCounts = dsOv?.course_counts;
+
   // Use only real data - NO FALLBACK DEFAULTS
-  const ugCount = sd?.total_ug_courses ?? 0;
-  const pgCount = sd?.total_pg_courses ?? 0;
-  const phdCount = sd?.total_phd_courses ?? 0;
-  const totalDepts = sd?.total_departments_count ?? 0;
-  const totalFaculty = sd?.total_faculty_count ?? 0;
+  const ugCount = sd?.total_ug_courses ?? dsCounts?.total_ug_courses ?? 0;
+  const pgCount = sd?.total_pg_courses ?? dsCounts?.total_pg_courses ?? 0;
+  const phdCount = sd?.total_phd_courses ?? dsCounts?.total_phd_courses ?? 0;
+  const totalDepts = sd?.total_departments_count ?? dsCounts?.total_departments_count ?? 0;
+  const totalFaculty = sd?.total_faculty_count ?? dsOv?.faculty_staff_detail?.total_faculty ?? 0;
 
   // Gender data - NO hardcoded fallback values
-  const maleP = sh?.student_gender_ratio?.male_percent ?? college.student_gender_ratio?.male_percentage ?? 0;
-  const femaleP = sh?.student_gender_ratio?.female_percent ?? college.student_gender_ratio?.female_percentage ?? 0;
+  const maleP = sh?.student_gender_ratio?.male_percent
+    ?? dsDem?.gender_ratio?.male_percent
+    ?? college.student_gender_ratio?.male_percentage ?? 0;
+  const femaleP = sh?.student_gender_ratio?.female_percent
+    ?? dsDem?.gender_ratio?.female_percent
+    ?? college.student_gender_ratio?.female_percentage ?? 0;
   const hasGenderData = maleP > 0 || femaleP > 0;
 
   const rk = college.rankings;
@@ -68,7 +79,17 @@ export default function OverviewTab({ college }: Props) {
     { label: 'State Rank', value: rk.state_rank },
   ].filter((r) => r.value !== null && r.value !== undefined && isRealRank(r.value)) : [];
 
-  const enrollmentData = sh?.student_count_comparison_last_3_years ?? [];
+  // DeepSeek student_statistics.json -> 3-year demographics series
+  const dsEnrollmentData = (dsDem?.demographics_history_3yr ?? []).map((row) => ({
+    year: row.year ?? '',
+    total_enrolled: row.total_students ?? 0,
+    ug: row.undergraduate_students ?? 0,
+    pg: row.postgraduate_students ?? 0,
+    phd: row.phd_researchers ?? 0,
+  }));
+  const enrollmentData = sh?.student_count_comparison_last_3_years?.length
+    ? sh.student_count_comparison_last_3_years
+    : dsEnrollmentData;
 
   // Extract 3-year ranking comparison data from raw college object
   const extractRankingData = () => {
@@ -251,12 +272,16 @@ export default function OverviewTab({ college }: Props) {
         <section className="content-section">
           <SectionTitle icon={<Trophy size={20} />}>Rankings</SectionTitle>
           <div className="rankings-cards">
-            {rankRows.map((r) => (
-              <div className="ranking-badge" key={r.label}>
-                <span className="ranking-badge-value">{formatValue(r.value)}</span>
-                <span className="ranking-badge-label">{r.label}</span>
-              </div>
-            ))}
+            {rankRows.map((r) => {
+              const smart = smartHeadline(r.value);
+              const full = formatValue(r.value);
+              return (
+                <div className="ranking-badge" key={r.label} title={full}>
+                  <span className="ranking-badge-value">{smart?.main ?? full}</span>
+                  <span className="ranking-badge-label">{r.label}</span>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}

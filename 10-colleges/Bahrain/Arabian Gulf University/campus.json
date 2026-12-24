@@ -1,0 +1,569 @@
+{
+  "campus": {
+    "academic_and_labs": [
+      {
+        "capacity": 0,
+        "department": "College of Medicine and Health Sciences",
+        "equipment": [
+          "Full-body patient simulators and mannequins",
+          "Part-task trainers for invasive and non-invasive clinical procedures",
+          "Body Interact virtual patient platform",
+          "Standardized patient (actor role-player) program for OSCE examinations",
+          "American Heart Association BLS/ACLS training equipment"
+        ],
+        "industry_partner": "Society for Simulation in Healthcare (accreditation); American Heart Association International Training Center",
+        "name": "Medical Skills and Simulation Center (MSSC)"
+      },
+      {
+        "capacity": 0,
+        "department": "College of Medicine and Health Sciences",
+        "equipment": [
+          "Hematology analysers and blood banking equipment",
+          "Clinical chemistry analysers",
+          "Medical microbiology culture and identification systems",
+          "Immunology and serology platforms",
+          "Histology and cytology processing equipment",
+          "Molecular genetics and PCR equipment"
+        ],
+        "industry_partner": null,
+        "name": "College of Medicine and Health Sciences Medical Laboratories"
+      },
+      {
+        "capacity": 0,
+        "department": "Arabian Gulf University research centres",
+        "equipment": [
+          "Genetics and genomics research platforms",
+          "Molecular diagnostics laboratory equipment",
+          "Inherited disease screening and diagnostic services equipment"
+        ],
+        "industry_partner": null,
+        "name": "Princess Al Jawhara Al-Ibrahim Centre for Molecular Medicine, Genetics and Inherited Disorders"
+      },
+      {
+        "capacity": 0,
+        "department": "College of Medicine and Health Sciences",
+        "equipment": [
+          "Anatomical specimens and prosections",
+          "Anatomical models"
+        ],
+        "industry_partner": null,
+        "name": "Anatomy Museum"
+      },
+      {
+        "capacity": 0,
+        "department": "College of Medicine and Health Sciences",
+        "equipment": [
+          "Laboratory animal holding and experimentation facilities"
+        ],
+        "industry_partner": null,
+        "name": "Animal Facility"
+      },
+      {
+        "capacity": 0,
+        "department": "College of Education, Administrative and Technical Sciences",
+        "equipment": [
+          "Water and environmental analysis equipment",
+          "Soilless agriculture and horticulture research equipment"
+        ],
+        "industry_partner": null,
+        "name": "CEATS Laboratories"
+      },
+      {
+        "capacity": 0,
+        "department": "College of Education, Administrative and Technical Sciences",
+        "equipment": [
+          "Hydroponic and soilless cultivation systems",
+          "Greenhouse research units"
+        ],
+        "industry_partner": null,
+        "name": "Sultan Qaboos Centre for Soilless Agriculture"
+      },
+      {
+        "capacity": 0,
+        "department": "College of Medicine and Health Sciences",
+        "equipment": [
+          "Public health and epidemiology research facilities"
+        ],
+        "industry_partner": "World Health Organization (WHO Collaborating Centre designation)",
+        "name": "WHO Collaborating Centre"
+      }
+    ],
+    "campus_overview": {
+      "campus_area": null,
+      "campus_setting": "Urban; main campus in the Salmaniya medical district of central Manama, Kingdom of Bahrain, plus a second site at Durrat Al Bahrain (King Abdullah Medical City) and student housing in Zallaq, approximately 30 km from the main campus",
+      "facilities_summary": "The Salmaniya main campus is organised around four major facilities: the Main Building (academic departments, lecture halls, classrooms, student services and administrative offices), the Princess Al Jawhara Al-Ibrahim Centre for Molecular Medicine, Genetics and Inherited Disorders (advanced research and diagnostic laboratories), the University Hospital (specialised outpatient clinics, MRI and X-ray imaging, diagnostic laboratories, pharmacy) and the AGU Parking Building (7,335 sq m site, ground plus four upper floors, 810 parking spaces). Supporting infrastructure includes the AGU Library and Learning Resource Center, the Medical Skills and Simulation Center (accredited by the Society for Simulation in Healthcare and hosting an American Heart Association International Training Center), College of Medicine and Health Sciences teaching laboratories, an anatomy museum, an animal facility, a WHO Collaborating Centre, the Sultan Qaboos Centre for Soilless Agriculture and the UN Water Learning Center for the Arab Region. Student housing in Zallaq provides separate male and female residences with gyms, study spaces, an activities hall and laundry rooms, plus staff villas and apartments for married students.",
+      "green_cover_percent": null
+    },
+    "data_sources": [
+      {
+        "title": "Our Campuses Across Bahrain - Arabian Gulf University",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/about/university-campus/"
+      },
+      {
+        "title": "Student Housing Unit - Arabian Gulf University",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/student-housing/"
+      },
+      {
+        "title": "AGU Library and Learning Resource Center",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/library/"
+      },
+      {
+        "title": "AGU Library - About Us",
+        "type": "official",
+        "url": "https://library.agu.edu.bh/about"
+      },
+      {
+        "title": "AGU Library - E-Resources and Homepage",
+        "type": "official",
+        "url": "https://library.agu.edu.bh/"
+      },
+      {
+        "title": "Clinical Skills and Simulation Center - Arabian Gulf University",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-facilities/clinical-skills-simulation-center/"
+      },
+      {
+        "title": "Laboratories of College of Medicine and Health Sciences",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/cmhs-laboratories/"
+      },
+      {
+        "title": "Facts and Figures - Arabian Gulf University",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/about/facts-figures/"
+      },
+      {
+        "title": "Student Activities and Student Council Unit",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/student-activities-student-council/"
+      },
+      {
+        "title": "Undergraduate Programs Admissions - Arabian Gulf University",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/admissions-undergraduate-programs/"
+      }
+    ],
+    "digital_library": {
+      "e_journals_subscriptions": [
+        "UpToDate",
+        "CINAHL Complete (EBSCO)",
+        "The Cochrane Library",
+        "AMBOSS",
+        "Osmosis",
+        "SciVal (Elsevier)",
+        "EBSCO Discovery / Stacks unified search across all e-resources",
+        "AGU E-Thesis repository"
+      ],
+      "features": [
+        "Two specialised sub-libraries: Medical Science Library and Science and Technology Library",
+        "Online public access catalogue (OPAC) at opac.agu.edu.bh",
+        "Online study room reservation system",
+        "Inter-library loan and document delivery service",
+        "Book recommendation and new-title suggestion service",
+        "Library membership programme",
+        "Ask-a-Librarian reference support",
+        "Print collection size and seating capacity are not published on the official library pages"
+      ],
+      "name": "AGU Library and Learning Resource Center",
+      "print_volumes": 0,
+      "seating_capacity": 0,
+      "timings": "Sunday to Thursday 08:00-21:00; Friday and Saturday closed"
+    },
+    "facilities": [
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Academic and administrative",
+        "description": "Academic and administrative centre of the university housing academic departments, classrooms, lecture halls, student services and administrative offices for undergraduate and postgraduate education",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Main Building",
+        "opening_hours": null,
+        "services": [
+          "Academic departments",
+          "Lecture halls and classrooms",
+          "Student services",
+          "Administrative offices"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/about/university-campus/"
+      },
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Research and diagnostics",
+        "description": "Dedicated centre for genetics and genomics research, inherited disease diagnostics, teaching and advanced laboratories",
+        "equipment": [
+          "Advanced molecular and genetics laboratory equipment"
+        ],
+        "facility_id": null,
+        "name": "Princess Al Jawhara Al-Ibrahim Centre for Molecular Medicine, Genetics and Inherited Disorders",
+        "opening_hours": null,
+        "services": [
+          "Genetics and genomics research",
+          "Diagnostic services",
+          "Teaching and research laboratories"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/about/university-campus/"
+      },
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Healthcare",
+        "description": "University teaching hospital providing specialised outpatient clinics, imaging, diagnostic laboratories and pharmacy services",
+        "equipment": [
+          "MRI scanner",
+          "X-ray imaging systems",
+          "Diagnostic laboratory analysers"
+        ],
+        "facility_id": null,
+        "name": "AGU University Hospital",
+        "opening_hours": null,
+        "services": [
+          "Specialised outpatient clinics",
+          "Medical imaging (MRI and X-ray)",
+          "Diagnostic laboratories",
+          "Pharmacy services"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/about/university-campus/"
+      },
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Transport infrastructure",
+        "description": "Multi-storey parking structure on a 7,335 sq m site with a ground floor plus four upper floors providing 810 parking spaces",
+        "equipment": [],
+        "facility_id": null,
+        "name": "AGU Parking Building",
+        "opening_hours": null,
+        "services": [
+          "Visitor and staff parking",
+          "Student parking"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/about/university-campus/"
+      },
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Library",
+        "description": "University library comprising the Medical Science Library and the Science and Technology Library, offering print and digital collections, databases, e-books and research support",
+        "equipment": [
+          "Online public access catalogue terminals",
+          "Database and e-resource access workstations"
+        ],
+        "facility_id": null,
+        "name": "AGU Library and Learning Resource Center",
+        "opening_hours": "Sunday-Thursday 08:00-21:00; Friday-Saturday closed",
+        "services": [
+          "Circulation and borrowing",
+          "Online catalogue (OPAC)",
+          "Study room reservation",
+          "Inter-library loan and document delivery",
+          "Library membership",
+          "Ask-a-Librarian reference service",
+          "E-thesis repository"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/library/"
+      },
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Clinical simulation and skills training",
+        "description": "Simulation centre for interprofessional medical training, the first in Bahrain accredited by the Society for Simulation in Healthcare, and an American Heart Association International Training Center running BLS and ACLS courses",
+        "equipment": [
+          "Patient simulators and mannequins",
+          "Part-task trainers",
+          "Body Interact virtual patient system",
+          "AHA training equipment"
+        ],
+        "facility_id": null,
+        "name": "Medical Skills and Simulation Center (MSSC)",
+        "opening_hours": null,
+        "services": [
+          "Simulation-based medical education",
+          "OSCE examinations with standardized patients",
+          "BLS and ACLS certification courses",
+          "Clinical skills training for interns and residents"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-facilities/clinical-skills-simulation-center/"
+      },
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Teaching and research laboratories",
+        "description": "Specialised academic laboratories training students in hematology, clinical chemistry, medical microbiology, immunology, histology and cytology, and molecular genetics",
+        "equipment": [
+          "Hematology analysers",
+          "Clinical chemistry analysers",
+          "Microbiology systems",
+          "Immunology platforms",
+          "Histology and cytology equipment",
+          "Molecular genetics and PCR equipment"
+        ],
+        "facility_id": null,
+        "name": "CMHS Medical Laboratories",
+        "opening_hours": "Sunday-Thursday 08:00-15:00",
+        "services": [
+          "Practical laboratory teaching",
+          "Biomedical research projects",
+          "Quality assurance and laboratory safety training"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/cmhs-laboratories/"
+      },
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Teaching museum",
+        "description": "Anatomical museum supporting anatomy teaching for medical and health sciences students",
+        "equipment": [
+          "Anatomical specimens",
+          "Anatomical models"
+        ],
+        "facility_id": null,
+        "name": "Anatomy Museum",
+        "opening_hours": null,
+        "services": [
+          "Anatomy teaching",
+          "Practical demonstrations"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/anatomy-museum/"
+      },
+      {
+        "campus_location": "Salmaniya Campus, Manama",
+        "category": "Research facility",
+        "description": "Laboratory animal facility supporting biomedical and preclinical research at the College of Medicine and Health Sciences",
+        "equipment": [],
+        "facility_id": null,
+        "name": "Animal Facility",
+        "opening_hours": null,
+        "services": [
+          "Laboratory animal housing",
+          "Preclinical research support"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/animal-facility/"
+      },
+      {
+        "campus_location": "Zallaq (Sakheer), approximately 30 km from Salmaniya campus",
+        "category": "Residential",
+        "description": "Male student residence accommodating up to 248 students, managed by the Student Housing Unit",
+        "equipment": [
+          "Fitness equipment"
+        ],
+        "facility_id": null,
+        "name": "Male Student Housing",
+        "opening_hours": null,
+        "services": [
+          "Accommodation",
+          "Male gym",
+          "Study space",
+          "Activities hall",
+          "Laundry room"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/student-housing/"
+      },
+      {
+        "campus_location": "Zallaq (Sakheer), approximately 30 km from Salmaniya campus",
+        "category": "Residential",
+        "description": "Female student residence accommodating 384 students across two residential buildings, managed by the Student Housing Unit",
+        "equipment": [
+          "Fitness equipment"
+        ],
+        "facility_id": null,
+        "name": "Female Student Housing",
+        "opening_hours": null,
+        "services": [
+          "Accommodation",
+          "Female gym",
+          "Study space",
+          "Activities hall",
+          "Laundry room"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/deanship-of-student-affairs/student-housing/"
+      },
+      {
+        "campus_location": "Durrat Al Bahrain",
+        "category": "Academic healthcare development",
+        "description": "Flagship integrated medical city project under development, planned to include a College of Medicine building, specialised medical and research centres, a conference centre, a medical university hospital, a hotel, residential accommodation for faculty, physicians, staff and students, and commercial services",
+        "equipment": [],
+        "facility_id": null,
+        "name": "King Abdullah Medical City",
+        "opening_hours": null,
+        "services": [
+          "Medical education",
+          "Specialised medical and research centres",
+          "Conference facilities",
+          "Residential accommodation",
+          "Commercial and service facilities"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/king-abdulla-medical-city/"
+      },
+      {
+        "campus_location": "CEATS facilities, Arabian Gulf University",
+        "category": "Research centre",
+        "description": "Research and teaching centre for soilless and hydroponic agriculture operated within the College of Education, Administrative and Technical Sciences",
+        "equipment": [
+          "Hydroponic cultivation systems",
+          "Greenhouse units"
+        ],
+        "facility_id": null,
+        "name": "Sultan Qaboos Centre for Soilless Agriculture",
+        "opening_hours": null,
+        "services": [
+          "Soilless agriculture research",
+          "Hydroponic training"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-facilities/sultan-qaboos-centre-for-soilless-agriculture/"
+      },
+      {
+        "campus_location": "Arabian Gulf University",
+        "category": "Research and training centre",
+        "description": "United Nations-affiliated water learning centre hosted at AGU for water management education, training and research in the Arab region",
+        "equipment": [],
+        "facility_id": null,
+        "name": "UN Water Learning Center for the Arab Region",
+        "opening_hours": null,
+        "services": [
+          "Water management training",
+          "Applied research",
+          "Regional capacity building"
+        ],
+        "source_url": "https://www.agu.edu.bh/en/un-water-learning-center-for-the-arab-region/"
+      }
+    ],
+    "health_and_sustainability": {
+      "emergency": "On-campus university hospital and clinical facilities; national emergency number in Bahrain is 999",
+      "green_initiatives": [
+        {
+          "metric": "Hydroponic and soilless cultivation research reducing water and land use",
+          "title": "Sultan Qaboos Centre for Soilless Agriculture"
+        },
+        {
+          "metric": "Regional water-management education and research centre hosted at AGU",
+          "title": "UN Water Learning Center for the Arab Region"
+        },
+        {
+          "metric": "Flagship integrated medical education, research and healthcare development at Durrat Al Bahrain",
+          "title": "King Abdullah Medical City sustainable academic healthcare development"
+        }
+      ],
+      "medical_center": "AGU University Hospital on the Salmaniya campus: specialised outpatient clinics, medical imaging (MRI and X-ray), diagnostic laboratories and pharmacy services; a medical university hospital is also planned within King Abdullah Medical City at Durrat Al Bahrain"
+    },
+    "hostels_and_accommodation": {
+      "blocks": [
+        {
+          "ac_available": null,
+          "amenities": [
+            "Male gym",
+            "Study space",
+            "Activities hall",
+            "Laundry room"
+          ],
+          "fee_range_per_year": "Not published",
+          "name": "Male Student Housing (Zallaq)",
+          "room_types": []
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Female gym",
+            "Study space",
+            "Activities hall",
+            "Laundry room"
+          ],
+          "fee_range_per_year": "Not published",
+          "name": "Female Student Housing Building 1 (Zallaq)",
+          "room_types": []
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Female gym",
+            "Study space",
+            "Activities hall",
+            "Laundry room"
+          ],
+          "fee_range_per_year": "Not published",
+          "name": "Female Student Housing Building 2 (Zallaq)",
+          "room_types": []
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Family residential villas"
+          ],
+          "fee_range_per_year": "Not published",
+          "name": "Residential Villas for Faculty and Staff (Zallaq / King Abdullah Medical City)",
+          "room_types": [
+            "Staff villas"
+          ]
+        },
+        {
+          "ac_available": null,
+          "amenities": [
+            "Family apartments"
+          ],
+          "fee_range_per_year": "Not published",
+          "name": "Apartments for Married Students",
+          "room_types": [
+            "Married-student apartments"
+          ]
+        }
+      ],
+      "dining_mess": {
+        "menu_system": null,
+        "type": "No central dining hall or mess is documented on official AGU housing pages; residents use campus and off-campus food services"
+      },
+      "total_capacity": 632
+    },
+    "key_metrics": {
+      "bus_fleet": null,
+      "library_volumes": null,
+      "residential_beds": "632 (248 male + 384 female)",
+      "specialized_labs": "Medical Skills and Simulation Center (first SSH-accredited simulation centre in Bahrain; AHA-accredited BLS/ACLS training centre), medical laboratories for hematology, clinical chemistry, medical microbiology, immunology, histology and cytology, and molecular genetics, anatomy museum, animal facility, Princess Al Jawhara Centre molecular medicine laboratories, CEATS laboratories, Sultan Qaboos Centre for Soilless Agriculture",
+      "total_area": null
+    },
+    "sports_and_fitness": [
+      {
+        "amenities": [
+          "Fitness training equipment",
+          "Changing facilities"
+        ],
+        "facility": "Male Gym",
+        "specifications": "Located within the Zallaq male student housing complex; equipment list not published",
+        "type": "Indoor fitness centre (student housing)"
+      },
+      {
+        "amenities": [
+          "Fitness training equipment",
+          "Changing facilities"
+        ],
+        "facility": "Female Gym",
+        "specifications": "Located within the Zallaq female student housing complex; equipment list not published",
+        "type": "Indoor fitness centre (student housing)"
+      },
+      {
+        "amenities": [
+          "Event and activity space"
+        ],
+        "facility": "Student Activities Hall",
+        "specifications": "Housing complex multipurpose hall used for cultural, social and student-council activities",
+        "type": "Multipurpose indoor activities hall"
+      }
+    ],
+    "transport_and_connectivity": {
+      "coverage": "Student housing is in Zallaq (Sakheer area), approximately 30 km from the Salmaniya main campus in Manama; no official university bus fleet size or route network is published. The AGU Parking Building on the Salmaniya campus provides 810 parking spaces over ground plus four upper floors on a 7,335 sq m site.",
+      "fleet_count": null,
+      "nearest_transit": [
+        {
+          "distance": "Main campus is located in Salmaniya, central Manama",
+          "hub": "Salmaniya medical district, Manama (main campus location)"
+        },
+        {
+          "distance": "Approximately 30 km from the Salmaniya main campus (official AGU campus page)",
+          "hub": "Zallaq / Sakheer student housing"
+        },
+        {
+          "distance": "Separate AGU site in the south of Bahrain; distance not published",
+          "hub": "Durrat Al Bahrain (King Abdullah Medical City site)"
+        }
+      ]
+    }
+  },
+  "college_name": "Arabian Gulf University",
+  "country": "Bahrain",
+  "total": 10
+}

@@ -1,0 +1,263 @@
+{
+  "college_name": "Universidad Austral (Austral University)",
+  "country": "Argentina",
+  "overview": {
+    "short_name": "UA",
+    "about": "Universidad Austral (Austral University) is a private Roman Catholic research university in Argentina, promoted by the civil association ACES (Asociación Civil de Estudios Superiores) and inspired by St. Josemaría Escrivá, with the Prelature of Opus Dei providing spiritual assistance. Founded as an institution in the early 1990s, it is based primarily at its Campus Pilar in Pilar, Buenos Aires Province, with additional seats in Buenos Aires City (Cerrito 1250) and Rosario (Santa Fe). It comprises faculties and schools in Biomedical Sciences, Business Studies, Communications, Law, Engineering, Education, Government, the Institute for Family Sciences, the Institute of Philosophy, and the IAE Business School. The university also owns and operates the Hospital Universitario Austral, a leading teaching and research hospital, and the Parque Austral scientific and technology business park.",
+    "summary": "Universidad Austral is a private, Catholic research university in Argentina, ranked among the top private universities in the country and repeatedly the #1 Argentine university in the Times Higher Education World University Rankings. It offers undergraduate, postgraduate, and doctoral programs across its faculties of Biomedical Sciences, Business Studies, Communications, Law, Engineering, Education, Government, Family Sciences, Philosophy, and the triple-accredited IAE Business School. It operates the Hospital Universitario Austral and is noted for strong employability and research output.",
+    "established": 1991,
+    "institution_type": "Private university (non-profit civil association; Roman Catholic)",
+    "recognition": "Officially recognized by the Argentine Ministry of Education; granted provisional authorization in 1991 and definitive national recognition (plena autonomía) by Decreto PEN N° 300/02 (2002), under Ley de Educación Superior 24.521 — the first private Argentine university to achieve full autonomy.",
+    "website": "https://www.austral.edu.ar",
+    "campus_area": null,
+    "location": "Pilar (Campus Pilar), Buenos Aires Province; with seats in Buenos Aires City (CABA) and Rosario, Santa Fe, Argentina",
+    "accreditations": [
+      {
+        "body": "Ministerio de Educación de la Nación Argentina (national recognition / plena autonomía, Decreto PEN N° 300/02)",
+        "grade": null,
+        "year": 2002
+      },
+      {
+        "body": "CONEAU (Comisión Nacional de Evaluación y Acreditación Universitaria) — institutional and program accreditation",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "AACSB (Association to Advance Collegiate Schools of Business) — IAE Business School",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "EQUIS (European Quality Improvement System) — IAE Business School",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "AMBA (Association of MBAs) — IAE Business School",
+        "grade": null,
+        "year": 0
+      },
+      {
+        "body": "Joint Commission International — Hospital Universitario Austral 'Academic Hospital' certification",
+        "grade": null,
+        "year": 0
+      }
+    ],
+    "affiliations": [
+      "ACES (Asociación Civil de Estudios Superiores)",
+      "Prelature of Opus Dei (spiritual assistance)",
+      "CONICET (research cooperation; IIMT translational medicine unit)",
+      "Foro Argentino de Estudios Internacionales (FAEI)"
+    ],
+    "course_counts": {
+      "total_courses": 0,
+      "total_ug_courses": 0,
+      "total_pg_courses": 0,
+      "total_phd_courses": 0,
+      "total_departments_count": 10
+    },
+    "faculty_staff_detail": {
+      "total_faculty": 1200,
+      "student_faculty_ratio": 0,
+      "phd_faculty_percent": 0
+    },
+    "contact_info": {
+      "phone": "(+54 11) 5239-8000",
+      "email": "info@austral.edu.ar",
+      "address": "Campus Pilar: Mariano Acosta 1611 (B1629WWA), Pilar, Buenos Aires Province, Argentina; Sede Buenos Aires: Cerrito 1250 (C1010AAZ), CABA; Sede Rosario: Paraguay 1950 (S2000FZF), Rosario, Santa Fe"
+    },
+    "infrastructure": [
+      {
+        "facility": "Campus Pilar",
+        "details": "Primary campus in Pilar, Buenos Aires Province, housing undergraduate degree buildings, IAE Business School, and Parque Austral; sports fields and green areas."
+      },
+      {
+        "facility": "Hospital Universitario Austral",
+        "details": "The university's teaching, healthcare and biomedical research hospital in Pilar; first Argentine hospital to obtain Joint Commission International 'Academic Hospital' certification."
+      },
+      {
+        "facility": "Parque Austral",
+        "details": "Scientific, technological and business park located within Campus Pilar, including the Tech Room and Insignia building."
+      },
+      {
+        "facility": "Sede Buenos Aires (CABA)",
+        "details": "Cerrito 1250 seat for postgraduate programs in Communications, Law, Government and selected Engineering and IAE programs."
+      },
+      {
+        "facility": "Sede Rosario",
+        "details": "Seat in Rosario, Santa Fe, offering grade and postgraduate programs including the Center for Agribusiness (CEAG) and Center for Sport Studies."
+      },
+      {
+        "facility": "Instituto de Investigaciones en Medicina Traslacional (IIMT)",
+        "details": "CONICET-affiliated executing unit for translational medicine research (inaugurated 2020)."
+      },
+      {
+        "facility": "Engineering Laboratories",
+        "details": "Laboratory of Metrology and Laboratory of Mechatronics at Campus Pilar."
+      },
+      {
+        "facility": "TV/Media Studios",
+        "details": "Faculty of Communication television studio."
+      },
+      {
+        "facility": "Library System",
+        "details": "Distributed library units across Pilar, Baires, Hospital–FCB, Rosario and IAE seats."
+      }
+    ],
+    "hostel_details": {
+      "available": true,
+      "type": "On-campus university residence and formation center",
+      "hostel_names": {
+        "boys": [],
+        "girls": [
+          "Residencia Universitaria Altamira"
+        ]
+      }
+    },
+    "library_details": {
+      "total_books": 0,
+      "journals": 0,
+      "e_resources": "MyLoft Austral electronic resources platform; RIU Austral institutional open-access repository; access to consortiums and research support portals",
+      "area_sqft": 0
+    },
+    "transport_details": {
+      "buses": 0,
+      "routes": null
+    },
+    "data_sources": [
+      {
+        "title": "Acerca de la Universidad – Universidad Austral (official)",
+        "url": "https://www.austral.edu.ar/quienes-somos/",
+        "type": "official"
+      },
+      {
+        "title": "Autoridades – Universidad Austral (official)",
+        "url": "https://www.austral.edu.ar/autoridades/",
+        "type": "official"
+      },
+      {
+        "title": "Rankings y acreditaciones – Universidad Austral (official)",
+        "url": "https://www.austral.edu.ar/ranking/",
+        "type": "official"
+      },
+      {
+        "title": "Contacto – Universidad Austral (official)",
+        "url": "https://www.austral.edu.ar/contacto/",
+        "type": "official"
+      },
+      {
+        "title": "Sistema de Bibliotecas – Universidad Austral (official)",
+        "url": "https://www.austral.edu.ar/biblioteca/",
+        "type": "official"
+      },
+      {
+        "title": "Residencias y Centro de Formación – Universidad Austral (official)",
+        "url": "https://www.austral.edu.ar/residencias-y-centro-de-formacion/",
+        "type": "official"
+      },
+      {
+        "title": "Sede CABA – Universidad Austral (official)",
+        "url": "https://www.austral.edu.ar/sede-caba",
+        "type": "official"
+      },
+      {
+        "title": "Austral University (Argentina) – Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Austral_University_(Argentina)",
+        "type": "third-party"
+      }
+    ],
+    "key_highlights": [
+      "#1 university in Argentina in the Times Higher Education World University Rankings 2026 (2nd consecutive year)",
+      "#1 private university in Argentina and ranked among the top 25 universities in Latin America",
+      "IAE Business School holds 'triple crown' accreditation (AACSB, EQUIS, AMBA) — held by only ~1% of business schools worldwide",
+      "Owns and operates the Hospital Universitario Austral, Argentina's first hospital certified as an 'Academic Hospital' by Joint Commission International",
+      "3,000+ students (undergraduate) and over 1,200 professors as of 2019",
+      "First private Argentine university to achieve full national autonomy (Decreto PEN N° 300/02, 2002)",
+      "Multiple seats: Campus Pilar, Buenos Aires City (CABA), and Rosario"
+    ],
+    "vision_mission": {
+      "vision": "Ser reconocidos en Latinoamérica por la calidad en la generación y transferencia de conocimientos, comprometidos con el crecimiento de las personas y el progreso de la sociedad.",
+      "mission": "La Universidad Austral se propone servir a la sociedad a través de la búsqueda de la verdad, mediante el desarrollo y transmisión del conocimiento, la formación en las virtudes y la atención de cada persona según su destino trascendente, ejerciendo un liderazgo intelectual, profesional, social y público.",
+      "motto_or_vision": "Studiorum australis universitas"
+    },
+    "executive_leadership": {
+      "governing_body_or_trust": "ACES (Asociación Civil de Estudios Superiores) — Junta Directiva de ACES para la Universidad; Comisión Directiva de ACES",
+      "chancellor_or_chairperson": "Juan Cianciardo (Presidente, Junta Directiva de ACES); Adolfo Alberto López Rouger (Presidente, Comisión Directiva de ACES)",
+      "vice_chancellor_or_principal": "Mag. Julián Esteban Rodríguez (Rector)",
+      "key_officials": [
+        {
+          "designation": "Rector",
+          "name": "Mag. Julián Esteban Rodríguez"
+        },
+        {
+          "designation": "Vicerrectora de Asuntos Académicos",
+          "name": "Dra. Lourdes Perea Muñoz"
+        },
+        {
+          "designation": "Vicerrectora de Alumnos y Extensión",
+          "name": "Dra. Lorena Bolzon"
+        },
+        {
+          "designation": "Vicerrector de Investigación",
+          "name": "Dr. Juan Bautista Etcheverry"
+        },
+        {
+          "designation": "Vicerrector de Asuntos Económicos",
+          "name": "Ing. Pablo De Lazzari"
+        },
+        {
+          "designation": "Vicerrectora de Vinculación",
+          "name": "Mag. Ana E. Galiano"
+        },
+        {
+          "designation": "Secretario General",
+          "name": "Dr. Luis García Ghezzi"
+        },
+        {
+          "designation": "Decano, Facultad de Ciencias Biomédicas",
+          "name": "Dr. Guillermo Mazzolini"
+        },
+        {
+          "designation": "Decana, Facultad de Comunicación",
+          "name": "Dra. Marcela Pizarro"
+        },
+        {
+          "designation": "Decana, Facultad de Ciencias Empresariales (Pilar)",
+          "name": "Dra. Dolores del Río"
+        },
+        {
+          "designation": "Decano, Facultad de Derecho",
+          "name": "Abg. y Lic. Gabriel M. Astarloa"
+        },
+        {
+          "designation": "Decano, Facultad de Ingeniería",
+          "name": "Ing. Emilio López Gabeiras"
+        },
+        {
+          "designation": "Decano, Escuela de Educación",
+          "name": "Dr. Santiago Bellomo"
+        },
+        {
+          "designation": "Decana, Instituto de Ciencias para la Familia",
+          "name": "Dra. María Dolores Dimier de Vicente"
+        },
+        {
+          "designation": "Directora, Instituto de Filosofía",
+          "name": "Dra. Claudia Vanney"
+        },
+        {
+          "designation": "Decana, IAE Business School",
+          "name": "Dra. Carolina Dams"
+        },
+        {
+          "designation": "Decana Sede Rosario",
+          "name": "Esp. María Laura Rodríguez De Sanctis"
+        },
+        {
+          "designation": "Director General, Hospital Universitario Austral",
+          "name": "Mag. Rafael Aragón"
+        }
+      ]
+    }
+  }
+}

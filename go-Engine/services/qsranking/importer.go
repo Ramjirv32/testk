@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -19,6 +18,11 @@ import (
 )
 
 type rankingFile struct {
+	// Year is written by the scraper. The import must store rows under the
+	// edition the run produced (current+1 / schedule), never under whatever
+	// "current" happens to be when the import executes.
+	Year         int                 `json:"year"`
+	Dataset      string              `json:"dataset"`
 	Universities []rankingUniversity `json:"universities"`
 }
 
@@ -38,11 +42,20 @@ type rankingUniversity struct {
 var firstNumber = regexp.MustCompile(`\d+`)
 
 func ImportDefaultRankings(ctx context.Context) (int, error) {
-	projectRoot, err := findProjectRoot()
+	moduleDir, err := FindQSModuleDir()
 	if err != nil {
 		return 0, err
 	}
-	path := filepath.Join(projectRoot, "browseros_academic", "results", "portals", "qs", "qs_rankings.json")
+	path := latestQSArtifactPath(moduleDir, "qs-qsranking.json")
+	if path == "" {
+		// Fresh container: the artifact may only exist in object storage.
+		if stored, _, err := LatestQSArtifactFromStorage(ctx, "qs-qsranking.json"); err == nil {
+			path = stored
+		}
+	}
+	if path == "" {
+		return 0, fmt.Errorf("no qs-qsranking.json artifact found under %s/<year>/", moduleDir)
+	}
 	return ImportRankingsFile(ctx, path)
 }
 
@@ -57,7 +70,10 @@ func ImportRankingsFile(ctx context.Context, path string) (int, error) {
 	}
 
 	now := time.Now().UTC()
-	edition := currentQSEdition(now)
+	edition := payload.Year
+	if edition < 2000 {
+		edition = currentQSEdition(now)
+	}
 	models := make([]mongo.WriteModel, 0, len(payload.Universities))
 	for _, university := range payload.Universities {
 		university.Rank = strings.TrimSpace(university.Rank)
@@ -173,4 +189,60 @@ func countryFromLocation(location string) string {
 		return strings.TrimSpace(campusSuffixPattern.ReplaceAllString(country, ""))
 	}
 	return ""
+}
+
+// NormalizeRankingRow fills the derived fields the public list and filters
+// rely on. Admin JSON imports used to copy raw rows verbatim, which left
+// rank_order=0 (name-sorted lists), inner_url empty (dead links) and country
+// blank (empty country filter).
+func NormalizeRankingRow(row bson.M, name string, year int) {
+	name = strings.TrimSpace(name)
+	row["name"] = name
+	row["ranking_year"] = year
+
+	inner, _ := row["inner_url"].(string)
+	if strings.TrimSpace(inner) == "" {
+		if u, ok := row["url"].(string); ok {
+			inner = u
+		}
+	}
+	inner = strings.TrimSpace(inner)
+	row["inner_url"] = inner
+
+	logo, _ := row["logo_url"].(string)
+	if strings.TrimSpace(logo) == "" {
+		if l, ok := row["logo"].(string); ok {
+			logo = l
+		}
+	}
+	row["logo_url"] = strings.TrimSpace(logo)
+
+	key := strings.ToLower(inner)
+	if key == "" {
+		key = strings.ToLower(strings.Join(strings.Fields(name), " "))
+	}
+	row["key"] = key
+
+	rank := strings.TrimSpace(fmt.Sprint(row["rank"]))
+	row["rank"] = rank
+	if _, ok := row["rank_order"]; !ok || fmt.Sprint(row["rank_order"]) == "0" || fmt.Sprint(row["rank_order"]) == "<nil>" {
+		row["rank_order"] = rankOrder(rank)
+	}
+	score := strings.TrimSpace(fmt.Sprint(row["score"]))
+	if score == "<nil>" {
+		score = ""
+	}
+	row["score"] = score
+	if _, ok := row["score_number"]; !ok || fmt.Sprint(row["score_number"]) == "0" {
+		row["score_number"] = scoreNumber(score)
+	}
+	if c, _ := row["country"].(string); strings.TrimSpace(c) == "" {
+		loc, _ := row["location"].(string)
+		row["country"] = countryFromLocation(loc)
+	}
+	row["tied"] = strings.HasPrefix(rank, "=")
+	row["is_qs_ranked"] = regexp.MustCompile(`\d`).MatchString(rank)
+	if _, ok := row["source"]; !ok {
+		row["source"] = "QS"
+	}
 }

@@ -288,9 +288,13 @@ text-align: left;
 }
 
 #progressbar {
+margin-top: 12px;
 margin-bottom: 20px;
-overflow: hidden;
-color: lightgrey
+color: lightgrey;
+/* flex instead of float+16%: the wizard grew to 7 steps and the fixed
+   width wrapped step 7 onto a second line. */
+display: flex;
+padding-left: 0;
 }
 
 #progressbar .active {
@@ -300,10 +304,11 @@ color: #9a3197
 #progressbar li {
 list-style-type: none;
 font-size: 15px;
-width: 16%;
-float: left;
+flex: 1 1 0;
+min-width: 0;
 position: relative;
-font-weight: 400
+font-weight: 400;
+text-align: center
 }
 
 #progressbar #account:before {

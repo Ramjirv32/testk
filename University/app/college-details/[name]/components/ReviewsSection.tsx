@@ -37,6 +37,18 @@ export default function ReviewsSection({
   },
   reviews = [],
 }: ReviewsSectionProps) {
+  // Without real review data, rendering the default 4.6/5 score would be a
+  // fabrication presented as "verified feedback". Show the honest empty state.
+  if (!reviews || reviews.length === 0) {
+    return (
+      <div className="reviews-section" style={{ marginTop: '2rem' }}>
+        <div style={{ background: '#f8fafc', border: '1px dashed #cbd5e1', borderRadius: '12px', padding: '2rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>Student Reviews & Ratings</h2>
+          <p style={{ color: '#64748b', margin: 0 }}>No verified reviews are available for {collegeName} yet.</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="reviews-section" style={{ marginTop: '2rem' }}>
       {/* Header & Overall Ratings */}

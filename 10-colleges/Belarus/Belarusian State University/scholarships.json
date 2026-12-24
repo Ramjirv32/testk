@@ -1,0 +1,116 @@
+{
+  "university": "Belarusian State University",
+  "country": "Belarus",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 7,
+  "scholarships": [
+    [
+      "Belarus Government Grant to Study (State Grant for Foreign Citizens)",
+      "UG/PG/PhD",
+      "government",
+      "Full tuition fee waiver at the assigned public university + monthly state stipend + dormitory at the same subsidized rate as Belarusian citizens; optional preparatory Russian/Belarusian language year; travel, meals, health insurance, visa and migration registration are self-funded; stipend amount not published",
+      "Non-Belarusian citizens of any nationality; completed secondary education (UG) or relevant prior degree (PG/PhD); medical certificate of fitness for chosen field plus HIV-negative certificate; Russian/Belarusian proficiency or willingness to complete a preparatory language year; motivation statement naming specialty and institution; valid passport; no serious criminal record. Places allocated by field via annual Ministry quota and bilateral education agreements; selection is via Belarusian embassy, followed by university interview (in person or video). Students already studying self-funded in Belarus can apply via their university's international office. Can be used at BSU subject to the per-faculty/specialty quota.",
+      "Documents to the Belarusian embassy by around 20 February (exact date set by each embassy); embassy forwards list to Ministry by ~15 March; university interviews by ~15 June; Ministry approves final list by ~20 June; academic year starts September. Confirm exact date with the embassy covering your country for the 2027 intake.",
+      "international",
+      "http://studyinby.com/en/how-to-proceed/grant-to-study/"
+    ],
+    [
+      "Presidential Scholarship for University Students (Special Fund for Social Support of Talented Students, Decree No. 398)",
+      "UG",
+      "merit",
+      "Monthly presidential scholarship paid for one semester, awarded in addition to the regular university scholarship; awarded twice a year (200 university students and cadets)",
+      "University students and cadets of military schools of Belarus; awarded for academic excellence throughout study, significant achievements in research and creative work, and exemplary conduct; awarded twice a year by the council of the President's Special Fund after reviewing proposals submitted by each higher education institution's council. Primarily aimed at Belarusian students; international students on grant-basis may be eligible under standard rules.",
+      "Awarded twice a year (rolling/annual cycle via university council nomination); no fixed public deadline",
+      "domestic",
+      "https://president.gov.by/en/president/molodjozhi/podderzhka/stipendii"
+    ],
+    [
+      "Presidential Scholarship for Postgraduate (PhD) Students",
+      "PhD",
+      "PhD stipend",
+      "Monthly presidential stipend paid for one calendar year as a stimulus for creative and R&D work; amount increased to Br600 per month from 2026 (100 postgraduate students of universities and military schools)",
+      "Postgraduate (aspirantura) students of universities and military schools of Belarus; awarded via an annual open three-stage contest, final selection by a special commission for the distribution of presidential scholarships to postgraduate students; financial stimulus for creative work, R&D and practical application of research results.",
+      "Annual competitive cycle (three-stage open contest); no fixed public deadline",
+      "domestic",
+      "https://president.gov.by/en/president/molodjozhi/podderzhka/stipendii"
+    ],
+    [
+      "State Academic Scholarship (increased for high-achieving students in technical specialties)",
+      "UG/PG/PhD",
+      "merit",
+      "Monthly state academic scholarship; for students with grades 9-10 in technical specialties, rate increased to Br390 per semester at BSU from 1 February 2026 (2025/2026 academic year, second semester)",
+      "Students studying on a state-funded (grant) basis who meet academic-performance thresholds; awarded by the university. High-achieving students in technical specialties with grades 9-10 receive the increased rate. Mostly relevant to state-funded (grant) students, including grant-funded internationals.",
+      "Rolling / awarded each semester by the university",
+      "domestic",
+      "https://bsu.by/obrazovanie/obrazovatelnyy-protsess/pervaya-stupen-vysshego-obrazovaniya-spetsialitet/stipendii.php"
+    ],
+    [
+      "State Social Scholarship",
+      "UG/PG",
+      "need-based",
+      "Monthly state social scholarship; priority provision of dormitory accommodation for eligible categories",
+      "State-funded students from socially vulnerable categories (e.g. orphans, low-income, disability categories) as defined by Belarusian legislation; awarded by the university. Availability of dormitory for foreign students, master's and postgraduate students subject to free housing stock.",
+      "Rolling / awarded by the university per academic year",
+      "domestic",
+      "https://bsu.by/obrazovanie/obrazovatelnyy-protsess/pervaya-stupen-vysshego-obrazovaniya-spetsialitet/stipendii.php"
+    ],
+    [
+      "Rector's Grants for Thesis Defense (BSU internal incentive scheme)",
+      "PhD",
+      "PhD stipend",
+      "Up to 5 grants for doctoral theses and up to 3 grants for candidate-of-science (kandidat nauk) theses, per Rector's Regulations on Grants",
+      "BSU doctoral (doktorantura) and candidate-of-science researchers defending theses; BSU operates a developed system of incentives for defending theses under the Rector's Regulations. Confirm current terms and amounts with BSU research office.",
+      "Rolling / per BSU Rector's Regulations (no fixed public deadline)",
+      "domestic",
+      "https://bsu.by/en/nauka-i-proizvodstvo"
+    ],
+    [
+      "Named BSU Scholarships (Skorina, Sevchenko, Alferov scholarships) and Vernadsky Foundation Scholarship Program",
+      "UG/PG/PhD",
+      "merit",
+      "Named merit scholarships; Vernadsky Foundation Program example: monthly payments of 5,000 RUB (students), 9,000 RUB (postgraduates), 15,000 RUB (doctoral students) paid October-June (2021/2022 cycle reference)",
+      "Distinguished BSU undergraduates, master's and postgraduate students included in the national database of gifted youth of the Republic of Belarus; named scholarships (Skorina, Sevchenko, Alferov) repeatedly awarded to top department researchers; the Vernadsky Foundation program is implemented via the International Sakharov Environmental Institute of BSU. Verify current amounts and eligibility directly with BSU faculties.",
+      "Rolling / varies by faculty and program (Vernadsky example ran October-June)",
+      "domestic",
+      "https://iseu.bsu.by/en/2021/06/24/vernadsky-foundation-scholarship-program-for-the-2021-2022-academic-year"
+    ]
+  ],
+  "government_scholarships": [
+    "Belarus Government Grant to Study / 'grant na obuchenie' (Ministry of Education of the Republic of Belarus) - full tuition waiver, monthly stipend and subsidized dormitory for UG, PG and PhD; applied via the Belarusian embassy (annual cycle, documents due ~February 20)",
+    "Presidential Scholarship for University Students (Decree No. 398, Special Fund for Social Support of Talented Students) - semester-long monthly stipend for top students",
+    "Presidential Scholarship for Postgraduate (PhD) Students - one-year monthly stipend (Br600/month from 2026) via an annual three-stage contest",
+    "Belarus President's Special Fund for the Social Support of Gifted and Talented Youth - grants/stipends and money prizes for students and young scientists"
+  ],
+  "notes": "Most funding at BSU is aimed at domestic (Belarusian) and state-funded 'grant' students; BSU's international student pages do NOT publish institutional merit scholarships for self-paying (fee-paying) international students — a dedicated BSU review states no scholarship page exists for fee-paying foreign students. Therefore international applicants for the 2027 intake should rely primarily on the Belarus Government Grant (Ministry of Education), applied for through the Belarusian embassy (no central online portal), or on home-country/bilateral government scholarships. Domestic state stipends (academic, social), the Presidential scholarships, named BSU scholarships (Skorina, Sevchenko, Alferov) and the Rector's thesis grants apply mainly to state-funded students but grant-funded internationals may qualify under standard rules. Indicative BSU tuition for foreign citizens (2026/2027): Russian-taught bachelor's approx. USD 3,365-4,575, English-taught bachelor's about USD 5,000; master's about USD 3,250-5,800 (one MBA priced USD 9,500 for two years). Tuition is payable in Belarusian rubles at the National Bank rate. No separate institutional deadline calendar is published; confirm the embassy grant deadline (~20 February) and any faculty-specific dates for the 2027 intake. No non-English characters are included; scholarship names originally in Russian are given in English transliteration.",
+  "sources": [
+    "Tier 1 (official university): https://bsu.by/obrazovanie/obrazovatelnyy-protsess/pervaya-stupen-vysshego-obrazovaniya-spetsialitet/stipendii.php",
+    "Tier 1 (official university): https://bsu.by/en/nauka-i-proizvodstvo",
+    "Tier 1 (official university): https://ums.bsu.by/en/for-applicants/admission-en",
+    "Tier 1 (official university): https://iseu.bsu.by/en/2021/06/24/vernadsky-foundation-scholarship-program-for-the-2021-2022-academic-year",
+    "Tier 2 (government): http://studyinby.com/en/how-to-proceed/grant-to-study/ (official Study in Belarus portal, Ministry of Education)",
+    "Tier 2 (government): https://president.gov.by/en/president/molodjozhi/podderzhka/stipendii",
+    "Tier 2 (government): https://president.gov.by/en/documents/rasporazenie-no-183rp-ot-11-dekabra-2025-g",
+    "Tier 2 (government news): https://sb.by/en/procedure-for-encouraging-talented-youth-young-scientists-and-awarding-president-s-grants-updated.html",
+    "Tier 3 (aggregator): https://university.im/belarus/belarusian-state-university",
+    "Tier 3 (aggregator/independent guide): https://titansabroad.org/blog/belarus-government-scholarship-foreign-students-complete-guide",
+    "Tier 3 (aggregator): https://globalscholarships.com/institutions/belarusian-state-university"
+  ],
+  "rankings": {
+    "qs": "=533 (QS 2027, per aggregator; BSU page lists 533 without edition)",
+    "us_news": null,
+    "the": "1500+ per BSU page (2001+ for THE 2027 per aggregator; editions differ)"
+  }
+}

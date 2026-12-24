@@ -1,0 +1,425 @@
+{
+  "college_name": "Badji Mokhtar University – Annaba (Université Badji Mokhtar-Annaba, UBMA)",
+  "country": "Algeria",
+  "campus": {
+    "campus_overview": {
+      "campus_area": "Distributed across four teaching poles (pôles) in Annaba; central library 3,650 m²; university B.P.12, Annaba 23000",
+      "campus_setting": "Urban university spread across the city of Annaba in north-eastern Algeria, structured around four teaching poles with 7 faculties, 39 departments and campus facilities integrated into the urban fabric near the Mediterranean coast",
+      "green_cover_percent": null,
+      "facilities_summary": "UBMA is a large public university operating four teaching poles with 7 faculties, 39 departments and 9 common-core tracks, 199 licence/master programmes and 127 doctoral programmes. Facilities include two central libraries and seven faculty libraries, 14 student residences across the city with over 38,000 beds, university restaurants, a dedicated university transport service linking residences and institutions, sports and cultural activity programmes (including swimming, football, basketball, volleyball and a Tunisian-Algerian university half-marathon), health prevention structures in residences, 89 research laboratories, a research centre in environment, a distance-teaching centre, an intensive language teaching centre, a university publications directorate, a digital library, online courses, a WEB TV and a House of AI, plus a Green Campus programme and SDG/well-being institutional policies."
+    },
+    "key_metrics": {
+      "total_area": null,
+      "library_volumes": null,
+      "residential_beds": "More than 38,000 beds across 14 student residences",
+      "specialized_labs": "89 research laboratories; 172 ongoing research projects",
+      "bus_fleet": null
+    },
+    "academic_and_labs": [
+      {
+        "name": "Research Centre in Environment",
+        "department": "Inter-faculty research (Université Badji Mokhtar-Annaba)",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "89 Research Laboratories",
+        "department": "Across 7 faculties (Sciences, Technology, Earth Sciences, Medicine, Law & Political Science, Economics & Management, Humanities & Social Sciences)",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "School of Technology and Engineering (ENSTI)",
+        "department": "National Higher School of Technology and Engineering, Annaba",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Higher School of Management Sciences – Annaba (EPSSG)",
+        "department": "Management Sciences",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Intensive Language Teaching Centre (CEIL)",
+        "department": "Common services – Université Badji Mokhtar-Annaba",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      },
+      {
+        "name": "Distance Teaching Centre",
+        "department": "Common services – Université Badji Mokhtar-Annaba",
+        "equipment": [],
+        "capacity": 0,
+        "industry_partner": null
+      }
+    ],
+    "digital_library": {
+      "name": "Bibliothèque Centrale de l'Université Badji Mokhtar-Annaba (Central Library)",
+      "print_volumes": 0,
+      "e_journals_subscriptions": [
+        "SNDL – Système National de Documentation en Ligne"
+      ],
+      "seating_capacity": 0,
+      "timings": "Contact: Tel 00.213.38.54.91.27; central library opened September 2006",
+      "features": [
+        "Surface area 3,650 m²",
+        "Funds covering all fields of knowledge in open access (theses, periodicals, books, external loan)",
+        "Internet room for doctoral students",
+        "Group work room",
+        "Point of sale for pedagogical publications",
+        "Multiple internet-connected catalogue consultation terminals (OPAC and SNDL)",
+        "Member of RBDZ (Repertoire des Bibliothèques d'Algérie)",
+        "Contributor to CCDZ (Catalogue Collectif d'Algérie) and PNST (Portail National de Signalement des Thèses)",
+        "Digital Library (Bibliothèque Numérique UBMA)",
+        "DSpace institutional repository",
+        "Seven faculty libraries with specialized research collections under digitisation"
+      ]
+    },
+    "hostels_and_accommodation": {
+      "total_capacity": 38000,
+      "blocks": [
+        {
+          "name": "14 student residences distributed across the city of Annaba (boys' and girls' residences)",
+          "room_types": [
+            "Shared residential rooms"
+          ],
+          "ac_available": null,
+          "fee_range_per_year": "Housing is allocated by capacity; beneficiaries are students residing 50 km or more (boys) / 30 km or more (girls) from the place of enrolment",
+          "amenities": [
+            "Libraries and revision rooms",
+            "Free cyber/browser centres managed by resident students",
+            "Sports and cultural facilities and clubs",
+            "Health prevention structures",
+            "University restaurants/mess on site"
+          ]
+        }
+      ],
+      "dining_mess": {
+        "type": "University restaurants (restaurants universitaires) located within higher-education institutions and university residences; every student (external or resident) gets one meal on presentation of student/resident card",
+        "menu_system": null
+      }
+    },
+    "sports_and_fitness": [
+      {
+        "facility": "University sports programme (Activités Sportives)",
+        "type": "Organised competitive and recreational sports",
+        "specifications": "Includes national qualifying tournaments and inter-faculty competitions; hosted regional university women's basketball qualifiers",
+        "amenities": [
+          "Association football (soccer)",
+          "Basketball",
+          "Volleyball",
+          "Swimming events",
+          "Pétanque (boule)"
+        ]
+      },
+      {
+        "facility": "Tunisian-Algerian University Half-Marathon",
+        "type": "Recurring university athletics event",
+        "specifications": "Hosted the 5th edition involving Algerian and Tunisian universities",
+        "amenities": [
+          "Long-distance running route"
+        ]
+      },
+      {
+        "facility": "University sports infrastructure in residences",
+        "type": "Residential sports facilities",
+        "specifications": "Residences are equipped with infrastructure and means to create sports clubs and associations",
+        "amenities": [
+          "Sports facilities",
+          "Clubs and associations"
+        ]
+      }
+    ],
+    "transport_and_connectivity": {
+      "fleet_count": null,
+      "coverage": "University transport is a mission of the Office National des Œuvres Universitaires (ONOU); it is guaranteed for all students and ensures the link between university residences and higher-education institutions. Students pay a symbolic annual contribution.",
+      "nearest_transit": [
+        {
+          "hub": "Annaba city centre / university residences–institutions shuttle network",
+          "distance": "City-wide coverage across Annaba"
+        }
+      ]
+    },
+    "health_and_sustainability": {
+      "medical_center": "Health prevention structures (structures et moyens sanitaires) available within university residences to protect resident students; two medical certificates (general medicine and phtisiology) required per student",
+      "emergency": "Contact Vice Rectorate for Higher Graduated Training: 038871057 / vr.pedagogie@univ-annaba.dz",
+      "green_initiatives": [
+        {
+          "title": "Programme Campus Vert UBMA 2025",
+          "metric": "Institutional green campus programme document"
+        },
+        {
+          "title": "Charte verte: environmental commitments and implementation",
+          "metric": "Green charter addressing environmental engagement and implementation modalities"
+        },
+        {
+          "title": "Free access to open and green spaces",
+          "metric": "Note granting free access to open and green spaces"
+        },
+        {
+          "title": "Institutional policy against smoking / for a smoke-free environment",
+          "metric": "Institutional smoking-control policy document"
+        },
+        {
+          "title": "Institutional charter for mental health and well-being",
+          "metric": "Well-being charter document"
+        },
+        {
+          "title": "SDG / Sustainable Development alignment",
+          "metric": "University formal engagement with UN Sustainable Development Goals (ODD)"
+        }
+      ]
+    },
+    "data_sources": [
+      {
+        "title": "Université Badji Mokhtar-Annaba – Official website (home)",
+        "url": "https://www.univ-annaba.dz/",
+        "type": "official"
+      },
+      {
+        "title": "L'UBMA en Bref (The UBMA in Brief) – institutional figures and facilities",
+        "url": "https://www.univ-annaba.dz/lubma-en-bref/",
+        "type": "official"
+      },
+      {
+        "title": "Hébergement / Restauration (Accommodation / Catering)",
+        "url": "https://www.univ-annaba.dz/hebergement-restauration/",
+        "type": "official"
+      },
+      {
+        "title": "Activités Sportives (Sports Activities)",
+        "url": "https://www.univ-annaba.dz/activites-sportives/",
+        "type": "official"
+      },
+      {
+        "title": "Développement durable et ODD (Sustainable Development and SDGs)",
+        "url": "https://www.univ-annaba.dz/accueil-2/developpement-durable-et-odd/",
+        "type": "official"
+      },
+      {
+        "title": "Bibliothèque UBMA – Central Library home",
+        "url": "https://biblio.univ-annaba.dz/",
+        "type": "official"
+      },
+      {
+        "title": "Bibliothèque Centrale – Présentation (central library presentation, 3,650 m², services)",
+        "url": "https://biblio.univ-annaba.dz/?p=84",
+        "type": "official"
+      },
+      {
+        "title": "The UBMA in Brief (English version)",
+        "url": "https://www.univ-annaba.dz/en/lubma-en-bref/",
+        "type": "official"
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": null,
+        "name": "Bibliothèque Centrale (Central Library)",
+        "category": "Library",
+        "opening_hours": null,
+        "campus_location": "Université Badji Mokhtar-Annaba, B.P.12, Annaba 23000",
+        "description": "Central library opened September 2006 with an area of 3,650 m²; collects, preserves, organises and disseminates information; comprises six services (acquisitions, documentary processing, references, orientation and information, computing, readers)",
+        "services": [
+          "Acquisitions and inventory",
+          "Documentary processing",
+          "References and bibliographic research",
+          "Orientation and information",
+          "Computing service",
+          "Readers service",
+          "External loan",
+          "Internet room for doctoral students",
+          "Group work room",
+          "Point of sale for pedagogical publications"
+        ],
+        "equipment": [
+          "Internet-connected OPAC/SNDL consultation terminals",
+          "Digital library platform",
+          "DSpace repository"
+        ],
+        "source_url": "https://biblio.univ-annaba.dz/?p=84"
+      },
+      {
+        "facility_id": null,
+        "name": "Faculty Libraries (7)",
+        "category": "Library",
+        "opening_hours": null,
+        "campus_location": "Across the faculties of UBMA",
+        "description": "Seven faculty libraries with specialised research collections in the process of digitisation; includes libraries of Sciences, Law, Earth Sciences, Technology, Humanities & Social Sciences, and Economics & Management",
+        "services": [
+          "Specialised research collections",
+          "Digitisation of services"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/lubma-en-bref/"
+      },
+      {
+        "facility_id": null,
+        "name": "Student Residences (14)",
+        "category": "Accommodation",
+        "opening_hours": null,
+        "campus_location": "Distributed across the city of Annaba",
+        "description": "Fourteen student residences spread throughout the city offering a capacity of more than 38,000 beds; allocated according to capacity with distance criteria (50 km boys / 30 km girls)",
+        "services": [
+          "Housing",
+          "Libraries and revision rooms",
+          "Free cyber centres managed by residents",
+          "Sports and cultural clubs",
+          "Health prevention",
+          "University restaurants"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/hebergement-restauration/"
+      },
+      {
+        "facility_id": null,
+        "name": "University Restaurants (Catering)",
+        "category": "Dining",
+        "opening_hours": null,
+        "campus_location": "Within higher-education institutions and university residences in Annaba",
+        "description": "University restaurants provide one meal to every student (external or resident) on presentation of student or resident card",
+        "services": [
+          "Daily meal service for all students"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/hebergement-restauration/"
+      },
+      {
+        "facility_id": null,
+        "name": "University Transport Service",
+        "category": "Transport",
+        "opening_hours": null,
+        "campus_location": "Annaba city-wide",
+        "description": "University transport operated under the Office National des Œuvres Universitaires, guaranteed for all students and connecting residences with higher-education institutions; symbolic annual contribution by students",
+        "services": [
+          "Shuttle between residences and institutions"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/hebergement-restauration/"
+      },
+      {
+        "facility_id": null,
+        "name": "Research Centre in Environment",
+        "category": "Research facility",
+        "opening_hours": null,
+        "campus_location": "Université Badji Mokhtar-Annaba",
+        "description": "A dedicated research centre in environment alongside 89 research laboratories and 172 ongoing research projects",
+        "services": [
+          "Environmental research"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/lubma-en-bref/"
+      },
+      {
+        "facility_id": null,
+        "name": "Centre d'Enseignement Intensif des Langues (CEIL)",
+        "category": "Academic support",
+        "opening_hours": null,
+        "campus_location": "Université Badji Mokhtar-Annaba",
+        "description": "Intensive language teaching centre providing language instruction services",
+        "services": [
+          "Intensive language teaching"
+        ],
+        "equipment": [],
+        "source_url": "https://biblio.univ-annaba.dz/"
+      },
+      {
+        "facility_id": null,
+        "name": "Centre de Télé-enseignement / Online Courses (E-learning)",
+        "category": "Academic support",
+        "opening_hours": null,
+        "campus_location": "Université Badji Mokhtar-Annaba",
+        "description": "Distance teaching centre and online courses platform (elearning.univ-annaba.dz) supporting remote learning",
+        "services": [
+          "Online courses",
+          "Distance teaching"
+        ],
+        "equipment": [
+          "E-learning platform"
+        ],
+        "source_url": "https://www.univ-annaba.dz/"
+      },
+      {
+        "facility_id": null,
+        "name": "Direction des Publications Universitaires",
+        "category": "Publishing",
+        "opening_hours": null,
+        "campus_location": "Université Badji Mokhtar-Annaba",
+        "description": "University publications directorate; operates a sales point for pedagogical publications within the central library",
+        "services": [
+          "Publication of pedagogical works",
+          "Point of sale"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/lubma-en-bref/"
+      },
+      {
+        "facility_id": null,
+        "name": "Digital Library UBMA (Bibliothèque Numérique)",
+        "category": "Library",
+        "opening_hours": null,
+        "campus_location": "Université Badji Mokhtar-Annaba",
+        "description": "Digital library service providing online resources; DS repository and access to electronic resources including SNDL",
+        "services": [
+          "Electronic resources",
+          "Theses repository",
+          "Digital collections"
+        ],
+        "equipment": [
+          "Digital library platform",
+          "DSpace repository"
+        ],
+        "source_url": "https://biblio.univ-annaba.dz/"
+      },
+      {
+        "facility_id": null,
+        "name": "WEB TV and Maison de l'IA (House of AI)",
+        "category": "Campus services",
+        "opening_hours": null,
+        "campus_location": "Université Badji Mokhtar-Annaba",
+        "description": "University web television and House of AI as institutional digital/innovation platforms",
+        "services": [
+          "Media production",
+          "AI innovation"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/"
+      },
+      {
+        "facility_id": null,
+        "name": "School of Technology and Engineering (ENSTI) and Higher School of Management (EPSSG)",
+        "category": "Academic institution",
+        "opening_hours": null,
+        "campus_location": "Annaba",
+        "description": "National Higher School of Technology and Engineering and Higher School of Management Sciences affiliated with the university environment",
+        "services": [
+          "Engineering education",
+          "Management education"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/"
+      },
+      {
+        "facility_id": null,
+        "name": "Green Campus and Open/Green Spaces",
+        "category": "Sustainability",
+        "opening_hours": null,
+        "campus_location": "Université Badji Mokhtar-Annaba",
+        "description": "Programme Campus Vert UBMA 2025 and institutional green charter with free access to open and green spaces for the public",
+        "services": [
+          "Green campus programme",
+          "Free access to green spaces",
+          "Smoke-free environment policy"
+        ],
+        "equipment": [],
+        "source_url": "https://www.univ-annaba.dz/accueil-2/developpement-durable-et-odd/"
+      }
+    ]
+  }
+}

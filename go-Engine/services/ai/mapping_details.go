@@ -261,7 +261,7 @@ func mapStudentHistory(data map[string]interface{}, stats *models.CollegeStats) 
 			}
 		}
 	} else {
-		// Try map format (sometimes Serper returns {"2024": {...}})
+		// Try map format (sometimes the source returns {"2024": {...}})
 		ccMap := GetMap(sh, "student_count_comparison_last_3_years")
 		if len(ccMap) == 0 {
 			ccMap = GetMap(data, "student_demographics_last_3_years")
@@ -328,7 +328,7 @@ func mapStudentHistory(data map[string]interface{}, stats *models.CollegeStats) 
 		CountriesRepresented: GetStringSlice(ints, "countries_represented"),
 		InternationalPercent: GetFloat(ints, "international_percent"),
 	}
-	// Fallback for direct international student count (common in Serper)
+	// Fallback for direct international student count
 	if shd.International.TotalCount == 0 {
 		shd.International.TotalCount = int(GetFloatFromAny(sh["international_students"]))
 	}

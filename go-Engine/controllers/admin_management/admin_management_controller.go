@@ -17,6 +17,7 @@ import (
 	"gobackend/middleware"
 	"gobackend/models"
 	authsvc "gobackend/services/auth"
+	"gobackend/services/authstate"
 	"gobackend/services/messaging"
 	"gobackend/utils"
 
@@ -240,6 +241,9 @@ func PatchAdmin(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 	defer cancel()
 	_, err := config.UserCollection.UpdateOne(ctx, bson.M{"_id": admin.ID, "role": "admin"}, bson.M{"$set": updates, "$inc": bson.M{"authVersion": 1}})
+	if err == nil {
+		authstate.Invalidate(ctx, admin.ID)
+	}
 	if err != nil {
 		if mongo.IsDuplicateKeyError(err) {
 			utils.RespondJSON(w, http.StatusConflict, map[string]string{"error": "An account with this email already exists"})
@@ -384,6 +388,9 @@ func updateAdmin(w http.ResponseWriter, r *http.Request, id string, fields bson.
 	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 	defer cancel()
 	result, err := config.UserCollection.UpdateOne(ctx, bson.M{"_id": id, "role": "admin"}, bson.M{"$set": fields, "$inc": bson.M{"authVersion": 1}})
+	if err == nil {
+		authstate.Invalidate(ctx, id)
+	}
 	if err != nil {
 		respondInternalError(w, "Failed to update administrator", err)
 		return err

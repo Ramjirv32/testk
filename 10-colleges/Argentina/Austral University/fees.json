@@ -1,0 +1,162 @@
+{
+  "college_name": "Austral University (Universidad Austral)",
+  "country": "Argentina",
+  "fees": {
+    "UG": {
+      "per_year": null,
+      "domestic_per_year": null,
+      "international_per_year": null,
+      "total_course": null,
+      "currency": "ARS",
+      "breakdown": [
+        {
+          "category": "Program type",
+          "amount": "Carreras de Grado (undergraduate degrees), Campus Pilar / CABA / Rosario"
+        },
+        {
+          "category": "Fee model",
+          "amount": "Matrícula (enrollment fee) + monthly cuotas (installments), adjustable"
+        },
+        {
+          "category": "Fee disclosure",
+          "amount": "Tuition amounts not published publicly; provided via admissions upon inquiry (info@austral.edu.ar)"
+        },
+        {
+          "category": "Typical duration",
+          "amount": "4-6 years depending on program (e.g., Medicina 6 years)"
+        },
+        {
+          "category": "Scholarships available",
+          "amount": "Beca a la Excelencia Académica (60%), Beca Austral (up to 100%), Beca al Mérito Académico (30%), Beca Impulso (30%), Beca Federal (20%), sibling discounts (10%/25%/50%)"
+        }
+      ]
+    },
+    "PG": {
+      "per_year": null,
+      "domestic_per_year": null,
+      "international_per_year": null,
+      "total_course": null,
+      "currency": "ARS",
+      "breakdown": [
+        {
+          "category": "Program type",
+          "amount": "Posgrados: Maestrías, Especializaciones, Diplomaturas, MBA (via IAE Business School)"
+        },
+        {
+          "category": "Fee model",
+          "amount": "Matrícula de inscripción + arancel paid in cuotas; dual pricing in ARS and USD"
+        },
+        {
+          "category": "Verified example (Programa en Business Experimentation, Facultad de Ingeniería)",
+          "amount": "Matrícula de inscripción ARS 7,600 / USD 32 (non-refundable)"
+        },
+        {
+          "category": "Verified example (Programa en Business Experimentation)",
+          "amount": "Arancel: 3 cuotas de ARS 48,133 (15% off early enrollment = ARS 40,914) or 3 cuotas de USD 201 (15% off = USD 171)"
+        },
+        {
+          "category": "Tax note",
+          "amount": "La Universidad es agente de percepción de Ingresos Brutos"
+        }
+      ]
+    },
+    "PhD": {
+      "per_year": null,
+      "domestic_per_year": null,
+      "international_per_year": null,
+      "total_course": null,
+      "currency": "ARS",
+      "breakdown": [
+        {
+          "category": "Program type",
+          "amount": "Doctorados (e.g., Doctorado en Dirección de Empresas via IAE; Doctorado en Ciencias Biomédicas; MD-PhD)"
+        },
+        {
+          "category": "Fee disclosure",
+          "amount": "Doctoral tuition amounts not published publicly; provided via individual faculty admissions offices"
+        },
+        {
+          "category": "Notes",
+          "amount": "Some doctoral programs (e.g., IAE PhD) are full-time research programs with funding/stipends; MD-PhD integrates Medicine and Doctorado en Ciencias Biomédicas"
+        }
+      ]
+    },
+    "hostel_per_year": null,
+    "ug_yearly_min": null,
+    "ug_yearly_max": null,
+    "pg_yearly_min": null,
+    "pg_yearly_max": null
+  },
+  "fees_by_year": [
+    {
+      "year": 2026,
+      "program_type": "UG (Carreras de Grado, Campus Pilar/CABA/Rosario)",
+      "per_year_local": null,
+      "total_course_local": null,
+      "hostel_per_year_local": null,
+      "currency": "ARS"
+    },
+    {
+      "year": 2026,
+      "program_type": "PG (Posgrados: Maestrías/Especializaciones/Diplomaturas)",
+      "per_year_local": null,
+      "total_course_local": null,
+      "hostel_per_year_local": null,
+      "currency": "ARS"
+    },
+    {
+      "year": 2026,
+      "program_type": "PhD (Doctorados)",
+      "per_year_local": null,
+      "total_course_local": null,
+      "hostel_per_year_local": null,
+      "currency": "ARS"
+    },
+    {
+      "year": 2026,
+      "program_type": "PG Program (Programa en Business Experimentation, non-degree, official published arancel)",
+      "per_year_local": "ARS 144,399 (3 x ARS 48,133) or USD 603 (3 x USD 201); early-enrollment 15% off = ARS 122,742 / USD 513",
+      "total_course_local": "ARS 144,399 (incl. matrícula ARS 7,600) or USD 603 (incl. matrícula USD 32)",
+      "hostel_per_year_local": null,
+      "currency": "ARS"
+    }
+  ],
+  "fees_note": "Universidad Austral is a private Argentine university and does NOT publish its undergraduate, postgraduate, or doctoral tuition rates publicly. Tuition is structured as a non-refundable matrícula de inscripción plus adjustable monthly cuotas (installments), billed in Argentine Pesos (ARS), with some national and international programs also quoted in US Dollars (USD). Prospective students must request the current fee schedule directly from the admissions/finance office (Grado: info@austral.edu.ar). The only officially published fee figures found are for a short non-degree postgraduate program (Programa en Business Experimentation, Facultad de Ingeniería): matrícula ARS 7,600 / USD 32 and arancel of 3 monthly installments of ARS 48,133 (or USD 201), with a 15% early-enrollment discount. Hostel costs are not published; the university operates Residencia Universitaria Altamira (Campus Pilar, 40 female students capacity), with pricing provided on inquiry (resialtamira@gmail.com). Extensive scholarship and discount programs are offered (up to 100% of tuition). No government portal (e.g., Argentina's Secretaría de Políticas Universitarias) publishes fixed tuition amounts for private universities, as each institution sets its own aranceles under Argentine higher-education law.",
+  "data_sources": [
+    {
+      "title": "Universidad Austral – Official Site (Admisiones / Carreras de Grado)",
+      "url": "https://www.austral.edu.ar/admisiones/",
+      "type": "official"
+    },
+    {
+      "title": "Universidad Austral – Official Site (Posgrados)",
+      "url": "https://www.austral.edu.ar/posgrado/",
+      "type": "official"
+    },
+    {
+      "title": "Universidad Austral – Facultad de Ciencias Biomédicas, Medicina (scholarships & program fees info)",
+      "url": "https://www.austral.edu.ar/carreras-de-grado/cienciasbiomedicas/medicina/",
+      "type": "official"
+    },
+    {
+      "title": "Universidad Austral – Residencias (Residencia Universitaria Altamira)",
+      "url": "https://www.austral.edu.ar/residencias-y-centro-de-formacion/",
+      "type": "official"
+    },
+    {
+      "title": "Universidad Austral – Aranceles: Programa en Business Experimentation (published fee schedule)",
+      "url": "https://www.austral.edu.ar/ingenieria-posgrados/programas/programa-en-business-experimentation/",
+      "type": "official"
+    },
+    {
+      "title": "Universidad Austral – Becas (scholarships and discounts)",
+      "url": "https://www.austral.edu.ar/admisiones/becas/",
+      "type": "official"
+    },
+    {
+      "title": "IAE Business School (Universidad Austral) – Programs & PhD",
+      "url": "https://www.iae.edu.ar/programas/",
+      "type": "official"
+    }
+  ]
+}

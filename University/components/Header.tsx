@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
+import CurrencySelector from '@/components/CurrencySelector';
 
 export default function Header() {
   const router = useRouter();
@@ -33,7 +34,7 @@ export default function Header() {
   }, []);
 
   const handleLogout = () => {
-    logout();
+    void logout();
   };
 
   const handleLoginClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -134,8 +135,8 @@ export default function Header() {
 
         <nav className="navbar navbar-expand-lg navbar-light bg-light">
           <div className="container-fluid mobile_nav_container">
-            <Link className="navbar-brand" href="/">
-              <img src="/images/trulogo2.png" alt="TRU Logo" />
+            <Link prefetch={false} className="navbar-brand" href="/">
+              <img src="/images/trulogo2.webp" alt="TRU Logo" width={1000} height={352} fetchPriority="high" />
             </Link>
             <button
               className="navbar-toggler"
@@ -166,7 +167,7 @@ export default function Header() {
                   <ul className="dropdown-menu" aria-labelledby="navbarDropdown1">
                     <li><a className="dropdown-item" href="/ranking">TRU Ranking</a></li>
                     <li><a className="dropdown-item" href="/">TRU Connect</a></li>
-                    <li><a className="dropdown-item" href="/find_your_fit">TRU AI</a></li>
+                    <li><a className="dropdown-item" href="/tru-ai">TRU AI</a></li>
                   </ul>
                 </li>
 
@@ -221,6 +222,8 @@ export default function Header() {
                 </li>
               </ul>
             </div>
+
+            <CurrencySelector />
 
             {user ? (
               <div className="dropdown login_button ml-3" id="login-button">
@@ -298,16 +301,16 @@ export default function Header() {
             ) : (
               <div className="d-flex align-items-center justify-content-end" style={{ marginLeft: '10px' }}>
                 <div className="mobile_login">
-                  <Link href="/login" onClick={handleLoginClick}>
+                  <Link prefetch={false} href="/login" onClick={handleLoginClick}>
                     <img src="/images/login-white.png" alt="Login" className="ml-3" />
                   </Link>
                 </div>
                 <div className="login_button">
                   <button className="btn">
-                    <Link href="/login" onClick={handleLoginClick}>Login</Link>
+                    <Link prefetch={false} href="/login" onClick={handleLoginClick}>Login</Link>
                   </button>
                   <button className="btn signup-btn">
-                    <Link href="/signup" onClick={handleSignupClick}>Signup</Link>
+                    <Link prefetch={false} href="/signup" onClick={handleSignupClick}>Signup</Link>
                   </button>
                 </div>
               </div>

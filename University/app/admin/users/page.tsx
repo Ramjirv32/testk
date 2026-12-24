@@ -1,18 +1,24 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
+import AdminPagination from '@/components/admin/AdminPagination';
 import { useAdminWebSocket } from '@/hooks/useAdminWebSocket';
 import { API_URL } from '@/lib/config';
 import { safeApiErrorMessage } from '@/lib/fetch-wrapper';
 
 interface User {
     _id: string;
+    name?: string;
     email: string;
     role: string;
+    adminType?: string;
+    phone?: string;
     is_verified: boolean;
+    disabled?: boolean;
+    isActive?: boolean;
     created_at: string;
     last_login?: string;
 }
@@ -23,7 +29,7 @@ interface Toast {
 }
 
 export default function UsersPage() {
-    const { user, token, isAdmin, isLoading: authLoading } = useAuth();
+    const { user, token, canAccessAdmin, isLoading: authLoading } = useAuth();
     const router = useRouter();
     const [users, setUsers] = useState<User[]>([]);
     const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
@@ -34,26 +40,50 @@ export default function UsersPage() {
     const [filterRole, setFilterRole] = useState('All');
     const [filterVerified, setFilterVerified] = useState('All');
     const [toast, setToast] = useState<Toast | null>(null);
+    const [page, setPage] = useState(1);
+    const [total, setTotal] = useState(0);
+    const [totalPages, setTotalPages] = useState(1);
+
+    // Deleting/actioning the last row of the last page can leave a page past
+    // the end; step back instead of showing "Page 2 of 1".
+    useEffect(() => {
+        if (page > totalPages) setPage(totalPages);
+    }, [page, totalPages]);
+    const pageSize = 20;
+
+    const [editUser, setEditUser] = useState<User | null>(null);
+    const [busy, setBusy] = useState(false);
+    const [tempPassword, setTempPassword] = useState<{ email: string; password: string; emailSent: boolean } | null>(null);
+
+    // WS events are debounced: a registration burst used to trigger one full
+    // list refetch per event. The ref holds the latest fetchUsers.
+    const fetchUsersRef = useRef<() => void>(() => {});
+    const wsReloadTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const scheduleReload = () => {
+        if (wsReloadTimer.current) clearTimeout(wsReloadTimer.current);
+        wsReloadTimer.current = setTimeout(() => void fetchUsersRef.current(), 1500);
+    };
 
     useAdminWebSocket({
+        token,
         onUserCreated: (data) => {
             showToast(`New user registered: ${data.email}`, 'info');
-            fetchUsers();
+            scheduleReload();
         },
         onUserDeleted: (data) => {
             showToast(`User ${data.email} was deleted`, 'info');
-            fetchUsers();
+            scheduleReload();
         },
     });
 
     useEffect(() => {
-        if (!authLoading && (!user || !isAdmin())) {
+        if (!authLoading && (!user || !canAccessAdmin())) {
             router.push('/login');
         }
-    }, [user, authLoading, isAdmin, router]);
+    }, [user, authLoading, canAccessAdmin, router]);
 
     useEffect(() => {
-        if (token && isAdmin()) {
+        if (token && canAccessAdmin()) {
             fetchUsers();
         }
     }, [token]);
@@ -66,25 +96,14 @@ export default function UsersPage() {
     }, [toast]);
 
     useEffect(() => {
-        let filtered = users;
+        // The server already applies search/role/verified + paging, so the
+        // visible rows are exactly what came back for this page.
+        setFilteredUsers(users);
+    }, [users]);
 
-        if (searchQuery) {
-            filtered = filtered.filter(u =>
-                u.email.toLowerCase().includes(searchQuery.toLowerCase())
-            );
-        }
-
-        if (filterRole !== 'All') {
-            filtered = filtered.filter(u => u.role === filterRole);
-        }
-
-        if (filterVerified !== 'All') {
-            const isVerified = filterVerified === 'Verified';
-            filtered = filtered.filter(u => u.is_verified === isVerified);
-        }
-
-        setFilteredUsers(filtered);
-    }, [searchQuery, filterRole, filterVerified, users]);
+    useEffect(() => {
+        setPage(1);
+    }, [searchQuery, filterRole, filterVerified]);
 
     const showToast = (message: string, type: 'success' | 'error' | 'info') => {
         setToast({ message, type });
@@ -94,10 +113,16 @@ export default function UsersPage() {
         setLoading(true);
         setLoadError('');
         try {
-            const response = await fetch(`${API_URL}/api/admin/users`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+            const qs = new URLSearchParams();
+            if (searchQuery.trim()) qs.set('q', searchQuery.trim());
+            if (filterRole !== 'All') qs.set('role', filterRole);
+            if (filterVerified !== 'All') qs.set('verified', filterVerified === 'Verified' ? 'true' : 'false');
+            qs.set('page', String(page));
+            qs.set('limit', String(pageSize));
+
+            const response = await fetch(`${API_URL}/api/admin/users?${qs.toString()}`, {
+                credentials: 'include',
+                headers: {},
             });
 
             if (!response.ok) {
@@ -106,37 +131,120 @@ export default function UsersPage() {
                 const data = await response.json();
                 setUsers(data.users || []);
                 setFilteredUsers(data.users || []);
+                setTotal(Number(data.total) || 0);
+                setTotalPages(Math.max(1, Number(data.totalPages) || 1));
             }
         } catch {
             setLoadError('Could not load users. Please check your connection and try again.');
         } finally {
             setLoading(false);
         }
+    }
+    fetchUsersRef.current = fetchUsers;
+
+    useEffect(() => {
+        const t = setTimeout(() => void fetchUsersRef.current(), 300);
+        return () => clearTimeout(t);
+    }, [searchQuery, filterRole, filterVerified, page]);
+
+    const saveUser = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!editUser) return;
+        const fd = new FormData(e.currentTarget);
+        setBusy(true);
+        try {
+            const res = await fetch(`${API_URL}/api/admin/users/${encodeURIComponent(editUser.email)}`, {
+                method: 'PUT',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: String(fd.get('name') || ''),
+                    email: String(fd.get('email') || ''),
+                    role: String(fd.get('role') || ''),
+                    verified: fd.get('verified') === 'on',
+                    is_active: fd.get('is_active') === 'on',
+                }),
+            });
+            const body = await res.json().catch(() => null);
+            if (!res.ok) {
+                showToast(body?.error || safeApiErrorMessage(res.status), 'error');
+                return;
+            }
+            showToast('User updated.', 'success');
+            setEditUser(null);
+            fetchUsers();
+        } catch {
+            showToast('Could not update the user.', 'error');
+        } finally {
+            setBusy(false);
+        }
     };
 
-    const handleDeleteUser = async (email: string) => {
-        if (email === user?.email) {
+    const patchUser = async (email: string, path: string, body: Record<string, unknown>, message: string) => {
+        setBusy(true);
+        try {
+            const res = await fetch(`${API_URL}/api/admin/users/${encodeURIComponent(email)}${path}`, {
+                method: 'PATCH',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+            });
+            const payload = await res.json().catch(() => null);
+            if (!res.ok) {
+                showToast(payload?.error || safeApiErrorMessage(res.status), 'error');
+                return;
+            }
+            showToast(message, 'success');
+            fetchUsers();
+        } catch {
+            showToast('Could not update the user.', 'error');
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const resetUserPassword = async (email: string) => {
+        if (!confirm(`Generate a temporary password for ${email}?`)) return;
+        setBusy(true);
+        try {
+            const res = await fetch(`${API_URL}/api/admin/users/${encodeURIComponent(email)}/reset-password`, {
+                method: 'POST',
+                credentials: 'include',
+            });
+            const body = await res.json().catch(() => null);
+            if (!res.ok) {
+                showToast(body?.error || safeApiErrorMessage(res.status), 'error');
+                return;
+            }
+            setTempPassword({ email, password: body?.temporary_password || '', emailSent: Boolean(body?.email_sent) });
+            showToast(body?.message || 'Temporary password generated.', body?.email_sent ? 'success' : 'info');
+        } catch {
+            showToast('Could not reset the password.', 'error');
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const handleDeleteUser = async (email: string) => {        if (email === user?.email) {
             showToast('Cannot delete your own account!', 'error');
             return;
         }
 
-        if (!confirm(`Delete user "${email}"? This action cannot be undone.`)) {
+        if (!confirm(`Delete user "${email}"? Students are archived (records kept); admin accounts are permanently deleted.`)) {
             return;
         }
 
         setDeleteLoading(email);
         try {
             const response = await fetch(`${API_URL}/api/admin/users/${encodeURIComponent(email)}`, {
+                credentials: 'include',
                 method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {
                 showToast(`User ${email} deleted successfully!`, 'success');
                 fetchUsers();
-                window.location.reload();
             } else {
                 showToast(safeApiErrorMessage(response.status), 'error');
             }
@@ -147,7 +255,7 @@ export default function UsersPage() {
         }
     };
 
-    if (authLoading || loading) {
+    if (authLoading || (loading && users.length === 0)) {
         return (
             <AdminLayout>
                 <div className="text-center py-5">
@@ -160,17 +268,31 @@ export default function UsersPage() {
         );
     }
 
-    if (!user || !isAdmin()) {
+    if (!user || !canAccessAdmin()) {
         return null;
     }
 
-    const uniqueRoles = ['All', ...Array.from(new Set(users.map(u => u.role)))];
+    const uniqueRoles = ['All', 'user', 'admin'];
+
+    const exportCSV = () => {
+        const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const header = ['Name', 'Email', 'Role', 'Verified', 'Disabled', 'Registered', 'Last login'];
+        const lines = users.map((u) => [
+            u.name, u.email, u.role, u.is_verified ? 'Yes' : 'No', u.disabled ? 'Yes' : 'No', u.created_at, u.last_login,
+        ].map(esc).join(','));
+        const blob = new Blob([[header.map(esc).join(','), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `users-page-${page}.csv`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+    };
 
     return (
         <AdminLayout>
             {}
             <div className="mb-4">
-                <div className="d-flex justify-content-between align-items-center mb-3">
+                <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                     <div>
                         <h3 className="mb-1" style={{ color: '#070642', fontWeight: '700', fontSize: '24px' }}>
                             <i className="fas fa-users me-2"></i>
@@ -196,6 +318,15 @@ export default function UsersPage() {
                     >
                         <i className="fas fa-sync-alt me-2"></i>
                         Refresh
+                    </button>
+                    <button
+                        onClick={exportCSV}
+                        disabled={loading || users.length === 0}
+                        className="btn btn-sm btn-outline-secondary ms-2"
+                        style={{ padding: '8px 16px', borderRadius: '6px', fontSize: '13px' }}
+                    >
+                        <i className="fas fa-download me-2"></i>
+                        Export page
                     </button>
                 </div>
 
@@ -266,7 +397,7 @@ export default function UsersPage() {
                             </div>
                             <div className="col-md-3 text-end">
                                 <span className="text-muted" style={{ fontSize: '13px' }}>
-                                    {filteredUsers.length} of {users.length} users
+                                    {total} user{total === 1 ? '' : 's'}
                                 </span>
                             </div>
                         </div>
@@ -314,6 +445,7 @@ export default function UsersPage() {
                                                     }}>You</span>
                                                 )}
                                             </div>
+                                            {u.name && <div className="text-muted" style={{ fontSize: 11 }}>{u.name}</div>}
                                         </td>
                                         <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
                                             <span className="badge" style={{
@@ -329,6 +461,11 @@ export default function UsersPage() {
                                             </span>
                                         </td>
                                         <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
+                                            {u.disabled && (
+                                                <span className="badge me-1" style={{ backgroundColor: '#f3f4f6', color: '#6b7280', fontSize: 10, textTransform: 'uppercase' }}>
+                                                    Disabled
+                                                </span>
+                                            )}
                                             <span style={{
                                                 backgroundColor: u.is_verified ? '#d1fae5' : '#fee2e2',
                                                 color: u.is_verified ? '#10b981' : '#ef4444',
@@ -358,36 +495,127 @@ export default function UsersPage() {
                                             }) : 'Never'}
                                         </td>
                                         <td style={{ padding: '14px 16px', verticalAlign: 'middle', textAlign: 'center' }}>
-                                            <button
-                                                onClick={() => handleDeleteUser(u.email)}
-                                                disabled={deleteLoading === u.email || u.email === user?.email}
-                                                className="btn btn-sm"
-                                                style={{
-                                                    backgroundColor: u.email === user?.email ? '#e5e7eb' : '#ef4444',
-                                                    color: u.email === user?.email ? '#9ca3af' : 'white',
-                                                    border: 'none',
-                                                    padding: '5px 14px',
-                                                    borderRadius: '5px',
-                                                    fontSize: '12px',
-                                                    fontWeight: '500',
-                                                    cursor: u.email === user?.email ? 'not-allowed' : 'pointer'
-                                                }}
-                                                title={u.email === user?.email ? 'Cannot delete yourself' : 'Delete user'}
-                                            >
-                                                {deleteLoading === u.email ? (
-                                                    <span className="spinner-border spinner-border-sm"></span>
-                                                ) : (
-                                                    <>
-                                                        <i className="fas fa-trash me-1"></i>
-                                                        Delete
-                                                    </>
-                                                )}
-                                            </button>
+                                            <div className="d-flex gap-1 justify-content-center flex-wrap">
+                                                <button
+                                                    onClick={() => setEditUser(u)}
+                                                    className="btn btn-sm btn-outline-primary"
+                                                    style={{ fontSize: 12, padding: '4px 10px' }}
+                                                >
+                                                    <i className="fas fa-pen me-1" />Edit
+                                                </button>
+                                                <button
+                                                    onClick={() => void patchUser(u.email, '/verify', { verified: !u.is_verified }, u.is_verified ? 'Verification removed.' : 'User verified.')}
+                                                    disabled={busy}
+                                                    className="btn btn-sm btn-outline-secondary"
+                                                    style={{ fontSize: 12, padding: '4px 10px' }}
+                                                >
+                                                    {u.is_verified ? 'Unverify' : 'Verify'}
+                                                </button>
+                                                <button
+                                                    onClick={() => void patchUser(u.email, '/status', { disabled: !u.disabled }, u.disabled ? 'User enabled.' : 'User disabled.')}
+                                                    disabled={busy || u.email === user?.email}
+                                                    className="btn btn-sm btn-outline-warning"
+                                                    style={{ fontSize: 12, padding: '4px 10px' }}
+                                                    title={u.email === user?.email ? 'Cannot disable yourself' : undefined}
+                                                >
+                                                    {u.disabled ? 'Enable' : 'Disable'}
+                                                </button>
+                                                <button
+                                                    onClick={() => void resetUserPassword(u.email)}
+                                                    disabled={busy}
+                                                    className="btn btn-sm btn-outline-secondary"
+                                                    style={{ fontSize: 12, padding: '4px 10px' }}
+                                                >
+                                                    Reset password
+                                                </button>
+                                                <button
+                                                    onClick={() => handleDeleteUser(u.email)}
+                                                    disabled={deleteLoading === u.email || u.email === user?.email}
+                                                    className="btn btn-sm"
+                                                    style={{
+                                                        backgroundColor: u.email === user?.email ? '#e5e7eb' : '#ef4444',
+                                                        color: u.email === user?.email ? '#9ca3af' : 'white',
+                                                        border: 'none',
+                                                        padding: '5px 14px',
+                                                        borderRadius: '5px',
+                                                        fontSize: '12px',
+                                                        fontWeight: '500',
+                                                        cursor: u.email === user?.email ? 'not-allowed' : 'pointer'
+                                                    }}
+                                                    title={u.email === user?.email ? 'Cannot delete yourself' : 'Delete user'}
+                                                >
+                                                    {deleteLoading === u.email ? (
+                                                        <span className="spinner-border spinner-border-sm"></span>
+                                                    ) : (
+                                                        <>
+                                                            <i className="fas fa-trash me-1"></i>
+                                                            Delete
+                                                        </>
+                                                    )}
+                                                </button>
+                                            </div>
                                         </td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
+                    </div>
+                    <AdminPagination page={page} totalPages={totalPages} total={total} onChange={setPage} itemLabel="users" />
+                </div>
+            )}
+
+            {tempPassword && (
+                <div className="alert alert-warning d-flex justify-content-between align-items-start">
+                    <span>
+                        Temporary password for <strong>{tempPassword.email}</strong>: <code>{tempPassword.password}</code>
+                        {' — '}
+                        {tempPassword.emailSent
+                            ? 'emailed to the user. It is not shown again.'
+                            : 'the email could not be sent, so share this manually. It is not shown again.'}
+                    </span>
+                    <button type="button" className="btn-close" onClick={() => setTempPassword(null)} />
+                </div>
+            )}
+
+            {editUser && (
+                <div className="modal d-block" tabIndex={-1} style={{ backgroundColor: 'rgba(15,23,42,.5)' }}>
+                    <div className="modal-dialog">
+                        <form className="modal-content" onSubmit={saveUser}>
+                            <div className="modal-header">
+                                <h5 className="modal-title">Edit user</h5>
+                                <button type="button" className="btn-close" onClick={() => setEditUser(null)} />
+                            </div>
+                            <div className="modal-body">
+                                <div className="mb-3">
+                                    <label className="form-label">Name</label>
+                                    <input className="form-control" name="name" defaultValue={editUser.name || ''} />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Email</label>
+                                    <input className="form-control" type="email" name="email" defaultValue={editUser.email} required />
+                                    <div className="form-text">Changing the email also changes how this user signs in.</div>
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Role</label>
+                                    <select className="form-select" name="role" defaultValue={editUser.role}>
+                                        <option value="user">user</option>
+                                        <option value="admin">admin</option>
+                                    </select>
+                                </div>
+                                <div className="form-check mb-2">
+                                    <input className="form-check-input" type="checkbox" name="verified" id="user-verified" defaultChecked={editUser.is_verified} />
+                                    <label className="form-check-label" htmlFor="user-verified">Email verified</label>
+                                </div>
+                                <div className="form-check">
+                                    <input className="form-check-input" type="checkbox" name="is_active" id="user-active" defaultChecked={editUser.disabled ? false : (editUser.isActive ?? true)} />
+                                    <label className="form-check-label" htmlFor="user-active">Account active</label>
+                                </div>
+                            </div>
+                            <div className="modal-footer">
+                                <button type="button" className="btn btn-outline-secondary" onClick={() => setEditUser(null)}>Cancel</button>
+                                <button type="submit" className="btn btn-primary" disabled={busy}>Save changes</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             )}

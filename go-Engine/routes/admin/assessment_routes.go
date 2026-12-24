@@ -3,6 +3,8 @@ package adminroutes
 import (
 	"net/http"
 
+	admin "gobackend/controllers/admin"
+
 	"gobackend/controllers/assessment/behavioral"
 	"gobackend/controllers/assessment/cognitive"
 	"gobackend/controllers/assessment/mbti"
@@ -17,6 +19,9 @@ import (
 func RegisterAssessmentRoutes(adminRouter *mux.Router) {
 	registerSuperAdminRoute(adminRouter, "/test-results", testctrl.GetAllTestResults, "GET", "OPTIONS")
 	registerSuperAdminRoute(adminRouter, "/test-result/{id}", testctrl.GetTestResultByID, "GET", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/test-results/{slug}/{id}", admin.AdminDeleteTestResult, "DELETE", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/test-registrations/{slug}/{id}/revoke", admin.AdminRevokeRegistration, "POST", "OPTIONS")
+	registerSuperAdminRoute(adminRouter, "/test-registrations/{slug}/{id}/extend", admin.AdminExtendRegistration, "POST", "OPTIONS")
 
 	registerTestTrainingRoute(adminRouter, "/psychometric/registrations", psychometric.GetAllPsychometricRegistrations, "GET", "OPTIONS")
 	registerTestTrainingRoute(adminRouter, "/psychometric/approve/{id}", psychometric.ApprovePsychometricRegistration, "POST", "OPTIONS")

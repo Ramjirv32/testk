@@ -50,13 +50,8 @@ export default function AcademicInstitutionPage() {
   const router = useRouter();
 
   const handleSelectProgram = (programKey: string) => {
-
-    try {
-      localStorage.setItem('selectedFilters', JSON.stringify({ program: programKey }));
-    } catch (e) {
-
-    }
-    router.push('/filter_university');
+    // Pass the programme via the URL so the directory restores it (no localStorage leak).
+    router.push(`/filter_university?program=${encodeURIComponent(programKey)}`);
   };
 
   return (

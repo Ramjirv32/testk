@@ -1,0 +1,249 @@
+{
+  "college_name": "Belarusian State University (Беларускі дзяржаўны ўніверсітэт / БГУ)",
+  "country": "Belarus",
+  "data_sources": [
+    {
+      "title": "BSU International Relations Department — Cost of Education for Foreign Citizens (official fee schedule, bachelor's, master's, aspirantura/doctorantura, hostel)",
+      "type": "official",
+      "url": "https://ums.bsu.by/images/brochure/Ctoimost_rus_2025.pdf"
+    },
+    {
+      "title": "BSU International Office — Bachelor's Degree Specialties in 2026–2027 (tuition fees in US dollars)",
+      "type": "official",
+      "url": "https://ums.bsu.by/en/for-applicants/edu-en/list-of-specialties-of-higher-education"
+    },
+    {
+      "title": "BSU International Office — List of Master's Programmes 2026–2027 (tuition fees in US dollars)",
+      "type": "official",
+      "url": "https://ums.bsu.by/en/5-simple-steps/2-programmes/master-edu-en"
+    },
+    {
+      "title": "BSU — Information for Foreign Citizens: Aspirantura and Doctorantura (fee range USD 4,180–8,740 per year)",
+      "type": "official",
+      "url": "https://bsu.by/obrazovanie/aspirantura-doktorantura-soiskatelstvo/aspirantura/informatsiya-dlya-inostrannykh-grazhdan.php"
+    },
+    {
+      "title": "BSU Rector's Order — Tuition fees for advanced higher education (master's) for the 2026–2027 academic year, domestic students, in BYN",
+      "type": "official",
+      "url": "https://bsu.by/upload/All_units/%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%BE%D0%B1%20%D1%83%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%83%D0%B3%D0%BB%D1%83%D0%B1%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B2%D1%8B%D1%81%D1%88%D0%B5%D0%B3%D0%BE%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.pdf"
+    },
+    {
+      "title": "BSU International Office — Accommodation, check-in and registration (dormitory cost USD 40–50 per month)",
+      "type": "official",
+      "url": "https://ums.bsu.by/ru/for-applicants/apply/check-in-and-registration"
+    },
+    {
+      "title": "Ministry of Education of the Republic of Belarus — national higher education fee regulation (Decree No. 210 of 29 July 2011)",
+      "type": "government",
+      "url": "https://edu.gov.by/"
+    },
+    {
+      "title": "Abiturient.by — Belarusian State University: cost of paid education, 2026–2027 (Rector's order No. 07.07.2026), domestic fees in BYN",
+      "type": "portal",
+      "url": "https://abiturient.by/university/bsu/edu-price"
+    },
+    {
+      "title": "University.im — Belarusian State University profile: 2026–2027 tuition for foreign citizens (cross-check)",
+      "type": "report",
+      "url": "https://university.im/belarus/belarusian-state-university"
+    }
+  ],
+  "fees": {
+    "PG": {
+      "breakdown": [
+        {
+          "amount": "USD 3,250",
+          "category": "Sakharov Environmental Institute — Ecology, Environmental Biotechnology, Green Economy, Bioinformatics (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,365",
+          "category": "Mathematics and Computer Science, Mechanics, Chemistry, Biology, Geography, Philosophy, Psychology, Sociology (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,415",
+          "category": "Literature Studies (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,470",
+          "category": "Journalism, Communications, Education Research (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,625",
+          "category": "Radiophysics, Cybersecurity, Aerospace Technologies (Russian-taught)"
+        },
+        {
+          "amount": "USD 4,470–4,730",
+          "category": "Economics, Finance, Management, Law, International Relations (Russian-taught)"
+        },
+        {
+          "amount": "USD 4,350–4,700",
+          "category": "English-taught master's — Computer Data Analysis, Laser Physics, Management Psychology, Media, Museum Studies"
+        },
+        {
+          "amount": "USD 5,600",
+          "category": "English-taught master's — Economics, Finance, Management, School of Business BSU"
+        },
+        {
+          "amount": "USD 5,800",
+          "category": "English-taught master's — International Commercial Law / Legal Regulation of Digitalization"
+        },
+        {
+          "amount": "USD 9,500",
+          "category": "School of Business BSU — Business Administration (2 years, total)"
+        }
+      ],
+      "currency": "BYN / USD",
+      "domestic_per_year": "BYN 5,440–5,950 per year for 2-year master's; BYN 6,470–6,957 for the whole 1-year master's",
+      "international_per_year": "USD 3,250–5,800",
+      "per_year": "USD 3,250–5,800 per year for international students (2026–2027, first year); BYN 5,440–6,957 per year for Belarusian citizens (full-time, paid form)",
+      "total_course": "USD 6,500–11,600 for a 1–2-year master's (international); BYN 6,470–11,900 for the whole programme (domestic)"
+    },
+    "PhD": {
+      "breakdown": [
+        {
+          "amount": "USD 4,180–4,635 per year",
+          "category": "Aspirantura (PhD), full-time 3 years, Russian-taught"
+        },
+        {
+          "amount": "USD 4,180–4,635 per year",
+          "category": "Aspirantura (PhD), part-time 4 years, Russian-taught"
+        },
+        {
+          "amount": "USD 4,180–6,625 per year",
+          "category": "Aspirantura, external form (соискательство) 5 years, Russian-taught"
+        },
+        {
+          "amount": "USD 4,900–5,480 per year",
+          "category": "Doctorantura (post-doctoral), full-time 3 years, Russian-taught"
+        },
+        {
+          "amount": "USD 5,460–6,055 per year",
+          "category": "Aspirantura, full-time/part-time, English-taught"
+        },
+        {
+          "amount": "USD 5,460–8,740 per year",
+          "category": "Aspirantura, external form 5 years, English-taught"
+        },
+        {
+          "amount": "USD 6,135–6,870 per year",
+          "category": "Doctorantura, English-taught"
+        }
+      ],
+      "currency": "USD",
+      "domestic_per_year": null,
+      "international_per_year": "USD 4,180–8,740",
+      "per_year": "USD 4,180–8,740 per year (aspirantura / doctorantura, international students, 2025–2027 fee schedule)",
+      "total_course": "USD 12,540–26,220 for a 3-year full-time aspirantura (international)"
+    },
+    "UG": {
+      "breakdown": [
+        {
+          "amount": "USD 3,365",
+          "category": "Mathematics, Mechanics, Physics, Chemistry, Biology, Geography, Geology, History, Philosophy, Sociology, Psychology (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,625",
+          "category": "Applied Computer Science / Cybersecurity / Intelligent Electronics / Radiophysics and IT (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,470",
+          "category": "Journalism (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,730",
+          "category": "Social Communication / Political Science (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,890",
+          "category": "Philology — Russian, Romance-Germanic (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,415",
+          "category": "Modern Foreign Languages (Russian-taught)"
+        },
+        {
+          "amount": "USD 3,600",
+          "category": "International Sakharov Environmental Institute programmes"
+        },
+        {
+          "amount": "USD 4,470–4,575",
+          "category": "Economics, Finance and Credit, Management, International Law, International Relations, World Economy, International Logistics, Law (Russian-taught)"
+        },
+        {
+          "amount": "USD 5,000",
+          "category": "Programmes taught in English (Economics, International Relations, World Economy, International Logistics, Geoinformation Systems, School of Business BSU)"
+        },
+        {
+          "amount": "BYN 4,879",
+          "category": "Domestic (Belarusian citizens) full-time, lowest — History, Mathematics, Physics, Chemistry, Biology, Geography, Philosophy"
+        },
+        {
+          "amount": "BYN 6,818",
+          "category": "Domestic (Belarusian citizens) full-time, highest — Law, International Law, African Studies"
+        }
+      ],
+      "currency": "BYN / USD",
+      "domestic_per_year": "BYN 4,879–6,818 (full-time); BYN 2,178–2,793 (part-time / заочная)",
+      "international_per_year": "USD 3,365–5,000",
+      "per_year": "USD 3,365–5,000 per year for international students (2026–2027, first year of study); BYN 4,879–6,818 per year for Belarusian citizens and equivalent categories (full-time, paid form, 2026–2027)",
+      "total_course": "USD 13,460–20,000 for a 4-year bachelor's (international); BYN 19,516–27,272 for a 4-year bachelor's (domestic)"
+    },
+    "hostel_per_year": "USD 480–600 per academic year (approx. USD 40–50 per month; BSU dormitory cost depends on room type and comfort level)",
+    "pg_yearly_max": 5800,
+    "pg_yearly_min": 3250,
+    "ug_yearly_max": 5000,
+    "ug_yearly_min": 3365
+  },
+  "fees_by_year": [
+    {
+      "currency": "USD",
+      "hostel_per_year_local": "480–600",
+      "per_year_local": "3,365–5,000",
+      "program_type": "Bachelor (international students, full-time)",
+      "total_course_local": "13,460–20,000 (4 years)",
+      "year": 2026
+    },
+    {
+      "currency": "USD",
+      "hostel_per_year_local": "480–600",
+      "per_year_local": "3,250–5,800",
+      "program_type": "Master (international students, full-time)",
+      "total_course_local": "6,500–11,600 (1–2 years)",
+      "year": 2026
+    },
+    {
+      "currency": "USD",
+      "hostel_per_year_local": "480–600",
+      "per_year_local": "4,180–8,740",
+      "program_type": "PhD / Aspirantura and Doctorantura (international students)",
+      "total_course_local": "12,540–26,220 (3 years full-time)",
+      "year": 2026
+    },
+    {
+      "currency": "BYN",
+      "hostel_per_year_local": null,
+      "per_year_local": "4,879–6,818",
+      "program_type": "Bachelor (Belarusian citizens and equivalent categories, full-time, paid form)",
+      "total_course_local": "19,516–27,272 (4 years)",
+      "year": 2026
+    },
+    {
+      "currency": "BYN",
+      "hostel_per_year_local": null,
+      "per_year_local": "5,440–6,957",
+      "program_type": "Master (Belarusian citizens and equivalent categories, full-time, paid form)",
+      "total_course_local": "6,470–11,900 (whole programme; 1-year or 2-year)",
+      "year": 2026
+    },
+    {
+      "currency": "USD",
+      "hostel_per_year_local": "480–600",
+      "per_year_local": "3,200–5,000",
+      "program_type": "Bachelor (international students, full-time)",
+      "total_course_local": "12,800–20,000 (4 years)",
+      "year": 2025
+    }
+  ],
+  "fees_note": "Fees are set annually by order of the BSU Rector on the basis of Decree No. 210 of the Ministry of Education of the Republic of Belarus (29 July 2011) 'On the procedure for determining tuition fees in state educational institutions'. International tuition is denominated in US dollars (first year of study; subsequent years may be indexed) but is paid in Belarusian rubles at the National Bank of the Republic of Belarus exchange rate on the payment date, per the study contract. Bachelor's programmes last 4 years (5 years for some teacher-training, 4.5–5.5 for some area-studies programmes); master's programmes last 1–2 years; aspirantura (PhD) lasts 3 years full-time / 4 years part-time / 5 years as an external candidate (соискательство), and doctorantura 3–5 years. Final PhD cost is calculated individually depending on the services provided. Dormitory places are guaranteed for international students at approximately USD 40–50 per month (about USD 480–600 per academic year), with rooms typically shared by 2–4 students; roughly 65% of BSU's housing stock consists of 3–4 bed rooms with a shared kitchen and bathroom. Costs not included in tuition: compulsory medical insurance (except nationals of ten exempt countries), visa/invitation fees (USD 60), document review fee (USD 60), mentor services (USD 12–137), and the mandatory interview/language-proficiency assessment (USD 45–90). Applicants needing Russian language preparation pay USD 2,100 for the 10-month preparatory department, or USD 300–2,325 for Russian-as-a-foreign-language courses. Belarusian citizens and equivalent categories (including citizens of Russia, Kazakhstan, Kyrgyzstan and Tajikistan admitted on domestic terms) pay in BYN at substantially lower rates; state-funded places at all three levels are free of tuition and carry a stipend.",
+  "total": 6
+}

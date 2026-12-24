@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import AdminLayout from '@/components/admin/AdminLayout';
+import AdminPagination from '@/components/admin/AdminPagination';
 import { API_URL } from '@/lib/config';
 import Link from 'next/link';
 import { notifyAdminToast } from '@/lib/admin-toast';
@@ -19,6 +20,10 @@ interface Registration {
     status: string;
     created_at: string;
     reason?: string;
+    violation_count?: number;
+    integrity_flags?: string[];
+    terminated_at?: string;
+    termination_reason?: string;
 }
 
 interface Result {
@@ -39,7 +44,7 @@ interface Result {
 
 export default function PescioAdminPage() {
     const router = useRouter();
-    const { user, token, isLoading } = useAuth();
+    const { user, token, isLoading, canAccessAdmin } = useAuth();
     const [registrations, setRegistrations] = useState<Registration[]>([]);
     const [results, setResults] = useState<Result[]>([]);
     const [activeTab, setActiveTab] = useState<'pending' | 'approved' | 'rejected' | 'results'>('pending');
@@ -51,10 +56,22 @@ export default function PescioAdminPage() {
         completed: 0
     });
     const [rejectReason, setRejectReason] = useState('');
+    const [bulkBusy, setBulkBusy] = useState(false);
     const [selectedId, setSelectedId] = useState<string | null>(null);
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState('');
+    const [total, setTotal] = useState(0);
+    const [totalPages, setTotalPages] = useState(1);
+
+    // Deleting/actioning the last row of the last page can leave a page past
+    // the end; step back instead of showing "Page 2 of 1".
+    useEffect(() => {
+        if (page > totalPages) setPage(totalPages);
+    }, [page, totalPages]);
+    const pageSize = 20;
 
     useEffect(() => {
-        if (!isLoading && !user) {
+        if (!isLoading && (!user || !canAccessAdmin())) {
             router.replace('/login');
             return;
         }
@@ -62,36 +79,66 @@ export default function PescioAdminPage() {
         if (user && token) {
             fetchData();
         }
-    }, [user, token, isLoading, activeTab]);
+    }, [user, token, isLoading, canAccessAdmin, activeTab, page, search]);
+
+    useEffect(() => { setPage(1); }, [activeTab, search]);
 
     const fetchData = async () => {
         setLoading(true);
         try {
             if (activeTab !== 'results') {
-                const response = await adminFetch(`${API_URL}/api/admin/pescio/registrations?status=${activeTab}`, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                    },
+                const qs = new URLSearchParams({ status: activeTab, page: String(page), limit: String(pageSize) });
+                if (search.trim()) qs.set('q', search.trim());
+                const response = await adminFetch(`${API_URL}/api/admin/pescio/registrations?${qs.toString()}`, {
+                    headers: {},
                 });
 
                 if (response.ok) {
                     const data = await response.json();
-                    setRegistrations(data.registrations || []);
+                    const rows = data.registrations || [];
+                    setTotal(Number(data.total) || 0);
+                    setTotalPages(Math.max(1, Number(data.totalPages) || 1));
+                    setRegistrations(rows);
+                    if (activeTab === 'pending') {
+                        void (async () => {
+                            try {
+                                const allRes = await adminFetch(`${API_URL}/api/admin/pescio/registrations`, { headers: {} });
+                                const allData = await allRes.json();
+                                const allRows: Array<{ email?: string; violation_count?: number; status?: string }> = allData.registrations || [];
+                                const priorStats = new Map<string, { violations: number; terminated: number }>();
+                                allRows.forEach((row) => {
+                                    if (!row.email) return;
+                                    const previous = priorStats.get(row.email) || { violations: 0, terminated: 0 };
+                                    previous.violations += row.violation_count || 0;
+                                    if (row.status === 'terminated') previous.terminated += 1;
+                                    priorStats.set(row.email, previous);
+                                });
+                                const enrichedRows = rows.map((reg: Registration) => ({
+                                    ...reg,
+                                    prior_violations: priorStats.get(reg.email)?.violations || 0,
+                                    prior_terminated: priorStats.get(reg.email)?.terminated || 0,
+                                }));
+                                setRegistrations((current) => current.length === rows.length && current.every((reg, i) => reg.id === rows[i]?.id) ? enrichedRows : current);
+                            } catch { /* integrity history is best-effort */ }
+                        })();
+                    }
                 }
             } else {
-                const response = await adminFetch(`${API_URL}/api/admin/pescio/results`, {
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                    },
+                const qs = new URLSearchParams({ page: String(page), limit: String(pageSize) });
+                if (search.trim()) qs.set('q', search.trim());
+                const response = await adminFetch(`${API_URL}/api/admin/pescio/results?${qs.toString()}`, {
+                    headers: {},
                 });
 
                 if (response.ok) {
                     const data = await response.json();
                     setResults(data.results || []);
+                    setTotal(Number(data.total) || 0);
+                    setTotalPages(Math.max(1, Number(data.totalPages) || 1));
                 }
             }
 
-            await fetchStats();
+            void fetchStats();
         } catch (error) {
             notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load PESCIO registrations. Please try again.');
         } finally {
@@ -102,17 +149,17 @@ export default function PescioAdminPage() {
     const fetchStats = async () => {
         try {
             const [pendingRes, approvedRes, rejectedRes, resultsRes] = await Promise.all([
-                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=pending`, {
-                    headers: { 'Authorization': `Bearer ${token}` },
+                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=pending&page=1&limit=1`, {
+                    headers: {},
                 }),
-                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=approved`, {
-                    headers: { 'Authorization': `Bearer ${token}` },
+                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=approved&page=1&limit=1`, {
+                    headers: {},
                 }),
-                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=rejected`, {
-                    headers: { 'Authorization': `Bearer ${token}` },
+                adminFetch(`${API_URL}/api/admin/pescio/registrations?status=rejected&page=1&limit=1`, {
+                    headers: {},
                 }),
-                adminFetch(`${API_URL}/api/admin/pescio/results`, {
-                    headers: { 'Authorization': `Bearer ${token}` },
+                adminFetch(`${API_URL}/api/admin/pescio/results?page=1&limit=1`, {
+                    headers: {},
                 })
             ]);
 
@@ -124,14 +171,55 @@ export default function PescioAdminPage() {
             ]);
 
             setStats({
-                pending: pending.count || 0,
-                approved: approved.count || 0,
-                rejected: rejected.count || 0,
-                completed: completed.count || 0
+                pending: pending.total ?? pending.count ?? 0,
+                approved: approved.total ?? approved.count ?? 0,
+                rejected: rejected.total ?? rejected.count ?? 0,
+                completed: completed.total ?? completed.count ?? 0
             });
         } catch (error) {
             notifyAdminToast(error instanceof AdminApiError ? error.message : 'Could not load PESCIO statistics. Please try again.');
         }
+    };
+
+    const bulkAll = async (action: 'approve' | 'reject') => {
+        const verb = action === 'approve' ? 'approve' : 'reject';
+        const pendingCount = stats.pending;
+        const typed = window.prompt(`Type ${pendingCount} to ${verb} ALL pending requests.`);
+        if ((typed || '').trim() !== String(pendingCount)) return;
+        setBulkBusy(true);
+        try {
+            const res = await fetch(`${API_URL}/api/admin/test-registrations/pescio/bulk`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action, reason: action === 'reject' ? 'Bulk decision by admin' : '', confirm_count: Number(typed) }),
+            });
+            const body = await res.json().catch(() => null);
+            if (!res.ok) { notifyAdminToast(body?.error || 'Bulk action failed.'); return; }
+            notifyAdminToast(body?.message || 'Done.');
+            await fetchData();
+        } catch { notifyAdminToast('Bulk action failed. Please try again.'); }
+        finally { setBulkBusy(false); }
+    };
+
+    const exportCSV = () => {
+        const isResults = activeTab === 'results';
+        const source = (isResults ? results : registrations) as unknown as Array<Record<string, unknown>>;
+        if (source.length === 0) return;
+        const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        // Results have a different shape per test. Export the current tab's
+        // actual rows: registrations before completion, result fields after.
+        const keys = isResults
+            ? Array.from(new Set(source.flatMap((r) => Object.keys(r).filter((k) => k !== 'answers' && typeof r[k] !== 'object'))))
+            : ['name', 'email', 'age', 'student_type', 'status', 'created_at'];
+        const header = keys.map((k) => k.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
+        const lines = source.map((r) => keys.map((k) => r[k] ?? '').map(esc).join(','));
+        const blob = new Blob([[header.map(esc).join(','), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `pescio-${isResults ? 'results' : 'approvals'}-page-${page}.csv`;
+        a.click();
+        URL.revokeObjectURL(a.href);
     };
 
     const handleApprove = async (id: string) => {
@@ -142,15 +230,12 @@ export default function PescioAdminPage() {
         try {
             const response = await adminFetch(`${API_URL}/api/admin/pescio/approve/${id}`, {
                 method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
+                headers: {},
             });
 
             if (response.ok) {
                 fetchData();
                 alert('Registration approved successfully');
-                window.location.reload();
             } else {
                 notifyAdminToast('Could not approve this registration. Please try again.');
             }
@@ -169,7 +254,6 @@ export default function PescioAdminPage() {
             const response = await adminFetch(`${API_URL}/api/admin/pescio/reject/${id}`, {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({ reason: rejectReason }),
@@ -180,7 +264,6 @@ export default function PescioAdminPage() {
                 setSelectedId(null);
                 fetchData();
                 alert('Registration rejected successfully');
-                window.location.reload();
             } else {
                 notifyAdminToast('Could not reject this registration. Please try again.');
             }
@@ -321,6 +404,28 @@ export default function PescioAdminPage() {
 
                     {}
                     <div className="p-4">
+                        <div className="mb-3 d-flex gap-2 flex-wrap align-items-center">
+                            <input
+                                className="form-control form-control-sm"
+                                style={{ maxWidth: 280 }}
+                                placeholder="Search name, email or status…"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                            />
+                            {activeTab === 'pending' && (
+                                <>
+                                    <button type="button" className="btn btn-sm btn-success" disabled={bulkBusy || stats.pending === 0} onClick={() => void bulkAll('approve')}>
+                                        {bulkBusy ? 'Working…' : 'Approve all pending'}
+                                    </button>
+                                    <button type="button" className="btn btn-sm btn-outline-danger" disabled={bulkBusy || stats.pending === 0} onClick={() => void bulkAll('reject')}>
+                                        Reject all pending
+                                    </button>
+                                </>
+                            )}
+                            <button type="button" className="btn btn-sm btn-outline-secondary" disabled={activeTab === 'results' ? results.length === 0 : registrations.length === 0} onClick={exportCSV}>
+                                Export CSV
+                            </button>
+                        </div>
                         {loading ? (
                             <div className="text-center py-5">
                                 <div className="spinner-border" role="status">
@@ -352,8 +457,30 @@ export default function PescioAdminPage() {
                                                 ) : (
                                                     registrations.map((reg) => (
                                                         <tr key={reg.id}>
-                                                            <td className="fw-500">{reg.name}</td>
-                                                            <td>{reg.email}</td>
+                                                            <td className="fw-500">{reg.name}
+                                                            {(activeTab === 'pending' && (((reg as { prior_violations?: number }).prior_violations ?? 0) > 0 || ((reg as { prior_terminated?: number }).prior_terminated ?? 0) > 0)) && (
+                                                                <div style={{ fontSize: '10px', color: '#92400e', fontWeight: 600, marginTop: '2px' }}>
+                                                                    ⚠ history: {(reg as { prior_violations?: number }).prior_violations ?? 0} prior violation{((reg as { prior_violations?: number }).prior_violations ?? 0) === 1 ? '' : 's'}
+                                                                    {((reg as { prior_terminated?: number }).prior_terminated ?? 0) > 0 ? ` · ${(reg as { prior_terminated?: number }).prior_terminated} terminated` : ''}
+                                                                </div>
+                                                            )}
+                                                            {((reg.violation_count ?? 0) > 0 || reg.status === 'terminated') && (
+                                                                <details style={{ fontSize: '10px', color: '#b91c1c', fontWeight: 600, marginTop: '2px' }}>
+                                                            <summary style={{ cursor: 'pointer', listStyle: 'none' }}>
+                                                                🚩 {reg.violation_count ?? 0} violation{(reg.violation_count ?? 0) === 1 ? '' : 's'}
+                                                                {reg.status === 'terminated' ? ' · terminated' : ''}
+                                                                {(reg.integrity_flags || []).length > 0 ? ' ▸' : ''}
+                                                            </summary>
+                                                            {(reg.integrity_flags || []).length > 0 && (
+                                                                <ul style={{ margin: '4px 0 0', paddingLeft: '14px', fontWeight: 400, color: '#7f1d1d', maxWidth: '240px' }}>
+                                                                    {(reg.integrity_flags || []).map((flag, fi) => (
+                                                                        <li key={fi} style={{ marginBottom: '2px', whiteSpace: 'normal' }}>{flag}</li>
+                                                                    ))}
+                                                                </ul>
+                                                            )}
+                                                        </details>
+                                                            )}</td>
+                                                            <td><Link href={`/admin/students/${encodeURIComponent(reg.user_id)}`} className="text-decoration-none">{reg.email}</Link></td>
                                                             <td>{reg.age}</td>
                                                             <td>
                                                                 <span className="badge" style={{
@@ -482,6 +609,15 @@ export default function PescioAdminPage() {
                                     </div>
                                 )}
                             </>
+                        )}
+                        {!loading && (
+                            <AdminPagination
+                                page={page}
+                                totalPages={totalPages}
+                                total={total}
+                                onChange={setPage}
+                                itemLabel={activeTab === 'results' ? 'results' : 'registrations'}
+                            />
                         )}
                     </div>
                 </div>

@@ -1,0 +1,240 @@
+package ragv2
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"gobackend/config"
+
+	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
+	"go.mongodb.org/mongo-driver/mongo/readpref"
+)
+
+// MongoRepo reads authoritative public college data using SecondaryPreferred when available.
+type MongoRepo struct {
+	db *mongo.Database
+}
+
+func NewMongoRepo(db *mongo.Database) *MongoRepo {
+	if db == nil {
+		db = config.TruDB
+	}
+	return &MongoRepo{db: db}
+}
+
+func (r *MongoRepo) ReadPref() *readpref.ReadPref {
+	return readpref.SecondaryPreferred()
+}
+
+func (r *MongoRepo) Ping(ctx context.Context) error {
+	if r.db == nil {
+		return fmt.Errorf("mongo database not initialized")
+	}
+	return r.db.Client().Ping(ctx, r.ReadPref())
+}
+
+func (r *MongoRepo) collegesCollection() (*mongo.Collection, error) {
+	if r.db == nil {
+		return nil, fmt.Errorf("mongo database not initialized")
+	}
+	return r.db.Collection("college_details", options.Collection().SetReadPreference(r.ReadPref())), nil
+}
+
+func (r *MongoRepo) outboxCollection() (*mongo.Collection, error) {
+	if r.db == nil {
+		return nil, fmt.Errorf("mongo database not initialized")
+	}
+	return r.db.Collection("rag_v2_outbox"), nil
+}
+
+var publicCollegeProjection = bson.M{
+	"_id":                                 1,
+	"college_name":                        1,
+	"name":                                1,
+	"slug":                                1,
+	"college_slug":                        1,
+	"short_name":                          1,
+	"country":                             1,
+	"city":                                1,
+	"location":                            1,
+	"approval_status":                     1,
+	"qs_rank_order":                       1,
+	"global_ranking":                      1,
+	"updated_at":                          1,
+	"about":                               1,
+	"overview":                            1,
+	"highlights":                          1,
+	"established":                         1,
+	"accreditations":                      1,
+	"affiliations":                        1,
+	"website":                             1,
+	"admissions":                          1,
+	"admission_process":                   1,
+	"eligibility":                         1,
+	"ug_programs":                         1,
+	"pg_programs":                         1,
+	"phd_programs":                        1,
+	"programs":                            1,
+	"courses":                             1,
+	"placements":                          1,
+	"gender_based_placement_last_3_years": 1,
+	"sector_wise_placement_last_3_years":  1,
+	"rankings":                            1,
+	"student_statistics":                  1,
+	"studentstats":                        1,
+	"total_students":                      1,
+	"scholarships":                        1,
+	"campus":                              1,
+	"campus_area":                         1,
+	"hostel_details":                      1,
+	"infrastructure":                      1,
+	"departments_detail":                  1,
+	"departments":                         1,
+	"faculty_staff_detail":                1,
+	"fees":                                1,
+	"fees_by_year":                        1,
+	"tuition":                             1,
+}
+
+// FetchApprovedColleges returns all approved college_details documents.
+func (r *MongoRepo) FetchApprovedColleges(ctx context.Context) ([]bson.M, error) {
+	col, err := r.collegesCollection()
+	if err != nil {
+		return nil, err
+	}
+	cur, err := col.Find(ctx, bson.M{"approval_status": "approved"}, options.Find().SetProjection(publicCollegeProjection))
+	if err != nil {
+		return nil, err
+	}
+	defer cur.Close(ctx)
+	var out []bson.M
+	if err := cur.All(ctx, &out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// FetchCollegeByID returns a single college_details document by string or ObjectID.
+func (r *MongoRepo) FetchCollegeByID(ctx context.Context, id string) (bson.M, error) {
+	col, err := r.collegesCollection()
+	if err != nil {
+		return nil, err
+	}
+	filter := bson.M{"_id": id}
+	if oid, err := primitive.ObjectIDFromHex(id); err == nil {
+		filter = bson.M{"$or": []bson.M{{"_id": oid}, {"_id": id}}}
+	}
+	var doc bson.M
+	err = col.FindOne(ctx, filter, options.FindOne().SetProjection(publicCollegeProjection)).Decode(&doc)
+	return doc, err
+}
+
+// CountApprovedColleges counts approved colleges in MongoDB.
+func (r *MongoRepo) CountApprovedColleges(ctx context.Context) (int64, error) {
+	col, err := r.collegesCollection()
+	if err != nil {
+		return 0, err
+	}
+	return col.CountDocuments(ctx, bson.M{"approval_status": "approved"})
+}
+
+// OutboxItem represents a pending incremental sync/delete task.
+type OutboxItem struct {
+	ID          primitive.ObjectID `bson:"_id,omitempty"`
+	CollegeID   string             `bson:"college_id"`
+	Section     string             `bson:"section"` // "*" for whole college
+	Action      string             `bson:"action"`  // upsert | delete
+	Status      string             `bson:"status"`  // pending | done | failed
+	Attempts    int                `bson:"attempts"`
+	LastError   string             `bson:"last_error,omitempty"`
+	NextRetryAt time.Time          `bson:"next_retry_at"`
+	UpdatedAt   time.Time          `bson:"updated_at"`
+}
+
+// EnqueueOutbox idempotently queues an upsert or delete for a college.
+func (r *MongoRepo) EnqueueOutbox(ctx context.Context, collegeID, action string) error {
+	col, err := r.outboxCollection()
+	if err != nil {
+		return err
+	}
+	now := time.Now().UTC()
+	_, err = col.UpdateOne(
+		ctx,
+		bson.M{"college_id": collegeID, "section": "*"},
+		bson.M{"$set": bson.M{
+			"action":        action,
+			"status":        "pending",
+			"attempts":      0,
+			"last_error":    "",
+			"next_retry_at": now,
+			"updated_at":    now,
+		}},
+		options.Update().SetUpsert(true),
+	)
+	return err
+}
+
+// FetchDueOutbox returns pending outbox items ready for processing.
+func (r *MongoRepo) FetchDueOutbox(ctx context.Context, limit int64) ([]OutboxItem, error) {
+	col, err := r.outboxCollection()
+	if err != nil {
+		return nil, err
+	}
+	cur, err := col.Find(ctx, bson.M{
+		"status":        bson.M{"$in": []string{"pending", "failed"}},
+		"next_retry_at": bson.M{"$lte": time.Now().UTC()},
+		"attempts":      bson.M{"$lt": 5},
+	}, options.Find().SetLimit(limit).SetSort(bson.D{{Key: "updated_at", Value: 1}}))
+	if err != nil {
+		return nil, err
+	}
+	defer cur.Close(ctx)
+	var items []OutboxItem
+	if err := cur.All(ctx, &items); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+// MarkOutboxDone marks an outbox item completed.
+func (r *MongoRepo) MarkOutboxDone(ctx context.Context, id primitive.ObjectID) error {
+	col, err := r.outboxCollection()
+	if err != nil {
+		return err
+	}
+	_, err = col.UpdateByID(ctx, id, bson.M{"$set": bson.M{
+		"status":     "done",
+		"last_error": "",
+		"updated_at": time.Now().UTC(),
+	}})
+	return err
+}
+
+// MarkOutboxFailed records an error and schedules exponential backoff.
+func (r *MongoRepo) MarkOutboxFailed(ctx context.Context, id primitive.ObjectID, attempts int, errMsg string) error {
+	col, err := r.outboxCollection()
+	if err != nil {
+		return err
+	}
+	if attempts < 0 {
+		attempts = 0
+	}
+	if attempts > 10 {
+		attempts = 10
+	}
+	backoff := time.Duration(1<<uint(attempts)) * 10 * time.Second
+	_, err = col.UpdateByID(ctx, id, bson.M{
+		"$set": bson.M{
+			"status":        "failed",
+			"last_error":    errMsg,
+			"next_retry_at": time.Now().UTC().Add(backoff),
+			"updated_at":    time.Now().UTC(),
+		},
+		"$inc": bson.M{"attempts": 1},
+	})
+	return err
+}

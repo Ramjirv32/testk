@@ -3,18 +3,27 @@ package models
 import "time"
 
 type PsychometricTestRegistration struct {
-	ID          string    `json:"id" bson:"_id,omitempty"`
-	UserID      string    `json:"user_id" bson:"user_id"`
-	Email       string    `json:"email" bson:"email"`
-	Name        string    `json:"name" bson:"name"`
-	Age         int       `json:"age" bson:"age"`
-	StudentType string    `json:"student_type" bson:"student_type"`
-	Status      string    `json:"status" bson:"status"`
-	Reason      string    `json:"reason,omitempty" bson:"reason,omitempty"`
-	CreatedAt   time.Time `json:"created_at" bson:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at" bson:"updated_at"`
-	ApprovedAt  time.Time `json:"approved_at,omitempty" bson:"approved_at,omitempty"`
-	ApprovedBy  string    `json:"approved_by,omitempty" bson:"approved_by,omitempty"`
+	ID                string      `json:"id" bson:"_id,omitempty"`
+	UserID            string      `json:"user_id" bson:"user_id"`
+	Email             string      `json:"email" bson:"email"`
+	Name              string      `json:"name" bson:"name"`
+	Age               int         `json:"age" bson:"age"`
+	StudentType       string      `json:"student_type" bson:"student_type"`
+	Status            string      `json:"status" bson:"status"`
+	Reason            string      `json:"reason,omitempty" bson:"reason,omitempty"`
+	CreatedAt         time.Time   `json:"created_at" bson:"created_at"`
+	UpdatedAt         time.Time   `json:"updated_at" bson:"updated_at"`
+	ApprovedAt        time.Time   `json:"approved_at,omitempty" bson:"approved_at,omitempty"`
+	ApprovedBy        string      `json:"approved_by,omitempty" bson:"approved_by,omitempty"`
+	StartedAt         time.Time   `json:"started_at,omitempty" bson:"started_at,omitempty"`
+	ExpiresAt         time.Time   `json:"expires_at,omitempty" bson:"expires_at,omitempty"`
+	SavedAnswers      map[int]int `json:"saved_answers,omitempty" bson:"saved_answers,omitempty"`
+	IntegrityFlags    []string    `json:"integrity_flags,omitempty" bson:"integrity_flags,omitempty"`
+	TabSwitches       int         `json:"tab_switches" bson:"tab_switches"`
+	ViolationCount    int         `json:"violation_count" bson:"violation_count"`
+	TerminatedAt      time.Time   `json:"terminated_at,omitempty" bson:"terminated_at,omitempty"`
+	TerminationReason string      `json:"termination_reason,omitempty" bson:"termination_reason,omitempty"`
+	ActiveTabID       string      `json:"-" bson:"active_tab_id,omitempty"`
 }
 
 type PsychometricTestQuestion struct {

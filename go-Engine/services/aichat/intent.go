@@ -1,0 +1,255 @@
+package aichat
+
+import (
+	"fmt"
+	"regexp"
+	"strconv"
+	"strings"
+)
+
+// ---------- Response scope, small talk and format helpers ----------
+//
+// TRU AI answers questions about colleges and universities (fees, placements,
+// rankings, admissions, scholarships, campus, student statistics, departments,
+// courses and overviews). Everything else — writing code, general knowledge,
+// jokes, maths homework — gets a short, friendly refusal.
+
+const (
+	greetingAnswer = "Hi! I'm TRU AI — your university guide. Ask me about any college or university: fees, placements, rankings, admissions, scholarships, campus, courses and more.\n\nTry: \"student stats of PSG College of Technology\", \"NIRF rank of Amrita Vishwa Vidyapeetham\", or \"fees of University of Melbourne\"."
+
+	codeRequestRefusal = "I'm TRU AI, a university information assistant, so I can't write or debug code. I'm happy to help with college and university questions — fees, placements, rankings, admissions, scholarships, campus and courses. Try asking: \"fees of Amrita Vishwa Vidyapeetham\"."
+
+	offTopicRefusal = "I can only help with university and college questions — fees, placements, rankings, admissions, scholarships, campus and courses. Try asking about a college, for example \"fees of PSG College of Technology\" or \"placements of Amrita Vishwa Vidyapeetham\"."
+)
+
+var (
+	// codeRequestPatterns catch explicit programming / code-generation requests.
+	// They are intentionally specific so college queries such as "courses
+	// offered", "programme details" or "placement code" are never refused.
+	codeRequestPatterns = []*regexp.Regexp{
+		regexp.MustCompile(`(?i)\b(write|create|generate|build|make|develop|design|produce|fix|debug|refactor|complete)\b.{0,40}\b(code|program|programming|script|function|snippet|algorithm|regex|html|css|javascript|typescript|python|java|c\+\+|c#|php|golang|rust|react|node\.?js|next\.?js|sql|api|endpoint|component|class|website|web\s*app|mobile\s*app)\b`),
+		regexp.MustCompile(`(?i)\b(source\s+code|code\s+snippet|code\s+for\s+(a|an|the|my)\b|write\s+code|generate\s+code|pseudo\s*code|programming\s+help|coding\s+help)\b`),
+		regexp.MustCompile(`(?i)\b(python|java|javascript|typescript|c\+\+|c#|php|golang|rust|sql|html|css|react|node\.?js|next\.?js)\s+(program|code|script|function|class|project|app|application)\b`),
+		regexp.MustCompile(`(?i)\b(how\s+to\s+(code|program|write\s+code)|learn\s+(python|java|javascript|coding|programming)|debug\s+(my|this|the)\b|compile\s+error|syntax\s+error|stack\s*overflow|leetcode|hackerrank)\b`),
+		regexp.MustCompile(`(?i)\b(give|show|write|send)\b.{0,20}\b(python|java|javascript|sql|html|css|react)\b.{0,20}\b(code|program|script)\b`),
+	}
+
+	// offTopicPatterns catch clearly unrelated requests when no college matches.
+	offTopicPatterns = []*regexp.Regexp{
+		regexp.MustCompile(`(?i)\b(tell|say|give|share|write)\b.{0,20}\b(joke|jokes|poem|poems|story|stories|essay|essays|song|songs|lyrics|quote|quotes)\b`),
+		regexp.MustCompile(`(?i)\b(recipe|how\s+to\s+cook|biryani|pasta\s+recipe|cake\s+recipe)\b`),
+		regexp.MustCompile(`(?i)\b(weather|forecast|temperature\s+today|horoscope|astrology)\b`),
+		regexp.MustCompile(`(?i)\b(cricket|football|soccer|ipl|fifa|world\s+cup|who\s+won|match\s+score|movie|movies|film|bollywood|tollywood|kollywood|netflix)\b`),
+		regexp.MustCompile(`(?i)\b(capital\s+of|president\s+of|prime\s+minister\s+of|population\s+of|currency\s+of|translate|meaning\s+of\s+the\s+word)\b`),
+		regexp.MustCompile(`(?i)^\s*(solve|simplify|calculate|evaluate|integrate|differentiate)\b`),
+	}
+
+	// academicCueRe finds words that signal a college/university question.
+	academicCueRe = regexp.MustCompile(`(?i)\b(college|colleges|university|universities|institute|institution|deemed|campus|campuses|admission|admissions|eligib\w*|entrance|exam|exams|cutoff|cutoffs|cut[\s-]?off|cut[\s-]?offs|counsel\w*|fee|fees|tuition|hostel|hostels|mess|scholarship|scholarships|placement|placements|package|packages|recruiter|recruiters|salary|stipend|ranking|rankings|rank|ranked|nirf|qs|course|courses|program|programs|programme|programmes|degree|degrees|btech|mtech|mba|bba|bca|mca|bsc|msc|phd|ug|pg|department|departments|faculty|student|students|seat|seats|intake|duration|accredit\w*|naac|aicte|ugc|semester|syllabus|curriculum|apply|application|deadline|brochure|review|reviews|percentage|average|median|highest|lowest|stats|statistics|enrollment|enrolment|gender|ratio|established|founded|affiliation|approved|approval)\b`)
+
+	// aboutQueryRe catches "tell me about X", "details of X", "profile of X".
+	aboutQueryRe = regexp.MustCompile(`(?i)\b(tell\s+me\s+(more\s+)?about|about|profile|details?\s+(of|about|for)|info(rmation)?\s+(on|about|of|for)|overview\s+(of|for)|know\s+(about|more\s+about)|full\s+form\s+of)\b`)
+
+	tableFormatRe = regexp.MustCompile(`(?i)\b(table|tables|tabular|table[- ]?wise|tabulate|in\s+a\s+table|as\s+a\s+table)\b`)
+	chartFormatRe = regexp.MustCompile(`(?i)\b(chart|charts|graph|graphs|plot|plots|visual|visualize|visualise|diagram|pie\s+chart|bar\s+chart|line\s+chart|in\s+a\s+chart|as\s+a\s+chart|as\s+a\s+graph)\b`)
+)
+
+// detectCodeRequest reports whether the message asks for code or programming
+// help (which TRU AI must never generate).
+func detectCodeRequest(message string) bool {
+	for _, re := range codeRequestPatterns {
+		if re.MatchString(message) {
+			return true
+		}
+	}
+	return false
+}
+
+func detectOffTopic(message string) bool {
+	for _, re := range offTopicPatterns {
+		if re.MatchString(message) {
+			return true
+		}
+	}
+	return false
+}
+
+func hasAcademicCue(message string) bool {
+	return academicCueRe.MatchString(message)
+}
+
+func isAboutQuery(message string) bool {
+	return aboutQueryRe.MatchString(message)
+}
+
+// smallTalkReply answers thanks / goodbye / acknowledgement messages that do
+// not ask about a college.
+func smallTalkReply(message string) (string, bool) {
+	m := strings.ToLower(strings.TrimSpace(message))
+	m = strings.Trim(m, "!?., ")
+	switch m {
+	case "thanks", "thank you", "thankyou", "thank u", "thx", "tq", "ok", "okay", "ok thanks", "ok thank you", "great", "nice", "cool", "awesome", "good":
+		return "You're welcome! Ask me about any college — fees, placements, rankings, admissions, scholarships, campus and courses.", true
+	case "bye", "goodbye", "good bye", "see you", "see ya":
+		return "Goodbye! Come back anytime to explore colleges with TRU AI.", true
+	}
+	if strings.HasPrefix(m, "thank") && len(strings.Fields(m)) <= 3 {
+		return "You're welcome! Ask me about any college — fees, placements, rankings, admissions, scholarships, campus and courses.", true
+	}
+	return "", false
+}
+
+// detectFormatPreference reads an explicit output-format request:
+// "show fees in a table" -> "table", "show placements as a chart" -> "chart".
+func detectFormatPreference(message string) string {
+	t := tableFormatRe.MatchString(message)
+	c := chartFormatRe.MatchString(message)
+	switch {
+	case t && !c:
+		return "table"
+	case c && !t:
+		return "chart"
+	default:
+		return ""
+	}
+}
+
+func isChartBlockType(t string) bool {
+	return t == "bar_chart" || t == "line_chart" || t == "pie_chart"
+}
+
+// shapeBlocksForFormat honours an explicit table/chart request when the topic
+// has that kind of block: tables request -> stat cards + tables, chart
+// request -> stat cards + charts. When the requested block type is not
+// available for the topic, the default block mix is returned unchanged.
+var (
+	programRowLimitRe1 = regexp.MustCompile(`(?i)\b(?:give|show|list|display|send|need|want|get|first|top|only|just)\s+(?:me\s+)?(\d{1,3})\b`)
+	programRowLimitRe2 = regexp.MustCompile(`(?i)\b(\d{1,3})\s+(?:pg|ug|phd|postgraduate|undergraduate|doctoral|bachelor'?s?|master'?s?)?\s*(?:courses?|programs?|programmes?|degrees?)\b`)
+	programNamesOnlyRe = regexp.MustCompile(`(?i)\b(?:course|programme|program)?\s*names?\s+(?:alone|only)\b|\bonly\s+(?:the\s+)?(?:course|programme|program)?\s*names?\b|\bjust\s+(?:the\s+)?(?:course\s+|programme\s+|program\s+)?names?\b`)
+	programShowingRe   = regexp.MustCompile(`^(.+?) \(showing \d+ of (\d+)\)$`)
+)
+
+// requestedProgramLimit reads an explicit row count from prompts like
+// "give me 50 PG courses" (capped to the single-section display limit).
+func requestedProgramLimit(message string) int {
+	for _, re := range []*regexp.Regexp{programRowLimitRe1, programRowLimitRe2} {
+		if m := re.FindStringSubmatch(message); len(m) == 2 {
+			if n, err := strconv.Atoi(m[1]); err == nil && n > 0 {
+				if n > maxSectionRowsSingle {
+					n = maxSectionRowsSingle
+				}
+				return n
+			}
+		}
+	}
+	return 0
+}
+
+// wantsProgramNamesOnly reports an explicit "course name alone" / "names only"
+// column request for programme tables.
+func wantsProgramNamesOnly(message string) bool {
+	return programNamesOnlyRe.MatchString(message)
+}
+
+// programShapeCacheSuffix keeps shaped programme responses (custom row limit /
+// name-only columns) in separate section-cache keys.
+func programShapeCacheSuffix(message string) string {
+	s := ""
+	if l := requestedProgramLimit(message); l > 0 {
+		s += fmt.Sprintf("_l%d", l)
+	}
+	if wantsProgramNamesOnly(message) {
+		s += "_names"
+	}
+	return s
+}
+
+// shapeProgramTables honours explicit row-count and "course name alone"
+// requests on programme tables while preserving the real total in the title.
+func shapeProgramTables(blocks []Block, message string) []Block {
+	limit := requestedProgramLimit(message)
+	namesOnly := wantsProgramNamesOnly(message)
+	if limit <= 0 && !namesOnly {
+		return blocks
+	}
+	out := make([]Block, len(blocks))
+	copy(out, blocks)
+	for i := range out {
+		b := &out[i]
+		if b.Type != "table" || b.Section != "programs" {
+			continue
+		}
+		base := b.Title
+		total := len(b.Rows)
+		if m := programShowingRe.FindStringSubmatch(b.Title); len(m) == 3 {
+			base = m[1]
+			if n, err := strconv.Atoi(m[2]); err == nil {
+				total = n
+			}
+		}
+		if namesOnly && len(b.Columns) > 1 {
+			key := b.Columns[0].Key
+			b.Columns = b.Columns[:1]
+			rows := make([]map[string]string, len(b.Rows))
+			for j, r := range b.Rows {
+				rows[j] = map[string]string{}
+				if v, ok := r[key]; ok {
+					rows[j][key] = v
+				}
+			}
+			b.Rows = rows
+		}
+		if limit > 0 && len(b.Rows) > limit {
+			b.Rows = b.Rows[:limit]
+		}
+		if limit > 0 && total > limit {
+			b.Title = fmt.Sprintf("%s (showing %d of %d)", base, limit, total)
+		}
+	}
+	return out
+}
+
+func shapeBlocksForFormat(blocks []Block, pref string) []Block {
+	if pref == "" || len(blocks) == 0 {
+		return blocks
+	}
+	switch pref {
+	case "table":
+		has := false
+		for _, b := range blocks {
+			if b.Type == "table" {
+				has = true
+				break
+			}
+		}
+		if !has {
+			return blocks
+		}
+		out := make([]Block, 0, len(blocks))
+		for _, b := range blocks {
+			if b.Type == "table" || b.Type == "stat_cards" {
+				out = append(out, b)
+			}
+		}
+		return out
+	case "chart":
+		has := false
+		for _, b := range blocks {
+			if isChartBlockType(b.Type) {
+				has = true
+				break
+			}
+		}
+		if !has {
+			return blocks
+		}
+		out := make([]Block, 0, len(blocks))
+		for _, b := range blocks {
+			if isChartBlockType(b.Type) || b.Type == "stat_cards" {
+				out = append(out, b)
+			}
+		}
+		return out
+	}
+	return blocks
+}

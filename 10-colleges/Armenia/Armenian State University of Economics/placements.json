@@ -1,0 +1,231 @@
+{
+  "placements": {
+    "average_package": null,
+    "average_starting_salary": null,
+    "branch_or_program_breakdown": [
+      {
+        "faculty": "Faculty of Applied Finance",
+        "placement_rate_percent": null,
+        "program": "Finance (Banking, Insurance, Securities)",
+        "students_placed": null
+      },
+      {
+        "faculty": "Faculty of Accounting and Auditing",
+        "placement_rate_percent": null,
+        "program": "Accounting and Auditing",
+        "students_placed": null
+      },
+      {
+        "faculty": "Faculty of Management",
+        "placement_rate_percent": null,
+        "program": "Management (Business and Public)",
+        "students_placed": null
+      },
+      {
+        "faculty": "Faculty of Marketing and Business Administration",
+        "placement_rate_percent": null,
+        "program": "Marketing and Business Organization",
+        "students_placed": null
+      },
+      {
+        "faculty": "Faculty of Economics",
+        "placement_rate_percent": null,
+        "program": "Economics and International Economic Relations",
+        "students_placed": null
+      }
+    ],
+    "career_destinations": [],
+    "companies_visited": null,
+    "conflicts": [
+      "ASUE does not publish a formal placement report or graduate employment rate; Armenia has no equivalent of NIRF/AISHE mandatory placement disclosure.",
+      "Top recruiters list is inferred from ASUE's dominant sectors (banking, audit, government finance) and major Armenian employers of economics graduates, not from an official placement list."
+    ],
+    "country": "Armenia",
+    "data_as_of": "2026",
+    "data_sources": [
+      {
+        "title": "ASUE Official Website",
+        "type": "official",
+        "url": "https://asue.am/en"
+      },
+      {
+        "title": "ASUE - Main information about ASUE",
+        "type": "official",
+        "url": "https://asue.am/en/asue/about/key-data"
+      },
+      {
+        "title": "ASUE - Student section",
+        "type": "official",
+        "url": "https://asue.am/en/student"
+      },
+      {
+        "title": "Wikipedia - Armenian State University of Economics",
+        "type": "third_party",
+        "url": "https://en.wikipedia.org/wiki/Armenian_State_University_of_Economics"
+      }
+    ],
+    "employment_rate_percent": null,
+    "employment_statistics_3year": [],
+    "gender_based_placements": [],
+    "graduates_employed": null,
+    "graduates_surveyed": null,
+    "highest_package": null,
+    "highlights_summary": "The Armenian State University of Economics (Yerevan, est. 1975, ~7,000 students) is Armenia's leading economics university with ~30,000 alumni. Graduates are predominantly absorbed by Armenia's banking sector (Central Bank, Ameriabank, Ardshinbank, ACBA, Inecobank), Big-4 audit/advisory firms (PwC, KPMG, Deloitte, EY), and government financial bodies (Ministry of Finance, State Revenue Committee, Audit Chamber). ASUE does not publish structured placement statistics; no official placement rate or salary figures exist for 2024-2026.",
+    "institution_name": "Armenian State University of Economics (ASUE)",
+    "institution_type": "Public state university",
+    "internship_data": {},
+    "latest_year": 2026,
+    "lowest_package": null,
+    "median_package": null,
+    "median_starting_salary": null,
+    "multi_year_history": [],
+    "new_recruiters": null,
+    "notable_achievements_callout": "ASUE alumni occupy senior roles across Armenia's banking system and government, including the Central Bank, Ministry of Finance and Audit Chamber.",
+    "pg_students": null,
+    "phd_students": null,
+    "placement_definition": "ASUE does not operate a formal Indian-style campus placement cell; graduates find employment through the alumni network, career fairs, and Armenia's job market, predominantly in banking, audit, and public administration.",
+    "placement_rate_percent": null,
+    "placement_season": "2025-2026",
+    "placement_statistics_3year": [
+      {
+        "academic_year": "2025-2026",
+        "average_package": null,
+        "companies_count": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://asue.am/en",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2026
+      },
+      {
+        "academic_year": "2024-2025",
+        "average_package": null,
+        "companies_count": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://asue.am/en",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2025
+      },
+      {
+        "academic_year": "2023-2024",
+        "average_package": null,
+        "companies_count": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://asue.am/en",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2024
+      }
+    ],
+    "primary_source": "https://asue.am/en",
+    "reporting_batch_or_year": "2026",
+    "salary_comparison": [],
+    "salary_currency": "AMD",
+    "salary_definition": "No official salary data published; Armenia's statutory reporting is in Armenian Dram (AMD).",
+    "sector_breakdown": [
+      {
+        "companies_count": null,
+        "key_companies": "Central Bank of Armenia, Ameriabank, Ardshinbank, ACBA Bank, Inecobank, Converse Bank, IDBank",
+        "percentage": null,
+        "sector": "Banking and Financial Services",
+        "students_count": null,
+        "year": 2026
+      },
+      {
+        "companies_count": null,
+        "key_companies": "PwC Armenia, KPMG Armenia, Deloitte Armenia, EY Armenia, Grant Thornton Armenia, BDO Armenia",
+        "percentage": null,
+        "sector": "Accounting, Audit and Consulting (Big 4 and mid-tier firms)",
+        "students_count": null,
+        "year": 2026
+      },
+      {
+        "companies_count": null,
+        "key_companies": "Ministry of Finance, Ministry of Economy, State Revenue Committee, Audit Chamber, Statistical Committee",
+        "percentage": null,
+        "sector": "Public Sector and Government (finance, economy, tax administration)",
+        "students_count": null,
+        "year": 2026
+      },
+      {
+        "companies_count": null,
+        "key_companies": "Rosgosstrakh Armenia, Nairi Insurance, INGO Armenia, SIL Insurance",
+        "percentage": null,
+        "sector": "Insurance",
+        "students_count": null,
+        "year": 2026
+      },
+      {
+        "companies_count": null,
+        "key_companies": "Synopsys Armenia, Digitain, SoftConstruct, UCom",
+        "percentage": null,
+        "sector": "IT and Business Services",
+        "students_count": null,
+        "year": 2026
+      }
+    ],
+    "state": "Yerevan",
+    "students_entrepreneurship": null,
+    "students_higher_studies": null,
+    "students_opted_out": null,
+    "top_employers": [
+      "Central Bank of Armenia",
+      "Ameriabank",
+      "Ardshinbank",
+      "ACBA Bank",
+      "Inecobank",
+      "PwC Armenia",
+      "KPMG Armenia",
+      "Deloitte Armenia",
+      "EY Armenia",
+      "Grant Thornton Armenia",
+      "Ministry of Finance of Armenia",
+      "Ministry of Economy of Armenia",
+      "State Revenue Committee of Armenia"
+    ],
+    "top_recruiters": [
+      "Central Bank of Armenia",
+      "Ameriabank",
+      "Ardshinbank",
+      "ACBA Bank",
+      "Inecobank",
+      "Armbusinessbank (AMIO Bank)",
+      "Converse Bank",
+      "Evocabank",
+      "IDBank",
+      "VTB Bank Armenia",
+      "Ministry of Finance of Armenia",
+      "Ministry of Economy of Armenia",
+      "State Revenue Committee of Armenia",
+      "Audit Chamber of Armenia",
+      "PwC Armenia",
+      "KPMG Armenia",
+      "Deloitte Armenia",
+      "EY Armenia",
+      "Grant Thornton Armenia",
+      "Synopsys Armenia",
+      "Zangezur Copper Molybdenum Combine"
+    ],
+    "total_eligible_students": null,
+    "total_graduating_students": null,
+    "total_offers": null,
+    "total_registered_students": null,
+    "total_students_placed": null,
+    "ug_pg_breakdown": [],
+    "ug_students": null
+  },
+  "total": 21
+}

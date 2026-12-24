@@ -1,0 +1,193 @@
+{
+  "college_name": "Arabian Gulf University",
+  "country": "Bahrain",
+  "overview": {
+    "about": "The Arabian Gulf University (AGU) is a government university with autonomous status located in the Kingdom of Bahrain. The idea of establishing it emerged in 1980 from the shared vision of the leaders of the Gulf Cooperation Council (GCC) member states to advance cooperation and integration in higher education and joint scientific research. The university is managed by the GCC through its General Conference — comprising the Ministers of Education or Higher Education and Scientific Research of the member states — and is overseen by a Gulf Board of Trustees. Its main campus is in Salmaniya, Manama, with a medical city at Durrat Al Bahrain and student housing at Zallaq. AGU comprises the College of Medicine and Health Sciences and the College of Education, Administrative and Technical Sciences, offering 31 modern programs related to medicine, healthcare, education, administrative sciences and technology, with international cooperation with universities such as Aix-Marseille, Johns Hopkins and Osaka.",
+    "accreditations": [
+      {
+        "body": "Ministry of Education / Higher Education Council, Bahrain",
+        "grade": "Accredited",
+        "year": 0
+      },
+      {
+        "body": "College of American Pathologists (CAP)",
+        "grade": "Laboratories reaccredited",
+        "year": 0
+      },
+      {
+        "body": "Society for Simulation in Healthcare (SSH)",
+        "grade": "Accredited (Teaching/Education and Laboratories)",
+        "year": 0
+      },
+      {
+        "body": "Chartered Institute of Wastes Management (CIWM)",
+        "grade": "Accredited - Professional Diploma in Waste Management",
+        "year": 0
+      },
+      {
+        "body": "ISO 9001:2015",
+        "grade": "Certified - Quality Management System",
+        "year": 0
+      },
+      {
+        "body": "ISO 21001:2018",
+        "grade": "Certified - Educational Organizations Management Systems",
+        "year": 0
+      },
+      {
+        "body": "World Health Organization",
+        "grade": "Recognized as a Health Promoting University",
+        "year": 0
+      }
+    ],
+    "affiliations": [
+      "Gulf Cooperation Council (GCC)",
+      "Arab Bureau of Education for the Gulf States (ABEGS)",
+      "Federation of the Universities of the Islamic World",
+      "United Nations University - Institute for Water, Environment and Health (UNU-INWEH)",
+      "World Health Organization (WHO Collaborating Center)",
+      "George Washington University School of Medicine and Health Sciences (strategic partnership)"
+    ],
+    "campus_area": "Main campus in Salmaniya, Manama (four major facilities, including a parking building on a 7,335 m² site); additional campuses at Durrat Al Bahrain (King Abdullah Medical City) and student housing in Zallaq",
+    "contact_info": {
+      "address": "P.O. Box 26671, Manama, Kingdom of Bahrain; main campus: Salmaniya, Manama",
+      "email": "info@agu.edu.bh",
+      "phone": "+973 17239999"
+    },
+    "course_counts": {
+      "total_courses": 31,
+      "total_departments_count": 19,
+      "total_pg_courses": 12,
+      "total_phd_courses": 4,
+      "total_ug_courses": 3
+    },
+    "data_sources": [
+      "https://www.agu.edu.bh/en/about-university",
+      "https://www.agu.edu.bh/en/about/university-history",
+      "https://www.agu.edu.bh/en/about/accreditation-rankings",
+      "https://www.agu.edu.bh/en/about/facts-figures",
+      "https://www.agu.edu.bh/en/about/university-campus",
+      "https://www.agu.edu.bh/en/top-management",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/undergraduate-programs-2/",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/post-graduate-cmhs/",
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/postgraduate-programs-ceats/",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/",
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-departments/",
+      "https://www.agu.edu.bh/en/library/",
+      "https://whed.net/institutions/IAU-001043"
+    ],
+    "established": 1980,
+    "executive_leadership": {
+      "chancellor_or_chairperson": "H.E. Prof. Omar Bin Awadh Al Rawas (Head of Board of Trustees)",
+      "governing_body_or_trust": "General Conference of GCC Ministers of Education (highest authority), overseen by the GCC Board of Trustees",
+      "key_officials": [
+        {
+          "designation": "President",
+          "name": "H.E. Dr. Saad Al Fahaid"
+        },
+        {
+          "designation": "Vice President for Academic Affairs and Scientific Research",
+          "name": "Dr. Ghazi Al Otaibi"
+        },
+        {
+          "designation": "Vice President for Administrative Affairs",
+          "name": "Dr. Abdulrahman Isamil"
+        },
+        {
+          "designation": "Assistant President for Administrative and Financial Affairs",
+          "name": "Mr. Hisham Al Ansari"
+        }
+      ],
+      "vice_chancellor_or_principal": "Dr. Ghazi Al Otaibi (Vice President for Academic Affairs and Scientific Research)"
+    },
+    "faculty_staff_detail": {
+      "phd_faculty_percent": 0,
+      "student_faculty_ratio": 0,
+      "total_faculty": 0
+    },
+    "hostel_details": {
+      "available": true,
+      "hostel_names": {
+        "boys": [
+          "Male Student Housing (capacity 248 students)"
+        ],
+        "girls": [
+          "Female Student Housing - two residential buildings (capacity 384 students)"
+        ]
+      },
+      "type": "Separate male and female student housing, faculty/staff residential villas and apartments for married students"
+    },
+    "infrastructure": [
+      {
+        "details": "Administrative headquarters, academic departments, lecture halls, classrooms, student services and administrative offices.",
+        "facility": "Main Building - Salmaniya Campus"
+      },
+      {
+        "details": "Genetics and genomics research, diagnostics services, teaching and advanced laboratories; laboratories reaccredited by the College of American Pathologists (CAP).",
+        "facility": "Princess Al Jawhara Al-Ibrahim Centre for Molecular Medicine, Genetics \u0026 Inherited Disorders"
+      },
+      {
+        "details": "Specialized outpatient clinics, medical imaging (MRI and X-Ray), diagnostic laboratories and pharmacy services.",
+        "facility": "University Hospital"
+      },
+      {
+        "details": "Total site area 7,335 square metres; ground floor plus four upper floors; 810 parking spaces.",
+        "facility": "AGU Parking Building"
+      },
+      {
+        "details": "State-of-the-art simulation-based medical training facility; accredited by the Society for Simulation in Healthcare and winner of the ASPIRE Award for Excellence in Simulation.",
+        "facility": "Clinical Skills \u0026 Simulation Center"
+      },
+      {
+        "details": "College of Medicine building, specialized medical and research centres, conference centre, medical university hospital, hotel, residential accommodation and commercial facilities.",
+        "facility": "King Abdullah Medical City - Durrat Al Bahrain"
+      },
+      {
+        "details": "Print and digital collections, online databases, e-books, research support, OPAC, e-thesis repository and room reservation; open Sunday-Thursday 08:00-21:00.",
+        "facility": "AGU Library \u0026 Learning Resource Center"
+      },
+      {
+        "details": "Hosted since 2007 in partnership with UNU-INWEH; offers a Professional Diploma in Integrated Water Resources Management.",
+        "facility": "UN Water Learning Center for the Arab Region"
+      },
+      {
+        "details": "CEATS facility for soilless agriculture research, teaching and training.",
+        "facility": "Sultan Qaboos Centre for Soilless Agriculture"
+      },
+      {
+        "details": "Male housing (248-student capacity), female housing across two buildings (384-student capacity), villas for faculty and staff, and apartments for married students.",
+        "facility": "Student Housing - Zallaq"
+      }
+    ],
+    "institution_type": "Public (government) university with autonomous status; regional GCC institution",
+    "key_highlights": [
+      "Established in 1980 as a shared GCC vision and governed by the GCC General Conference and Board of Trustees.",
+      "Offers 31 modern programs across medicine, healthcare, education, administrative sciences and technology through two colleges and 19 academic departments.",
+      "Accredited by Bahrain's Ministry of Education / Higher Education Council, with CAP, SSH, CIWM, ISO 9001:2015 and ISO 21001:2018 accreditations/certifications.",
+      "Student enrollment of about 2,204 students: 1,895 undergraduate, 56 medicine postgraduate and 253 education/administrative/technical postgraduate.",
+      "Ranked 401-500 worldwide and 201-250 in Asia by Times Higher Education, and 46th in the THE Arab Ranking; first in Bahrain for medical and health sciences research output in the AD Scientific Index.",
+      "Winner of the ASPIRE Award for Excellence in Medical Simulation and the THE Arab World Award for Technological or Digital Innovation (2023)."
+    ],
+    "library_details": {
+      "area_sqft": 0,
+      "e_resources": "Print books, journals, e-books, online databases, AGU E-theses repository and other digital resources; catalogue at opac.agu.edu.bh; contact agulibrary@agu.edu.bh",
+      "journals": 0,
+      "total_books": 0
+    },
+    "location": "Salmaniya, Manama, Kingdom of Bahrain",
+    "recognition": "Accredited by the Ministry of Education / Higher Education Council, Bahrain; governed by the GCC General Conference and Board of Trustees; member of the Federation of the Universities of the Islamic World",
+    "short_name": "AGU",
+    "summary": "Regional GCC public research university founded in 1980 in Manama, Bahrain, specializing in medical education, health sciences, education and postgraduate studies; accredited by Bahrain's Ministry of Education and holder of multiple international accreditations and awards.",
+    "transport_details": {
+      "buses": 0,
+      "routes": null
+    },
+    "vision_mission": {
+      "mission": "Building Competitive Human Capital by Providing Distinctive Education and Innovative Scientific Research in a Stimulating and Contemporary Academic Environment, with Quality and Effective Partnerships, to Meet the Needs of the Gulf Cooperation Council Countries and Enhance Sustainable Development.",
+      "motto_or_vision": "A University of Excellence and Innovation; a regional university pioneering in medical education and postgraduate studies.",
+      "vision": "An Academic Beacon for Human Development and Future-Making."
+    },
+    "website": "https://www.agu.edu.bh/"
+  },
+  "total": 22
+}

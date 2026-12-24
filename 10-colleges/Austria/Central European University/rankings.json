@@ -1,0 +1,284 @@
+{
+  "college_name": "Central European University",
+  "country": "Austria",
+  "iso_alpha_2": "AT",
+  "iso_alpha_3": "AUT",
+  "rankings": {
+    "academic_reputation_score": null,
+    "arwu_shanghai_rank": null,
+    "country_specific": {
+      "AT": {
+        "national_position_source": "QS World University Rankings 2027: 3rd in Austria",
+        "the_subject_2026_austria": {
+          "Arts and Humanities": "3",
+          "Business and Economics": "4",
+          "Law": "2",
+          "Social Sciences": "2"
+        }
+      }
+    },
+    "data_sources": [
+      {
+        "title": "Central European University - QS World University Rankings profile",
+        "type": "ranking",
+        "url": "https://www.topuniversities.com/universities/central-european-university"
+      },
+      {
+        "title": "Central European University - Times Higher Education World University Rankings profile",
+        "type": "ranking",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/central-european-university"
+      },
+      {
+        "title": "Central European University - ShanghaiRanking institution profile (GRAS 2025)",
+        "type": "ranking",
+        "url": "https://www.shanghairanking.com/universities/central-european-university"
+      },
+      {
+        "title": "Best Global Universities in Austria - U.S. News Education",
+        "type": "ranking",
+        "url": "https://www.usnews.com/education/best-global-universities/austria"
+      },
+      {
+        "title": "CEU Makes Historic Debut in QS World University Rankings, Ranked Among the World's Top 250 Universities",
+        "type": "official",
+        "url": "https://www.ceu.edu/news/2026-06/ceu-makes-historic-debut-qs-world-university-rankings-ranked-among-worlds-top-250"
+      },
+      {
+        "title": "CEU Maintains Strong Global Standing in 2026 QS World University Rankings by Subject",
+        "type": "official",
+        "url": "https://www.ceu.edu/news/2026-03/ceu-maintains-strong-global-standing-2026-qs-world-university-rankings-subject"
+      },
+      {
+        "title": "CEU unter den österreichweit Besten im Times Higher Education Fachranking",
+        "type": "official",
+        "url": "https://www.ceu.edu/news/2026-01/ceu-unter-den-osterreichweit-besten-im-times-higher-education-fachranking"
+      },
+      {
+        "title": "Accreditation for Central European University",
+        "type": "official",
+        "url": "https://www.ceu.edu/about/accreditation"
+      },
+      {
+        "title": "CEU Re-Accredited as a Private University in Austria",
+        "type": "official",
+        "url": "https://www.ceu.edu/news/2025-11/ceu-re-accredited-private-university-austria"
+      },
+      {
+        "title": "CEU Demonstrates Excellence in 2024 QS World University Rankings",
+        "type": "official",
+        "url": "https://www.ceu.edu/article/2024-04-10/ceu-demonstrates-excellence-2024-qs-world-university-rankings"
+      },
+      {
+        "title": "CEU Demonstrates Excellence in 2023 QS World University Rankings",
+        "type": "official",
+        "url": "https://www.ceu.edu/article/2023-03-22/ceu-demonstrates-excellence-2023-qs-world-university-rankings"
+      },
+      {
+        "title": "CEU Annual Report 2024-2025",
+        "type": "report",
+        "url": "https://www.ceu.edu/sites/default/files/media/document/2025-12/annualreport2025-12.pdf"
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "Politics \u0026 International Studies",
+        "rank": "45",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Sociology",
+        "rank": "=100",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Social Policy \u0026 Administration",
+        "rank": "51-100",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Philosophy",
+        "rank": "51-100",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "History",
+        "rank": "51-100",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Anthropology",
+        "rank": "101-200",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Law",
+        "rank": "151-200",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Economics \u0026 Econometrics",
+        "rank": "251-300",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Business \u0026 Management Studies",
+        "rank": "601-650",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Arts \u0026 Humanities",
+        "rank": "=196",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Social Sciences \u0026 Management",
+        "rank": "=266",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Politics",
+        "rank": "43",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2025
+      },
+      {
+        "department": "Politics and International Studies",
+        "rank": "32",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2024
+      },
+      {
+        "department": "Philosophy",
+        "rank": "37",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2024
+      },
+      {
+        "department": "Politics and International Studies",
+        "rank": "26",
+        "ranking_body": "QS World University Rankings by Subject",
+        "year": 2023
+      },
+      {
+        "department": "Law",
+        "rank": "=83",
+        "ranking_body": "Times Higher Education World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Social Sciences",
+        "rank": "126-150",
+        "ranking_body": "Times Higher Education World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Arts and Humanities",
+        "rank": "201-250",
+        "ranking_body": "Times Higher Education World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Business and Economics",
+        "rank": "251-300",
+        "ranking_body": "Times Higher Education World University Rankings by Subject",
+        "year": 2026
+      },
+      {
+        "department": "Political Sciences",
+        "rank": "46",
+        "ranking_body": "ShanghaiRanking Global Ranking of Academic Subjects",
+        "year": 2025
+      }
+    ],
+    "employer_reputation_score": null,
+    "five_year_ranking_path": [
+      {
+        "category": "QS World University Rankings (overall)",
+        "rank_or_band": "239",
+        "ranking_body": "QS World",
+        "year": 2027
+      },
+      {
+        "category": "World University Rankings (overall)",
+        "rank_or_band": "=269",
+        "ranking_body": "THE",
+        "year": 2027
+      },
+      {
+        "category": "Politics \u0026 International Studies",
+        "rank_or_band": "45",
+        "ranking_body": "QS Subject",
+        "year": 2026
+      },
+      {
+        "category": "Law",
+        "rank_or_band": "=83",
+        "ranking_body": "THE Subject",
+        "year": 2026
+      },
+      {
+        "category": "Politics",
+        "rank_or_band": "43",
+        "ranking_body": "QS Subject",
+        "year": 2025
+      },
+      {
+        "category": "Politics and International Studies",
+        "rank_or_band": "32",
+        "ranking_body": "QS Subject",
+        "year": 2024
+      },
+      {
+        "category": "Politics and International Studies",
+        "rank_or_band": "26",
+        "ranking_body": "QS Subject",
+        "year": 2023
+      }
+    ],
+    "latest_year": 2027,
+    "national_accreditations": [
+      {
+        "body": "Middle States Commission on Higher Education (MSCHE)",
+        "country_scope": "US",
+        "grade_or_status": "Accredited",
+        "year": null
+      },
+      {
+        "body": "Agency for Quality Assurance and Accreditation Austria (AQ Austria)",
+        "country_scope": "AT",
+        "grade_or_status": "Institutional re-accreditation as a private university for a further six-year period",
+        "year": 2025
+      }
+    ],
+    "national_rank": "3rd in Austria (QS World University Rankings 2027)",
+    "qs_regional_rank": null,
+    "qs_world_rank": "239 (QS World University Rankings 2027)",
+    "ranking_applicability": {
+      "arwu": false,
+      "naac": false,
+      "nirf": false,
+      "other_national": false,
+      "qs_world": true,
+      "tef": false,
+      "the_world": true,
+      "us_news": false
+    },
+    "ranking_summary": "Central European University (Vienna) entered the QS World University Rankings for the first time in the 2027 edition, placing 239th globally and 3rd in Austria. The Times Higher Education World University Rankings 2027 places it at =269. Austria has no national league table of its own, so the national position reported here is the QS 2027 country rank, from the same edition as latest_year. No verified overall rank for this institution was found in the ARWU/ShanghaiRanking top 1000 or in the U.S. News Best Global Universities Austria table. At subject level, Politics and International Studies is 45th in the QS 2026 edition, 43rd in 2025, 32nd in 2024 and 26th in 2023; Law is =83rd in the Times Higher Education subject edition of 2026; and Political Sciences is 46th in the ShanghaiRanking Global Ranking of Academic Subjects 2025. CEU was a QS Contributor to the Europe University Rankings 2026 but was not included in that published table.",
+    "state_rank": null,
+    "the_world_rank": "=269 (Times Higher Education World University Rankings 2027)",
+    "us_news_global_rank": null
+  },
+  "short_name": "CEU",
+  "total": 17
+}

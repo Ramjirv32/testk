@@ -1,0 +1,119 @@
+{
+  "university": "AGSM at UNSW Business School",
+  "country": "Australia",
+  "focus": "PhD/Doctoral",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "program_fields": [
+      "program_name",
+      "degree_type",
+      "field_of_study",
+      "duration",
+      "department_faculty",
+      "funding_notes",
+      "typical_entry_requirements",
+      "program_link"
+    ]
+  },
+  "total_programs": 8,
+  "programs": [
+    [
+      "Doctor of Philosophy (PhD) in Accounting",
+      "PhD (Integrated 1+3 MPDBS/PhD or 3-4 yr Direct Entry)",
+      "Accounting & Auditing",
+      "4 years full-time (or 3-4 years Direct Entry)",
+      "School of Accounting, Auditing & Taxation / AGSM @ UNSW Business School",
+      "Fully funded: 100% tuition fee waiver plus living stipend of approx. A$40,000–A$50,000/year (covering the 1-year MPDBS and subsequent 3-year PhD) plus annual research & international conference travel funding; indicative full international tuition if unsubsidized is ~A$44,160/year",
+      "4-year Bachelor's degree with First Class or Upper Second Class (2A/Distinction WAM 75+) Honours in a relevant discipline, or a relevant Master's with a significant research component; formal Invitation to Apply following Expression of Interest (EOI); English language proficiency (IELTS 7.0 overall / 6.5 subscores or equivalent)",
+      "https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-accounting"
+    ],
+    [
+      "Doctor of Philosophy (PhD) in Banking & Finance",
+      "PhD (Integrated 1+3 MPDBS/PhD or 3-4 yr Direct Entry)",
+      "Banking & Finance",
+      "4 years full-time (or 3-4 years Direct Entry)",
+      "School of Banking & Finance / AGSM @ UNSW Business School",
+      "Fully funded: 100% tuition waiver plus annual living stipend of approx. A$40,000–A$50,000/year, research grant allowance, and travel stipends; indicative international tuition without scholarship ~A$44,160/year",
+      "4-year Bachelor's degree with First or Upper Second Class Honours in finance, economics, or mathematics (WAM 75+); or research Master's; submission of EOI between May 1 and July 31; Invitation to Apply; English language proficiency",
+      "https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-banking-finance"
+    ],
+    [
+      "Doctor of Philosophy (PhD) in Economics",
+      "PhD (Integrated 1+3 MPDBS/PhD or 3-4 yr Direct Entry)",
+      "Economics & Econometrics",
+      "4 years full-time (or 3-3.5 years Direct Entry)",
+      "School of Economics / AGSM @ UNSW Business School",
+      "Fully funded: Full tuition waiver and annual stipend of A$40,000–A$50,000/year for up to 4.5 years (including potential fellowship year), plus substantial annual research and international conference funding; Direct Entry requires external/ARC funding",
+      "4-year Bachelor's degree with First or Upper Second Class Honours in economics/mathematics (WAM 75+); GRE/GMAT score strongly recommended/required; preliminary EOI screening and Invitation to Apply; English language proficiency",
+      "https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-economics"
+    ],
+    [
+      "Doctor of Philosophy (PhD) in Information Systems and Technology Management",
+      "PhD (Integrated 1+3 MPDBS/PhD or 3-4 yr Direct Entry)",
+      "Information Systems & Technology Management",
+      "4 years full-time (or 3-4 years Direct Entry)",
+      "School of Information Systems & Technology Management / AGSM @ UNSW Business School",
+      "Fully funded: Full tuition waiver plus annual stipend of approx. A$40,000–A$50,000/year (covering MPDBS year and PhD candidature) plus research project support; unsubsidized international tuition ~A$44,160/year",
+      "4-year Honours degree (Class 1 or 2A) or research Master's in information systems, computer science, operations management, or related field; EOI submitted by August 1; formal Invitation to Apply; English proficiency",
+      "https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-information-systems-technology-management"
+    ],
+    [
+      "Doctor of Philosophy (PhD) in Management",
+      "PhD (Integrated 1+3 MPDBS/PhD or 3-4 yr Direct Entry)",
+      "Management, Strategy & Governance / Organization Studies",
+      "4 years full-time (or 3-4 years Direct Entry)",
+      "School of Management & Governance / AGSM @ UNSW Business School",
+      "Fully funded: Tuition fee waiver plus annual stipend of approx. A$40,000–A$50,000/year, research assistantships, and conference travel grants; unsubsidized international tuition ~A$44,160/year",
+      "Undergraduate 4-year degree with First or Upper Second Class Honours in management, sociology, psychology, or business, or a research Master's; submission of EOI between May 1 and August 6; Invitation to Apply; English language proficiency",
+      "https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-management"
+    ],
+    [
+      "Doctor of Philosophy (PhD) in Marketing",
+      "PhD (Integrated 1+3 MPDBS/PhD or 3-4 yr Direct Entry)",
+      "Marketing & Consumer Behavior",
+      "4 years full-time (or 3-4 years Direct Entry)",
+      "School of Marketing / AGSM @ UNSW Business School",
+      "Fully funded: Full tuition waiver plus annual living stipend of approx. A$38,000–A$50,000/year across MPDBS and PhD stages, plus conference travel funds; unsubsidized international tuition ~A$44,160/year",
+      "4-year Bachelor's with First or Upper Second Class Honours or Master's with substantial research thesis; GMAT or GRE score required for Marketing stream; EOI submitted by August 1; formal Invitation to Apply; English language proficiency",
+      "https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-marketing"
+    ],
+    [
+      "Doctor of Philosophy (PhD) in Risk and Actuarial Studies",
+      "PhD (Integrated 1+3 MPDBS/PhD or 3-4 yr Direct Entry)",
+      "Actuarial Science, Risk Management & Insurance",
+      "4 years full-time (or 3-4 years Direct Entry)",
+      "School of Risk and Actuarial Studies / AGSM @ UNSW Business School",
+      "Fully funded: Tuition waiver plus annual stipend of approx. A$40,000–A$50,000/year, research assistantships, and international conference travel support; unsubsidized international tuition ~A$44,160/year",
+      "4-year Bachelor's with First or Upper Second Class Honours in actuarial studies, statistics, mathematics, or finance; EOI submitted by mid-July; formal Invitation to Apply; English language proficiency",
+      "https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-risk-and-actuarial-studies"
+    ],
+    [
+      "Doctor of Philosophy (PhD) in Taxation & Business Law",
+      "PhD (Integrated 1+3 MPDBS/PhD or 3-4 yr Direct Entry)",
+      "Taxation & Commercial / Business Law",
+      "4 years full-time (or 3-4 years Direct Entry)",
+      "School of Accounting, Auditing & Taxation / AGSM @ UNSW Business School",
+      "Fully funded: Full tuition waiver plus annual stipend of approx. A$40,000–A$50,000/year and conference/research funding; unsubsidized international tuition ~A$44,160/year",
+      "4-year Bachelor of Laws (LLB) / Commerce / Taxation with First or Upper Second Class Honours, or Master of Laws (LLM) / Taxation with substantial research component; preliminary EOI screening; Invitation to Apply; English language proficiency",
+      "https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-taxation-business-law"
+    ]
+  ],
+  "funding_overview": [
+    "The Australian Graduate School of Management (AGSM) operates as the postgraduate and executive education brand and core constituent school of the UNSW Business School at the University of New South Wales (UNSW Sydney). All doctoral research degrees are administered through the UNSW Business School Higher Degree Research (HDR) framework and accredited by the UNSW Graduate Research School (GRS).",
+    "Doctoral training in the UNSW Business School follows a standard 4-year North American-style linked pathway: candidates complete Year 1 enrolled in the fully funded Master of Pre-Doctoral Business Studies (MPDBS, Program Code 7001), followed by 3 years of doctoral dissertation research in the Doctor of Philosophy (PhD). Direct entry (3 to 3.5 years) is reserved for applicants with extensive existing postgraduate research degrees or external funding.",
+    "Comprehensive Funding Guarantee: The vast majority of domestic and international candidates admitted into the UNSW Business School PhD programs receive a comprehensive funding package that includes a 100% full tuition fee waiver (Australian Government RTP Fees Offset or UNSW International Tuition Fee Waiver) and an annual living stipend of approximately A$40,000 to A$50,000 per year for up to 4 to 4.5 years, along with funded research assistantships and departmental travel grants to present at top international academic conferences.",
+    "Admission requires a competitive Expression of Interest (EOI) submitted directly to the relevant disciplinary school between March/May and July/August preceding the entry year, after which shortlisted candidates receive an official 'Invitation to Apply' to submit through the UNSW Apply Online portal."
+  ],
+  "sources": [
+    "Tier 1 (Official): UNSW Business School Postgraduate Research & PhD Degrees Portal (https://www.unsw.edu.au/business/study-with-us/postgraduate-research)",
+    "Tier 1 (Official): AGSM @ UNSW Business School PhD Program Pages (https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-management, https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-economics, https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-accounting, https://www.unsw.edu.au/business/study-with-us/postgraduate-research/phd-degrees/doctor-philosophy-phd-banking-finance)",
+    "Tier 1 (Official): UNSW Graduate Research School (GRS) HDR Application & Funding Guidelines (https://www.unsw.edu.au/research/hdr/application)",
+    "Tier 1 (Official): AGSM Rankings & Reputation (https://www.unsw.edu.au/business/our-schools/agsm/about-us/agsm-rankings and https://www.unsw.edu.au/business/about-us/rankings-reputation)",
+    "Tier 3 (Rankings): Financial Times Global MBA Rankings 2026 (#48 world, #1 Australia for AGSM), QS World University Rankings 2026/2027 (#19 world, #1 in Australia for UNSW Sydney; QS Global MBA #32 world), Times Higher Education World University Rankings 2027 (#75 world for UNSW Sydney), US News Best Global Universities 2026/2027 (#33 world for UNSW Sydney)"
+  ],
+  "rankings": {
+    "qs": "19 (QS World University Rankings 2026/2027 — UNSW Sydney, #1 in Australia; AGSM Full-Time MBA ranked #32 globally / #1 in Australia; Top 30 globally in Accounting & Finance, Top 50 in Business & Management)",
+    "us_news": "33 (US News Best Global Universities Rankings 2026/2027 — UNSW Sydney)",
+    "the": "75 (Times Higher Education World University Rankings 2027 — UNSW Sydney)"
+  }
+}

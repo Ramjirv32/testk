@@ -3,11 +3,8 @@ package college
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"log"
 	"net/http"
-	"net/url"
-	"os"
 	"regexp"
 	"strings"
 	"sync"
@@ -20,346 +17,103 @@ import (
 	"gobackend/utils"
 
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
+
+// deepSeekPipeline tracks a DeepSeek extraction started by a search so the
+// frontend can poll progress and stop its loading state as soon as the first
+// section (student_statistics → pie chart) lands.
+type deepSeekPipeline struct {
+	StartedAt time.Time
+	College   string
+	Country   string
+	Location  string
+}
 
 var (
-	runningTabTasks   = make(map[string]bool)
-	runningTabTasksMu sync.Mutex
+	deepSeekPipelines   = make(map[string]deepSeekPipeline)
+	deepSeekPipelinesMu sync.Mutex
 )
 
-// All12Sections defines all 12 sections: 5 Academic Previews + 7 Detail Tabs.
-var All12Sections = []string{
+const deepSeekPipelineTTL = 20 * time.Minute
+
+func markDeepSeekPipelineStarted(key, college, country, location string) {
+	deepSeekPipelinesMu.Lock()
+	defer deepSeekPipelinesMu.Unlock()
+	deepSeekPipelines[key] = deepSeekPipeline{
+		StartedAt: time.Now(),
+		College:   college,
+		Country:   country,
+		Location:  location,
+	}
+}
+
+func deepSeekPipelineStarted(key string) bool {
+	deepSeekPipelinesMu.Lock()
+	defer deepSeekPipelinesMu.Unlock()
+	p, ok := deepSeekPipelines[key]
+	if !ok {
+		return false
+	}
+	if time.Since(p.StartedAt) > deepSeekPipelineTTL {
+		delete(deepSeekPipelines, key)
+		return false
+	}
+	return true
+}
+
+// ClearDeepSeekPipeline marks a tracked extraction as finished.
+func ClearDeepSeekPipeline(collegeName string) {
+	deepSeekPipelinesMu.Lock()
+	defer deepSeekPipelinesMu.Unlock()
+	delete(deepSeekPipelines, pipelineKey(collegeName))
+}
+
+func pipelineKey(collegeName string) string {
+	return strings.ToLower(strings.TrimSpace(collegeName))
+}
+
+// collegeStatusKeys are the keys reported to the frontend, in display order.
+var collegeStatusKeys = []string{
 	"ug", "pg", "phd", "departments", "scholarships",
 	"overview", "admissions", "fees", "campus", "rankings", "placements", "statistics",
 }
 
-// CheckCollegeSectionsStatus checks completion status of all 12 sections.
-// Returns map of section -> isDone (bool), and whether student_statistics is done.
-func CheckCollegeSectionsStatus(doc map[string]interface{}) (map[string]bool, bool) {
-	status := map[string]bool{
-		"ug":           false,
-		"pg":           false,
-		"phd":          false,
-		"departments":  false,
-		"scholarships": false,
-		"overview":     false,
-		"admissions":   false,
-		"fees":         false,
-		"campus":       false,
-		"rankings":     false,
-		"placements":   false,
-		"statistics":   false,
-	}
-
-	if doc == nil {
-		return status, false
-	}
-
-	// 1. Overview
-	if ov, ok := doc["overview"].(map[string]interface{}); ok && len(ov) > 0 {
-		if ab, ok := ov["about"].(string); ok && len(strings.TrimSpace(ab)) > 20 {
-			status["overview"] = true
+// missingFromStatus lists the sections that are not done yet.
+func missingFromStatus(status map[string]bool) []string {
+	missing := make([]string, 0, len(collegeStatusKeys))
+	for _, sec := range collegeStatusKeys {
+		if !status[sec] {
+			missing = append(missing, sec)
 		}
 	}
-	if ab, ok := doc["about"].(string); ok && len(strings.TrimSpace(ab)) > 20 {
-		status["overview"] = true
-	}
-
-	// 2. Admissions
-	if adm, ok := doc["admissions"].(map[string]interface{}); ok && len(adm) > 0 {
-		if dates, ok := adm["important_dates"].([]interface{}); ok && len(dates) > 0 {
-			status["admissions"] = true
-		}
-		if exams, ok := adm["accepted_exams"].([]interface{}); ok && len(exams) > 0 {
-			status["admissions"] = true
-		}
-		if portal, ok := adm["application_portal"].(string); ok && len(strings.TrimSpace(portal)) > 5 {
-			status["admissions"] = true
-		}
-	}
-	if admList, ok := doc["admissions"].([]interface{}); ok && len(admList) > 0 {
-		status["admissions"] = true
-	}
-
-	// 3. Fees
-	if fees, ok := doc["fees"].(map[string]interface{}); ok && len(fees) > 0 {
-		feesObj := fees
-		if sub, ok := fees["fees"].(map[string]interface{}); ok && len(sub) > 0 {
-			feesObj = sub
-		}
-		if ug, ok := feesObj["UG"].(map[string]interface{}); ok && ug["per_year"] != nil {
-			status["fees"] = true
-		}
-		if pg, ok := feesObj["PG"].(map[string]interface{}); ok && pg["per_year"] != nil {
-			status["fees"] = true
-		}
-		if feesObj["hostel_per_year"] != nil {
-			status["fees"] = true
-		}
-	}
-	if fby, ok := doc["fees_by_year"].([]interface{}); ok && len(fby) > 0 {
-		status["fees"] = true
-	}
-
-	// 4. Campus
-	if camp, ok := doc["campus"].(map[string]interface{}); ok && len(camp) > 0 {
-		campObj := camp
-		if sub, ok := camp["campus"].(map[string]interface{}); ok && len(sub) > 0 {
-			campObj = sub
-		}
-		if ov, ok := campObj["campus_overview"].(map[string]interface{}); ok {
-			if ca, ok := ov["campus_area"].(string); ok && len(strings.TrimSpace(ca)) > 0 {
-				status["campus"] = true
-			}
-		}
-		if km, ok := campObj["key_metrics"].(map[string]interface{}); ok {
-			if ta, ok := km["total_area"].(string); ok && len(strings.TrimSpace(ta)) > 0 {
-				status["campus"] = true
-			}
-		}
-	}
-	if ca, ok := doc["campus_area"].(string); ok && len(strings.TrimSpace(ca)) > 0 {
-		status["campus"] = true
-	}
-
-	// 5. Rankings
-	if rk, ok := doc["rankings"].(map[string]interface{}); ok && len(rk) > 0 {
-		rkObj := rk
-		if sub, ok := rk["rankings"].(map[string]interface{}); ok && len(sub) > 0 {
-			rkObj = sub
-		}
-		if rkObj["nirf_rank_or_band"] != nil || rkObj["qs_world_rank"] != nil || rkObj["the_world_rank"] != nil || rkObj["naac_grade"] != nil {
-			status["rankings"] = true
-		}
-		if path, ok := rkObj["five_year_ranking_path"].([]interface{}); ok && len(path) > 0 {
-			status["rankings"] = true
-		}
-	}
-
-	// 6. Placements
-	if pl, ok := doc["placements"].(map[string]interface{}); ok && len(pl) > 0 {
-		plObj := pl
-		if sub, ok := pl["placements"].(map[string]interface{}); ok && len(sub) > 0 {
-			plObj = sub
-		}
-		if plObj["average_package"] != nil || plObj["highest_package"] != nil || plObj["median_package"] != nil {
-			status["placements"] = true
-		}
-		if rec, ok := plObj["top_recruiters"].([]interface{}); ok && len(rec) > 0 {
-			status["placements"] = true
-		}
-		if stats, ok := plObj["placement_statistics_3year"].([]interface{}); ok && len(stats) > 0 {
-			status["placements"] = true
-		}
-	}
-
-	// 7. Statistics / Student Statistics
-	if st, ok := doc["student_statistics"].(map[string]interface{}); ok && len(st) > 0 {
-		if data, ok := st["data"].(map[string]interface{}); ok {
-			if dem, ok := data["student_demographics"].(map[string]interface{}); ok && (dem["total_students"] != nil || dem["total_enrolled"] != nil) {
-				status["statistics"] = true
-			}
-		}
-		if dem, ok := st["student_demographics"].(map[string]interface{}); ok && (dem["total_students"] != nil || dem["total_enrolled"] != nil) {
-			status["statistics"] = true
-		}
-		if st["total_students"] != nil || st["undergraduate_students"] != nil || st["total_enrolled"] != nil || st["gender_ratio"] != nil {
-			status["statistics"] = true
-		}
-	}
-	if sd, ok := doc["student_statistics_detail"].(map[string]interface{}); ok && len(sd) > 0 {
-		if sd["total_enrollment"] != nil || sd["ug_students"] != nil || sd["male_percent"] != nil || sd["female_percent"] != nil {
-			status["statistics"] = true
-		}
-	}
-
-	// 8. UG / Courses
-	if ug, ok := doc["ug"].(map[string]interface{}); ok && len(ug) > 0 {
-		if items, ok := ug["items"].([]interface{}); ok && len(items) > 0 {
-			status["ug"] = true
-		}
-	}
-	if ugList, ok := doc["ug"].([]interface{}); ok && len(ugList) > 0 {
-		status["ug"] = true
-	}
-	if c, ok := doc["courses"].([]interface{}); ok && len(c) > 0 {
-		status["ug"] = true
-	}
-
-	// 9. PG
-	if pg, ok := doc["pg"].(map[string]interface{}); ok && len(pg) > 0 {
-		if items, ok := pg["items"].([]interface{}); ok && len(items) > 0 {
-			status["pg"] = true
-		}
-	}
-	if pgList, ok := doc["pg"].([]interface{}); ok && len(pgList) > 0 {
-		status["pg"] = true
-	}
-
-	// 10. PhD
-	if phd, ok := doc["phd"].(map[string]interface{}); ok && len(phd) > 0 {
-		if items, ok := phd["items"].([]interface{}); ok && len(items) > 0 {
-			status["phd"] = true
-		}
-	}
-	if phdList, ok := doc["phd"].([]interface{}); ok && len(phdList) > 0 {
-		status["phd"] = true
-	}
-
-	// 11. Departments
-	if dept, ok := doc["departments"].(map[string]interface{}); ok && len(dept) > 0 {
-		if items, ok := dept["items"].([]interface{}); ok && len(items) > 0 {
-			status["departments"] = true
-		}
-	}
-	if deptList, ok := doc["departments"].([]interface{}); ok && len(deptList) > 0 {
-		status["departments"] = true
-	}
-
-	// 12. Scholarships
-	if sch, ok := doc["scholarships"].(map[string]interface{}); ok && len(sch) > 0 {
-		if items, ok := sch["items"].([]interface{}); ok && len(items) > 0 {
-			status["scholarships"] = true
-		}
-	}
-	if schList, ok := doc["scholarships"].([]interface{}); ok && len(schList) > 0 {
-		status["scholarships"] = true
-	}
-
-	// Check sections.<tab> wrapper if present
-	if secMap, ok := doc["sections"].(map[string]interface{}); ok && len(secMap) > 0 {
-		for _, s := range []string{"ug", "pg", "phd", "departments", "scholarships", "overview", "admissions", "fees", "campus", "rankings", "placements", "statistics"} {
-			if !status[s] {
-				if sm, ok := secMap[s].(map[string]interface{}); ok && len(sm) > 0 {
-					if items, ok := sm["items"].([]interface{}); ok && len(items) > 0 {
-						status[s] = true
-					} else {
-						status[s] = true
-					}
-				} else if smList, ok := secMap[s].([]interface{}); ok && len(smList) > 0 {
-					status[s] = true
-				}
-			}
-		}
-	}
-
-	studentStatsDone := status["statistics"]
-	return status, studentStatsDone
+	return missing
 }
 
-// PipelineStatusResponse represents in-flight pipeline state from Forecast backend (port 4300)
-type PipelineStatusResponse struct {
-	InFlight          bool     `json:"in_flight"`
-	Status            string   `json:"status"`
-	College           string   `json:"college"`
-	Country           string   `json:"country"`
-	CompletedCount    int      `json:"completed_count"`
-	TotalSections     int      `json:"total_sections"`
-	CompletedSections []string `json:"completed_sections"`
-	ActiveSections    []string `json:"active_sections"`
-	DurationSec       float64  `json:"duration_sec"`
-}
-
-// CheckForecastPipelineStatus polls Forecast backend (port 4300) to see if college is actively processing
-func CheckForecastPipelineStatus(collegeName string) (*PipelineStatusResponse, error) {
-	forecastURL := os.Getenv("FORECAST_URL")
-	if forecastURL == "" {
-		forecastURL = "http://localhost:4300"
-	}
-	endpoint := fmt.Sprintf("%s/api/pipeline/status?college=%s",
-		strings.TrimSuffix(forecastURL, "/"),
-		url.QueryEscape(collegeName),
-	)
-
-	client := &http.Client{Timeout: 3 * time.Second}
-	resp, err := client.Get(endpoint)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
-
-	var ps PipelineStatusResponse
-	if err := json.NewDecoder(resp.Body).Decode(&ps); err != nil {
-		return nil, err
-	}
-	return &ps, nil
-}
-
-// TriggerMissingTabsInForecastBackend triggers RabbitMQ-based staggered pipeline dispatch on Forecast backend (Port 4300)
-func TriggerMissingTabsInForecastBackend(collegeName, country string, missingTabs []string) {
-	if len(missingTabs) == 0 {
-		return
-	}
-
-	forecastURL := os.Getenv("FORECAST_URL")
-	if forecastURL == "" {
-		forecastURL = "http://localhost:4300"
-	}
-
-	go func() {
-		dispatchEndpoint := fmt.Sprintf("%s/api/pipeline/dispatch?college=%s&country=%s&sections=%s",
-			strings.TrimSuffix(forecastURL, "/"),
-			url.QueryEscape(collegeName),
-			url.QueryEscape(country),
-			url.QueryEscape(strings.Join(missingTabs, ",")),
-		)
-
-		log.Printf("🚀 [Go-Engine -> RabbitMQ Pipeline] Dispatching %d missing sections for '%s' to RabbitMQ: %v",
-			len(missingTabs), collegeName, missingTabs)
-
-		client := &http.Client{Timeout: 30 * time.Second}
-		resp, err := client.Get(dispatchEndpoint)
-		if err != nil {
-			log.Printf("❌ [Go-Engine -> RabbitMQ Pipeline] Dispatch failed for '%s': %v", collegeName, err)
-			return
+// deepSeekMissingSections maps status keys onto the seven DeepSeek sections.
+func deepSeekMissingSections(status map[string]bool) []string {
+	missing := make([]string, 0, len(collegesvc.DeepSeekSections))
+	for _, sec := range collegesvc.DeepSeekSections {
+		statusKey := sec
+		if sec == "student_statistics" {
+			statusKey = "statistics"
 		}
-		defer resp.Body.Close()
-
-		log.Printf("✅ [Go-Engine -> RabbitMQ Pipeline] Successfully dispatched task to RabbitMQ for '%s'", collegeName)
-	}()
+		if !status[statusKey] {
+			missing = append(missing, sec)
+		}
+	}
+	return missing
 }
 
-// TriggerMissingTabsInForecastBackendSync executes parallel scrape synchronously and returns the updated document
-func TriggerMissingTabsInForecastBackendSync(collegeName, country string, missingTabs []string) map[string]interface{} {
-	if len(missingTabs) == 0 {
-		return nil
-	}
-
-	forecastURL := os.Getenv("FORECAST_URL")
-	if forecastURL == "" {
-		forecastURL = "http://localhost:4300"
-	}
-
-	parallelEndpoint := fmt.Sprintf("%s/api/tab/parallel-scrape?college=%s&country=%s&sections=%s",
-		strings.TrimSuffix(forecastURL, "/"),
-		url.QueryEscape(collegeName),
-		url.QueryEscape(country),
-		url.QueryEscape(strings.Join(missingTabs, ",")),
-	)
-
-	log.Printf("🚀 [Go-Engine -> ParallelScrape] Triggering synchronous parallel scrape for '%s': %v",
-		collegeName, missingTabs)
-
-	client := &http.Client{Timeout: 180 * time.Second}
-	resp, err := client.Get(parallelEndpoint)
-	if err != nil {
-		log.Printf("❌ [Go-Engine -> ParallelScrape] Request failed for '%s': %v", collegeName, err)
-		return nil
-	}
-	defer resp.Body.Close()
-
-	var result struct {
-		Status string                 `json:"status"`
-		Data   map[string]interface{} `json:"data"`
-	}
-	if err := json.NewDecoder(resp.Body).Decode(&result); err == nil && result.Data != nil {
-		return result.Data
-	}
-	return nil
-}
-
-
-// CollegeSearchFlowHandler handles the complete search, cache, DB sync, and missing tab dispatcher flow
+// CollegeSearchFlowHandler handles the complete search flow:
+//
+//	Redis HIT  -> return immediately
+//	Redis MISS -> MongoDB HIT -> hydrate Redis -> return
+//	Both MISS  -> trigger DeepSeek (fast mode, thinking disabled) -> 202
+//
+// Every finished DeepSeek section is pushed back by the extraction service to
+// POST /api/ingest/deepseek, which writes MongoDB and Redis, so the next poll
+// already sees the new data.
 func CollegeSearchFlowHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet && r.Method != http.MethodPost && r.Method != http.MethodOptions {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -371,16 +125,21 @@ func CollegeSearchFlowHandler(w http.ResponseWriter, r *http.Request) {
 		collegeName = strings.TrimSpace(r.URL.Query().Get("college"))
 	}
 	country := strings.TrimSpace(r.URL.Query().Get("country"))
+	location := strings.TrimSpace(r.URL.Query().Get("location"))
 
 	if r.Method == http.MethodPost && collegeName == "" {
 		var body struct {
 			CollegeName string `json:"college_name"`
 			Country     string `json:"country"`
+			Location    string `json:"location"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err == nil {
 			collegeName = strings.TrimSpace(body.CollegeName)
 			if country == "" {
 				country = strings.TrimSpace(body.Country)
+			}
+			if location == "" {
+				location = strings.TrimSpace(body.Location)
 			}
 		}
 	}
@@ -399,147 +158,149 @@ func CollegeSearchFlowHandler(w http.ResponseWriter, r *http.Request) {
 
 	redisSvc := cache.NewRedisService()
 
-	// 1. Check Redis Cache
+	// 1. Redis
 	var collegeDoc map[string]interface{}
 	foundInRedis := false
-
 	if cachedCollege, err := redisSvc.GetCollegeFromRedis(collegeName); err == nil && cachedCollege != nil {
-		foundInRedis = true
-		b, _ := json.Marshal(cachedCollege)
-		_ = json.Unmarshal(b, &collegeDoc)
-		log.Printf(" [SearchFlow] Redis cache HIT for '%s'", collegeName)
+		if b, err := json.Marshal(cachedCollege); err == nil {
+			if json.Unmarshal(b, &collegeDoc) == nil {
+				foundInRedis = true
+				log.Printf(" [SearchFlow] Redis HIT for '%s'", collegeName)
+			}
+		}
 	}
 
-	// 2. If not in Redis, check MongoDB
+	// 2. MongoDB -> hydrate Redis
 	foundInMongo := false
 	if !foundInRedis {
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 
 		var rawDoc bson.M
-		regexPattern := "^" + regexp.QuoteMeta(collegeName) + "$"
 		err := config.CollegeCollection.FindOne(ctx, bson.M{
-			"$or": bson.A{
-				bson.M{"college_name": bson.M{"$regex": regexPattern, "$options": "i"}},
-				bson.M{"college_name": bson.M{"$regex": collegesvc.GetFlexibleNameRegex(collegeName), "$options": "i"}},
-			},
+			"college_name": bson.M{"$regex": "^" + regexp.QuoteMeta(collegeName) + "$", "$options": "i"},
 		}).Decode(&rawDoc)
+		if err != nil {
+			err = config.CollegeCollection.FindOne(ctx, bson.M{
+				"college_name": bson.M{"$regex": collegesvc.GetFlexibleNameRegex(collegeName), "$options": "i"},
+			}).Decode(&rawDoc)
+		}
 
 		if err == nil && rawDoc != nil {
-			foundInMongo = true
-			b, _ := json.Marshal(rawDoc)
-			_ = json.Unmarshal(b, &collegeDoc)
-			log.Printf(" [SearchFlow] MongoDB HIT for '%s', syncing to Redis", collegeName)
+			if b, err := json.Marshal(rawDoc); err == nil && json.Unmarshal(b, &collegeDoc) == nil {
+				foundInMongo = true
+				log.Printf(" [SearchFlow] MongoDB HIT for '%s', syncing to Redis", collegeName)
 
-			// Put to Redis for future sub-second access
-			var stats models.CollegeStats
-			if err := json.Unmarshal(b, &stats); err == nil {
-				go redisSvc.SaveCollegeToRedis(&stats)
+				var stats models.CollegeStats
+				if json.Unmarshal(b, &stats) == nil {
+					go redisSvc.SaveCollegeToRedis(&stats)
+				}
 			}
 		}
 	}
 
-	// 3. Check section status across all 12 sections
+	// 3. Section status
 	sectionsStatus, studentStatsDone := CheckCollegeSectionsStatus(collegeDoc)
+	missingSections := missingFromStatus(sectionsStatus)
+	deepSeekMissing := deepSeekMissingSections(sectionsStatus)
 
-	var missingSections []string
-	for _, sec := range All12Sections {
-		if !sectionsStatus[sec] {
-			missingSections = append(missingSections, sec)
-		}
+	resolvedName := collegeName
+	if name, ok := collegeDoc["college_name"].(string); ok && strings.TrimSpace(name) != "" {
+		resolvedName = strings.TrimSpace(name)
 	}
 
-	// 4. In-Flight Single-Flight Deduplication Check:
-	// If already in-flight in RabbitMQ pipeline, do NOT duplicate tasks. Return current progress!
-	if pStatus, pErr := CheckForecastPipelineStatus(collegeName); pErr == nil && pStatus != nil && pStatus.InFlight && pStatus.Status == "processing" {
-		log.Printf("⏳ [SearchFlow] '%s' is ALREADY in-flight in RabbitMQ pipeline (%d/%d done). Returning in-flight status.",
-			collegeName, pStatus.CompletedCount, pStatus.TotalSections)
-		response := map[string]interface{}{
-			"success":            true,
-			"college_name":       collegeName,
-			"country":            country,
-			"status":             "processing",
-			"in_flight":          true,
-			"found":              foundInRedis || foundInMongo,
-			"cached_redis":       foundInRedis,
-			"cached_mongo":       foundInMongo,
-			"student_stats_done": studentStatsDone,
-			"completed_count":    pStatus.CompletedCount,
-			"total_sections":     pStatus.TotalSections,
-			"completed_sections": pStatus.CompletedSections,
-			"active_sections":    pStatus.ActiveSections,
-			"duration_sec":       pStatus.DurationSec,
-			"sections_status":    sectionsStatus,
-			"missing_sections":   missingSections,
-			"data":               collegeDoc,
-		}
-		utils.RespondJSON(w, http.StatusOK, response)
-		return
-	}
-
-	// 5. Trigger missing sections in Forecast backend if any missing
-	if len(missingSections) > 0 {
-		syncRequested := r.URL.Query().Get("sync") == "true" || r.URL.Query().Get("wait") == "true" || r.URL.Query().Get("immediate") == "true"
-
-		// FAST PATH 1: If student statistics is ALREADY done (and overview exists), DO NOT BLOCK!
-		// Return available data immediately so PieChart renders instantly, and queue remaining missing sections to background!
-		if studentStatsDone && (foundInRedis || foundInMongo) {
-			log.Printf("🚀 [SearchFlow FastPath] '%s' already has student stats. Returning immediately & queueing %d missing sections in background: %v",
-				collegeName, len(missingSections), missingSections)
-			TriggerMissingTabsInForecastBackend(collegeName, country, missingSections)
-		} else if syncRequested {
-			// FAST PATH 2: Brand new college. Fast-sync priority tabs ("statistics", "overview") in 2-3s so modal/pie unblock immediately!
-			var priorityTabs []string
-			var backgroundTabs []string
-			for _, sec := range missingSections {
-				if sec == "statistics" || sec == "overview" {
-					priorityTabs = append(priorityTabs, sec)
-				} else {
-					backgroundTabs = append(backgroundTabs, sec)
-				}
-			}
-
-			if len(priorityTabs) > 0 {
-				log.Printf("⚡ [SearchFlow] Fast-syncing priority tabs for '%s': %v", collegeName, priorityTabs)
-				if updatedDoc := TriggerMissingTabsInForecastBackendSync(collegeName, country, priorityTabs); updatedDoc != nil {
-					collegeDoc = updatedDoc
-					foundInMongo = true
-					foundInRedis = true
-					sectionsStatus, studentStatsDone = CheckCollegeSectionsStatus(collegeDoc)
-				}
-			}
-
-			// Queue remaining background tabs asynchronously
-			if len(backgroundTabs) > 0 {
-				log.Printf("⚡ [SearchFlow] Queueing remaining %d background tabs for '%s': %v", len(backgroundTabs), collegeName, backgroundTabs)
-				TriggerMissingTabsInForecastBackend(collegeName, country, backgroundTabs)
-			}
-		} else {
-			log.Printf("⚡ [SearchFlow] '%s' has %d missing sections: %v. Dispatching to RabbitMQ pipeline...",
-				collegeName, len(missingSections), missingSections)
-			TriggerMissingTabsInForecastBackend(collegeName, country, missingSections)
-		}
-	}
-
-	// 6. Construct response
 	response := map[string]interface{}{
 		"success":            true,
-		"college_name":       collegeName,
+		"college_name":       resolvedName,
 		"country":            country,
-		"status":             "completed",
 		"found":              foundInRedis || foundInMongo,
 		"cached_redis":       foundInRedis,
 		"cached_mongo":       foundInMongo,
+		"pipeline":           "deepseek",
+		"mode":               "fast",
+		"deepthink":          false,
 		"student_stats_done": studentStatsDone,
 		"sections_status":    sectionsStatus,
 		"missing_sections":   missingSections,
 		"data":               collegeDoc,
 	}
 
+	// 4. Everything present — done.
+	if foundInRedis || foundInMongo {
+		if len(deepSeekMissing) == 0 {
+			response["status"] = "completed"
+			utils.RespondJSON(w, http.StatusOK, response)
+			return
+		}
+	}
+
+	// 5. Trigger DeepSeek for whatever is still missing. The trigger call is a
+	//    fast async hand-off (the extraction service returns 202 immediately),
+	//    so run it inline: a trigger failure must never be reported as
+	//    in_flight, or the frontend would poll a pipeline that does not exist.
+	triggerFailed := false
+	if len(deepSeekMissing) > 0 && !deepSeekPipelineStarted(resolvedName) {
+		markDeepSeekPipelineStarted(resolvedName, resolvedName, country, location)
+
+		if err := collegesvc.TriggerDeepSeekExtraction(resolvedName, country, location, false); err != nil {
+			log.Printf(" [SearchFlow] DeepSeek trigger failed for %s: %v", resolvedName, err)
+			ClearDeepSeekPipeline(resolvedName)
+			triggerFailed = true
+		} else {
+			log.Printf(" [SearchFlow] DeepSeek extraction started for %s (%s), missing: %v", resolvedName, country, deepSeekMissing)
+		}
+	}
+
+	if triggerFailed {
+		response["success"] = false
+		response["status"] = "extraction_unavailable"
+		response["in_flight"] = false
+		response["error"] = "The data extraction service is temporarily unavailable. Please try again in a few minutes."
+		response["code"] = "service_unavailable"
+		utils.RespondJSON(w, http.StatusBadGateway, response)
+		return
+	}
+
+	inFlight := deepSeekPipelineStarted(resolvedName)
+	if inFlight {
+		response["status"] = "processing"
+		response["in_flight"] = true
+		response["completed_count"] = len(collegeStatusKeys) - len(missingSections)
+		response["total_sections"] = len(collegeStatusKeys)
+		response["completed_sections"] = completedKeys(sectionsStatus)
+		response["active_sections"] = deepSeekMissing
+		response["deepthink"] = false
+		utils.RespondJSON(w, http.StatusAccepted, response)
+		return
+	}
+
+	if len(deepSeekMissing) > 0 {
+		// Nothing is running and sections are missing — a previously triggered
+		// pipeline died. Say so instead of pretending work is in flight.
+		response["status"] = "incomplete"
+		response["in_flight"] = false
+		response["error"] = "Some sections could not be extracted. Please retry the search."
+		response["code"] = "extraction_incomplete"
+		utils.RespondJSON(w, http.StatusOK, response)
+		return
+	}
+
+	response["status"] = "completed"
 	utils.RespondJSON(w, http.StatusOK, response)
 }
 
-// GetCollegeSectionStatusHandler returns live section statuses for granular component loading
+func completedKeys(status map[string]bool) []string {
+	done := make([]string, 0, len(collegeStatusKeys))
+	for _, sec := range collegeStatusKeys {
+		if status[sec] {
+			done = append(done, sec)
+		}
+	}
+	return done
+}
+
+// GetCollegeSectionStatusHandler returns live section statuses for granular
+// component loading, plus DeepSeek progress while an extraction is running.
 func GetCollegeSectionStatusHandler(w http.ResponseWriter, r *http.Request) {
 	collegeName := strings.TrimSpace(r.URL.Query().Get("college_name"))
 	if collegeName == "" {
@@ -557,43 +318,80 @@ func GetCollegeSectionStatusHandler(w http.ResponseWriter, r *http.Request) {
 	err := config.CollegeCollection.FindOne(ctx, bson.M{
 		"college_name": bson.M{"$regex": "^" + regexp.QuoteMeta(collegeName) + "$", "$options": "i"},
 	}).Decode(&rawDoc)
-
 	if err != nil {
-		err = config.CollegeCollection.FindOne(ctx, bson.M{
+		_ = config.CollegeCollection.FindOne(ctx, bson.M{
 			"college_name": bson.M{"$regex": collegesvc.GetFlexibleNameRegex(collegeName), "$options": "i"},
 		}).Decode(&rawDoc)
 	}
 
 	var doc map[string]interface{}
+	resolvedName := collegeName
 	if rawDoc != nil {
 		b, _ := json.Marshal(rawDoc)
 		_ = json.Unmarshal(b, &doc)
+		if name, ok := doc["college_name"].(string); ok && strings.TrimSpace(name) != "" {
+			resolvedName = strings.TrimSpace(name)
+		}
 	}
 
 	sectionsStatus, studentStatsDone := CheckCollegeSectionsStatus(doc)
+	// Overlay live scrape progress from the yearly state: the published
+	// document only appears at the end, so without this the public page
+	// poll shows all-false while sections are actually completing.
+	if ydoc := latestYearDocForCollege(ctx, resolvedName); ydoc != nil {
+		if secs, ok := ydoc["sections"].(map[string]interface{}); ok {
+			for sec := range sectionsStatus {
+				v := secs[sec]
+				if sec == "statistics" {
+					v = secs["student_statistics"]
+				}
+				if fmtSprint(v) == "done" {
+					sectionsStatus[sec] = true
+				}
+			}
+		}
+	}
+	missingSections := missingFromStatus(sectionsStatus)
+	deepSeekMissing := deepSeekMissingSections(sectionsStatus)
+	inFlight := deepSeekPipelineStarted(resolvedName) || len(deepSeekMissing) > 0
 
-	pStatus, _ := CheckForecastPipelineStatus(collegeName)
-	inFlight := false
-	var completedCount, totalSections int
-	var completedSecs, activeSecs []string
-	if pStatus != nil && pStatus.InFlight {
-		inFlight = true
-		completedCount = pStatus.CompletedCount
-		totalSections = pStatus.TotalSections
-		completedSecs = pStatus.CompletedSections
-		activeSecs = pStatus.ActiveSections
+	if len(deepSeekMissing) == 0 {
+		ClearDeepSeekPipeline(resolvedName)
 	}
 
 	utils.RespondJSON(w, http.StatusOK, map[string]interface{}{
 		"success":            true,
-		"college_name":       collegeName,
+		"college_name":       resolvedName,
+		"pipeline":           "deepseek",
+		"mode":               "fast",
+		"deepthink":          false,
 		"in_flight":          inFlight,
-		"completed_count":    completedCount,
-		"total_sections":     totalSections,
-		"completed_sections": completedSecs,
-		"active_sections":    activeSecs,
+		"completed_count":    len(collegeStatusKeys) - len(missingSections),
+		"total_sections":     len(collegeStatusKeys),
+		"completed_sections": completedKeys(sectionsStatus),
+		"active_sections":    deepSeekMissing,
 		"student_stats_done": studentStatsDone,
 		"sections_status":    sectionsStatus,
+		"missing_sections":   missingSections,
 		"data":               doc,
 	})
+}
+
+// latestYearDocForCollege returns the newest yearly scrape-state document
+// for a college (by flexible name match), or nil when none exists.
+func latestYearDocForCollege(ctx context.Context, name string) map[string]interface{} {
+	pattern := collegesvc.GetFlexibleNameRegex(name)
+	var doc bson.M
+	err := config.MyCollegeYearsCollection.FindOne(ctx,
+		bson.M{"college_name": bson.M{"$regex": pattern, "$options": "i"}},
+		options.FindOne().SetSort(bson.D{{Key: "year", Value: -1}})).Decode(&doc)
+	if err != nil {
+		return nil
+	}
+	b, _ := json.Marshal(doc)
+	var m map[string]interface{}
+	if json.Unmarshal(b, &m) != nil {
+		return nil
+	}
+	return m
 }

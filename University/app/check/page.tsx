@@ -14,6 +14,7 @@ export default function CheckPage() {
       try {
         setLoading(true);
         const response = await fetch(`${API_URL}/check/automate`, {
+                credentials: 'include',
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',

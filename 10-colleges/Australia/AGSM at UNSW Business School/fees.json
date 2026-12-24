@@ -1,0 +1,199 @@
+{
+  "college_name": "AGSM at UNSW Business School",
+  "country": "Australia",
+  "fees": {
+    "UG": {
+      "per_year": null,
+      "domestic_per_year": null,
+      "international_per_year": null,
+      "total_course": null,
+      "currency": "AUD",
+      "breakdown": []
+    },
+    "PG": {
+      "per_year": "89280",
+      "domestic_per_year": "47520 - 89280",
+      "international_per_year": "49680 - 89280",
+      "total_course": "89280",
+      "currency": "AUD",
+      "breakdown": [
+        {
+          "category": "Full-Time MBA Tuition (12 Months, 2027)",
+          "amount": "89280"
+        },
+        {
+          "category": "MBA (Executive) Tuition (72 UOC, 2027)",
+          "amount": "88560"
+        },
+        {
+          "category": "MBA (Extension) Tuition (24 Months, 2027)",
+          "amount": "116400"
+        },
+        {
+          "category": "MBAX Online Specialisations Tuition (Domestic, 2027)",
+          "amount": "65520 - 74520"
+        },
+        {
+          "category": "MBAX Online Specialisations Tuition (International, 2027)",
+          "amount": "74520 - 86220"
+        },
+        {
+          "category": "Graduate Diploma in Management Tuition (Domestic, 2027)",
+          "amount": "47520 - 49680"
+        },
+        {
+          "category": "Graduate Diploma in Management Tuition (International, 2027)",
+          "amount": "49680 - 55530"
+        },
+        {
+          "category": "Graduate Certificate in Management Tuition (Domestic, 2027)",
+          "amount": "23400 - 27300"
+        },
+        {
+          "category": "Graduate Certificate in Management Tuition (International, 2027)",
+          "amount": "24840 - 28740"
+        },
+        {
+          "category": "Student Services and Amenities Fee (SSAF, Annual 2026/2027)",
+          "amount": "373"
+        }
+      ]
+    },
+    "PhD": {
+      "per_year": "47584",
+      "domestic_per_year": "0",
+      "international_per_year": "47584",
+      "total_course": "190335",
+      "currency": "AUD",
+      "breakdown": [
+        {
+          "category": "International PhD Tuition (Annual, 48 UOC @ AUD 965/UOC, 2027)",
+          "amount": "46320"
+        },
+        {
+          "category": "International PhD Tuition (Annual, 48 UOC @ AUD 991.33/UOC, 2026 base)",
+          "amount": "47584"
+        },
+        {
+          "category": "Domestic RTP Fee Offset Scholarship (4 Years PhD)",
+          "amount": "0"
+        },
+        {
+          "category": "Total 4-Year PhD International Tuition (192 UOC)",
+          "amount": "190335"
+        },
+        {
+          "category": "Student Services and Amenities Fee (SSAF, Annual)",
+          "amount": "373"
+        }
+      ]
+    },
+    "hostel_per_year": "18356 - 31328",
+    "ug_yearly_min": null,
+    "ug_yearly_max": null,
+    "pg_yearly_min": 23400,
+    "pg_yearly_max": 89280
+  },
+  "fees_by_year": [
+    {
+      "year": 2027,
+      "program_type": "Full-Time MBA (12 Months, 48 UOC)",
+      "per_year_local": "89280",
+      "total_course_local": "89280",
+      "hostel_per_year_local": "28864",
+      "currency": "AUD"
+    },
+    {
+      "year": 2027,
+      "program_type": "MBA (Executive) (72 UOC)",
+      "per_year_local": "55890",
+      "total_course_local": "88560",
+      "hostel_per_year_local": "28864",
+      "currency": "AUD"
+    },
+    {
+      "year": 2027,
+      "program_type": "MBA (Extension) (24 Months, 96 UOC)",
+      "per_year_local": "89280",
+      "total_course_local": "116400",
+      "hostel_per_year_local": "28864",
+      "currency": "AUD"
+    },
+    {
+      "year": 2027,
+      "program_type": "MBAX Online MBA (12 courses, Domestic)",
+      "per_year_local": "37260",
+      "total_course_local": "74520",
+      "hostel_per_year_local": null,
+      "currency": "AUD"
+    },
+    {
+      "year": 2027,
+      "program_type": "MBAX Online MBA (12 courses, International)",
+      "per_year_local": "43110",
+      "total_course_local": "86220",
+      "hostel_per_year_local": null,
+      "currency": "AUD"
+    },
+    {
+      "year": 2027,
+      "program_type": "PhD in Business (Higher Degree Research, International)",
+      "per_year_local": "46320",
+      "total_course_local": "190335",
+      "hostel_per_year_local": "28864",
+      "currency": "AUD"
+    },
+    {
+      "year": 2027,
+      "program_type": "PhD in Business (Higher Degree Research, Domestic RTP)",
+      "per_year_local": "0",
+      "total_course_local": "0",
+      "hostel_per_year_local": "28864",
+      "currency": "AUD"
+    },
+    {
+      "year": 2026,
+      "program_type": "Full-Time MBA / Post-Graduate Management Coursework (48 UOC @ AUD 1205/UOC)",
+      "per_year_local": "57840",
+      "total_course_local": "86000",
+      "hostel_per_year_local": "27720",
+      "currency": "AUD"
+    },
+    {
+      "year": 2026,
+      "program_type": "PhD in Business (Higher Degree Research, International 48 UOC)",
+      "per_year_local": "44160",
+      "total_course_local": "190335",
+      "hostel_per_year_local": "27720",
+      "currency": "AUD"
+    }
+  ],
+  "fees_note": "AGSM (Australian Graduate School of Management) at UNSW Business School is exclusively a graduate school offering postgraduate coursework (MBA, MBA Executive, MBAX, Graduate Diplomas, Graduate Certificates) and Higher Degree Research (PhD in Business). It does not offer undergraduate (UG) programs, hence UG values are null. Domestic PhD students are supported by the Australian Government Research Training Program (RTP) Fee Offset covering full tuition fees. On-campus residential college and apartment accommodations at UNSW Kensington range from AUD 353 to 712 per week (18356 - 31328 AUD per year).",
+  "data_sources": [
+    {
+      "title": "AGSM at UNSW Business School - Program Fees",
+      "url": "https://www.unsw.edu.au/business/our-schools/agsm/learn-with-us/agsm-programs/program-fees",
+      "type": "official"
+    },
+    {
+      "title": "UNSW International Student Tuition Fees Schedule",
+      "url": "https://www.unsw.edu.au/student/managing-your-studies/fees/international",
+      "type": "official"
+    },
+    {
+      "title": "UNSW Domestic Fee-Paying Student Tuition Fees Schedule",
+      "url": "https://www.unsw.edu.au/student/managing-your-studies/fees/domestic",
+      "type": "official"
+    },
+    {
+      "title": "UNSW Higher Degree Research (HDR) Fees and Costs",
+      "url": "https://www.unsw.edu.au/research/hdr/fees-and-costs",
+      "type": "official"
+    },
+    {
+      "title": "UNSW Student Accommodation Fees & Comparison Schedule",
+      "url": "https://www.unsw.edu.au/accommodation/help/compare",
+      "type": "official"
+    }
+  ]
+}

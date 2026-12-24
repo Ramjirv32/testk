@@ -13,7 +13,7 @@ export default function FindYourFitSection() {
                 psychometric testing and counselling.&quot;
               </h2>
               <div className="we-install">
-                <a href="/find_your_fit">&quot;Quick survey, clear results&quot;</a>
+                <a href="/student/survey">&quot;Quick survey, clear results&quot;</a>
               </div>
             </div>
           </div>
@@ -26,7 +26,7 @@ export default function FindYourFitSection() {
                 with matching professions tailored to you.&quot;
               </h2>
               <div className="we-install">
-                <a href="/career-interest-survey">&quot;Take Psychometric Test&quot;</a>
+                <a href="/career-interest-survey">&quot;Take the free quiz&quot;</a>
               </div>
             </div>
           </div>

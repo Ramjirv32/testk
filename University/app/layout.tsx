@@ -1,42 +1,40 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Nunito, Raleway, Roboto, Montserrat, Open_Sans, Poppins, Noto_Sans } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
 import NavigationReloader from "@/components/layout/NavigationReloader";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { CurrencyProvider } from "@/contexts/CurrencyContext";
+import CookieConsent from "@/components/CookieConsent";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const nunito = Nunito({
-  weight: ['200', '400', '600'],
-  subsets: ['latin'],
-  variable: '--font-nunito',
-});
-
-const raleway = Raleway({
-  weight: ['200', '400', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-raleway',
-});
-
-const notoSans = Noto_Sans({
-  weight: ['300', '400', '500', '600'],
-  subsets: ['latin'],
-  variable: '--font-noto-sans',
-});
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://toprankinguniversity.com";
 
 export const metadata: Metadata = {
-  title: "Top Ranking University",
-  description: "Find your perfect university with TRU",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Top Ranking University — Compare Universities, Rankings & Courses",
+    template: "%s | Top Ranking University",
+  },
+  description:
+    "Explore QS/THE/NIRF rankings, courses, fees, scholarships and admissions for universities worldwide, with psychometric guidance and expert counselling.",
+  keywords: ["university rankings", "study abroad", "QS rankings", "college admissions", "scholarships", "TRU"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Top Ranking University",
+    url: SITE_URL,
+    title: "Top Ranking University — Compare Universities, Rankings & Courses",
+    description:
+      "Explore QS/THE/NIRF rankings, courses, fees, scholarships and admissions for universities worldwide.",
+    images: [{ url: "/images/tru-icon.png", width: 512, height: 512, alt: "Top Ranking University" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Top Ranking University",
+    description: "Compare universities, rankings, courses and scholarships in one place.",
+    images: ["/images/tru-icon.png"],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -45,25 +43,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         {}
         <link rel="shortcut icon" type="image/x-icon" href="/images/tru-icon.png" />
 
         {}
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" />
+        <link href="/vendor/fontawesome/css/all.min.css" rel="stylesheet" />
 
         {}
-        <link href="https://fonts.googleapis.com/css?family=Material+Icons+Outlined" rel="stylesheet" />
+        {/* Self-hosted fonts: no third-party CSS, no render-blocking CDN and the
+            window "load" event no longer waits on fonts.googleapis.com. */}
+        <link rel="stylesheet" href="/css/fonts.css?v=2" />
 
         {}
-        <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+        
 
         {}
-        <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet" />
+        
 
         {}
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="/vendor/bootstrap.min.css" rel="stylesheet" />
 
         <link rel="stylesheet" href="/css/includes/all.min.css" />
         <link rel="stylesheet" href="/css/includes/bootstrap.min.css" />
@@ -92,44 +92,44 @@ export default function RootLayout({
         <link rel="stylesheet" href="/css/includes/institute.css" />
         <link rel="stylesheet" href="/css/includes/all-university.css" />
       </head>
-      <body className={`custom-cursor ${geistSans.variable} ${geistMono.variable} ${nunito.variable} ${raleway.variable} ${notoSans.variable}`}>
+      <body className="custom-cursor">
         <div className="custom-cursor__cursor"></div>
         <div className="custom-cursor__cursor-two"></div>
 
         <AuthProvider>
-          <NavigationReloader />
-          <LayoutWrapper>{children}</LayoutWrapper>
+          <CurrencyProvider>
+            <NavigationReloader />
+            <LayoutWrapper>{children}</LayoutWrapper>
+            <CookieConsent />
+          </CurrencyProvider>
         </AuthProvider>
 
         {}
-        <Script src="https://code.jquery.com/jquery-3.7.1.min.js" strategy="beforeInteractive" />
+        <Script src="/vendor/jquery-3.7.1.min.js" strategy="afterInteractive" />
 
         {}
-        <Script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" strategy="afterInteractive" />
+        <Script src="/vendor/bootstrap.bundle.min.js" strategy="afterInteractive" />
 
         {}
-        <Script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js" strategy="afterInteractive" />
+        
 
         {}
-        <Script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" strategy="afterInteractive" />
+        <Script src="/vendor/toastr.min.js" strategy="afterInteractive" />
 
         {}
-        <Script src="https://cdn.quilljs.com/1.3.6/quill.js" strategy="afterInteractive" />
+        
 
         {}
-        <Script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js" strategy="afterInteractive" />
+        
 
         {}
-        <Script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" strategy="afterInteractive" />
+        
 
         {}
-        <Script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js" strategy="afterInteractive" />
+        <Script src="/vendor/sweetalert2.min.js" strategy="afterInteractive" />
 
         {/* FontAwesome CSS is loaded in head; JS script removed to prevent DOM mutation removeChild errors */}
 
-        {}
-        <Script src="https://cdn.jsdelivr.net/npm/chart.js" strategy="afterInteractive" />
-        <Script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels" strategy="afterInteractive" />
 
         {}
         <Script src="/js/plugins/owl.carousel.min.js" strategy="afterInteractive" />

@@ -31,12 +31,14 @@ func TestFullCollegeBundleComplete(t *testing.T) {
 }
 
 func TestSectionForFullCollegeFile(t *testing.T) {
+	// Current ingest contract: the section key is the file stem (ug, about,
+	// student_stats, ...) so the 12-section frontend can read files[key].
 	tests := map[string]string{
-		"ug.json":                            "programs",
+		"ug.json":                            "ug",
 		"placements.json":                    "placements",
-		"studentstats.json":                  "basic_info",
+		"studentstats.json":                  "student_stats",
 		"infrastructure_accommodations.json": "infrastructure",
-		"about.json":                         "basic_info",
+		"about.json":                         "about",
 	}
 	for filename, want := range tests {
 		if got := sectionForFullCollegeFile(filename); got != want {

@@ -1,0 +1,666 @@
+{
+  "average_package": null,
+  "average_starting_salary": null,
+  "branch_or_program_breakdown": [
+    {
+      "convocation": "21st",
+      "graduates": 2071,
+      "percentage": 43.8,
+      "program": "Faculty of Science and Technology (FST)",
+      "year": 2023
+    },
+    {
+      "convocation": "21st",
+      "graduates": 1308,
+      "percentage": 27.8,
+      "program": "Faculty of Business Administration (FBA)",
+      "year": 2023
+    },
+    {
+      "convocation": "21st",
+      "graduates": 1022,
+      "percentage": 21.6,
+      "program": "Faculty of Engineering (FE)",
+      "year": 2023
+    },
+    {
+      "convocation": "21st",
+      "graduates": 321,
+      "percentage": 6.8,
+      "program": "Faculty of Arts and Social Sciences (FASS)",
+      "year": 2023
+    }
+  ],
+  "career_destinations": [
+    {
+      "companies_count": 928,
+      "percentage": 26.65,
+      "sector": "IT and Software",
+      "year": 2023
+    },
+    {
+      "companies_count": 345,
+      "percentage": 9.91,
+      "sector": "Bank \u0026 financial Service",
+      "year": 2023
+    },
+    {
+      "companies_count": 283,
+      "percentage": 8.13,
+      "sector": "Engineering",
+      "year": 2023
+    },
+    {
+      "companies_count": 176,
+      "percentage": 5.06,
+      "sector": "Educational Sector",
+      "year": 2023
+    },
+    {
+      "companies_count": 160,
+      "percentage": 4.6,
+      "sector": "Power \u0026 Energy",
+      "year": 2023
+    }
+  ],
+  "companies_visited": 117,
+  "conflicts": [
+    "The official current employment rate of 80% within six months of graduation (as of 31 December 2025) differs from the 64.25% employed among 2023 tracer-study respondents and the 63% employed among 2021 tracer-study respondents; these use different cohorts, definitions and measurement periods.",
+    "The OPA sector table (latest tracer completed November 2023) reports 3,481 companies employing alumni across all sectors, while the 2023 Graduate Tracer Study reports 979 companies employing graduates of the 21st Convocation specifically."
+  ],
+  "country": "Bangladesh",
+  "data_as_of": "31 December 2025 (official 'Why Study Here' figures); Job Fair 2024 company list; Graduate Tracer Study 2023",
+  "data_sources": [
+    {
+      "title": "Office of Placement \u0026 Alumni (OPA) - employment by sector, job fairs and tracer study references",
+      "type": "official",
+      "url": "https://www.aiub.edu/offices/opa"
+    },
+    {
+      "title": "AIUB Job Fair 2024 - 117 participating companies",
+      "type": "official",
+      "url": "https://www.aiub.edu/offices/opa/aiub-job-fair-2024"
+    },
+    {
+      "title": "AIUB Graduate Tracer Study 2023 (21st Convocation)",
+      "type": "official",
+      "url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study-2023.pdf"
+    },
+    {
+      "title": "AIUB Graduate Tracer Study (20th Convocation, 2021)",
+      "type": "official",
+      "url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study.pdf"
+    },
+    {
+      "title": "Internship and Placement 2021",
+      "type": "official",
+      "url": "http://www.aiub.edu/Files/Uploads/internship-and-placement--2021.pdf"
+    },
+    {
+      "title": "Why Study Here - 80% employment rate in first six months of graduation, as of 31 December 2025",
+      "type": "official",
+      "url": "https://www.aiub.edu/about/Why-Study-Here"
+    },
+    {
+      "title": "AIUB's 23rd Convocation Held - 1,766 graduates, December 2025",
+      "type": "official",
+      "url": "https://www.aiub.edu/aiubs-23rd-convocation-held"
+    },
+    {
+      "title": "SDG 8 report - student employment and career development",
+      "type": "official",
+      "url": "http://aiub.edu/Files/Uploads/sdg8.pdf"
+    },
+    {
+      "title": "Alumni | AIUB - results of last tracer study completed November 2023",
+      "type": "official",
+      "url": "http://www.career.aiub.edu/Alumni"
+    }
+  ],
+  "employment_rate_percent": 80,
+  "employment_statistics_3year": [
+    {
+      "academic_year": "2022-23",
+      "employment_rate_percent": 64.25,
+      "graduates_employed": 1179,
+      "graduates_surveyed": 1835,
+      "source_url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study-2023.pdf",
+      "students_registered": 4722,
+      "year": 2023
+    },
+    {
+      "academic_year": "2020-21",
+      "employment_rate_percent": 63,
+      "graduates_employed": 1324,
+      "graduates_surveyed": 2103,
+      "source_url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study.pdf",
+      "students_registered": 2878,
+      "year": 2021
+    }
+  ],
+  "gender_based_placements": [],
+  "graduates_employed": 1179,
+  "graduates_surveyed": 1835,
+  "highest_package": null,
+  "highlights_summary": "AIUB reports an 80% employment rate within six months of graduation as of 31 December 2025. The most recent detailed Graduate Tracer Study (21st Convocation, March 2023) surveyed 1,835 of 4,722 graduates: 1,179 (64.25%) employed, 442 (24.09%) in further studies, 82 (4.46%) unemployed and 132 (7.20%) unavailable for work; those graduates worked at 979 companies. The 20th Convocation tracer (2021) had 1,324 of 2,103 respondents (63%) employed and recorded 1,136 internships completed. AIUB Job Fair 2024 involved about 117 companies. IT and Software (26.65%), banking and financial services (9.91%) and engineering (8.13%) are the largest employment sectors. No salary or package figures are published by the institution, so salary fields are null.",
+  "institution_name": "American International University-Bangladesh",
+  "institution_type": "Private university",
+  "internship_data": {
+    "internships_completed": 1136,
+    "note": "All undergraduate students complete a mandatory 12-14 week internship before graduation (AIUB SDG 8 report).",
+    "source_url": "http://www.aiub.edu/Files/Uploads/internship-and-placement--2021.pdf",
+    "year": 2021
+  },
+  "latest_year": 2026,
+  "lowest_package": null,
+  "median_package": null,
+  "median_starting_salary": null,
+  "multi_year_history": [
+    {
+      "academic_year": "2025-26",
+      "employment_rate_percent": 80,
+      "note": "Official figure as of 31 December 2025: 80% employment rate in the first six months of graduation.",
+      "source_url": "https://www.aiub.edu/about/Why-Study-Here",
+      "year": 2026
+    },
+    {
+      "academic_year": "2024-25",
+      "graduates_receiving_degrees": 1766,
+      "note": "1,766 students received undergraduate and postgraduate degrees at the 23rd Convocation held 13 December 2025.",
+      "source_url": "https://www.aiub.edu/aiubs-23rd-convocation-held",
+      "year": 2025
+    },
+    {
+      "academic_year": "2023-24",
+      "companies_count": 117,
+      "note": "AIUB Job Fair 2024 was participated in by about 117 companies.",
+      "source_url": "https://www.aiub.edu/offices/opa/aiub-job-fair-2024",
+      "year": 2024
+    },
+    {
+      "academic_year": "2022-23",
+      "companies_count": 979,
+      "employment_rate_percent": 64.25,
+      "graduates_employed": 1179,
+      "graduates_surveyed": 1835,
+      "in_further_studies": 442,
+      "postgraduate_graduates": 654,
+      "source_url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study-2023.pdf",
+      "students_registered": 4722,
+      "unavailable_for_work": 132,
+      "undergraduate_graduates": 4068,
+      "unemployed": 82,
+      "year": 2023
+    },
+    {
+      "academic_year": "2020-21",
+      "employed_in_2021": 890,
+      "employment_rate_percent": 63,
+      "graduates_employed": 1324,
+      "graduates_surveyed": 2103,
+      "in_further_studies": 275,
+      "internships_completed": 1136,
+      "self_employed": 147,
+      "source_url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study.pdf",
+      "students_registered": 2878,
+      "unemployed": 357,
+      "year": 2021
+    }
+  ],
+  "new_recruiters": null,
+  "notable_achievements_callout": "80% of graduates employed within six months of graduation, as reported by AIUB as of 31 December 2025.",
+  "pg_students": 654,
+  "phd_students": null,
+  "placement_definition": "In AIUB tracer studies, employment includes industrial placements, part-time and full-time jobs, and self-employment in own or family business. Figures are based on survey respondents, not all graduates.",
+  "placement_rate_percent": null,
+  "placement_season": "2024-25 and 2025-26",
+  "placement_statistics_3year": [
+    {
+      "academic_year": "2025-26",
+      "average_package": null,
+      "companies_count": null,
+      "employment_rate_percent": 80,
+      "highest_package": null,
+      "median_package": null,
+      "mode": null,
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "source_url": "https://www.aiub.edu/about/Why-Study-Here",
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2026
+    },
+    {
+      "academic_year": "2024-25",
+      "average_package": null,
+      "companies_count": null,
+      "employment_rate_percent": null,
+      "graduates_receiving_degrees": 1766,
+      "highest_package": null,
+      "median_package": null,
+      "mode": null,
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "source_url": "https://www.aiub.edu/aiubs-23rd-convocation-held",
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2025
+    },
+    {
+      "academic_year": "2023-24",
+      "average_package": null,
+      "companies_count": 117,
+      "employment_rate_percent": null,
+      "highest_package": null,
+      "median_package": null,
+      "mode": "on-campus job fair",
+      "placed_students": null,
+      "placement_rate_percent": null,
+      "source_url": "https://www.aiub.edu/offices/opa/aiub-job-fair-2024",
+      "students_placed": null,
+      "students_registered": null,
+      "year": 2024
+    }
+  ],
+  "placements": {
+    "average_package": null,
+    "average_starting_salary": null,
+    "branch_or_program_breakdown": [
+      {
+        "convocation": "21st",
+        "graduates": 2071,
+        "percentage": 43.8,
+        "program": "Faculty of Science and Technology (FST)",
+        "year": 2023
+      },
+      {
+        "convocation": "21st",
+        "graduates": 1308,
+        "percentage": 27.8,
+        "program": "Faculty of Business Administration (FBA)",
+        "year": 2023
+      },
+      {
+        "convocation": "21st",
+        "graduates": 1022,
+        "percentage": 21.6,
+        "program": "Faculty of Engineering (FE)",
+        "year": 2023
+      },
+      {
+        "convocation": "21st",
+        "graduates": 321,
+        "percentage": 6.8,
+        "program": "Faculty of Arts and Social Sciences (FASS)",
+        "year": 2023
+      }
+    ],
+    "career_destinations": [
+      {
+        "companies_count": 928,
+        "percentage": 26.65,
+        "sector": "IT and Software",
+        "year": 2023
+      },
+      {
+        "companies_count": 345,
+        "percentage": 9.91,
+        "sector": "Bank \u0026 financial Service",
+        "year": 2023
+      },
+      {
+        "companies_count": 283,
+        "percentage": 8.13,
+        "sector": "Engineering",
+        "year": 2023
+      },
+      {
+        "companies_count": 176,
+        "percentage": 5.06,
+        "sector": "Educational Sector",
+        "year": 2023
+      },
+      {
+        "companies_count": 160,
+        "percentage": 4.6,
+        "sector": "Power \u0026 Energy",
+        "year": 2023
+      }
+    ],
+    "companies_visited": 117,
+    "employment_rate_percent": 80,
+    "employment_statistics_3year": [
+      {
+        "academic_year": "2022-23",
+        "employment_rate_percent": 64.25,
+        "graduates_employed": 1179,
+        "graduates_surveyed": 1835,
+        "in_further_studies": 442,
+        "source_url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study-2023.pdf",
+        "students_registered": 4722,
+        "unavailable_for_work": 132,
+        "unemployed": 82,
+        "year": 2023
+      },
+      {
+        "academic_year": "2020-21",
+        "employment_rate_percent": 63,
+        "graduates_employed": 1324,
+        "graduates_surveyed": 2103,
+        "in_further_studies": 275,
+        "self_employed": 147,
+        "source_url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study.pdf",
+        "students_registered": 2878,
+        "unemployed": 357,
+        "year": 2021
+      }
+    ],
+    "graduates_employed": 1179,
+    "graduates_surveyed": 1835,
+    "highest_package": null,
+    "highlights_summary": "AIUB reports an 80% employment rate within six months of graduation as of 31 December 2025. Its most recent published graduate tracer study (21st Convocation, March 2023) surveyed 1,835 of 4,722 graduates, of whom 1,179 (64.25%) were employed, 442 (24.09%) were in further studies, 82 (4.46%) unemployed and 132 (7.20%) unavailable for work; those graduates were employed across 979 companies. The 2021 tracer study reported 1,324 of 2,103 respondents (63%) employed. AIUB Job Fair 2024 drew about 117 participating companies. AIUB does not publish salary/package statistics, so all salary fields are null.",
+    "latest_year": 2026,
+    "median_package": null,
+    "median_starting_salary": null,
+    "multi_year_history": [
+      {
+        "academic_year": "2025-26",
+        "employment_rate_percent": 80,
+        "note": "Official figure as of 31 December 2025: 80% employment rate in the first six months of graduation.",
+        "source_url": "https://www.aiub.edu/about/Why-Study-Here",
+        "year": 2026
+      },
+      {
+        "academic_year": "2024-25",
+        "graduates_receiving_degrees": 1766,
+        "note": "1,766 students received undergraduate and postgraduate degrees at the 23rd Convocation held 13 December 2025.",
+        "source_url": "https://www.aiub.edu/aiubs-23rd-convocation-held",
+        "year": 2025
+      },
+      {
+        "academic_year": "2023-24",
+        "companies_count": 117,
+        "note": "AIUB Job Fair 2024 was participated in by about 117 companies.",
+        "source_url": "https://www.aiub.edu/offices/opa/aiub-job-fair-2024",
+        "year": 2024
+      },
+      {
+        "academic_year": "2022-23",
+        "companies_count": 979,
+        "employment_rate_percent": 64.25,
+        "graduates_employed": 1179,
+        "graduates_surveyed": 1835,
+        "in_further_studies": 442,
+        "postgraduate_graduates": 654,
+        "source_url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study-2023.pdf",
+        "students_registered": 4722,
+        "unavailable_for_work": 132,
+        "undergraduate_graduates": 4068,
+        "unemployed": 82,
+        "year": 2023
+      },
+      {
+        "academic_year": "2020-21",
+        "employed_in_2021": 890,
+        "employment_rate_percent": 63,
+        "graduates_employed": 1324,
+        "graduates_surveyed": 2103,
+        "in_further_studies": 275,
+        "internships_completed": 1136,
+        "self_employed": 147,
+        "source_url": "http://www.aiub.edu/Files/Uploads/aiub-graduate-tracer-study.pdf",
+        "students_registered": 2878,
+        "unemployed": 357,
+        "year": 2021
+      }
+    ],
+    "placement_rate_percent": null,
+    "placement_statistics_3year": [
+      {
+        "academic_year": "2025-26",
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": 80,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://www.aiub.edu/about/Why-Study-Here",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2026
+      },
+      {
+        "academic_year": "2024-25",
+        "average_package": null,
+        "companies_count": null,
+        "employment_rate_percent": null,
+        "graduates_receiving_degrees": 1766,
+        "highest_package": null,
+        "median_package": null,
+        "mode": null,
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://www.aiub.edu/aiubs-23rd-convocation-held",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2025
+      },
+      {
+        "academic_year": "2023-24",
+        "average_package": null,
+        "companies_count": 117,
+        "employment_rate_percent": null,
+        "highest_package": null,
+        "median_package": null,
+        "mode": "on-campus job fair",
+        "placed_students": null,
+        "placement_rate_percent": null,
+        "source_url": "https://www.aiub.edu/offices/opa/aiub-job-fair-2024",
+        "students_placed": null,
+        "students_registered": null,
+        "year": 2024
+      }
+    ],
+    "salary_comparison": [],
+    "salary_currency": null,
+    "sector_breakdown": [
+      {
+        "companies_count": 928,
+        "key_companies": null,
+        "percentage": 26.65,
+        "sector": "IT and Software",
+        "students_count": null,
+        "year": 2023
+      },
+      {
+        "companies_count": 345,
+        "key_companies": null,
+        "percentage": 9.91,
+        "sector": "Bank \u0026 financial Service",
+        "students_count": null,
+        "year": 2023
+      },
+      {
+        "companies_count": 283,
+        "key_companies": null,
+        "percentage": 8.13,
+        "sector": "Engineering",
+        "students_count": null,
+        "year": 2023
+      },
+      {
+        "companies_count": 176,
+        "key_companies": null,
+        "percentage": 5.06,
+        "sector": "Educational Sector",
+        "students_count": null,
+        "year": 2023
+      },
+      {
+        "companies_count": 160,
+        "key_companies": null,
+        "percentage": 4.6,
+        "sector": "Power \u0026 Energy",
+        "students_count": null,
+        "year": 2023
+      }
+    ],
+    "top_employers": [
+      "bKash Limited",
+      "BRAC Bank PLC",
+      "Eastern Bank PLC",
+      "IFIC Bank PLC",
+      "United Commercial Bank PLC",
+      "Midland Bank PLC",
+      "BRAC",
+      "Brain Station 23",
+      "Genex Infosys PLC",
+      "Therap (BD) Limited",
+      "Meghna Group of Industries (MGI)",
+      "Renata PLC"
+    ],
+    "top_recruiters": [
+      "bKash Limited",
+      "BRAC Bank PLC",
+      "Eastern Bank PLC",
+      "IFIC Bank PLC",
+      "United Commercial Bank PLC",
+      "Midland Bank PLC",
+      "BRAC",
+      "BRAC IT Services Limited",
+      "Brain Station 23",
+      "BJIT Ltd.",
+      "Genex Infosys PLC",
+      "Therap (BD) Limited",
+      "Pathao Limited",
+      "Meghna Group of Industries (MGI)",
+      "Renata PLC",
+      "The ACME Laboratories Ltd.",
+      "DBL Group",
+      "Anwar Group of Industries",
+      "Apex Footwear Ltd",
+      "United Hospital Limited"
+    ],
+    "total_offers": null,
+    "total_registered_students": null,
+    "total_students_placed": null
+  },
+  "primary_source": "https://www.aiub.edu/offices/opa",
+  "reporting_batch_or_year": "2025-26 (official current metric as of 31 December 2025)",
+  "salary_comparison": [],
+  "salary_currency": null,
+  "salary_definition": null,
+  "sector_breakdown": [
+    {
+      "companies_count": 928,
+      "key_companies": null,
+      "percentage": 26.65,
+      "sector": "IT and Software",
+      "students_count": null,
+      "year": 2023
+    },
+    {
+      "companies_count": 345,
+      "key_companies": null,
+      "percentage": 9.91,
+      "sector": "Bank \u0026 financial Service",
+      "students_count": null,
+      "year": 2023
+    },
+    {
+      "companies_count": 283,
+      "key_companies": null,
+      "percentage": 8.13,
+      "sector": "Engineering",
+      "students_count": null,
+      "year": 2023
+    },
+    {
+      "companies_count": 176,
+      "key_companies": null,
+      "percentage": 5.06,
+      "sector": "Educational Sector",
+      "students_count": null,
+      "year": 2023
+    },
+    {
+      "companies_count": 160,
+      "key_companies": null,
+      "percentage": 4.6,
+      "sector": "Power \u0026 Energy",
+      "students_count": null,
+      "year": 2023
+    }
+  ],
+  "state": "Dhaka",
+  "students_entrepreneurship": null,
+  "students_higher_studies": 442,
+  "students_opted_out": null,
+  "top_employers": [
+    "bKash Limited",
+    "BRAC Bank PLC",
+    "Eastern Bank PLC",
+    "IFIC Bank PLC",
+    "United Commercial Bank PLC",
+    "Midland Bank PLC",
+    "BRAC",
+    "Brain Station 23",
+    "Genex Infosys PLC",
+    "Therap (BD) Limited",
+    "Meghna Group of Industries (MGI)",
+    "Renata PLC"
+  ],
+  "top_recruiters": [
+    "bKash Limited",
+    "BRAC Bank PLC",
+    "Eastern Bank PLC",
+    "IFIC Bank PLC",
+    "United Commercial Bank PLC",
+    "Midland Bank PLC",
+    "BRAC",
+    "BRAC IT Services Limited",
+    "Brain Station 23",
+    "BJIT Ltd.",
+    "Genex Infosys PLC",
+    "Therap (BD) Limited",
+    "Pathao Limited",
+    "Meghna Group of Industries (MGI)",
+    "Renata PLC",
+    "The ACME Laboratories Ltd.",
+    "DBL Group",
+    "Anwar Group of Industries",
+    "Apex Footwear Ltd",
+    "United Hospital Limited"
+  ],
+  "total_eligible_students": null,
+  "total_graduating_students": null,
+  "total_offers": null,
+  "total_registered_students": null,
+  "total_students_placed": null,
+  "ug_pg_breakdown": [
+    {
+      "graduates": 4068,
+      "level": "Undergraduate",
+      "year": 2023
+    },
+    {
+      "graduates": 654,
+      "level": "Postgraduate",
+      "year": 2023
+    },
+    {
+      "graduates": 2382,
+      "level": "Undergraduate",
+      "year": 2021
+    },
+    {
+      "graduates": 516,
+      "level": "Postgraduate",
+      "year": 2021
+    }
+  ],
+  "ug_students": 4068,
+  "total": 12
+}

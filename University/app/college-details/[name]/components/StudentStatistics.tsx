@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, useMemo } from 'react';
 import {
     Chart,
     BarController,
@@ -37,16 +37,21 @@ export default function StudentStatistics({
     studentHistory,
     collegeName,
 }: StudentStatisticsProps) {
-    console.log("StudentStatistics component rendered. studentHistory prop:", studentHistory);
     const enrollmentChartRef = useRef<Chart | null>(null);
     const categoryChartRef = useRef<Chart | null>(null);
     const chartIdPrefix = collegeName?.replace(/\s+/g, '-') || 'college';
 
     // Extract years dynamically from data
-    const historyData = Array.isArray(studentHistory?.student_count_comparison_last_3_years)
-        ? studentHistory.student_count_comparison_last_3_years
-        : [];
-    const availableYears = historyData.map((d: any) => d.year) || [];
+    const historyData = useMemo(() => {
+        return Array.isArray(studentHistory?.student_count_comparison_last_3_years)
+            ? studentHistory.student_count_comparison_last_3_years
+            : [];
+    }, [studentHistory?.student_count_comparison_last_3_years]);
+
+    const availableYears = useMemo(() => {
+        return historyData.map((d: any) => d.year) || [];
+    }, [historyData]);
+
     const latestYear = availableYears.length > 0 ? Math.max(...availableYears).toString() : '2026';
     const [selectedYear, setSelectedYear] = useState<string>('all'); // Default to 'all' for all years
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -72,6 +77,7 @@ export default function StudentStatistics({
             const duration = 2500;
             const startTime = Date.now();
             const startValues = { ug: 0, pg: 0, phd: 0, total: 0 };
+            let rafId: number | null = null;
 
             const animate = () => {
                 const elapsed = Date.now() - startTime;
@@ -88,11 +94,14 @@ export default function StudentStatistics({
                 });
 
                 if (progress < 1) {
-                    requestAnimationFrame(animate);
+                    rafId = requestAnimationFrame(animate);
                 }
             };
 
-            animate();
+            rafId = requestAnimationFrame(animate);
+            return () => {
+                if (rafId !== null) cancelAnimationFrame(rafId);
+            };
         }
     }, [selectedYear, selectedCategory, historyData]);
 
@@ -100,7 +109,7 @@ export default function StudentStatistics({
     useEffect(() => {
         if (availableYears.length > 0) {
             const maxYear = Math.max(...availableYears).toString();
-            setSelectedYear(maxYear);
+            setSelectedYear((prev) => (prev === 'all' ? maxYear : prev));
         }
     }, [availableYears]);
 

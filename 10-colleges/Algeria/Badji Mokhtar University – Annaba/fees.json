@@ -1,0 +1,132 @@
+{
+  "college_name": "Badji Mokhtar University – Annaba (Université Badji Mokhtar-Annaba, UBMA)",
+  "country": "Algeria",
+  "fees": {
+    "UG": {
+      "per_year": "200 DZD (national registration fee)",
+      "domestic_per_year": "200 DZD",
+      "international_per_year": null,
+      "total_course": null,
+      "currency": "DZD (Algerian Dinar)",
+      "breakdown": [
+        {
+          "category": "National registration fee (droits d'inscription) – all Algerian public HE institutions, per year",
+          "amount": "200 DZD"
+        },
+        {
+          "category": "University scholarship (bourse d'études) paid to student, by parents' income bracket",
+          "amount": "2700 / 3600 / 4050 DZD per year"
+        },
+        {
+          "category": "University restaurant meal (subsidized, free for students)",
+          "amount": "Free (student card required)"
+        },
+        {
+          "category": "University transport – symbolic annual contribution (ONOU)",
+          "amount": "Symbolic annual fee (amount not published online)"
+        }
+      ]
+    },
+    "PG": {
+      "per_year": "200 DZD (national registration fee)",
+      "domestic_per_year": "200 DZD",
+      "international_per_year": null,
+      "total_course": null,
+      "currency": "DZD (Algerian Dinar)",
+      "breakdown": [
+        {
+          "category": "National registration fee (droits d'inscription) – Master cycle, per year",
+          "amount": "200 DZD"
+        },
+        {
+          "category": "University scholarship (bourse d'études) paid to student, by parents' income bracket",
+          "amount": "2700 / 3600 / 4050 DZD per year"
+        }
+      ]
+    },
+    "PhD": {
+      "per_year": "200 DZD (national registration fee)",
+      "domestic_per_year": "200 DZD",
+      "international_per_year": null,
+      "total_course": null,
+      "currency": "DZD (Algerian Dinar)",
+      "breakdown": [
+        {
+          "category": "National registration fee (droits d'inscription) – Doctorate cycle, per year",
+          "amount": "200 DZD"
+        },
+        {
+          "category": "Doctoral scholarship / research allowance",
+          "amount": "Not published by UBMA on official page"
+        }
+      ]
+    },
+    "hostel_per_year": "Free of charge – university accommodation granted by ONOU for students residing ≥50 km (male) or ≥30 km (female) from the campus; no annual accommodation fee is charged to eligible Algerian students",
+    "ug_yearly_min": 200,
+    "ug_yearly_max": 200,
+    "pg_yearly_min": 200,
+    "pg_yearly_max": 200
+  },
+  "fees_by_year": [
+    {
+      "year": 2025,
+      "program_type": "UG (Licence) – Algerian national student",
+      "per_year_local": "200 DZD",
+      "total_course_local": "Not fixed – tuition-free system; only annual registration fee applies",
+      "hostel_per_year_local": "0 DZD (free, subject to ONOU eligibility)",
+      "currency": "DZD",
+      "note": "Tuition is state-funded; students pay only the symbolic national registration fee and receive a means-tested scholarship."
+    },
+    {
+      "year": 2025,
+      "program_type": "PG (Master) – Algerian national student",
+      "per_year_local": "200 DZD",
+      "total_course_local": "Not fixed – tuition-free system; only annual registration fee applies",
+      "hostel_per_year_local": "0 DZD (free, subject to ONOU eligibility)",
+      "currency": "DZD",
+      "note": "Same national registration fee framework as UG."
+    },
+    {
+      "year": 2025,
+      "program_type": "PhD (Doctorat) – Algerian national student",
+      "per_year_local": "200 DZD",
+      "total_course_local": "Not fixed – tuition-free system; only annual registration fee applies",
+      "hostel_per_year_local": "0 DZD (free, subject to ONOU eligibility)",
+      "currency": "DZD",
+      "note": "Same national registration fee framework as UG/PG."
+    }
+  ],
+  "fees_note": "Algerian public universities, including Badji Mokhtar University – Annaba (UBMA), operate on a tuition-free model for Algerian national students. No per-credit or annual tuition is charged; students pay only the national registration fee (traditionally 200 DZD per year across Licence/Master/Doctorate cycles). UBMA's official pages confirm the scholarship amounts (2700/3600/4050 DZD per year depending on parents' total annual income), free subsidized university meals, free university accommodation for eligible students under the ONOU national student welfare system, and a symbolic annual transport contribution. UBMA's official site does not publish a detailed fee circular listing separate UG/PG/PhD tuition figures; specific international/foreign-student fee schedules and the exact transport contribution amount were not disclosed on the primary official pages. Tuition/registration figures reflect the Algerian national higher-education fee framework (MESRS/MESRS and ONOU); verify current-year amounts with the UBMA finance office (Vice-Rectorate) as fee circulars are issued annually.",
+  "data_sources": [
+    {
+      "title": "Université Badji Mokhtar-Annaba – Official Website (Homepage, Faculties & Administration)",
+      "url": "https://www.univ-annaba.dz/",
+      "type": "official"
+    },
+    {
+      "title": "UBMA – Hébergement / Restauration (Accommodation, Catering, Scholarships & Transport Official Page)",
+      "url": "https://www.univ-annaba.dz/hebergement-restauration/",
+      "type": "official"
+    },
+    {
+      "title": "UBMA (English) – Accommodation / Catering – Scholarships, housing conditions and symbolic transport fee",
+      "url": "https://www.univ-annaba.dz/en/accommodation-catering/",
+      "type": "official"
+    },
+    {
+      "title": "UBMA – Bourses et Formations (Scholarships and Training) Official Page",
+      "url": "https://www.univ-annaba.dz/bourses-et-formations/",
+      "type": "official"
+    },
+    {
+      "title": "Ministry of Higher Education and Scientific Research (MESRS) – Algeria national higher-education authority",
+      "url": "https://www.mesrs.dz/",
+      "type": "government"
+    },
+    {
+      "title": "Ministry of Higher Education and Scientific Research – Algerian Universities Directory",
+      "url": "https://www.mesrs.dz/universites",
+      "type": "government"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "university": "Azerbaijan State University of Economics (UNEC)",
+  "country": "Azerbaijan",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 0,
+  "scholarships": [],
+  "government_scholarships": [
+    "Azerbaijan Government Scholarship (Ministry of Science and Education of Azerbaijan)"
+  ],
+  "notes": "No specific scholarship information for UNEC for 2027 was found on the official website or via reliable aggregators. International students are advised to check the Ministry of Science and Education of Azerbaijan for government-funded scholarship opportunities.",
+  "sources": [],
+  "rankings": {
+    "qs": null,
+    "us_news": null,
+    "the": null
+  }
+}

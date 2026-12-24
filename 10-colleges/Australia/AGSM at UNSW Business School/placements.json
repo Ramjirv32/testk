@@ -1,0 +1,257 @@
+{
+  "placements": {
+    "average_package": "AUD 87,500 (UNSW median graduate starting salary, QILT Graduate Outcomes Survey 2025 – highest among Go8 universities)",
+    "average_starting_salary": "AUD 87,500",
+    "branch_or_program_breakdown": [
+      {
+        "employment_rate_percent": 87,
+        "note": "87% accepted jobs within 3 months; 69% average salary increase post-MBA; 47% completed an internship or project; 4 started own venture",
+        "program": "Full-Time MBA",
+        "source_url": "https://www.unsw.edu.au/business/career-accelerator/agsm/employment-outcomes",
+        "year": 2025
+      },
+      {
+        "note": "Part-time cohort typically balances study with ongoing professional commitments; outcomes reported via FT/QS EMBA rankings rather than placement stats",
+        "program": "MBA (Executive)",
+        "source_url": "https://www.unsw.edu.au/business/career-accelerator/agsm/employers",
+        "year": 2025
+      },
+      {
+        "note": "Working professionals; career outcomes via promotions and role transitions rather than campus placements",
+        "program": "MBAX (Online MBA)",
+        "source_url": "https://www.unsw.edu.au/business/career-accelerator/agsm/employers",
+        "year": 2025
+      }
+    ],
+    "career_destinations": [
+      {
+        "percent": 20,
+        "sector": "Technology",
+        "year": 2025
+      },
+      {
+        "percent": 20,
+        "sector": "Financial Services",
+        "year": 2025
+      },
+      {
+        "percent": 10,
+        "sector": "Consulting",
+        "year": 2025
+      },
+      {
+        "percent": 5,
+        "sector": "Media",
+        "year": 2025
+      },
+      {
+        "sector": "Entrepreneurship / Own venture",
+        "students_count": 4,
+        "year": 2025
+      }
+    ],
+    "companies_visited": null,
+    "conflicts": [
+      "Sector percentages published on the AGSM employment outcomes page (Technology 20%, Financial Services 20%, Consulting 10%, Media 5%) do not sum to 100%; remaining sectors not disclosed."
+    ],
+    "country": "Australia",
+    "data_as_of": "2026",
+    "data_sources": [
+      {
+        "title": "AGSM Employment Outcomes – UNSW Business School (official)",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/business/career-accelerator/agsm/employment-outcomes"
+      },
+      {
+        "title": "Career Accelerator @ AGSM – Employers \u0026 Industry Partners (official)",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/business/career-accelerator/agsm/employers"
+      },
+      {
+        "title": "AGSM MBA degree page – UNSW (QILT GOS 2025 median salary, QS 2027 career outcomes)",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/study/postgraduate/agsm-mba-master-of-business-administration"
+      },
+      {
+        "title": "UNSW Business School – Rankings \u0026 Reputation (AAGE Outstanding Careers Service, Top100 Future Leaders)",
+        "type": "official",
+        "url": "https://www.unsw.edu.au/business/about-us/rankings-reputation"
+      },
+      {
+        "title": "Financial Times MBA Rankings – AGSM at UNSW Business School",
+        "type": "ranking",
+        "url": "https://rankings.ft.com/schools/102/australian-graduate-school-of-management/rankings/2997/mba-2025/programme-info"
+      },
+      {
+        "title": "QILT Graduate Outcomes Survey (Australian Government)",
+        "type": "government",
+        "url": "https://www.qilt.edu.au/surveys/graduate-outcomes-survey-(gos)"
+      }
+    ],
+    "employment_rate_percent": 87,
+    "employment_statistics_3year": [
+      {
+        "employment_rate_percent": 87,
+        "note": "Accepted jobs within 3 months of graduation (Full-Time MBA)",
+        "source_url": "https://www.unsw.edu.au/business/career-accelerator/agsm/employment-outcomes",
+        "year": 2025
+      },
+      {
+        "employment_rate_percent": null,
+        "year": 2024
+      },
+      {
+        "employment_rate_percent": null,
+        "year": 2023
+      }
+    ],
+    "gender_based_placements": [],
+    "graduates_employed": null,
+    "graduates_surveyed": null,
+    "highest_package": null,
+    "highlights_summary": "For the AGSM Full-Time MBA Class of 2025, 87% of graduates accepted jobs within three months of graduation, with an average 69% salary increase post-MBA; 47% completed an internship or project and 4 students launched their own ventures. Top destination sectors were Technology (20%), Financial Services (20%), Consulting (10%) and Media (5%). Key hiring partners include McKinsey, BCG, Bain, L.E.K., Accenture, Deloitte, Amazon, Google, Microsoft, Salesforce, Commonwealth Bank and Macquarie Group. UNSW is ranked #1 in Australia for career outcomes (QS 2027) and its graduates earn the highest median starting salary (AUD 87,500) among Go8 universities (QILT Graduate Outcomes Survey 2025); Career Accelerator was named Australia's most Outstanding Careers Service by the AAGE in 2023 and 2025.",
+    "institution_name": "AGSM @ UNSW Business School (Australian Graduate School of Management)",
+    "institution_type": "Business school (postgraduate management education) within UNSW Sydney",
+    "internship_data": {
+      "internship_or_project_rate_percent": 47,
+      "year": 2025
+    },
+    "latest_year": 2025,
+    "median_package": null,
+    "median_starting_salary": "AUD 87,500",
+    "multi_year_history": [
+      {
+        "note": "87% accepted jobs within 3 months; 69% salary increase; 47% internship/project; 4 ventures started",
+        "placement_rate_percent": 87,
+        "source_url": "https://www.unsw.edu.au/business/career-accelerator/agsm/employment-outcomes",
+        "year": 2025
+      },
+      {
+        "note": "Career Accelerator named most Outstanding Careers Service by AAGE (2023 and 2025); UNSW ranked #1 in Australia for career outcomes (QS WUR 2027)",
+        "source_url": "https://www.unsw.edu.au/business/about-us/rankings-reputation",
+        "year": 2026
+      }
+    ],
+    "notable_achievements_callout": "87% of the AGSM MBA Class of 2025 accepted jobs within 3 months, with a 69% average salary uplift — backed by Australia's #1 ranked careers service (AAGE 2023, 2025).",
+    "placement_definition": "Percentage of Full-Time MBA graduates who accepted a job offer within three months of graduation.",
+    "placement_rate_percent": 87,
+    "placement_season": "2025",
+    "placement_statistics_3year": [
+      {
+        "academic_year": "2024-25",
+        "average_package": "AUD 87,500 (UNSW median graduate salary, QILT GOS 2025)",
+        "median_package": "AUD 87,500",
+        "mode": "career-services supported",
+        "placement_rate_percent": 87,
+        "source_url": "https://www.unsw.edu.au/business/career-accelerator/agsm/employment-outcomes",
+        "students_registered": 60,
+        "year": 2025
+      },
+      {
+        "academic_year": "2023-24",
+        "average_package": null,
+        "mode": "career-services supported",
+        "placement_rate_percent": null,
+        "source_url": "https://rankings.ft.com/business-education/masters-in-business-administration",
+        "year": 2024
+      },
+      {
+        "academic_year": "2022-23",
+        "average_package": null,
+        "mode": "career-services supported",
+        "placement_rate_percent": null,
+        "source_url": "https://www.topuniversities.com/mba-rankings",
+        "year": 2023
+      }
+    ],
+    "primary_source": "https://www.unsw.edu.au/business/career-accelerator/agsm/employment-outcomes",
+    "reporting_batch_or_year": "Class of 2025 graduating cohort (Full-Time MBA)",
+    "salary_comparison": [
+      {
+        "average_package": "AUD 87,500 (UNSW median graduate starting salary – highest of Go8 universities, QILT GOS 2025)",
+        "note": "AGSM MBA graduates reported 69% average salary increase post-MBA",
+        "source_url": "https://www.unsw.edu.au/study/postgraduate/agsm-mba-master-of-business-administration",
+        "year": 2025
+      },
+      {
+        "average_package": null,
+        "year": 2024
+      },
+      {
+        "average_package": null,
+        "year": 2023
+      }
+    ],
+    "salary_currency": "AUD",
+    "salary_definition": "Reported salaries in AUD; UNSW median graduate starting salary AUD 87,500 (QILT Graduate Outcomes Survey 2025); AGSM MBA reported 69% average salary increase comparing average pre-MBA salary vs graduating salary.",
+    "sector_breakdown": [
+      {
+        "companies": "Amazon, Google, Microsoft, Salesforce, MYOB, Rezdy",
+        "percentage": 20,
+        "sector": "Technology",
+        "year": 2025
+      },
+      {
+        "companies": "Commonwealth Bank, Macquarie Group",
+        "percentage": 20,
+        "sector": "Financial Services",
+        "year": 2025
+      },
+      {
+        "companies": "McKinsey, BCG, Bain, L.E.K., Accenture, Deloitte, Adaptovate",
+        "percentage": 10,
+        "sector": "Consulting",
+        "year": 2025
+      },
+      {
+        "companies": null,
+        "percentage": 5,
+        "sector": "Media",
+        "year": 2025
+      }
+    ],
+    "state": "New South Wales",
+    "students_entrepreneurship": 4,
+    "top_employers": [
+      "McKinsey \u0026 Company",
+      "Boston Consulting Group (BCG)",
+      "Bain \u0026 Company",
+      "L.E.K. Consulting",
+      "Accenture",
+      "Deloitte",
+      "Amazon",
+      "Google",
+      "Microsoft",
+      "Salesforce",
+      "Commonwealth Bank of Australia",
+      "Macquarie Group",
+      "MYOB",
+      "Adaptovate",
+      "Antler",
+      "Rezdy"
+    ],
+    "top_recruiters": [
+      "McKinsey \u0026 Company",
+      "Boston Consulting Group (BCG)",
+      "Bain \u0026 Company",
+      "L.E.K. Consulting",
+      "Accenture",
+      "Adaptovate",
+      "Deloitte",
+      "Amazon",
+      "Google",
+      "Microsoft",
+      "Salesforce",
+      "Commonwealth Bank of Australia (CommBank)",
+      "Macquarie Group",
+      "MYOB",
+      "Antler",
+      "Rezdy"
+    ],
+    "total_graduating_students": 60,
+    "total_offers": null,
+    "total_registered_students": null,
+    "total_students_placed": null
+  },
+  "total": 3
+}

@@ -1,0 +1,216 @@
+{
+  "admissions": {
+    "acceptance_rate": null,
+    "accepted_exams": [
+      "IELTS Academic",
+      "TOEFL iBT",
+      "AGU English Language Placement Test",
+      "High School Certificate (Science major)",
+      "A-Level",
+      "International Baccalaureate (IB)",
+      "Advanced Placement (AP)",
+      "American Diploma with SAT",
+      "AGU programme entrance examinations (selected postgraduate programmes)",
+      "Personal interview"
+    ],
+    "admission_steps": [
+      {
+        "description": "Review AGU undergraduate or postgraduate programme listings and confirm the admission requirements, duration, language and fees for the specific programme.",
+        "step": 1,
+        "title": "Choose programme"
+      },
+      {
+        "description": "Go to https://admissions.agu.edu.bh/, select Create New Account, and enter personal details exactly as they appear in the passport, with a valid mobile number, email and a password of at least 8 characters.",
+        "step": 2,
+        "title": "Create an account on the admissions portal"
+      },
+      {
+        "description": "Open the verification email sent by AGU and click the verification link to activate the account; check the spam/junk folder if it does not arrive.",
+        "step": 3,
+        "title": "Verify email address"
+      },
+      {
+        "description": "Sign in, select academic level, admission term, college and programme, then complete all personal, academic and contact sections and save each section.",
+        "step": 4,
+        "title": "Complete the application"
+      },
+      {
+        "description": "Upload all supporting documents listed for the chosen programme (certificates, transcripts, English certificate, passport, photograph, recommendations, CV, research proposal where required) and confirm each upload succeeded.",
+        "step": 5,
+        "title": "Upload required documents"
+      },
+      {
+        "description": "Submit the application and pay the non-refundable application fee (BHD 100 for MD; BHD 50 for Nursing/EMS) within the stated period; a confirmation email is issued on successful submission.",
+        "step": 6,
+        "title": "Submit and pay the application fee"
+      },
+      {
+        "description": "The admissions team reviews the file, contacts applicants about missing documents, and shortlists eligible candidates for the next stage (interview and/or English placement test).",
+        "step": 7,
+        "title": "Application evaluation and shortlisting"
+      },
+      {
+        "description": "Attend the personal interview (and programme entrance examination where required); undergraduate applicants may also sit the AGU English Language Proficiency Exam. Interviews for new undergraduates are scheduled in the third week of August.",
+        "step": 8,
+        "title": "Interview and entrance assessment"
+      },
+      {
+        "description": "Admission results are announced by email/portal in late August; accepted students confirm the offer, pay tuition before the academic year starts, and register during the new-student registration period.",
+        "step": 9,
+        "title": "Admission decision and registration"
+      }
+    ],
+    "application_fee": "BHD 100 non-refundable for Doctor of Medicine; BHD 50 non-refundable for BSc Nursing and BSc Emergency Medical Services. Postgraduate application fee not published.",
+    "application_portal": "https://admissions.agu.edu.bh/ (AGU Online Admissions Portal; apply via https://www.agu.edu.bh/en/how-to-apply/)",
+    "counselling_code": null,
+    "data_sources": [
+      {
+        "title": "Arabian Gulf University – Undergraduate Programs Admission",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/admissions-undergraduate-programs/"
+      },
+      {
+        "title": "Arabian Gulf University – Postgraduate Programs Admission",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/graduate-admission/"
+      },
+      {
+        "title": "Arabian Gulf University – How to Apply",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/how-to-apply/"
+      },
+      {
+        "title": "Arabian Gulf University – Admission \u0026 Registration Directorate",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/admission-registration-directorate/"
+      },
+      {
+        "title": "Arabian Gulf University – Academic Calendar 2026–2027",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/academic-calendar/"
+      },
+      {
+        "title": "Arabian Gulf University – Undergraduate Admission process",
+        "type": "official",
+        "url": "https://agu.edu.bh/en/page/undergraduate-admission"
+      },
+      {
+        "title": "Arabian Gulf University Online Admissions Portal",
+        "type": "official",
+        "url": "https://admissions.agu.edu.bh/"
+      }
+    ],
+    "documents_required": [
+      "Completed online application form",
+      "High school certificate (Science major) or equivalent, attested",
+      "High school transcripts showing subject grades (Biology, Chemistry, Physics, Mathematics)",
+      "A-Level, IB, AP or American Diploma results and SAT score report where applicable",
+      "Bachelor's degree certificate and transcript (postgraduate applicants)",
+      "Master's degree certificate and transcript (PhD applicants)",
+      "Official degree equivalency certificate for qualifications issued outside Bahrain",
+      "English proficiency certificate (IELTS or TOEFL) or AGU English placement test result",
+      "Passport copy and recent personal photographs",
+      "Curriculum vitae / résumé (postgraduate and PhD applicants)",
+      "Two recommendation letters from the graduating university (selected postgraduate and PhD programmes)",
+      "Initial research proposal (PhD applicants)",
+      "Personal statement / statement of purpose (selected programmes)",
+      "Evidence of relevant professional experience or clinical licence (selected diplomas and clinical programmes)",
+      "Medical fitness certificate confirming good health",
+      "Application fee payment receipt"
+    ],
+    "eligibility_criteria": "Undergraduate (College of Medicine \u0026 Health Sciences): Doctor of Medicine requires a Science-major high school certificate with cumulative GPA of at least 95% and at least 90% in Biology, Chemistry, Physics and Mathematics; or A-Level with grade A in Biology plus two of Chemistry/Physics/Mathematics; or IB with 5 at HL (or 6 at SL) in Biology plus two of Chemistry/Physics/Mathematics; or AP score of at least 4/5 in Biology plus two of Chemistry/Physics/Mathematics; or American Diploma with SAT 550 in English and Mathematics, cumulative GPA of at least 90% for grades 10–12 and at least 90% in Biology plus two of Chemistry/Physics/Mathematics. BSc Nursing requires a Science-track high school certificate with at least 85% overall and at least 85% in Biology, Chemistry, Physics and Mathematics. BSc Emergency Medical Services requires a Science-major high school diploma or equivalent with at least 85% overall and at least 85% in each of Biology, Chemistry, Physics and Mathematics, plus physical fitness. All undergraduate applicants must pass the personal interview, meet the English requirement (otherwise they are placed in the foundation year), be in good health, and pay tuition before the academic year starts. Postgraduate: a Bachelor's degree (for Master's/Diploma) or Bachelor's and Master's degrees (for PhD) from a university recognised by AGU, with a minimum grade of 'Very Good' (typically 3.0/4.0) in the relevant degree; relevant specialisation; English proficiency; and a successful personal interview (plus entrance examinations for several programmes). PhD applicants must also hold a Master's degree completed with a thesis option and submit an initial research proposal; some programmes require two recommendation letters and an updated CV. Professional diplomas/fellowships require a relevant bachelor's degree, a minimum GPA of 3.0/4.0, clinical experience where specified, and an interview.",
+    "english_proficiency": "Undergraduate: IELTS 6.0 (or equivalent TOEFL, or pass the AGU English test) for Doctor of Medicine; IELTS 5.5 or AGU English Placement Test at B2 for BSc Nursing; IELTS 5.5 or equivalent TOEFL or AGU English test for BSc EMS. Postgraduate: IELTS 5.0–6.5 depending on programme (e.g. IELTS 6.0 for PhD in Innovation Management and Clinical Master in Family Medicine; IELTS 5.0 / TOEFL 450 for PhD in Molecular Medicine; IELTS 5.5 / TOEFL 500 for MSc Molecular Medicine; IELTS 5.0 for most Master's and PhD programmes in education/management). Applicants below the undergraduate threshold are placed in the foundation year; some postgraduate programmes allow provisional admission conditional on reaching the requirement in year one.",
+    "english_proficiency_requirements": [
+      {
+        "minimum_overall_score": "6.0 (Doctor of Medicine); 5.5 (BSc Nursing, BSc EMS); 5.0–6.5 by postgraduate programme",
+        "minimum_section_scores": {},
+        "notes": "No section minimums published. MD requires IELTS 6.0 or equivalent TOEFL or the AGU English test; Nursing requires IELTS 5.5 or AGU placement test at B2; EMS requires IELTS 5.5 or equivalent TOEFL or AGU English test.",
+        "test_name": "IELTS Academic"
+      },
+      {
+        "minimum_overall_score": "Equivalent to IELTS target by programme (e.g. 450 for PhD Molecular Medicine; 500 for MSc Molecular Medicine; 37–50 for programmes requiring IELTS 5.0; 67–80 for programmes requiring IELTS 6.0)",
+        "minimum_section_scores": {},
+        "notes": "AGU states TOEFL equivalents rather than a single institutional minimum; programme-specific thresholds apply.",
+        "test_name": "TOEFL iBT"
+      },
+      {
+        "minimum_overall_score": "Pass / B2 (undergraduate)",
+        "minimum_section_scores": {},
+        "notes": "Accepted in place of IELTS/TOEFL for undergraduate admission; applicants who do not meet the English requirement are placed in the foundation year.",
+        "test_name": "AGU English Language Placement Test"
+      }
+    ],
+    "important_dates": [
+      {
+        "date_range": "June 2027 (AGU online application opens in June for GCC citizens and Arab nationals residing in the GCC; exact 2027/2028 opening date not yet published)",
+        "event": "Online application opens (undergraduate) – June intake cycle"
+      },
+      {
+        "date_range": "21–26 August 2027",
+        "event": "English Proficiency Exam – new undergraduate applicants"
+      },
+      {
+        "date_range": "From 22 August 2027",
+        "event": "Interview period – new undergraduate applicants"
+      },
+      {
+        "date_range": "Late August 2027 (2026 cycle: 30 August 2026)",
+        "event": "Announcement of admission results – undergraduate applicants"
+      },
+      {
+        "date_range": "30 August – 13 September 2027 (pattern based on 2026 cycle)",
+        "event": "Registration – new first-year and foundation-year undergraduate students"
+      },
+      {
+        "date_range": "Early September 2027 (2026 cycle: 6–20 September 2026)",
+        "event": "Registration – new graduate students"
+      },
+      {
+        "date_range": "Late August/early September 2027 (2026 cycle: 30 August 2026 for returning students; 6 September 2026 for new undergraduates; 13 September 2026 for new graduate students)",
+        "event": "Start of academic year"
+      },
+      {
+        "date_range": "27 December 2027 – 7 January 2028 (pattern based on 2026/2027 calendar)",
+        "event": "First semester final examinations"
+      }
+    ],
+    "merit_selection_criteria": {
+      "doctoral": {
+        "criteria": "Bachelor's and Master's degrees from universities recognised by AGU with at least 'Very Good' in both; Master's must include a thesis option; submission of an initial PhD research proposal; English proficiency; successful personal interview and programme entrance examinations.",
+        "entrance_exam": "Programme entrance examinations and personal interview; PhD in Learning and Developmental Disabilities and PhD in Gifted Education require entrance exams, and all PhD programmes require an interview.",
+        "interview_required": true,
+        "streams": {
+          "PhD in Education (Gifted Education / Learning \u0026 Developmental Disabilities)": "Master's with thesis, GPA 'Very Good' (3.0/4.0), IELTS 5.0, research proposal, entrance exams and interview",
+          "PhD in Innovation Management": "Bachelor's and Master's in Business Administration, IT/Computer Science or Engineering; IELTS 6.0; two recommendation letters; CV; interview",
+          "PhD in Molecular Medicine": "Master of Science from an AGU-recognised university; TOEFL 450 or IELTS 5.0; interview"
+        },
+        "weightings": {}
+      },
+      "postgraduate": {
+        "criteria": "Bachelor's degree in a relevant discipline from a university recognised by AGU with a minimum overall grade of 'Very Good' (typically 3.0/4.0); relevant professional experience for clinical and applied programmes; English proficiency; successful personal interview and, for several programmes, an entrance examination.",
+        "entrance_exam": "Programme-specific entrance examinations plus personal interview (e.g. MSc/PhD programmes in education and molecular medicine).",
+        "interview_required": true,
+        "streams": {
+          "Clinical Master in Family Medicine": "MBBS/MBBCh, IELTS 6.0, ministry nomination/no-objection letter, GCC medical licensing exam pass, interview and entrance exam",
+          "MBA": "Bachelor's degree, minimum 'Very Good', IELTS 5.0 or equivalent, interview",
+          "MSc Molecular Medicine / Laboratory Medicine": "Health-sciences bachelor's, minimum 'Very Good', IELTS 5.5 / TOEFL 500, interview"
+        },
+        "weightings": {}
+      },
+      "undergraduate": {
+        "criteria": "Competitive admission based on high school GPA and science subject marks, English proficiency and interview performance. Doctor of Medicine requires a minimum 95% cumulative GPA with at least 90% in Biology, Chemistry, Physics and Mathematics; Nursing and EMS require at least 85% overall and 85% in each science subject. The University reserves the right to select among eligible applicants using additional competitive criteria set by the University Council.",
+        "entrance_exam": "Personal interview plus AGU English Language Placement Test (or accepted IELTS/TOEFL); no separate subject entrance exam published for undergraduate programmes.",
+        "interview_required": true,
+        "streams": {
+          "BSc Emergency Medical Services": "Science major, minimum 85% GPA and 85% in each science subject, physically fit",
+          "BSc Nursing": "Science track, minimum 85% GPA and 85% in each science subject",
+          "Doctor of Medicine (MD)": "Science major, minimum 95% GPA, 90% in Biology/Chemistry/Physics/Mathematics"
+        },
+        "weightings": {}
+      }
+    }
+  },
+  "college_name": "Arabian Gulf University (AGU)",
+  "country": "Bahrain",
+  "total": 13
+}

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { API_URL, GRE_API_URL } from '@/lib/config';
+import { API_URL } from '@/lib/config';
 import { get } from '@/lib/fetch-wrapper';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -32,17 +32,35 @@ interface AdminMenuItem {
     group?: string;
 }
 
+const PENDING_COUNTS_CACHE_MS = 30_000;
+let pendingCountsCache: PendingCounts | null = null;
+let pendingCountsCacheAt = 0;
+let pendingCountsRequest: Promise<{ counts: Partial<PendingCounts>; failed: boolean }> | null = null;
+
 export default function AdminLayout({ children }: AdminLayoutProps) {
-    const { user, isAdmin, logout, isLoading, token } = useAuth();
+    const { user, canAccessAdmin, isSuperAdmin: isSuperAdminFn, isTestTrainingAdmin: isTestTrainingAdminFn, logout, isLoading, token } = useAuth();
     const router = useRouter();
     const pathname = usePathname();
-    const isSuperAdmin = user?.role === 'admin' && user.adminType === 'super_admin';
-    const isTestTrainingAdmin = user?.role === 'admin' && user.adminType === 'test_training_admin' && user.platformAccess?.testTraining === true;
+    const superAdmin = isSuperAdminFn();
+    const testTrainingAdmin = isTestTrainingAdminFn();
     const testTrainingPaths = ['/admin/cognitive', '/admin/mbti', '/admin/psychometric', '/admin/pescio', '/admin/behavioral'];
     const canAccessTestTrainingPath = testTrainingPaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
     const [adminToast, setAdminToast] = useState('');
     const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [isDesktop, setIsDesktop] = useState(true);
     const [openDropdowns, setOpenDropdowns] = useState<Record<string, boolean>>({});
+    useEffect(() => {
+        // On phones/tablets the sidebar is an overlay: start closed so it does
+        // not push the main content off-screen. Desktop keeps it open.
+        const mq = window.matchMedia('(min-width: 992px)');
+        const apply = () => {
+            setIsDesktop(mq.matches);
+            setSidebarOpen(mq.matches);
+        };
+        apply();
+        mq.addEventListener('change', apply);
+        return () => mq.removeEventListener('change', apply);
+    }, []);
     const [pendingCounts, setPendingCounts] = useState<PendingCounts>({
         mbti: 0,
         cognitive: 0,
@@ -50,25 +68,20 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         pescio: 0,
         behavioral: 0
     });
-    const [grePendingTickets, setGrePendingTickets] = useState(0);
     const [pendingCountsLoadError, setPendingCountsLoadError] = useState('');
-    const [greTicketsLoadError, setGreTicketsLoadError] = useState('');
 
 
     useEffect(() => {
         if (isLoading) return;
-        if (!user || !isAdmin()) {
+        // Single source of truth: mirrors the Go AdminMiddleware eligibility rule.
+        if (!user || !canAccessAdmin()) {
             router.replace('/login');
             return;
         }
-        if (!isSuperAdmin && !isTestTrainingAdmin) {
-            router.replace('/login');
-            return;
-        }
-        if (isTestTrainingAdmin && !canAccessTestTrainingPath) {
+        if (testTrainingAdmin && !superAdmin && !canAccessTestTrainingPath) {
             router.replace('/admin/cognitive?accessDenied=1');
         }
-    }, [user, isLoading, isAdmin, isSuperAdmin, isTestTrainingAdmin, canAccessTestTrainingPath, router]);
+    }, [user, isLoading, canAccessAdmin, testTrainingAdmin, superAdmin, canAccessTestTrainingPath, router]);
 
     useEffect(() => {
         const onAdminToast = (event: Event) => {
@@ -96,74 +109,68 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         window.history.replaceState(window.history.state, '', `${pathname}${query ? `?${query}` : ''}`);
     }, [pathname]);
 
-    const fetchGreTickets = useCallback(async () => {
-        setGreTicketsLoadError('');
-        try {
-            const result = await get(`${GRE_API_URL}/api/admin/tickets?status=PENDING`, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
-            });
-
-            if (result.ok && result.data) {
-                const count = result.data.tickets?.length ?? result.data.data?.tickets?.length ?? 0;
-                setGrePendingTickets(count);
-            } else {
-                setGrePendingTickets(0);
-                setGreTicketsLoadError('GRE service is unavailable');
-            }
-        } catch {
-            setGrePendingTickets(0);
-            setGreTicketsLoadError('GRE service is unavailable');
-        }
-    }, [token]);
-
-    const fetchPendingCounts = useCallback(async () => {
+    const fetchPendingCounts = useCallback(async (force = false) => {
         setPendingCountsLoadError('');
         try {
-            const testTypes = ['mbti', 'cognitive', 'psychometric', 'pescio', 'behavioral'];
-            const counts: Partial<PendingCounts> = {};
-
-            let failedCountRead = false;
-            for (const testType of testTypes) {
-                try {
-                    const result = await get<{ registrations?: Array<{ status?: string }> }>(`${API_URL}/api/admin/${testType}/registrations`, {
-                        headers: {
-                            'Authorization': `Bearer ${token}`,
-                        },
-                    });
-
-                    if (result.ok && result.data) {
-                        const pending = result.data.registrations?.filter((reg) => reg.status === 'pending').length || 0;
-                        counts[testType as keyof PendingCounts] = pending;
-                    } else {
-                        failedCountRead = true;
-                    }
-                } catch {
-                    failedCountRead = true;
-                }
+            if (pendingCountsCache && Date.now() - pendingCountsCacheAt < PENDING_COUNTS_CACHE_MS) {
+                setPendingCounts(pendingCountsCache);
+                if (!force) return;
             }
 
+            const testTypes = ['mbti', 'cognitive', 'psychometric', 'pescio', 'behavioral'];
+            // The sidebar needs counts, not entire registration lists. Share
+            // this request and cache it briefly across admin page mounts.
+            if (!pendingCountsRequest) {
+                pendingCountsRequest = (async () => {
+                    const counts: Partial<PendingCounts> = {};
+                    let failed = false;
+                    await Promise.all(testTypes.map(async (testType) => {
+                        const result = await get<{ registrations?: Array<{ status?: string }>; total?: number }>(
+                            `${API_URL}/api/admin/${testType}/registrations?status=pending&page=1&limit=1`,
+                            { headers: token ? { Authorization: `Bearer ${token}` } : {}, timeout: 8000 },
+                        );
+                        if (result.ok && result.data) {
+                            counts[testType as keyof PendingCounts] = Number.isFinite(Number(result.data.total))
+                                ? Number(result.data.total)
+                                : (result.data.registrations?.filter((reg) => reg.status === 'pending').length || 0);
+                        } else {
+                            failed = true;
+                        }
+                    }));
+                    return { counts, failed };
+                })();
+            }
+
+            const { counts, failed } = await pendingCountsRequest;
+            pendingCountsRequest = null;
             setPendingCounts((previous) => ({ ...previous, ...counts }));
-            if (failedCountRead) {
+            if (failed) {
                 setPendingCountsLoadError('Some pending approval counts could not be loaded. Retry to refresh them.');
+            } else {
+                const nextCounts: PendingCounts = {
+                    ...(pendingCountsCache ?? { mbti: 0, cognitive: 0, psychometric: 0, pescio: 0, behavioral: 0 }),
+                    ...counts,
+                };
+                pendingCountsCache = nextCounts;
+                setPendingCounts(nextCounts);
+                pendingCountsCacheAt = Date.now();
             }
         } catch {
+            pendingCountsRequest = null;
             setPendingCountsLoadError('Pending approval counts could not be loaded. Please retry.');
         }
     }, [token]);
 
     useEffect(() => {
-        if (!token || !user || !isAdmin()) return;
+        if (!token || !user || !canAccessAdmin()) return;
 
         const timer = window.setTimeout(() => {
             void fetchPendingCounts();
-            if (isSuperAdmin) void fetchGreTickets();
         }, 0);
         return () => window.clearTimeout(timer);
-    }, [token, user, isAdmin, isSuperAdmin, fetchPendingCounts, fetchGreTickets]);
+    }, [token, user, canAccessAdmin, fetchPendingCounts]);
 
-    if (isLoading || !user || !isAdmin() || (isTestTrainingAdmin && !canAccessTestTrainingPath)) {
+    if (isLoading || !user || !canAccessAdmin() || (testTrainingAdmin && !superAdmin && !canAccessTestTrainingPath)) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
                 <div className="text-center">
@@ -192,10 +199,17 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         },
 
         {
-            name: 'Approved Colleges',
-            icon: 'fas fa-check-circle',
-            path: '/admin/approved',
-            color: '#10b981'
+            name: 'Universities',
+            icon: 'fas fa-building-columns',
+            path: '/admin/universities',
+            color: '#4f46e5'
+        },
+
+        {
+            name: 'AI Recommender',
+            icon: 'fas fa-wand-magic-sparkles',
+            path: '/admin/rag',
+            color: '#7c3aed'
         },
 
         {
@@ -237,71 +251,12 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             badgeType: 'behavioral'
         },
         {
-            name: 'GRE Management',
-            icon: 'fas fa-graduation-cap',
-            path: '/admin/gre',
-            color: '#e61a8d',
-            isDropdown: true,
-            submenu: [
-                {
-                    name: 'Dashboard',
-                    icon: 'fas fa-chart-line',
-                    path: '/admin/gre',
-                    color: '#e61a8d'
-                },
-                {
-                    name: 'Test Tickets',
-                    icon: 'fas fa-ticket-alt',
-                    path: '/admin/gre-tickets',
-                    color: '#e61a8d',
-                    badge: grePendingTickets
-                },
-                {
-                    name: 'Test Allocations',
-                    icon: 'fas fa-clipboard-list',
-                    path: '/admin/gre-allocations',
-                    color: '#e61a8d'
-                },
-                {
-                    name: 'Test Results',
-                    icon: 'fas fa-poll',
-                    path: '/admin/gre-test-results',
-                    color: '#e61a8d'
-                },
-                {
-                    name: 'Students',
-                    icon: 'fas fa-user-graduate',
-                    path: '/admin/gre-students',
-                    color: '#e61a8d'
-                },
-                {
-                    name: 'Audit Trail',
-                    icon: 'fas fa-history',
-                    path: '/admin/gre-audit',
-                    color: '#e61a8d'
-                },
-                {
-                    name: 'Question Bank',
-                    icon: 'fas fa-book',
-                    path: '/admin/gre-question-bank',
-                    color: '#e61a8d'
-                }
-            ]
-        },
-        {
             name: 'Scrapers',
             icon: 'fas fa-robot',
             path: '/admin/scrapers',
             color: '#0ea5e9',
             isDropdown: true,
             submenu: [
-                {
-                    name: 'Colleges',
-                    icon: 'fas fa-graduation-cap',
-                    path: '/admin/scrapers/colleges',
-                    color: '#2563eb',
-                    group: 'Registry'
-                },
                 {
                     name: 'QS Ranking',
                     icon: 'fas fa-ranking-star',
@@ -310,19 +265,12 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                     group: 'QS'
                 },
                 {
-                    name: 'QS Directory',
-                    icon: 'fas fa-building-columns',
-                    path: '/admin/scrapers/qs/directory',
-                    color: '#7c3aed',
-                    group: 'QS'
+                    name: 'My Colleges',
+                    icon: 'fas fa-university',
+                    path: '/admin/my-colleges',
+                    color: '#0f766e',
+                    group: 'Colleges'
                 },
-                {
-                    name: 'Shiksha',
-                    icon: 'fas fa-book-open',
-                    path: '/admin/scrapers/other-portals/shiksha',
-                    color: '#ea580c',
-                    group: 'Other Portals'
-                }
             ]
         },
         {
@@ -338,39 +286,111 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             path: '/admin/users',
             color: '#ef4444'
         },
+
         {
-            name: 'Config Management',
-            icon: 'fas fa-cog',
-            path: '/admin/config',
-            color: '#64748b',
-            isDropdown: true,
-            submenu: [
-                {
-                    name: 'LLM Config',
-                    icon: 'fas fa-robot',
-                    path: '/admin/config/llm',
-                    color: '#64748b'
-                },
-                {
-                    name: 'Workers Config',
-                    icon: 'fas fa-network-wired',
-                    path: '/admin/config/workers',
-                    color: '#64748b'
-                },
-                {
-                    name: 'Crawler Config',
-                    icon: 'fas fa-gears',
-                    path: '/admin/config/crawler',
-                    color: '#64748b'
-                },
-                {
-                    name: 'Settings.py',
-                    icon: 'fas fa-file-code',
-                    path: '/admin/config/settings',
-                    color: '#64748b'
-                }
-            ]
+            name: 'Surveys',
+            icon: 'fas fa-square-poll-vertical',
+            path: '/admin/surveys',
+            color: '#9a3197'
         },
+
+        {
+            name: 'Career Surveys',
+            icon: 'fas fa-briefcase',
+            path: '/admin/career-surveys',
+            color: '#0f766e'
+        },
+
+        {
+            name: 'Students',
+            icon: 'fas fa-user-graduate',
+            path: '/admin/students',
+            color: '#070642'
+        },
+
+        {
+            name: 'Subscriptions',
+            icon: 'fas fa-file-invoice-dollar',
+            path: '/admin/subscriptions',
+            color: '#0ea5e9'
+        },
+
+        {
+            name: 'Subscribers',
+            icon: 'fas fa-id-card',
+            path: '/admin/subscribers',
+            color: '#10b981'
+        },
+
+        {
+            name: 'Payments',
+            icon: 'fas fa-receipt',
+            path: '/admin/payments',
+            color: '#2563eb'
+        },
+
+        {
+            name: 'Invoices',
+            icon: 'fas fa-file-invoice-dollar',
+            path: '/admin/invoices',
+            color: '#059669'
+        },
+
+        {
+            name: 'Enquiries',
+            icon: 'fas fa-envelope-open-text',
+            path: '/admin/enquiries',
+            color: '#f97316'
+        },
+
+        {
+            name: 'Newsletter',
+            icon: 'fas fa-mail-bulk',
+            path: '/admin/newsletter',
+            color: '#7c3aed'
+        },
+
+        {
+            name: 'Attendance',
+            icon: 'fas fa-user-clock',
+            path: '/admin/attendance',
+            color: '#14b8a6'
+        },
+
+        {
+            name: 'Disciplines',
+            icon: 'fas fa-graduation-cap',
+            path: '/admin/disciplines',
+            color: '#0891b2'
+        },
+
+        {
+            name: 'Currencies',
+            icon: 'fas fa-coins',
+            path: '/admin/currencies',
+            color: '#ca8a04'
+        },
+
+        {
+            name: 'Masters',
+            icon: 'fas fa-list-check',
+            path: '/admin/masters',
+            color: '#0ea5e9'
+        },
+
+        {
+            name: 'Blog',
+            icon: 'fas fa-blog',
+            path: '/admin/blogs',
+            color: '#8b5cf6'
+        },
+        {
+            name: 'Audit Log',
+            icon: 'fas fa-clipboard-list',
+            path: '/admin/audit-log',
+            color: '#475569'
+        },
+
         ...(user?.adminType === 'super_admin' ? [{
             name: 'Admin Management',
             icon: 'fas fa-user-shield',
@@ -378,12 +398,27 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             color: '#7c3aed'
         }] : [])
     ];
-    const menuItems = isSuperAdmin
+    const menuItems = superAdmin
         ? allMenuItems
         : allMenuItems.filter((item) => testTrainingPaths.includes(item.path));
 
     return (
-        <div className="min-h-screen" style={{ backgroundColor: '#f8f9fa' }}>
+        <div className="min-h-screen tru-admin-area" style={{ backgroundColor: '#f8f9fa' }}>
+            <style>{`
+                /* Theme CSS paints a select caret onto every .form-control;
+                   scope a clean text field back for admin forms. */
+                .tru-admin-area .form-control,
+                .tru-admin-area textarea.form-control {
+                    background-image: none !important;
+                }
+                .tru-admin-area .card-body {
+                    height: auto;
+                    overflow: visible;
+                }
+                .tru-admin-area .card-header h5 {
+                    color: inherit;
+                }
+            `}</style>
             {adminToast && (
                 <div role="alert" className="fixed right-4 top-4 z-[200] rounded-lg bg-slate-900 px-5 py-3 text-sm font-medium text-white shadow-xl">
                     {adminToast}
@@ -430,7 +465,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                                 Home
                             </Link>
                             <button
-                                onClick={logout}
+                                onClick={() => void logout()}
                                 className="btn btn-danger btn-sm"
                             >
                                 <i className="fas fa-sign-out-alt me-1"></i>
@@ -507,6 +542,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                                                                     </div>
                                                                 )}
                                                                 <Link
+                                                                    prefetch={false}
+                                                                    onMouseEnter={() => router.prefetch(subitem.path)}
+                                                                    onFocus={() => router.prefetch(subitem.path)}
                                                                     href={subitem.path}
                                                                     className="d-flex align-items-center gap-2 text-decoration-none mb-1 p-2 rounded transition-all"
                                                                     style={{
@@ -540,6 +578,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                                         </>
                                     ) : (
                                         <Link
+                                            prefetch={false}
+                                            onMouseEnter={() => router.prefetch(item.path)}
+                                            onFocus={() => router.prefetch(item.path)}
                                             href={item.path}
                                             className="d-flex align-items-center gap-2 text-decoration-none mb-1 p-2 rounded transition-all"
                                             style={{
@@ -577,14 +618,13 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             <main
                 className="transition-all duration-300"
                 style={{
-                    marginLeft: sidebarOpen ? '240px' : '0',
+                    marginLeft: isDesktop && sidebarOpen ? '240px' : '0',
                     marginTop: '70px',
                     minHeight: 'calc(100vh - 70px)',
                     padding: '24px'
                 }}
             >
-                {pendingCountsLoadError && <div role="alert" className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span>{pendingCountsLoadError}</span><button type="button" className="rounded border border-amber-400 px-3 py-1 font-semibold" onClick={() => void fetchPendingCounts()}>Retry</button></div>}
-                {isSuperAdmin && greTicketsLoadError && <div role="alert" className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span>{greTicketsLoadError}</span><button type="button" className="rounded border border-amber-400 px-3 py-1 font-semibold" onClick={() => void fetchGreTickets()}>Retry</button></div>}
+                {pendingCountsLoadError && <div role="alert" className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"><span>{pendingCountsLoadError}</span><button type="button" className="rounded border border-amber-400 px-3 py-1 font-semibold" onClick={() => void fetchPendingCounts(true)}>Retry</button></div>}
                 {children}
             </main>
 

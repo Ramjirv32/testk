@@ -1,0 +1,223 @@
+{
+  "college_name": "Arabian Gulf University",
+  "country": "Bahrain",
+  "iso_alpha_2": "BH",
+  "iso_alpha_3": "BHR",
+  "rankings": {
+    "academic_reputation_score": null,
+    "arwu_shanghai_rank": null,
+    "country_specific": {
+      "BH": {
+        "government_confirmation": "Bahrain Ministry of Education, 30 September 2026: Arabian Gulf University ranked among the top 401-450 universities worldwide in the THE World University Rankings 2027.",
+        "national_league_table": null,
+        "national_rank_note": "No official Bahrain national league table was located. The institution's own page reports 1st in Bahrain for medical and health sciences research output in the AD Scientific Index, without an edition year.",
+        "qs_arab_region_rankings": {
+          "2024": "#51-60",
+          "2025": "#72",
+          "2026": "#65",
+          "2027": "#66"
+        }
+      }
+    },
+    "data_sources": [
+      {
+        "title": "Times Higher Education - Arabian Gulf University profile, World University Rankings 2027 and subject rankings 2026",
+        "type": "ranking",
+        "url": "https://www.timeshighereducation.com/world-university-rankings/arabian-gulf-university"
+      },
+      {
+        "title": "QS TopUniversities - Arabian Gulf University profile, Arab Region Rankings 2021-2027",
+        "type": "ranking",
+        "url": "https://www.topuniversities.com/universities/arabian-gulf-university"
+      },
+      {
+        "title": "Arabian Gulf University - Achievements and Accreditations",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/about/accreditation-rankings"
+      },
+      {
+        "title": "Arabian Gulf University - About University",
+        "type": "official",
+        "url": "https://www.agu.edu.bh/en/about-university"
+      },
+      {
+        "title": "Bahrain Ministry of Education - Education Minister congratulates Bahraini universities on THE World University Rankings 2027 positions",
+        "type": "government",
+        "url": "https://moe.gov.bh/en/education-minister-congratulates-bahraini-universities-on-advanced-positions-in-times-higher-education-world-university-rankings-2027"
+      },
+      {
+        "title": "WHED - IAU World Higher Education Database: Arabian Gulf University",
+        "type": "report",
+        "url": "https://whed.net/institutions/IAU-001043"
+      }
+    ],
+    "department_rankings": [
+      {
+        "department": "Medical and Health",
+        "rank": "401-500th",
+        "ranking_body": "THE",
+        "year": 2026
+      },
+      {
+        "department": "Education Studies",
+        "rank": "301-400th",
+        "ranking_body": "THE",
+        "year": 2026
+      }
+    ],
+    "employer_reputation_score": null,
+    "five_year_ranking_path": [
+      {
+        "badge_type": null,
+        "category": "World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "401-450th",
+        "ranking_body": "THE",
+        "score": null,
+        "year": 2027
+      },
+      {
+        "badge_type": null,
+        "category": "World University Rankings",
+        "naac_grade": null,
+        "rank_or_band": "401-500",
+        "ranking_body": "THE",
+        "score": null,
+        "year": 2026
+      },
+      {
+        "badge_type": null,
+        "category": "Medical and Health",
+        "naac_grade": null,
+        "rank_or_band": "401-500th",
+        "ranking_body": "THE Subject",
+        "score": null,
+        "year": 2026
+      },
+      {
+        "badge_type": null,
+        "category": "Education Studies",
+        "naac_grade": null,
+        "rank_or_band": "301-400th",
+        "ranking_body": "THE Subject",
+        "score": null,
+        "year": 2026
+      },
+      {
+        "badge_type": null,
+        "category": "Arab Region Rankings",
+        "naac_grade": null,
+        "rank_or_band": "#66",
+        "ranking_body": "QS Regional",
+        "score": null,
+        "year": 2027
+      },
+      {
+        "badge_type": null,
+        "category": "Arab Region Rankings",
+        "naac_grade": null,
+        "rank_or_band": "#65",
+        "ranking_body": "QS Regional",
+        "score": null,
+        "year": 2026
+      },
+      {
+        "badge_type": null,
+        "category": "Arab Region Rankings",
+        "naac_grade": null,
+        "rank_or_band": "#72",
+        "ranking_body": "QS Regional",
+        "score": null,
+        "year": 2025
+      },
+      {
+        "badge_type": null,
+        "category": "Arab Region Rankings",
+        "naac_grade": null,
+        "rank_or_band": "#51-60",
+        "ranking_body": "QS Regional",
+        "score": null,
+        "year": 2024
+      }
+    ],
+    "global_footprint": {
+      "collaborations": [
+        "University of Aix-Marseille, France",
+        "Johns Hopkins University, USA",
+        "Osaka University, Japan",
+        "The George Washington University School of Medicine and Health Sciences",
+        "Bahrain Institute for Pearls and Gemstones (DANAT)",
+        "United Nations University - Institute for Water, Environment and Health (UNU-INWEH)"
+      ],
+      "international_centers": [
+        "UN Water Learning Center for the Arab Region",
+        "WHO Collaborating Center",
+        "Princess Al Jawhara Center for Molecular Medicine and Inherited Disorders"
+      ]
+    },
+    "latest_year": 2027,
+    "national_accreditations": [
+      {
+        "body": "Ministry of Education / Higher Education Council, Bahrain",
+        "country_scope": "BH",
+        "grade_or_status": "Accredited",
+        "year": null
+      },
+      {
+        "body": "College of American Pathologists (CAP)",
+        "country_scope": null,
+        "grade_or_status": "Laboratories reaccredited",
+        "year": null
+      },
+      {
+        "body": "Society for Simulation in Healthcare (SSH)",
+        "country_scope": null,
+        "grade_or_status": "Accredited for Teaching and Education and for Laboratories",
+        "year": null
+      },
+      {
+        "body": "Chartered Institute of Wastes Management (CIWM)",
+        "country_scope": null,
+        "grade_or_status": "Professional Diploma in Waste Management accredited",
+        "year": null
+      },
+      {
+        "body": "ISO 9001:2015",
+        "country_scope": null,
+        "grade_or_status": "Certified Quality Management System",
+        "year": null
+      },
+      {
+        "body": "ISO 21001:2018",
+        "country_scope": null,
+        "grade_or_status": "Certified Educational Organizations Management Systems",
+        "year": null
+      },
+      {
+        "body": "World Health Organization",
+        "country_scope": null,
+        "grade_or_status": "Recognized as a Health Promoting University",
+        "year": null
+      }
+    ],
+    "national_rank": null,
+    "qs_regional_rank": "#66 (QS Arab Region Rankings 2027)",
+    "qs_world_rank": null,
+    "ranking_applicability": {
+      "arwu": false,
+      "naac": false,
+      "nirf": false,
+      "other_national": true,
+      "qs_world": true,
+      "tef": false,
+      "the_world": true,
+      "us_news": false
+    },
+    "ranking_summary": "Arabian Gulf University is ranked 401-450th in the THE World University Rankings 2027, a position confirmed by Bahrain's Ministry of Education, and appeared in the 401-500 band in the 2026 edition. In the QS Arab Region Rankings it is #66 in 2027, #65 in 2026, #72 in 2025 and #51-60 in 2024. THE subject tables list 401-500th in Medical and Health 2026 and 301-400th in Education Studies 2026. No official national league table for Bahrain was located, so national and state ranks are null; the university reports 1st in Bahrain for medical and health sciences research output in the AD Scientific Index but gives no edition year. No verified QS World University Rankings, ARWU/Shanghai or U.S. News global position was found on the publishers' own tables, so those fields are null.",
+    "state_rank": null,
+    "the_world_rank": "401-450th (THE World University Rankings 2027)",
+    "us_news_global_rank": null
+  },
+  "short_name": "AGU",
+  "total": 18
+}

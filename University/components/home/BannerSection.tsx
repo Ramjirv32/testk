@@ -47,7 +47,7 @@ export default function BannerSection({ onSearchClick }: BannerSectionProps) {
 
           <div className="col-lg-6 col-md-6 col-sm-12">
             <div data-aos="fade-up" className="banner_img" data-aos-easing="ease" data-aos-delay="300">
-              <img src="/images/tru.png" alt="TRU Banner" />
+              <img src="/images/tru.webp" alt="TRU Banner" width={648} height={450} fetchPriority="high" />
             </div>
           </div>
         </div>

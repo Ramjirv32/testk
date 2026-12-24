@@ -1,0 +1,177 @@
+{
+  "college_name": "Badji Mokhtar University – Annaba (Université Badji Mokhtar-Annaba, UBMA)",
+  "country": "Algeria",
+  "admissions": {
+    "application_portal": "Bachelor's (new bacheliers): national MESRS pre-registration/orientation platform (orientation-esi.dz, bac.mesrs.dz, mesrs.dz); foreign baccalaureate assignment: progres.mesrs.dz/webetrangers; Master's and Doctorate: PROGRES (progres.mesrs.dz, progres.mesrs.dz/doctorat_visibilite); institutional portal: https://www.univ-annaba.dz",
+    "counselling_code": "E04 (UNIV. ANNABA establishment code used in the national MESRS orientation/minimum-average tables)",
+    "acceptance_rate": null,
+    "eligibility_criteria": "Open to Algerian holders of the Algerian baccalaureate (or a foreign diploma recognized as equivalent) and to foreign nationals holding the equivalence, plus an authorization/orientation from the MESRS Cooperation Directorate. Admission to Licence (first cycle) is by national online pre-registration and computerised orientation based on baccalaureate stream (série), grades in essential subjects, the general baccalaureate average, expressed wishes, the geographic circumscription (wilaya) attached to each field, and the minimum averages (moyennes minimales) set by the ministerial circular; each field defines the authorized baccalaureate streams and access minimums. Programs are grouped into 12 domains (Sciences of Matter; Nature and Life Sciences; Mathematics and Computer Science; Sciences and Technology; Earth and Universe Sciences; Architecture/Urbanism; Law and Political Science; Foreign Letters and Languages; Arabic Language and Literature; Humanities and Social Sciences; Physical and Sports Activities; Economics, Management and Commercial Sciences), plus Engineering (Ingénieur), Medical Sciences (Medicine, Pharmacy, Dental Surgery) and distance learning. Holders of a foreign baccalaureate must first obtain equivalence from the MESRS (mesrs.dz/les-equivalences) and are not subject to online pre-registration/orientation, but must meet each field's access conditions and minimum averages. Master's is open to Licence holders (or recognized equivalent); Doctorate is open to Master's holders and requires passing the national doctoral entrance competition organized within doctoral schools. A student cannot be simultaneously enrolled in several university programs regardless of how many baccalaureates obtained.",
+    "accepted_exams": [
+      "Algerian Baccalauréat (or recognized equivalent foreign secondary diploma / equivalence)",
+      "National online pre-registration and orientation (fiche de vœux) — MESRS",
+      "Doctoral Schools national entrance competition (concours d'accès au doctorat)"
+    ],
+    "english_proficiency": null,
+    "application_fee": null,
+    "admission_steps": [
+      {
+        "step": 1,
+        "title": "Pre-registration (Préinscription)",
+        "description": "The baccalaureate holder fills out, exclusively online on the dedicated national MESRS pre-registration platform, a wish form (fiche de vœux) listing up to six choices in decreasing order. This step is mandatory; students who fail to complete it may be excluded from the registration process."
+      },
+      {
+        "step": 2,
+        "title": "Confirmation",
+        "description": "Candidates confirm their online pre-registration (confirmation de l'inscription) via the dedicated national platforms within the announced national calendar."
+      },
+      {
+        "step": 3,
+        "title": "Orientation / Assignment results",
+        "description": "Orientation is carried out at national level by an automated IT system; each institution receives the list of students assigned to each field. Students consult the orientation results online (orientation-esi.dz / orientation.dz)."
+      },
+      {
+        "step": 4,
+        "title": "Appeals (Recours) and reorientation",
+        "description": "Students not satisfied with their assignment and entitled to do so may file an appeal (recours) exclusively online; reorientation cases are processed according to the ministerial circular."
+      },
+      {
+        "step": 5,
+        "title": "Definitive registration (Inscription définitive)",
+        "description": "At the assigned institution the student submits the registration dossier, pays registration fees, and receives the student card and three registration certificates (for scholarship, university residence, and postal account opening). At Badji Mokhtar–Annaba, definitive registration is handled by the relevant faculty/department."
+      },
+      {
+        "step": 6,
+        "title": "Pedagogical registration and re-registration",
+        "description": "Each academic year the student must complete a pedagogical registration (inscription pédagogique), managed by the departments and done online via info.univ-annaba.dz. New Master's students and doctoral candidates also register with the faculties' Post-Graduation services."
+      }
+    ],
+    "important_dates": [
+      {
+        "event": "National online pre-registration (préinscription) for new baccalaureate holders",
+        "date_range": "Mid-July each year (e.g., 15–22 July for the 2026 session, per the national calendar)"
+      },
+      {
+        "event": "Confirmation and orientation results / appeals",
+        "date_range": "Late July – August each year, per the national ministerial calendar"
+      },
+      {
+        "event": "Definitive registration at the institution",
+        "date_range": "August–September each year (e.g., 16–18 September for late/delayed registrations in the 2025 session)"
+      },
+      {
+        "event": "Doctoral Schools admission competition",
+        "date_range": "e.g., 20–31 January 2026 (candidature filing 13–22 December 2025) via PROGRES"
+      }
+    ],
+    "documents_required": [
+      "Original baccalaureate transcript (relevé de notes du baccalauréat)",
+      "2 recent ID photographs",
+      "Proof of payment of registration fees",
+      "Equivalence certificate with the Algerian baccalaureate (for foreign baccalaureate holders, issued by MESRS)",
+      "Authorization/orientation from the MESRS Cooperation Directorate (for foreign students)",
+      "For Master's applicants: Licence diploma or recognized equivalent, plus transcripts",
+      "For Doctorate applicants: handwritten application form, birth certificate No. 12, original + copy of baccalaureate, originals + copies of Licence and Master diplomas and full graduation transcripts (including defense grade), descriptive annex of the Master, 2 ID photos, and employer authorization or CNAS/CASNOS non-affiliation certificate"
+    ],
+    "data_sources": [
+      {
+        "title": "Badji Mokhtar–Annaba University – Inscription Nouveaux Bacheliers (official)",
+        "url": "https://www.univ-annaba.dz/formation/inscription-nouveaux-bacheliers/",
+        "type": "official"
+      },
+      {
+        "title": "Badji Mokhtar–Annaba University – Registration New Bachelors (English, official)",
+        "url": "https://www.univ-annaba.dz/en/formation-2/inscription-nouveaux-bacheliers",
+        "type": "official"
+      },
+      {
+        "title": "Badji Mokhtar–Annaba University – Inscription avec un BAC étranger (official)",
+        "url": "https://www.univ-annaba.dz/formation/inscription-avec-un-bac-etranger/",
+        "type": "official"
+      },
+      {
+        "title": "Badji Mokhtar–Annaba University – Inscription Nouveaux Bacheliers 2024-2025 (official)",
+        "url": "https://www.univ-annaba.dz/inscription-nouveaux-bacheliers-24-25",
+        "type": "official"
+      },
+      {
+        "title": "Badji Mokhtar–Annaba University – Connaître nos Formations (official)",
+        "url": "https://www.univ-annaba.dz/connaitre-nos-formations-2/",
+        "type": "official"
+      },
+      {
+        "title": "Badji Mokhtar–Annaba University – Réinscription Universitaire (official)",
+        "url": "https://www.univ-annaba.dz/formation/reinscription-universitaire-annee-en-cours",
+        "type": "official"
+      },
+      {
+        "title": "Badji Mokhtar–Annaba University – Guide Pédagogique de l'Étudiant (official PDF)",
+        "url": "https://www.univ-annaba.dz/files/pdf/Guide_de_ltudiant_UBMAnnaba.pdf",
+        "type": "official"
+      },
+      {
+        "title": "MESRS national pre-registration/orientation platform (orientation-esi.dz)",
+        "url": "https://orientation-esi.dz/",
+        "type": "government"
+      },
+      {
+        "title": "MESRS pre-registration guide – Comment m'inscrire",
+        "url": "https://cdn.orientation-esi.dz/help/fr/introduction-phase1.html",
+        "type": "government"
+      },
+      {
+        "title": "MESRS minimum averages (Moyennes minimales BAC) – Annaba establishment code E04 (ESI/MESRS PDF)",
+        "url": "https://www.esi.dz/wp-content/uploads/2025/08/Moyennes-minimales-BAC-2025.pdf",
+        "type": "government"
+      },
+      {
+        "title": "MESRS PROGRES platform for foreign baccalaureate assignment",
+        "url": "https://progres.mesrs.dz/webetrangers",
+        "type": "government"
+      },
+      {
+        "title": "MESRS PROGRES doctoral competition portal",
+        "url": "https://progres.mesrs.dz/doctorat_visibilite",
+        "type": "government"
+      },
+      {
+        "title": "Doctoral admission competition 2025-2026 announcement (five universities incl. Annaba)",
+        "url": "https://algerie-eco.com/2025/12/02/concours-dacces-au-doctorat-706-places-ouvertes-dans-cinq-universites-en-janvier-2026",
+        "type": "third-party"
+      }
+    ]
+  },
+  "merit_selection_criteria": {
+    "undergraduate": {
+      "criteria": "National computerised orientation/ranking based on expressed wishes (up to six, in decreasing order), the baccalaureate stream (série) and results (grades in essential subjects and the general baccalaureate average), the geographic circumscription (wilaya) tied to each field, institutional intake capacity, and the national minimum averages (moyennes minimales) set yearly by the ministerial circular. For the Annaba establishment (code E04), published 2025 minimums included e.g. Metallurgy 13.89, Génie Civil 10.17, Génie des Procédés 11.20, Electrotechnique 11.05, Génie Mécanique 11.39; other fields follow their own published minimums.",
+      "entrance_exam": null,
+      "interview_required": null,
+      "weightings": {},
+      "streams": {
+        "annaba_establishment_code": "E04",
+        "metallurgy_min_2025": "13.89",
+        "genie_civil_min_2025": "10.17",
+        "genie_des_procedes_min_2025": "11.20",
+        "electrotechnique_min_2025": "11.05",
+        "genie_mecanique_min_2025": "11.39"
+      }
+    },
+    "postgraduate": {
+      "criteria": "Master's admission is open to Licence holders (or a recognized equivalent). Eligible dossiers are ranked by merit according to the national classification formula defined in ministerial Arrêté No. 714 of 3 November 2011. Departments publish, before the end of the academic year, the list of Master's specialties offered, the training package, the number of available places, and the dates for dossier submission, review, and announcement of admitted candidates.",
+      "entrance_exam": null,
+      "interview_required": null,
+      "weightings": {},
+      "streams": {}
+    },
+    "doctoral": {
+      "criteria": "Access to the third cycle (Doctorate) requires a Master's degree and success in the national doctoral entrance competition (concours d'accès au doctorat), organized within doctoral schools. For 2025-2026, the competition ran 20–31 January 2026 (with candidature filing and confirmation of choices from 13 to 22 December 2025 via PROGRES) across five universities including Annaba, offering 706 places over 18 specialties. Candidates are ranked by written exam results; admitted candidates must complete registration with the Post-Graduation service within 15 days or be replaced by candidates from the waiting list.",
+      "entrance_exam": "National written doctoral entrance competition (concours d'accès au doctorat), digital via the PROGRES system",
+      "interview_required": false,
+      "weightings": {},
+      "streams": {
+        "places_2025_2026": "706",
+        "specialties_2025_2026": "18",
+        "universities": "5 (Annaba, Sétif 1, USTHB, Tlemcen, Sidi Bel Abbès)"
+      }
+    }
+  }
+}

@@ -4,11 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"strings"
 	"time"
 
 	"gobackend/config"
 	"gobackend/models"
+	"gobackend/services/authstate"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -19,18 +21,70 @@ var (
 	ErrInvalidResetToken = errors.New("invalid or expired password reset token")
 	ErrWeakPassword      = errors.New("password must be at least 8 characters")
 	ErrInactiveAdmin     = errors.New("administrator account is inactive")
+	ErrCurrentPassword   = errors.New("current password is incorrect")
+	ErrSamePassword      = errors.New("the new password must be different from the current one")
 )
 
-const passwordResetLifetime = time.Hour
+const passwordResetLifetime = 10 * time.Minute
 
 func HashOneTimeToken(token string) string {
 	return hashResetToken(token)
 }
 
+// ChangePassword verifies the current password and sets a new one. It clears
+// requirePasswordReset, bumps authVersion (invalidating every existing token)
+// and returns a fresh JWT so the caller can stay signed in.
+func ChangePassword(userID, currentPassword, newPassword string) (string, error) {
+	if strings.TrimSpace(userID) == "" {
+		return "", errors.New("user is required")
+	}
+	if len(newPassword) < 8 {
+		return "", ErrWeakPassword
+	}
+	if currentPassword == newPassword {
+		return "", ErrSamePassword
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	var user models.User
+	if err := config.UserCollection.FindOne(ctx, bson.M{"_id": userID}).Decode(&user); err != nil {
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			return "", errors.New("user not found")
+		}
+		return "", err
+	}
+	if !CheckPasswordHash(currentPassword, user.Password) {
+		return "", ErrCurrentPassword
+	}
+
+	hash, err := HashPassword(newPassword)
+	if err != nil {
+		return "", err
+	}
+	if _, err := config.UserCollection.UpdateOne(ctx, bson.M{"_id": userID}, bson.M{
+		"$set": bson.M{
+			"password":             hash,
+			"requirePasswordReset": false,
+			"updated_at":           time.Now().UTC(),
+		},
+		"$inc": bson.M{"authVersion": 1},
+	}); err != nil {
+		return "", err
+	}
+	authstate.Invalidate(ctx, userID)
+
+	user.Password = hash
+	user.RequirePasswordReset = false
+	user.AuthVersion++
+	return GenerateJWT(&user)
+}
+
 func (a *AuthService) ForgotPassword(email string) error {
 	email = strings.ToLower(strings.TrimSpace(email))
 	if email == "" {
-		return nil
+		return errors.New("email is required")
 	}
 	if config.UserCollection == nil {
 		return errors.New("user store unavailable")
@@ -41,13 +95,15 @@ func (a *AuthService) ForgotPassword(email string) error {
 	var user models.User
 	err := config.UserCollection.FindOne(ctx, bson.M{"email": email}, options.FindOne().SetCollation(&options.Collation{Locale: "en", Strength: 2})).Decode(&user)
 	if errors.Is(err, mongo.ErrNoDocuments) {
-		return nil
+		// No account means no reset link is ever generated. The caller must be
+		// told explicitly so the UI never claims a link was sent.
+		return ErrAccountNotFound
 	}
 	if err != nil {
 		return fmt.Errorf("find account for password reset: %w", err)
 	}
 	if user.Role == "admin" && !user.IsActive {
-		return nil
+		return ErrInactiveAdmin
 	}
 
 	rawToken, err := GenerateToken()
@@ -116,8 +172,8 @@ func passwordResetUpdate(passwordHash string, now time.Time) bson.M {
 
 func (a *AuthService) ResetPassword(rawToken, newPassword string) error {
 	rawToken = strings.TrimSpace(rawToken)
-	if len(newPassword) < 8 {
-		return ErrWeakPassword
+	if errMsg := ValidatePasswordStrength(newPassword); errMsg != "" {
+		return fmt.Errorf("%w: %s", ErrWeakPassword, errMsg)
 	}
 	if rawToken == "" || config.UserCollection == nil {
 		return ErrInvalidResetToken
@@ -175,6 +231,7 @@ func (a *AuthService) ResetPassword(rawToken, newPassword string) error {
 		}
 		return ErrInvalidResetToken
 	}
+	authstate.Invalidate(ctx, user.ID)
 	user.Password = passwordHash
 	user.RequirePasswordReset = false
 	user.AuthVersion++
@@ -201,5 +258,10 @@ func (a *AuthService) ResetPassword(rawToken, newPassword string) error {
 	if err != nil || consumeResult.MatchedCount == 0 {
 		return fmt.Errorf("finalize password reset: %w", errors.New("token remains available for retry"))
 	}
+	go func() {
+		if err := a.emailService.SendPasswordChangedEmail(user.Email, user.Name); err != nil {
+			log.Printf("password-changed email failed: %v", err)
+		}
+	}()
 	return nil
 }

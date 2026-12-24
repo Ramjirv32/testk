@@ -181,7 +181,7 @@ export default function Home() {
         return;
       }
       try {
-        const slug = collegeName.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const slug = collegeName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '');
         const res = await fetch(`${SCRAPER_API_URL}/api/find-college?name=${encodeURIComponent(slug)}`);
         if (!res.ok) return;
         const data = await res.json();

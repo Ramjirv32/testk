@@ -1,20 +1,28 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { API_URL } from '@/lib/config';
 
 interface FilterSectionProps {
   onFilterChange: (filters: any) => void;
+  initialFilters?: any;
 }
 
-export default function FilterSection({ onFilterChange }: FilterSectionProps) {
-  const [selectedFilters, setSelectedFilters] = useState<any>({
-    disciplines: [],
-    countries: [],
-    formats: [],
-    degrees: [],
-    universityType: [],
-    specialPrograms: [],
-  });
+const EMPTY_FILTERS = {
+  disciplines: [],
+  countries: [],
+  formats: [],
+  degrees: [],
+  universityType: [],
+  specialPrograms: [],
+  attendances: [],
+};
+
+export default function FilterSection({ onFilterChange, initialFilters }: FilterSectionProps) {
+  const [selectedFilters, setSelectedFilters] = useState<any>(() => ({
+    ...EMPTY_FILTERS,
+    ...(initialFilters || {}),
+  }));
 
   const [tuitionRange, setTuitionRange] = useState<[number, number]>([0, 10000000]);
 
@@ -26,11 +34,13 @@ export default function FilterSection({ onFilterChange }: FilterSectionProps) {
     format: true,
     degree: true,
     specialPrograms: true,
+    attendance: true,
   });
 
   const [availableCountries, setAvailableCountries] = useState<string[]>([]);
   const [availableDisciplines, setAvailableDisciplines] = useState<string[]>([]);
   const [availableLocations, setAvailableLocations] = useState<string[]>([]);
+  const [availableAttendances, setAvailableAttendances] = useState<{ id: string; name: string }[]>([]);
 
   const [disciplineSearch, setDisciplineSearch] = useState('');
   const [locationSearch, setLocationSearch] = useState('');
@@ -40,20 +50,24 @@ export default function FilterSection({ onFilterChange }: FilterSectionProps) {
 
   useEffect(() => {
     fetchFilterOptions();
-    loadFiltersFromStorage();
   }, []);
 
   const fetchFilterOptions = async () => {
     try {
-      const [countriesRes, disciplinesRes, locationsRes] = await Promise.all([
+      const [countriesRes, disciplinesRes, locationsRes, attendancesRes] = await Promise.all([
         fetch('/api/dontsettle/countries'),
         fetch('/api/dontsettle/disciplines'),
         fetch('/api/dontsettle/locations'),
+        fetch(`${API_URL}/api/attendances`),
       ]);
 
       if (countriesRes.ok) setAvailableCountries(await countriesRes.json());
       if (disciplinesRes.ok) setAvailableDisciplines(await disciplinesRes.json());
       if (locationsRes.ok) setAvailableLocations(await locationsRes.json());
+      if (attendancesRes.ok) {
+        const body = await attendancesRes.json();
+        setAvailableAttendances(Array.isArray(body?.attendances) ? body.attendances : []);
+      }
     } catch (error) {
       console.error('Error fetching filter options:', error);
     }
@@ -66,32 +80,6 @@ export default function FilterSection({ onFilterChange }: FilterSectionProps) {
     }));
   };
 
-  const loadFiltersFromStorage = () => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('selectedFilters');
-      if (saved && saved !== 'undefined') {
-        try {
-          const parsedFilters = JSON.parse(saved);
-
-          const merged = {
-            disciplines: parsedFilters.disciplines ?? [],
-            countries: parsedFilters.countries ?? [],
-            formats: parsedFilters.formats ?? [],
-            degrees: parsedFilters.degrees ?? [],
-            universityType: parsedFilters.universityType ?? [],
-            specialPrograms: parsedFilters.specialPrograms ?? [],
-            ...parsedFilters,
-          };
-          setSelectedFilters(merged);
-          onFilterChange(merged);
-        } catch (error) {
-          console.error('Error parsing stored filters:', error);
-          localStorage.removeItem('selectedFilters');
-        }
-      }
-    }
-  };
-
   const handleFilterChange = (type: string, value: number | string, checked: boolean) => {
     const updated = { ...selectedFilters };
     if (checked) {
@@ -100,25 +88,12 @@ export default function FilterSection({ onFilterChange }: FilterSectionProps) {
       updated[type] = updated[type].filter((v: any) => v !== value);
     }
     setSelectedFilters(updated);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('selectedFilters', JSON.stringify(updated));
-    }
     onFilterChange(updated);
   };
 
   const clearAllFilters = () => {
-    const cleared = {
-      disciplines: [],
-      countries: [],
-      formats: [],
-      degrees: [],
-      universityType: [],
-      specialPrograms: [],
-    };
+    const cleared = { ...EMPTY_FILTERS };
     setSelectedFilters(cleared);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('selectedFilters', JSON.stringify(cleared));
-    }
     onFilterChange(cleared);
   };
 
@@ -332,6 +307,39 @@ export default function FilterSection({ onFilterChange }: FilterSectionProps) {
                 </div>
               )}
             </div>
+
+            {availableAttendances.length > 0 && (
+              <div className="card">
+                <div className="card-header" id="faqhead-attendance">
+                  <button
+                    className="btn btn-header-link accordion-button"
+                    onClick={() => toggleSection('attendance')}
+                    type="button"
+                  >
+                    Attendance
+                  </button>
+                </div>
+                {openSections.attendance && (
+                  <div className="card-body">
+                    <div className="filter-grid">
+                      {availableAttendances.map((a) => (
+                        <div className="filter-item" key={a.id}>
+                          <label>
+                            <input
+                              type="checkbox"
+                              value={a.id}
+                              checked={selectedFilters.attendances.includes(a.id)}
+                              onChange={(e) => handleFilterChange('attendances', a.id, e.target.checked)}
+                            />
+                            {' '}{a.name}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             {}
             <div className="card">

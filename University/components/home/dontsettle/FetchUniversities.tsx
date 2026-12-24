@@ -1,9 +1,27 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import FilterSection from '@/components/home/dontsettle/com/FilterSection';
 import UniversityList from '@/components/home/dontsettle/com/UniversityList';
 import Pagination from '@/components/home/dontsettle/com/Pagination';
+
+const FILTER_KEYS = ['disciplines', 'countries', 'formats', 'degrees', 'universityType', 'specialPrograms', 'attendances'] as const;
+
+function filtersFromURL(): any {
+  if (typeof window === 'undefined') return {};
+  const params = new URLSearchParams(window.location.search);
+  const out: any = {};
+  FILTER_KEYS.forEach((key) => {
+    const value = params.get(key);
+    if (value) out[key] = value.split(',').filter(Boolean);
+  });
+  return out;
+}
+
+function pageFromURL(): number {
+  if (typeof window === 'undefined') return 1;
+  return Math.max(1, Number(new URLSearchParams(window.location.search).get('page')) || 1);
+}
 
 export default function AllUniversityPage() {
   const [universities, setUniversities] = useState<any[]>([]);
@@ -11,27 +29,49 @@ export default function AllUniversityPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [filtersInitialized, setFiltersInitialized] = useState(false);
+  const initializedRef = useRef(false);
 
+  // Restore state from the URL so deep links / back-forward reproduce the view.
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      setFiltersInitialized(true);
-      return;
-    }
+    if (initializedRef.current) return;
+    initializedRef.current = true;
 
-    const storedFilters = localStorage.getItem('selectedFilters');
-    if (storedFilters && storedFilters !== 'undefined') {
-      try {
-        setFilters(JSON.parse(storedFilters));
-      } catch (error) {
-        console.error('Unable to parse stored filters:', error);
-        localStorage.removeItem('selectedFilters');
-      }
+    const urlFilters = filtersFromURL();
+    const program = new URLSearchParams(window.location.search).get('program');
+    if (program) urlFilters.program = program;
+    const urlPage = pageFromURL();
+    if (Object.keys(urlFilters).length > 0) {
+      setFilters(urlFilters);
     }
-
+    if (urlPage > 1) {
+      setCurrentPage(urlPage);
+    }
     setFiltersInitialized(true);
+
+    const onPop = () => {
+      setFilters(filtersFromURL());
+      setCurrentPage(pageFromURL());
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  // Reflect the active filters + page in the URL (replaceState so we don't spam history).
+  useEffect(() => {
+    if (!filtersInitialized || typeof window === 'undefined') return;
+    const params = new URLSearchParams();
+    if (currentPage > 1) params.set('page', String(currentPage));
+    (Object.keys(filters) as string[]).forEach((key) => {
+      const value = filters[key];
+      if (Array.isArray(value) && value.length > 0) params.set(key, value.join(','));
+      else if (key === 'program' && typeof value === 'string' && value) params.set('program', value);
+    });
+    const query = params.toString();
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
+  }, [filters, currentPage, filtersInitialized]);
 
   useEffect(() => {
     if (!filtersInitialized) return;
@@ -44,20 +84,29 @@ export default function AllUniversityPage() {
     setCurrentPage(1);
   };
 
+  // A failed fetch must never look like "no universities exist" — the empty
+  // state and the error state are different things with different user actions.
   const fetchUniversities = async (selectedFilters: any, page: number = 1) => {
     setLoading(true);
+    setLoadError('');
     try {
       const response = await fetch(`/api/dontsettle?page=${page}`, {
+        credentials: 'include',
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(20000),
         body: JSON.stringify(selectedFilters),
       });
 
       if (!response.ok) {
-        console.error('API error:', response.status, response.statusText);
+        const body = await response.json().catch(() => null);
         setUniversities([]);
         setTotalPages(1);
-        setCurrentPage(1);
+        setLoadError(
+          body && typeof body.error === 'string' && body.error
+            ? body.error
+            : "We couldn't load universities right now. Please try again."
+        );
         return;
       }
 
@@ -68,6 +117,7 @@ export default function AllUniversityPage() {
         setTotalPages(data.universities.last_page || 1);
         setCurrentPage(data.universities.current_page || 1);
       } else {
+        // Valid response, genuinely no matches.
         setUniversities([]);
         setTotalPages(1);
         setCurrentPage(1);
@@ -76,7 +126,7 @@ export default function AllUniversityPage() {
       console.error('Error fetching universities:', error);
       setUniversities([]);
       setTotalPages(1);
-      setCurrentPage(1);
+      setLoadError("We couldn't load universities. Please check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -144,7 +194,7 @@ export default function AllUniversityPage() {
         <div className="container">
           <div className="row" style={{ position: 'relative' }}>
             <div className="col-lg-4 col-md-4 col-sm-12" style={{ position: 'sticky', height: '100%', top: 0 }}>
-              <FilterSection onFilterChange={handleFilterChange} />
+              <FilterSection onFilterChange={handleFilterChange} initialFilters={filters} />
             </div>
             <div className="col-lg-8 col-md-8 col-sm-12">
               {loading ? (
@@ -165,6 +215,30 @@ export default function AllUniversityPage() {
                       </div>
                     </div>
                   ))}
+                </div>
+              ) : loadError ? (
+                <div role="alert" style={{
+                  background: '#fef2f2',
+                  border: '1px solid #fecaca',
+                  borderRadius: '12px',
+                  padding: '24px',
+                  textAlign: 'center',
+                }}>
+                  <p style={{ color: '#b91c1c', marginBottom: '16px', fontSize: '15px' }}>{loadError}</p>
+                  <button
+                    onClick={() => fetchUniversities(filters, currentPage)}
+                    style={{
+                      padding: '10px 24px',
+                      backgroundColor: '#9a3197',
+                      color: '#fff',
+                      border: 'none',
+                      borderRadius: '8px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Try again
+                  </button>
                 </div>
               ) : (
                 <>

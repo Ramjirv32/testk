@@ -1,0 +1,245 @@
+{
+  "university": "Arabian Gulf University",
+  "country": "Bahrain",
+  "focus": "Departments & Faculties",
+  "verification_date": "2026-11-24",
+  "schema": {
+    "unit_fields": [
+      "unit_name",
+      "unit_type",
+      "parent_unit",
+      "unit_link"
+    ]
+  },
+  "total_units": 34,
+  "organization": [
+    [
+      "College of Medicine & Health Sciences",
+      "college",
+      null,
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/"
+    ],
+    [
+      "College of Education & Administrative & Technical Sciences",
+      "college",
+      null,
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/"
+    ],
+    [
+      "Deanship of Graduate Studies & Scientific Research",
+      "school",
+      null,
+      "https://www.agu.edu.bh/en/deanship-of-graduate-studies-scientific-research/"
+    ],
+    [
+      "Deanship of Student Affairs",
+      "school",
+      null,
+      "https://www.agu.edu.bh/en/deanship-of-student-affairs/"
+    ],
+    [
+      "Anatomy",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Microbiology",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Physiology",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Medical Education",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Pathology",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Molecular Medicine",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Pharmacology & Therapeutics",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Biochemistry",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Pediatrics",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Family and Community Medicine",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Obstetrics & Gynecology",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Surgery",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Internal Medicine",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Psychiatry",
+      "department",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/"
+    ],
+    [
+      "Education and Curriculum",
+      "department",
+      "College of Education & Administrative & Technical Sciences",
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-departments/"
+    ],
+    [
+      "Special Education",
+      "department",
+      "College of Education & Administrative & Technical Sciences",
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-departments/"
+    ],
+    [
+      "Business Administration",
+      "department",
+      "College of Education & Administrative & Technical Sciences",
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-departments/"
+    ],
+    [
+      "Computing",
+      "department",
+      "College of Education & Administrative & Technical Sciences",
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-departments/"
+    ],
+    [
+      "Center of Environmental and Biological Studies",
+      "center",
+      "College of Education & Administrative & Technical Sciences",
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-departments/"
+    ],
+    [
+      "Clinical Skills & Simulation Center",
+      "center",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-facilities/clinical-skills-simulation-center/"
+    ],
+    [
+      "Animal Facility",
+      "center",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/animal-facility/"
+    ],
+    [
+      "Anatomy Museum",
+      "center",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/anatomy-museum/"
+    ],
+    [
+      "WHO Collaborating Center",
+      "center",
+      "College of Medicine & Health Sciences",
+      "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/who-collaborating-center/"
+    ],
+    [
+      "UN Water Learning Center for the Arab Region",
+      "center",
+      "College of Education & Administrative & Technical Sciences",
+      "https://www.agu.edu.bh/en/un-water-learning-center-for-the-arab-region/"
+    ],
+    [
+      "Sultan Qaboos Centre for Soilless Agriculture",
+      "center",
+      "College of Education & Administrative & Technical Sciences",
+      "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-facilities/sultan-qaboos-centre-for-soilless-agriculture/"
+    ],
+    [
+      "Institutional Communication Center",
+      "center",
+      null,
+      "https://www.agu.edu.bh/en/administrative-centers/institutional-communication-center/"
+    ],
+    [
+      "AGU Center for Consultancies and Training",
+      "center",
+      null,
+      "https://www.agu.edu.bh/en/administrative-centers/community-service-continuing-education-center/"
+    ],
+    [
+      "King Abdulla Medical City",
+      "institute",
+      null,
+      "https://www.agu.edu.bh/en/king-abdulla-medical-city/"
+    ],
+    [
+      "Princess Al Jawhara Center for Molecular Medicine & Inherited Diseases",
+      "institute",
+      null,
+      "https://www.agu.edu.bh/en/princess-al-jawhara-center-for-molecular-medicine-inherited-diseases/"
+    ],
+    [
+      "University Hospital",
+      "institute",
+      null,
+      "https://www.agu.edu.bh/en/university-hospital/"
+    ]
+  ],
+  "research_institutes": [
+    "King Abdulla Medical City (affiliated medical city, King Abdullah Medical City)",
+    "Princess Al Jawhara Center for Molecular Medicine & Inherited Diseases (molecular medicine clinical, diagnostic and teaching center)",
+    "University Hospital (teaching hospital affiliated with the university)",
+    "WHO Collaborating Center (in the College of Medicine & Health Sciences)",
+    "UN Water Learning Center for the Arab Region",
+    "Sultan Qaboos Centre for Soilless Agriculture",
+    "Center of Environmental and Biological Studies"
+  ],
+  "notes": "Organizational levels: university -> 2 academic colleges (College of Medicine & Health Sciences; College of Education, Administrative & Technical Sciences) plus deanships (Graduate Studies & Scientific Research; Student Affairs). Official English nomenclature varies between pages: the college is titled 'College of Medicine & Health Sciences' (CHMS) and 'College of Medicine and Health Sciences' on Arabic pages; the second college is 'College of Education & Administrative & Technical Sciences' (CEATS). The Arabic navigation labels CHMS as 'College of Medicine and Health Sciences' and CEATS as 'College of Education, Administrative and Technical Sciences'. The Center of Environmental and Biological Studies is listed within the CEATS departments page. The official organizational-structure page (https://www.agu.edu.bh/en/about/organizational-structure/) presents the org chart only as an image, so unit hierarchy was confirmed via the official site navigation and the two official college-departments pages. Eight named academic chairs (Scientific Chairs) operate across the institution, funded by GCC states: Sheikh Isa bin Salman Al Khalifa Chair (Technology Management), King Hamad bin Isa Al Khalifa Chair (Digital Education), King Fahd bin Abdulaziz Al Saud Chair (Medical Biotechnology), Sheikh Jaber Al-Ahmad Al-Sabah Chair (Clinical Microbiology and Immunology), Sheikh Hamad bin Khalifa Al Thani Chair (Geographic Information Systems), Sultan Qaboos Chair (Desert Farming), Sheikh Zayed bin Sultan Al Nahyan Chair (Environmental Sciences), and the ABEGS Joint Chair (Gulf Identity and Citizenship). AGU is a regional GCC university headquartered in Manama, Bahrain. Entry year 2027: THE World University Rankings 2027 places AGU in the 401-450 band.",
+  "sources": [
+    "https://www.agu.edu.bh/en/ (Priority Tier 1 - official site, navigation and academic structure)",
+    "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/college-departments/ (Priority Tier 1 - official CMHS department list)",
+    "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/college-departments/ (Priority Tier 1 - official CEATS department list)",
+    "https://www.agu.edu.bh/en/about/organizational-structure/ (Priority Tier 1 - official organizational structure page)",
+    "https://www.agu.edu.bh/en/college-of-medicine-health-sciences/organizational-chart/ (Priority Tier 1 - official CHMS org chart)",
+    "https://www.agu.edu.bh/en/college-of-education-administrative-technical-studies/organizational-chart/ (Priority Tier 1 - official CEATS org chart)",
+    "https://www.agu.edu.bh/en/deanship-of-graduate-studies-scientific-research/ (Priority Tier 1 - official deanship)"
+  ],
+  "rankings": {
+    "qs": null,
+    "us_news": null,
+    "the": "401-450 (2027)"
+  }
+}

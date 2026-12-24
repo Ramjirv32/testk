@@ -1,0 +1,125 @@
+{
+  "college_name": "Azerbaijan State University of Economics",
+  "country": "Azerbaijan",
+  "student_statistics": {
+    "canonical_name": "Azerbaijan State University of Economics",
+    "country": "Azerbaijan",
+    "data": {
+      "student_demographics": {
+        "demographics_history_3yr": [
+          {
+            "phd_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "phd_researchers": null,
+            "postgraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "postgraduate_students": null,
+            "total_students": 21000,
+            "undergraduate_gender_breakdown": {
+              "female": null,
+              "female_percent": null,
+              "male": null,
+              "male_percent": null,
+              "total": null
+            },
+            "undergraduate_students": null,
+            "year": 2026
+          },
+          {
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_students": null,
+            "year": 2025
+          },
+          {
+            "phd_researchers": null,
+            "postgraduate_students": null,
+            "total_students": null,
+            "undergraduate_students": null,
+            "year": 2024
+          }
+        ],
+        "full_time_students": null,
+        "gender_breakdown_by_level": {
+          "phd_researchers": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "postgraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          },
+          "undergraduate": {
+            "female": null,
+            "female_percent": null,
+            "male": null,
+            "male_percent": null,
+            "total": null
+          }
+        },
+        "gender_ratio": {
+          "female_percent": 44,
+          "male_percent": 56
+        },
+        "part_time_students": null,
+        "phd_researchers": null,
+        "postgraduate_students": null,
+        "state_diversity": {
+          "in_state": 97,
+          "international": 3,
+          "out_of_state": null
+        },
+        "total_students": 21000,
+        "undergraduate_students": null
+      }
+    },
+    "data_sources": [
+      {
+        "title": "UNEC official website (About / student admissions disclosures; access blocked by Cloudflare in this session)",
+        "type": "official",
+        "url": "https://unec.edu.az/"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - Wikipedia (enrollment: 22,000 students)",
+        "type": "third-party directory",
+        "url": "https://en.wikipedia.org/wiki/Azerbaijan_State_University_of_Economics"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - Grokipedia (Enrollment and Student Demographics: over 21,000 students; 25 undergraduate, 94 master's and 14 doctoral programs; 56% male / 44% female; ~693 international students ≈3%)",
+        "type": "third-party directory",
+        "url": "https://grokipedia.com/page/Azerbaijan_State_University_of_Economics"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - International Sustainable Campus Network (25 Bachelor's, 18 Master's, 14 PhD programs; student body exceeding 10,000)",
+        "type": "third-party directory",
+        "url": "https://international-sustainable-campus-network.org/membership/azerbaijan-state-university-of-economics"
+      },
+      {
+        "title": "Azerbaijan State University of Economics - Educations.com (more than 18,000 students; 9 faculties)",
+        "type": "third-party directory",
+        "url": "https://www.educations.com/institutions/azerbaijan-state-university-of-economics"
+      }
+    ],
+    "official_website": "https://unec.edu.az/",
+    "resolution_status": "resolved",
+    "tab": "student_statistics"
+  },
+  "total": 7
+}

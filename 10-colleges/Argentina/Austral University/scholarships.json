@@ -1,0 +1,128 @@
+{
+  "university": "Universidad Austral",
+  "country": "Argentina",
+  "focus": "Scholarships & Financial Aid",
+  "verification_date": "2026-11-23",
+  "schema": {
+    "scholarship_fields": [
+      "scholarship_name",
+      "level",
+      "type",
+      "amount_or_benefit",
+      "eligibility",
+      "deadline",
+      "target_group",
+      "scholarship_link"
+    ]
+  },
+  "total_scholarships": 9,
+  "scholarships": [
+    [
+      "Beca a la Excelencia Académica",
+      "UG",
+      "merit",
+      "Percentage tuition discount (typically up to 50%)",
+      "Outstanding secondary school academic track record with a GPA/average of 9.0 or higher out of 10 and membership in the school's flag honor roll (cuadro de honor de la bandera)",
+      "Prior to commencement of the admission course (curso de ingreso)",
+      "all",
+      "https://austral.edu.ar/admisiones/becas"
+    ],
+    [
+      "Beca al Mérito Académico",
+      "UG",
+      "merit",
+      "Partial tuition discount (up to 30%-50%)",
+      "Secondary school graduates with a distinguished academic record and overall GPA of 8.0 or higher out of 10 plus high performance on the university entrance exam",
+      "Prior to commencement of the admission course (curso de ingreso)",
+      "all",
+      "https://austral.edu.ar/admisiones/becas"
+    ],
+    [
+      "Beca Austral (Ayuda Económica)",
+      "UG",
+      "need-based",
+      "Up to 100% tuition and registration waiver based on demonstrated financial need",
+      "Graduates of Argentine high schools with a secondary school GPA of at least 7.0/10 who demonstrate verified financial need that would otherwise prevent university attendance",
+      "Open continuously / before entrance course",
+      "domestic",
+      "https://austral.edu.ar/admisiones/becas"
+    ],
+    [
+      "Préstamo Universitario Austral",
+      "UG",
+      "need-based",
+      "Interest-free deferral/loan of a percentage of tuition fees to be repaid post-graduation",
+      "Graduates of Argentine or foreign secondary schools with a GPA of 7.0 or higher who require financial support",
+      "Open continuously",
+      "all",
+      "https://austral.edu.ar/admisiones/becas"
+    ],
+    [
+      "Beca de Honor para Colegios con Convenio",
+      "UG",
+      "merit",
+      "Up to 50% discount on monthly tuition and annual registration fees",
+      "Graduates from partner schools holding an active agreement with Universidad Austral, with an overall GPA of 8.0 or higher, ranked among the top 5 students of their graduating class",
+      "Prior to start of admission course",
+      "all",
+      "https://austral.edu.ar/en/honorary-scholarship"
+    ],
+    [
+      "Beca Federal",
+      "UG",
+      "bursary",
+      "Partial tuition discount / incentive grant",
+      "Incoming students graduating from secondary schools located outside Buenos Aires (interior of Argentina) with a minimum GPA of 7.0/10",
+      "Prior to start of admission course",
+      "domestic",
+      "https://austral.edu.ar/admisiones/becas"
+    ],
+    [
+      "Becas por Acuerdos Especiales (Ingeniería y Derecho)",
+      "UG",
+      "fee waiver",
+      "20% discount (Beca Bachelor - Engineering), 50% discount (Beca Escuelas Técnicas - Engineering), or 25% discount (Beca Liderazgo Jurídico - Law)",
+      "High school graduates with a minimum GPA of 7.0 applying to relevant faculties (Engineering from technical high schools or Law leadership applicants)",
+      "Prior to admission intake",
+      "all",
+      "https://austral.edu.ar/admisiones/becas"
+    ],
+    [
+      "Descuento por Hermanos / Comunidad Austral",
+      "UG",
+      "fee waiver",
+      "10% tuition waiver for 1st sibling, 25% for 2nd sibling, 50% for 3rd and subsequent siblings enrolled simultaneously; special rates for children of staff and faculty",
+      "Siblings concurrently enrolled in degree programs at Universidad Austral, or direct dependent family members of Universidad Austral staff/faculty",
+      "At time of annual enrollment/registration",
+      "all",
+      "https://austral.edu.ar/admisiones/becas"
+    ],
+    [
+      "Becas Doctorales y Posdoctorales Cofinanciadas CONICET - Universidad Austral",
+      "PhD",
+      "PhD stipend",
+      "Full monthly living stipend, research project funding, and exemption from university doctoral tuition fees",
+      "Applicants holding an accredited university degree admitted into an eligible PhD or postdoc research program at Universidad Austral, co-evaluated and awarded jointly with CONICET",
+      "Announced annually by CONICET (typically July-August)",
+      "all",
+      "https://austral.edu.ar/investigacion/"
+    ]
+  ],
+  "government_scholarships": [
+    "CONICET Doctoral and Postdoctoral Fellowships (Consejo Nacional de Investigaciones Científicas y Técnicas)",
+    "Becas Progresar / PRONAFE (National Argentine student aid applicable to accredited university programs)",
+    "Beca Manuel Belgrano (Strategic disciplines scholarship program by the Argentine Ministry of Capital Humano / Education)"
+  ],
+  "notes": "Universidad Austral is a top private Argentine institution. Undergraduate scholarships and aid are organized into three pillars: Academic Performance, Financial Aid, and Special Incentive Programs. All applications must be submitted via the online platform (Plataforma de Becas y Ayudas). At the doctoral level, research funding is primarily structured through joint co-financed grants with CONICET.",
+  "sources": [
+    "https://austral.edu.ar/admisiones/becas (Tier 1: Official University Portal)",
+    "https://austral.edu.ar/en/honorary-scholarship (Tier 1: Official University Portal)",
+    "https://becasyayudas.austral.edu.ar/ (Tier 1: Official University Scholarship Platform)",
+    "https://www.topuniversities.com/world-university-rankings (Tier 3: Aggregator / Rankings)"
+  ],
+  "rankings": {
+    "qs": "#519 (QS World University Rankings 2026) / #25 (QS Latin America & The Caribbean 2027)",
+    "us_news": null,
+    "the": null
+  }
+}

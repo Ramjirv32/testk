@@ -12,4 +12,5 @@ func setupWebSocketRoutes(r *mux.Router) {
 	r.HandleFunc("/ws/admin", ws.HandleWebSocketAdmin)
 	r.HandleFunc("/ws/college-details/{name}", ws.HandleWebSocketCollegeDetails)
 	r.HandleFunc("/ws", ws.HandleWebSocketStudent)
+	r.HandleFunc("/ws/student", ws.HandleWebSocketStudent)
 }

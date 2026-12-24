@@ -86,6 +86,7 @@ export default function DynamicTabRenderer({
 
       try {
         const res = await fetch('/api/generate-tab-ui', {
+                credentials: 'include',
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
