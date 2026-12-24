@@ -30,6 +30,10 @@ type WorkflowRequest struct {
 	Topic        string
 	OnEvent      func(ToolCallEvent)
 	PlannerModel model.ToolCallingChatModel
+	// PreviousUserPrompts carries only earlier USER prompts from this chat
+	// (never assistant responses — answers are deterministic/cached). The
+	// planner uses them to resolve references like "same, add links".
+	PreviousUserPrompts []string
 }
 
 // WorkflowBlock is a lightweight representation of an aichat Block to avoid import cycles.
@@ -157,7 +161,7 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 		if !guardOnly {
 			t0 := time.Now()
 			emitTool(req, "tc-intent", "plan_with_llm", "Planning your request", "start", t0, nil)
-			if plan, err := PlanWithLLM(ctx, req.PlannerModel, req.Message, req.Slug, req.Topic); err == nil {
+			if plan, err := PlanWithLLM(ctx, req.PlannerModel, req.Message, req.Slug, req.Topic, req.PreviousUserPrompts); err == nil {
 				aiobs.RecordLLMCall(false)
 				emitTool(req, "tc-intent", "plan_with_llm", "Planning your request", "end", t0, nil)
 				if plannerConflictsWithDeterministic(det, detRoute, plan.Intent, plan.ToolName) {

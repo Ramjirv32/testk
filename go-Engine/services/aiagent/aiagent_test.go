@@ -156,7 +156,7 @@ func TestPlannerChatModel_ToolCallingAndFallback(t *testing.T) {
 		Client:  srv.Client(),
 		Breaker: breaker,
 	}
-	plan, err := PlanWithLLM(ctx, cm, "now give me list of collges in india just 5 alone", "mit", "")
+	plan, err := PlanWithLLM(ctx, cm, "now give me list of collges in india just 5 alone", "mit", "", nil)
 	if err != nil {
 		t.Fatalf("PlanWithLLM failed: %v", err)
 	}

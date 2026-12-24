@@ -197,6 +197,29 @@ func TestShapeRefinement_KeepsMelbourneContextAndAddsLinkColumn(t *testing.T) {
 	}
 }
 
+func TestPreviousUserPrompts_UserOnlyCapped(t *testing.T) {
+	hist := []ChatMessage{
+		{Role: "user", Content: "fees of PSG College of Technology"},
+		{Role: "assistant", Content: "PSG fees are ... (cached answer, must be excluded)"},
+		{Role: "user", Content: "now give me 50 pg courses of university of melboune names alone"},
+		{Role: "assistant", Content: "424 programmes ..."},
+		{Role: "user", Content: "course link for each course add as column two"},
+	}
+	got := previousUserPrompts(hist, 4)
+	if len(got) != 3 || got[0] != "fees of PSG College of Technology" || got[2] != "course link for each course add as column two" {
+		t.Fatalf("previousUserPrompts=%v", got)
+	}
+	for _, p := range got {
+		if strings.Contains(p, "excluded") || strings.Contains(p, "424 programmes") {
+			t.Fatalf("assistant response leaked into previous prompts: %q", p)
+		}
+	}
+	// Cap keeps only the most recent n user prompts.
+	if capped := previousUserPrompts(hist, 2); len(capped) != 2 || capped[0] != "now give me 50 pg courses of university of melboune names alone" {
+		t.Fatalf("capped=%v", capped)
+	}
+}
+
 func TestSuggestionNameCore_KAISTVariants(t *testing.T) {
 	want := "korea advanced institute of science and technology"
 	for _, name := range []string{

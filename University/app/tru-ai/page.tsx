@@ -2051,23 +2051,41 @@ export default function TruAiPage() {
       }
     }
     const currentMsgs = messagesRef.current;
-    const baseMsgs =
+    let baseMsgs =
       opts?.retry && currentMsgs.length >= 2 && currentMsgs[currentMsgs.length - 1]?.isError && currentMsgs[currentMsgs.length - 2]?.role === 'user'
         ? currentMsgs.slice(0, -1)
         : currentMsgs;
+    // A chat holds at most 100 user prompts; the next prompt starts a fresh
+    // chat (previous conversation stays saved in History).
+    const userTurns = baseMsgs.filter((m) => m.role === 'user').length;
+    const freshChat = !opts?.retry && userTurns >= 100;
+    if (freshChat) {
+      baseMsgs = [];
+      setMessages([]);
+      setLastSlug('');
+      setLastTopic('');
+      setActiveId(null);
+      activeIdRef.current = null;
+    }
+    // Send previous USER prompts only (no assistant responses): answers are
+    // deterministic/cached blocks, and echoes waste tokens / risk stale data.
     const history = baseMsgs
-      .slice(-6)
-      .map((m) => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text.slice(0, 500) }));
+      .filter((m) => m.role === 'user')
+      .slice(-8)
+      .map((m) => ({ role: 'user', content: m.text.slice(0, 500) }));
+    const freshNote: Msg[] = freshChat
+      ? [{ role: 'ai', text: 'This chat reached 100 prompts, so I started a fresh chat for you. Your previous conversation is saved in History.' } as Msg]
+      : [];
     const nextMessages =
-      opts?.retry && baseMsgs !== currentMsgs ? baseMsgs : [...baseMsgs, { role: 'user', text } as Msg];
+      opts?.retry && baseMsgs !== currentMsgs ? baseMsgs : [...freshNote, ...baseMsgs, { role: 'user', text } as Msg];
     setMessages(nextMessages);
     setInput('');
     setLoadingMascot(pickLoadingMascot(text, opts?.topic));
     setProgressSteps([]);
     setLoading(true);
 
-    const sessionId = activeId || `s-${Date.now()}`;
-    if (!activeId) {
+    const sessionId = freshChat ? `s-${Date.now()}` : activeId || `s-${Date.now()}`;
+    if (!activeId || freshChat) {
       setActiveId(sessionId);
       activeIdRef.current = sessionId;
     }
@@ -2079,7 +2097,7 @@ export default function TruAiPage() {
     const isExplicitGlobal = /\b(how many|total|count|top\s+\d*|best\s+colleges|qs\s+rank|nirf\s+top|list\s+of)\b/i.test(text) && !opts?.slug;
     const reqBody = JSON.stringify({
       message: text,
-      collegeSlug: opts?.slug || (isExplicitGlobal ? undefined : lastSlug || undefined),
+      collegeSlug: opts?.slug || (isExplicitGlobal || freshChat ? undefined : lastSlug || undefined),
       topic: opts?.topic || undefined,
       history,
     });

@@ -355,7 +355,7 @@ func PlannerToolInfos() []*schema.ToolInfo {
 }
 
 // PlanWithLLM invokes the Eino ToolCallingChatModel to choose the right tool and structured parameters.
-func PlanWithLLM(ctx context.Context, cm model.ToolCallingChatModel, msg, collegeSlug, explicitTopic string) (LLMPlan, error) {
+func PlanWithLLM(ctx context.Context, cm model.ToolCallingChatModel, msg, collegeSlug, explicitTopic string, prevUserPrompts []string) (LLMPlan, error) {
 	if cm == nil {
 		cm = NewPlannerChatModelFromEnv()
 	}
@@ -364,8 +364,28 @@ func PlanWithLLM(ctx context.Context, cm model.ToolCallingChatModel, msg, colleg
 		return LLMPlan{}, err
 	}
 	sysPrompt := "You are the TRU AI query planner. Select the single best tool for the user's request and extract structured parameters. " +
-		"Handle typos, slang, and natural phrasing. Never leak a previous college context into country lists, QS rankings, counts, or personal recommendations."
+		"Handle typos, slang, and natural phrasing. Never leak a previous college context into country lists, QS rankings, counts, or personal recommendations. " +
+		"Previous user prompts are context only: they may clarify references (same college, same table, same limit) but the current Query always wins."
 	userPrompt := fmt.Sprintf("Query: %s\nPreviousCollegeSlug: %s\nExplicitTopic: %s", strings.TrimSpace(msg), strings.TrimSpace(collegeSlug), strings.TrimSpace(explicitTopic))
+	if len(prevUserPrompts) > 0 {
+		if len(prevUserPrompts) > 4 {
+			prevUserPrompts = prevUserPrompts[len(prevUserPrompts)-4:]
+		}
+		lines := make([]string, 0, len(prevUserPrompts))
+		for _, p := range prevUserPrompts {
+			p = strings.TrimSpace(p)
+			if p == "" {
+				continue
+			}
+			if r := []rune(p); len(r) > 300 {
+				p = string(r[:300])
+			}
+			lines = append(lines, "- "+p)
+		}
+		if len(lines) > 0 {
+			userPrompt += "\nPreviousUserPrompts:\n" + strings.Join(lines, "\n")
+		}
+	}
 
 	resp, err := bound.Generate(ctx, []*schema.Message{
 		schema.SystemMessage(sysPrompt),
