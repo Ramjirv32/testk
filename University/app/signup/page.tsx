@@ -343,7 +343,7 @@ export default function SignupPage() {
                         required
                         disabled={isLoading}
                       />
-                      <i className="fa fa-user position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d' }}></i>
+                      <i className="fa-solid fa-user position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d' }}></i>
                     </div>
 
                     {/* Email */}
@@ -364,7 +364,7 @@ export default function SignupPage() {
                         required
                         disabled={isLoading}
                       />
-                      <i className="fa fa-envelope position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d' }}></i>
+                      <i className="fa-solid fa-envelope position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d' }}></i>
                     </div>
 
                     {/* Date of Birth */}
@@ -387,7 +387,7 @@ export default function SignupPage() {
                         disabled={isLoading}
                         max={new Date().toISOString().split('T')[0]}
                       />
-                      <i className="fa fa-calendar position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d' }}></i>
+                      <i className="fa-solid fa-calendar position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d' }}></i>
                     </div>
 
                     {/* Country Dropdown */}
@@ -408,7 +408,7 @@ export default function SignupPage() {
                           </option>
                         ))}
                       </select>
-                      <i className="fa fa-chevron-down position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d', pointerEvents: 'none' }}></i>
+                      <i className="fa-solid fa-chevron-down position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d', pointerEvents: 'none' }}></i>
                     </div>
 
                     {/* Phone Number with Country Code Dropdown */}
@@ -454,7 +454,7 @@ export default function SignupPage() {
                         required
                         disabled={isLoading}
                       />
-                      <i className="fa fa-phone" style={{ color: '#6c757d', marginRight: '10px' }}></i>
+                      <i className="fa-solid fa-phone" style={{ color: '#6c757d', marginRight: '10px' }}></i>
                     </div>
 
                     {/* Target Test(s) Checkboxes */}

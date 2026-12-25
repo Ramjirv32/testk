@@ -1,5 +1,3 @@
-'use client';
-
 export default function AboutSection() {
   return (
     <section className="about_section" style={{ backgroundColor: '#faf4ec' }}>

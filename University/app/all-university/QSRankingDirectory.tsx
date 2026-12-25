@@ -29,7 +29,7 @@ type Ranking = {
   score_label?: string;
 };
 
-type RankingResponse = {
+export type RankingResponse = {
   items: Ranking[];
   countries: string[];
   page: number;
@@ -41,6 +41,20 @@ type RankingResponse = {
   ranking_year: number;
   available_years?: number[];
   cache: string;
+};
+
+export type DirectoryInitialQuery = {
+  dataset: 'qs' | 'all';
+  page: number;
+  search: string;
+  country: string;
+  year: string;
+  rankBand: string;
+  scoreMin: string;
+  discipline: string;
+  format: string;
+  degree: string;
+  special_program: string;
 };
 
 const PAGE_SIZE = 25;
@@ -81,21 +95,33 @@ function visiblePages(current: number, total: number) {
   return [...pages].sort((a, b) => a - b);
 }
 
-export default function QSRankingDirectory() {
-  const [dataset, setDataset] = useState<'qs' | 'all'>('qs');
-  const [data, setData] = useState<RankingResponse | null>(null);
-  const [page, setPage] = useState(1);
-  const [searchInput, setSearchInput] = useState('');
-  const [search, setSearch] = useState('');
-  const [country, setCountry] = useState('');
-  const [year, setYear] = useState('');
-  const [rankBand, setRankBand] = useState('');
-  const [scoreMin, setScoreMin] = useState('');
-  const [profileFilters, setProfileFilters] = useState<ProfileFilters>(EMPTY_PROFILE_FILTERS);
-  const [loading, setLoading] = useState(true);
+export default function QSRankingDirectory({
+  initialData = null,
+  initialQuery,
+}: {
+  initialData?: RankingResponse | null;
+  initialQuery?: DirectoryInitialQuery;
+} = {}) {
+  const [dataset, setDataset] = useState<'qs' | 'all'>(initialQuery?.dataset || 'qs');
+  const [data, setData] = useState<RankingResponse | null>(initialData ?? null);
+  const [page, setPage] = useState(initialQuery?.page || 1);
+  const [searchInput, setSearchInput] = useState(initialQuery?.search || '');
+  const [search, setSearch] = useState(initialQuery?.search || '');
+  const [country, setCountry] = useState(initialQuery?.country || '');
+  const [year, setYear] = useState(initialQuery?.dataset === 'all' ? '' : initialQuery?.year || '');
+  const [rankBand, setRankBand] = useState(initialQuery?.dataset === 'all' ? '' : initialQuery?.rankBand || '');
+  const [scoreMin, setScoreMin] = useState(initialQuery?.dataset === 'all' ? '' : initialQuery?.scoreMin || '');
+  const [profileFilters, setProfileFilters] = useState<ProfileFilters>(() => ({
+    discipline: initialQuery?.discipline || '',
+    format: initialQuery?.dataset === 'all' ? initialQuery?.format || '' : '',
+    degree: initialQuery?.dataset === 'all' ? initialQuery?.degree || '' : '',
+    special_program: initialQuery?.dataset === 'all' ? initialQuery?.special_program || '' : '',
+  }));
+  const [loading, setLoading] = useState(!initialData);
   const [error, setError] = useState('');
   const [refreshTick, setRefreshTick] = useState(0);
-  const [urlReady, setUrlReady] = useState(false);
+  const [urlReady, setUrlReady] = useState(Boolean(initialData));
+  const initialFetchSkippedRef = useRef(false);
 
   const writeURL = useCallback((
     method: 'pushState' | 'replaceState' = 'replaceState',
@@ -148,7 +174,11 @@ export default function QSRankingDirectory() {
       setLoading(true);
       setUrlReady(true);
     };
-    restoreFromURL();
+    if (!initialData) {
+      // Server preload failed (e.g. API down) — fall back to the previous
+      // client-side restore + fetch flow so the page can still recover.
+      restoreFromURL();
+    }
     window.addEventListener('popstate', restoreFromURL);
     return () => window.removeEventListener('popstate', restoreFromURL);
   }, []);
@@ -172,6 +202,12 @@ export default function QSRankingDirectory() {
 
   useEffect(() => {
     if (!urlReady) return;
+    // The first render is already populated by the server component — skip
+    // the duplicate client fetch on initial mount.
+    if (!initialFetchSkippedRef.current && initialData) {
+      initialFetchSkippedRef.current = true;
+      return;
+    }
     const controller = new AbortController();
     const params = new URLSearchParams({ page: String(page), limit: String(PAGE_SIZE) });
     if (search) params.set('search', search);

@@ -27,7 +27,8 @@ export async function GET() {
       const res = await fetch(url, {
         signal: controller.signal,
         headers: { Accept: 'application/json' },
-      });
+        next: { revalidate: 3600 },
+      } as RequestInit & { next: { revalidate: number } });
       clearTimeout(timeoutId);
 
       if (res.ok) {

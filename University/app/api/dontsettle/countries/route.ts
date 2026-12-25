@@ -11,7 +11,8 @@ export async function GET() {
             headers: {
                 'Content-Type': 'application/json',
             },
-        });
+            next: { revalidate: 3600 },
+        } as RequestInit & { next: { revalidate: number } });
 
         if (!response.ok) {
             return forwardUpstreamError(response, 'Failed to fetch countries');

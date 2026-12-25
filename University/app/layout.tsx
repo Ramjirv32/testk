@@ -65,28 +65,13 @@ export default function RootLayout({
         {}
         <link href="/vendor/bootstrap.min.css" rel="stylesheet" />
 
-        <link rel="stylesheet" href="/css/includes/all.min.css" />
-        <link rel="stylesheet" href="/css/includes/bootstrap.min.css" />
-        <link rel="stylesheet" href="/css/includes/owl.carousel.min.css" />
         <link rel="stylesheet" href="/css/includes/style.css" />
         <link rel="stylesheet" href="/css/includes/aos.css" />
         <link rel="stylesheet" href="/css/includes/toastr.min.css" />
-        <link rel="stylesheet" href="/css/includes/animate.css" />
         <link rel="stylesheet" href="/css/auth/login.css" />
-        <link rel="stylesheet" href="/css/includes/blue-theme.css" />
-        <link rel="stylesheet" href="/css/includes/bordered-theme.css" />
         <link rel="stylesheet" href="/css/includes/main.css" />
         <link rel="stylesheet" href="/css/includes/responsive.css" />
-        <link rel="stylesheet" href="/css/includes/semi-dark.css" />
-        <link rel="stylesheet" href="/css/includes/pace.min.css" />
-        <link rel="stylesheet" href="/css/includes/font-awesome.css" />
         <link rel="stylesheet" href="/css/includes/bootstrap-extended.css" />
-
-        {}
-        <link rel="stylesheet" href="/css/blog/blog-page.css" />
-        <link rel="stylesheet" href="/css/blog/blog-list.css" />
-        <link rel="stylesheet" href="/css/blog/blog-category.css" />
-        <link rel="stylesheet" href="/css/blog/blog-detail.css" />
 
         {}
         <link rel="stylesheet" href="/css/includes/institute.css" />

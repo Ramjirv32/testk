@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -99,7 +100,7 @@ func ShadowEnabled() bool {
 
 // PlannerChatModel implements Eino's model.ToolCallingChatModel against an OpenAI-compatible
 // /chat/completions endpoint (RAG_LLM_BASE_URL, RAG_LLM_MODEL, RAG_LLM_API_KEY),
-// protected by DefaultLLMBreaker and a 6-second timeout.
+// protected by DefaultLLMBreaker and a configurable per-step timeout (default 20s).
 type PlannerChatModel struct {
 	BaseURL       string
 	APIKey        string
@@ -108,6 +109,7 @@ type PlannerChatModel struct {
 	Breaker       *SimpleCircuitBreaker
 	Tools         []*schema.ToolInfo
 	ForceToolName string
+	Timeout       time.Duration
 }
 
 // NewPlannerChatModelFromEnv constructs a PlannerChatModel from environment variables.
@@ -118,11 +120,18 @@ func NewPlannerChatModelFromEnv() *PlannerChatModel {
 	if mdl == "" {
 		mdl = "gpt-4o-mini"
 	}
+	timeout := 20 * time.Second
+	if rawTO := strings.TrimSpace(os.Getenv("RAG_LLM_TIMEOUT_SECONDS")); rawTO != "" {
+		if secs, err := strconv.Atoi(rawTO); err == nil && secs > 0 && secs <= 120 {
+			timeout = time.Duration(secs) * time.Second
+		}
+	}
 	return &PlannerChatModel{
 		BaseURL: base,
 		APIKey:  key,
 		Model:   mdl,
-		Client:  &http.Client{Timeout: 6 * time.Second},
+		Timeout: timeout,
+		Client:  &http.Client{Timeout: timeout},
 		Breaker: DefaultLLMBreaker,
 	}
 }
@@ -192,10 +201,29 @@ func (m *PlannerChatModel) Generate(ctx context.Context, input []*schema.Message
 		if in == nil {
 			continue
 		}
-		msgs = append(msgs, openAIChatMsg{
-			Role:    string(in.Role),
-			Content: in.Content,
-		})
+		mMsg := openAIChatMsg{
+			Role:       string(in.Role),
+			Content:    in.Content,
+			ToolCallID: in.ToolCallID,
+		}
+		for _, tc := range in.ToolCalls {
+			tcType := tc.Type
+			if tcType == "" {
+				tcType = "function"
+			}
+			mMsg.ToolCalls = append(mMsg.ToolCalls, openAIToolCall{
+				ID:   tc.ID,
+				Type: tcType,
+				Function: struct {
+					Name      string `json:"name"`
+					Arguments string `json:"arguments"`
+				}{
+					Name:      tc.Function.Name,
+					Arguments: tc.Function.Arguments,
+				},
+			})
+		}
+		msgs = append(msgs, mMsg)
 	}
 
 	payload := map[string]interface{}{
@@ -241,7 +269,11 @@ func (m *PlannerChatModel) Generate(ctx context.Context, input []*schema.Message
 		return nil, err
 	}
 
-	callCtx, cancel := context.WithTimeout(ctx, 6*time.Second)
+	timeout := m.Timeout
+	if timeout <= 0 {
+		timeout = 20 * time.Second
+	}
+	callCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
 	endpoint := strings.TrimRight(m.BaseURL, "/") + "/chat/completions"
@@ -256,7 +288,7 @@ func (m *PlannerChatModel) Generate(ctx context.Context, input []*schema.Message
 
 	client := m.Client
 	if client == nil {
-		client = &http.Client{Timeout: 6 * time.Second}
+		client = &http.Client{Timeout: timeout}
 	}
 	resp, err := client.Do(req)
 	if err != nil {

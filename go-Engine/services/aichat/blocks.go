@@ -2,10 +2,13 @@ package aichat
 
 import (
 	"fmt"
+	"net/url"
+	"path"
 	"regexp"
 	"sort"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
@@ -470,35 +473,169 @@ func formatYearVal(v interface{}) string {
 	return textVal(v)
 }
 
+func normalizeSourceURL(raw string) string {
+	u := strings.TrimSpace(raw)
+	if u == "" {
+		return ""
+	}
+	if parsed, err := url.Parse(u); err == nil && parsed.Host != "" {
+		host := strings.ToLower(strings.TrimPrefix(parsed.Host, "www."))
+		pth := strings.TrimRight(parsed.EscapedPath(), "/")
+		if pth == "" {
+			return host
+		}
+		return host + pth
+	}
+	return strings.TrimRight(strings.ToLower(u), "/")
+}
+
+func titleCaseSegment(seg string) string {
+	seg = strings.TrimSpace(seg)
+	if seg == "" {
+		return ""
+	}
+	segs := strings.FieldsFunc(seg, func(r rune) bool {
+		return r == '-' || r == '_' || unicode.IsSpace(r)
+	})
+	out := make([]string, 0, len(segs))
+	for _, w := range segs {
+		if w == "" {
+			continue
+		}
+		low := strings.ToLower(w)
+		switch low {
+		case "ug":
+			out = append(out, "UG")
+		case "pg":
+			out = append(out, "PG")
+		case "phd":
+			out = append(out, "PhD")
+		case "nirf":
+			out = append(out, "NIRF")
+		case "naac":
+			out = append(out, "NAAC")
+		case "nba":
+			out = append(out, "NBA")
+		case "aicte":
+			out = append(out, "AICTE")
+		case "csbs":
+			out = append(out, "CSBS")
+		case "cs":
+			out = append(out, "CS")
+		case "ai":
+			out = append(out, "AI")
+		case "ca", "pdf", "html", "php":
+			out = append(out, strings.ToUpper(low))
+		default:
+			rs := []rune(low)
+			if len(rs) > 0 {
+				rs[0] = unicode.ToUpper(rs[0])
+			}
+			out = append(out, string(rs))
+		}
+	}
+	return strings.Join(out, " ")
+}
+
+func sourceTitleFromURL(rawURL string) string {
+	u := strings.TrimSpace(rawURL)
+	parsed, err := url.Parse(u)
+	if err != nil || parsed.Host == "" {
+		return "Official source"
+	}
+	host := strings.ToLower(strings.TrimPrefix(parsed.Host, "www."))
+	p := strings.Trim(parsed.Path, "/")
+	if p == "" {
+		return host + " — Official website"
+	}
+	ext := strings.ToLower(path.Ext(p))
+	cleanPath := strings.TrimSuffix(p, ext)
+	rawSegs := strings.Split(cleanPath, "/")
+	var labels []string
+	for i := len(rawSegs) - 1; i >= 0 && len(labels) < 2; i-- {
+		seg := strings.TrimSpace(rawSegs[i])
+		if seg == "" || len(seg) > 40 || len(seg) < 2 {
+			continue
+		}
+		// Skip opaque numeric / hash / UUID segments.
+		allDigits := true
+		for _, r := range seg {
+			if !unicode.IsDigit(r) {
+				allDigits = false
+				break
+			}
+		}
+		if allDigits || strings.Count(seg, "-") >= 4 {
+			continue
+		}
+		if tc := titleCaseSegment(seg); tc != "" {
+			labels = append([]string{tc}, labels...)
+		}
+	}
+	if len(labels) == 0 {
+		return host + " — Official page"
+	}
+	return host + " — " + strings.Join(labels, " / ")
+}
+
+func extractURLFromSourceString(s string) (rawURL, title string) {
+	s = strings.TrimSpace(s)
+	if s == "" {
+		return "", ""
+	}
+	if idx := strings.Index(s, "http://"); idx >= 0 {
+		s = s[idx:]
+	} else if idx := strings.Index(s, "https://"); idx >= 0 {
+		s = s[idx:]
+	} else {
+		return "", ""
+	}
+	// Split trailing parenthetical annotation if present: "https://... (Official website)"
+	if sp := strings.Index(s, " ("); sp > 0 {
+		rawURL = strings.TrimSpace(s[:sp])
+		title = strings.TrimSpace(strings.Trim(s[sp+2:], "()"))
+	} else if sp := strings.IndexAny(s, " \t"); sp > 0 {
+		rawURL = strings.TrimSpace(s[:sp])
+	} else {
+		rawURL = strings.TrimSpace(s)
+	}
+	return rawURL, title
+}
+
 func sectionSources(data map[string]interface{}) []Source {
 	raw := asSlice(data["data_sources"])
+	if len(raw) == 0 {
+		raw = asSlice(data["sources"])
+	}
 	out := []Source{}
 	seenURL := map[string]bool{}
 	for _, item := range raw {
 		m := asMap(item)
-		var title, url, typ string
+		var title, rawURL, typ string
 		if m != nil {
 			title = firstText(m, "title", "name", "label")
-			url = firstText(m, "url", "link", "source_url")
+			rawURL = firstText(m, "url", "link", "source_url")
 			typ = firstText(m, "type", "category")
 		} else if s, ok := item.(string); ok {
-			url = s
+			rawURL, title = extractURLFromSourceString(s)
 		}
-		url = strings.TrimSpace(url)
-		if url == "" || !(strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://")) {
+		rawURL = strings.TrimSpace(rawURL)
+		if rawURL == "" || !(strings.HasPrefix(rawURL, "http://") || strings.HasPrefix(rawURL, "https://")) {
 			continue
 		}
-		if seenURL[url] {
+		norm := normalizeSourceURL(rawURL)
+		if norm == "" || seenURL[norm] {
 			continue
 		}
-		seenURL[url] = true
-		if title == "" {
-			title = "Official source"
+		seenURL[norm] = true
+		title = strings.TrimSpace(title)
+		if title == "" || title == "Official source" {
+			title = sourceTitleFromURL(rawURL)
 		}
 		if typ == "" {
 			typ = "source"
 		}
-		out = append(out, Source{Title: title, URL: url, Type: typ})
+		out = append(out, Source{Title: title, URL: rawURL, Type: typ})
 		if len(out) >= 5 {
 			break
 		}
@@ -2149,8 +2286,15 @@ func buildProgramsWithPref(doc map[string]interface{}, pref string) ([]Block, []
 				continue
 			}
 			seenSources[u] = true
+			courseName := strings.TrimSpace(r[ld.nameKey])
+			srcTitle := ""
+			if courseName != "" && courseName != notAvailableText {
+				srcTitle = fmt.Sprintf("%s (%s)", truncateStr(courseName, 70), ld.label)
+			} else {
+				srcTitle = sourceTitleFromURL(u)
+			}
 			sources = append(sources, Source{
-				Title: ld.label + " programme page",
+				Title: srcTitle,
 				URL:   u,
 				Type:  "Course page",
 			})
@@ -2194,11 +2338,14 @@ func plainYearText(v interface{}) string {
 
 func appendUniqueSources(dst []Source, seen map[string]bool, add []Source) []Source {
 	for _, s := range add {
-		key := s.URL + "|" + s.Title
-		if key == "|" || seen[key] {
+		normURL := normalizeSourceURL(s.URL)
+		if normURL == "" {
+			normURL = strings.TrimSpace(s.URL)
+		}
+		if normURL == "" || seen[normURL] {
 			continue
 		}
-		seen[key] = true
+		seen[normURL] = true
 		dst = append(dst, s)
 	}
 	return dst
@@ -2413,5 +2560,9 @@ func buildOverview(doc map[string]interface{}) ([]Block, []string, []Source) {
 		blocks = append(blocks, tagSection(pickOverviewBlocks(prBlocks, 0, 1, 1, true, "Programmes Offered", 3), "programs")...)
 	}
 
+	// Cap overview sources to a compact, scannable list.
+	if len(allSources) > 12 {
+		allSources = allSources[:12]
+	}
 	return blocks, facts, allSources
 }

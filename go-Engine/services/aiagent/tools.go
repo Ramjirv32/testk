@@ -217,16 +217,7 @@ func SearchQdrantApproved(ctx context.Context, query, country, section string, l
 
 // SearchQdrantApprovedScoped searches the Qdrant alias with optional college_id/slug metadata filters.
 func SearchQdrantApprovedScoped(ctx context.Context, query, collegeID, slug, country, section string, limit uint64) ([]ragv2.SearchHit, error) {
-	q, err := getPooledQdrantRepo()
-	if err != nil {
-		return nil, err
-	}
-	emb := getPooledEmbedder()
-	vec, err := emb.Embed(ctx, query)
-	if err != nil {
-		return nil, err
-	}
-	return q.SearchApprovedWithFilter(ctx, ragv2.AliasName(), vec, ragv2.SearchFilterOpts{
+	return SearchQdrantApprovedWithOpts(ctx, ragv2.SearchFilterOpts{
 		CollegeID: collegeID,
 		Slug:      slug,
 		Country:   country,
@@ -234,6 +225,20 @@ func SearchQdrantApprovedScoped(ctx context.Context, query, collegeID, slug, cou
 		QueryText: query,
 		Limit:     limit,
 	})
+}
+
+// SearchQdrantApprovedWithOpts searches the Qdrant alias using full SearchFilterOpts (including ExcludeCountries).
+func SearchQdrantApprovedWithOpts(ctx context.Context, opts ragv2.SearchFilterOpts) ([]ragv2.SearchHit, error) {
+	q, err := getPooledQdrantRepo()
+	if err != nil {
+		return nil, err
+	}
+	emb := getPooledEmbedder()
+	vec, err := emb.Embed(ctx, opts.QueryText)
+	if err != nil {
+		return nil, err
+	}
+	return q.SearchApprovedWithFilter(ctx, ragv2.AliasName(), vec, opts)
 }
 
 func toFloat(v interface{}) float64 {

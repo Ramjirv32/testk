@@ -6,6 +6,12 @@ import { API_URL } from '@/lib/config';
 interface FilterSectionProps {
   onFilterChange: (filters: any) => void;
   initialFilters?: any;
+  initialOptions?: {
+    countries: string[];
+    disciplines: string[];
+    locations: string[];
+    attendances: { id: string; name: string }[];
+  };
 }
 
 const EMPTY_FILTERS = {
@@ -18,7 +24,7 @@ const EMPTY_FILTERS = {
   attendances: [],
 };
 
-export default function FilterSection({ onFilterChange, initialFilters }: FilterSectionProps) {
+export default function FilterSection({ onFilterChange, initialFilters, initialOptions }: FilterSectionProps) {
   const [selectedFilters, setSelectedFilters] = useState<any>(() => ({
     ...EMPTY_FILTERS,
     ...(initialFilters || {}),
@@ -37,10 +43,10 @@ export default function FilterSection({ onFilterChange, initialFilters }: Filter
     attendance: true,
   });
 
-  const [availableCountries, setAvailableCountries] = useState<string[]>([]);
-  const [availableDisciplines, setAvailableDisciplines] = useState<string[]>([]);
-  const [availableLocations, setAvailableLocations] = useState<string[]>([]);
-  const [availableAttendances, setAvailableAttendances] = useState<{ id: string; name: string }[]>([]);
+  const [availableCountries, setAvailableCountries] = useState<string[]>(initialOptions?.countries || []);
+  const [availableDisciplines, setAvailableDisciplines] = useState<string[]>(initialOptions?.disciplines || []);
+  const [availableLocations, setAvailableLocations] = useState<string[]>(initialOptions?.locations || []);
+  const [availableAttendances, setAvailableAttendances] = useState<{ id: string; name: string }[]>(initialOptions?.attendances || []);
 
   const [disciplineSearch, setDisciplineSearch] = useState('');
   const [locationSearch, setLocationSearch] = useState('');
@@ -49,6 +55,9 @@ export default function FilterSection({ onFilterChange, initialFilters }: Filter
   const [specialProgramSearch, setSpecialProgramSearch] = useState('');
 
   useEffect(() => {
+    // Options are preloaded by the server component; only fetch on the client
+    // when this component is mounted without server-provided options.
+    if (initialOptions) return;
     fetchFilterOptions();
   }, []);
 

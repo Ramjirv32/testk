@@ -143,6 +143,126 @@ func (r *MongoRepo) CountApprovedColleges(ctx context.Context) (int64, error) {
 	return col.CountDocuments(ctx, bson.M{"approval_status": "approved"})
 }
 
+// CollegeSyncMeta holds minimal metadata needed to diff MongoDB against Qdrant.
+type CollegeSyncMeta struct {
+	ID             string
+	ApprovalStatus string
+	UpdatedAt      time.Time
+}
+
+// FetchCollegeSyncMeta reads _id, approval_status, updated_at, and approved_at from
+// college_details using Primary read preference for accurate incremental sync.
+func (r *MongoRepo) FetchCollegeSyncMeta(ctx context.Context) ([]CollegeSyncMeta, error) {
+	if r.db == nil {
+		return nil, fmt.Errorf("mongo database not initialized")
+	}
+	col := r.db.Collection("college_details", options.Collection().SetReadPreference(readpref.Primary()))
+	proj := bson.M{"_id": 1, "approval_status": 1, "updated_at": 1, "approved_at": 1}
+	cur, err := col.Find(ctx, bson.M{}, options.Find().SetProjection(proj))
+	if err != nil {
+		return nil, err
+	}
+	defer cur.Close(ctx)
+
+	var out []CollegeSyncMeta
+	for cur.Next(ctx) {
+		var raw bson.M
+		if err := cur.Decode(&raw); err != nil {
+			return nil, err
+		}
+		id := extractDocID(raw["_id"])
+		if id == "" {
+			continue
+		}
+		status, _ := raw["approval_status"].(string)
+		ts := maxTime(parseMongoTime(raw["updated_at"]), parseMongoTime(raw["approved_at"]))
+		out = append(out, CollegeSyncMeta{
+			ID:             id,
+			ApprovalStatus: status,
+			UpdatedAt:      ts,
+		})
+	}
+	if err := cur.Err(); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetSyncWatermark returns the persisted last sync watermark for a Qdrant collection.
+func (r *MongoRepo) GetSyncWatermark(ctx context.Context, collection string) (time.Time, error) {
+	if r.db == nil {
+		return time.Time{}, fmt.Errorf("mongo database not initialized")
+	}
+	col := r.db.Collection("rag_v2_sync_state", options.Collection().SetReadPreference(readpref.Primary()))
+	var doc struct {
+		LastWatermark time.Time `bson:"last_watermark"`
+	}
+	err := col.FindOne(ctx, bson.M{"_id": collection}).Decode(&doc)
+	if err == mongo.ErrNoDocuments {
+		return time.Time{}, nil
+	}
+	if err != nil {
+		return time.Time{}, err
+	}
+	return doc.LastWatermark.UTC(), nil
+}
+
+// SetSyncWatermark persists the sync watermark for a Qdrant collection.
+func (r *MongoRepo) SetSyncWatermark(ctx context.Context, collection string, ts time.Time) error {
+	if r.db == nil {
+		return fmt.Errorf("mongo database not initialized")
+	}
+	col := r.db.Collection("rag_v2_sync_state")
+	_, err := col.UpdateOne(
+		ctx,
+		bson.M{"_id": collection},
+		bson.M{"$set": bson.M{
+			"last_watermark": ts.UTC(),
+			"updated_at":     time.Now().UTC(),
+		}},
+		options.Update().SetUpsert(true),
+	)
+	return err
+}
+
+func extractDocID(v any) string {
+	switch id := v.(type) {
+	case primitive.ObjectID:
+		return id.Hex()
+	case string:
+		return id
+	default:
+		if v == nil {
+			return ""
+		}
+		return fmt.Sprint(v)
+	}
+}
+
+func parseMongoTime(v any) time.Time {
+	switch t := v.(type) {
+	case primitive.DateTime:
+		return t.Time().UTC()
+	case time.Time:
+		return t.UTC()
+	case string:
+		if parsed, err := time.Parse(time.RFC3339Nano, t); err == nil {
+			return parsed.UTC()
+		}
+		if parsed, err := time.Parse(time.RFC3339, t); err == nil {
+			return parsed.UTC()
+		}
+	}
+	return time.Time{}
+}
+
+func maxTime(a, b time.Time) time.Time {
+	if b.After(a) {
+		return b
+	}
+	return a
+}
+
 // OutboxItem represents a pending incremental sync/delete task.
 type OutboxItem struct {
 	ID          primitive.ObjectID `bson:"_id,omitempty"`

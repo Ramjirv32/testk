@@ -297,13 +297,14 @@ type SearchHit struct {
 
 // SearchFilterOpts scopes Qdrant v2 vector search with hard metadata filters.
 type SearchFilterOpts struct {
-	CollegeID string
-	Slug      string
-	Country   string
-	City      string
-	Section   string
-	QueryText string
-	Limit     uint64
+	CollegeID        string
+	Slug             string
+	Country          string
+	ExcludeCountries []string
+	City             string
+	Section          string
+	QueryText        string
+	Limit            uint64
 }
 
 func buildApprovedSearchFilter(opts SearchFilterOpts) *qdrant.Filter {
@@ -325,7 +326,13 @@ func buildApprovedSearchFilter(opts SearchFilterOpts) *qdrant.Filter {
 	if strings.TrimSpace(opts.Section) != "" {
 		must = append(must, qdrant.NewMatch("section", strings.TrimSpace(opts.Section)))
 	}
-	return &qdrant.Filter{Must: must}
+	var mustNot []*qdrant.Condition
+	for _, ex := range opts.ExcludeCountries {
+		if trimmed := strings.TrimSpace(ex); trimmed != "" {
+			mustNot = append(mustNot, qdrant.NewMatch("country", trimmed))
+		}
+	}
+	return &qdrant.Filter{Must: must, MustNot: mustNot}
 }
 
 // SearchApproved runs vector search enforcing approval_status == "approved" at read time.
@@ -441,4 +448,37 @@ func (r *QdrantRepo) CountPoints(ctx context.Context, collection string, filter 
 		Filter:         filter,
 		Exact:          qdrant.PtrOf(true),
 	})
+}
+
+// ListIndexedCollegeIDs scrolls all points in collection (payload: college_id only)
+// and returns the distinct set of indexed college_ids.
+func (r *QdrantRepo) ListIndexedCollegeIDs(ctx context.Context, collection string) (map[string]struct{}, error) {
+	if r == nil || r.client == nil {
+		return nil, fmt.Errorf("qdrant client not initialized")
+	}
+	ids := make(map[string]struct{})
+	var offset *qdrant.PointId
+	limit := uint32(1000)
+	for {
+		pts, nextOffset, err := r.client.ScrollAndOffset(ctx, &qdrant.ScrollPoints{
+			CollectionName: collection,
+			Offset:         offset,
+			Limit:          qdrant.PtrOf(limit),
+			WithPayload:    qdrant.NewWithPayloadInclude("college_id"),
+			WithVectors:    qdrant.NewWithVectors(false),
+		})
+		if err != nil {
+			return nil, err
+		}
+		for _, pt := range pts {
+			if cid := strings.TrimSpace(pt.GetPayload()["college_id"].GetStringValue()); cid != "" {
+				ids[cid] = struct{}{}
+			}
+		}
+		if nextOffset == nil || len(pts) == 0 {
+			break
+		}
+		offset = nextOffset
+	}
+	return ids, nil
 }

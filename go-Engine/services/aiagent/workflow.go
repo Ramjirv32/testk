@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"gobackend/config"
-	"gobackend/services/aiobs"
 	"gobackend/services/qshistory"
 	"gobackend/services/ragv2"
 
@@ -19,8 +18,13 @@ import (
 	"github.com/cloudwego/eino/compose"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo/options"
-	"go.mongodb.org/mongo-driver/mongo/readpref"
 )
+
+// HistoryTurn represents a single prior conversation message passed to the ReAct agent.
+type HistoryTurn struct {
+	Role    string `json:"role"`
+	Content string `json:"content"`
+}
 
 // WorkflowRequest is the input to the Eino orchestration graph.
 type WorkflowRequest struct {
@@ -32,11 +36,12 @@ type WorkflowRequest struct {
 	Message      string
 	Slug         string
 	Topic        string
-	OnEvent      func(ToolCallEvent)
-	PlannerModel model.ToolCallingChatModel
+	OnEvent           func(ToolCallEvent)
+	PlannerModel      model.ToolCallingChatModel
+	History           []HistoryTurn
+	LastShownColleges []ShownCollegeRef
 	// PreviousUserPrompts carries only earlier USER prompts from this chat
-	// (never assistant responses — answers are deterministic/cached). The
-	// planner uses them to resolve references like "same, add links".
+	// (fallback when History is not populated).
 	PreviousUserPrompts []string
 }
 
@@ -57,6 +62,7 @@ type WorkflowResult struct {
 	Route                RouteKind                        `json:"route"`
 	SecurityBlocked      bool                             `json:"securityBlocked,omitempty"`
 	Personalized         bool                             `json:"personalized,omitempty"`
+	SkipCache            bool                             `json:"-"`
 	ClearActiveCollege   bool                             `json:"clearActiveCollege,omitempty"`
 	ResolvedSlug         string                           `json:"resolvedSlug,omitempty"`
 	ResolvedCollegeQuery string                           `json:"resolvedCollegeQuery,omitempty"`
@@ -66,6 +72,7 @@ type WorkflowResult struct {
 	Blocks               []WorkflowBlock                  `json:"blocks,omitempty"`
 	QSHits               []qshistory.RankingEditionRecord `json:"-"`
 	RAGHits              []ragv2.SearchHit                `json:"-"`
+	ShownColleges        []ShownCollegeRef                `json:"-"`
 	FallbackLegacy       bool                             `json:"-"`
 }
 
@@ -131,608 +138,42 @@ func CompileGraph(ctx context.Context) (compose.Runnable[WorkflowRequest, Workfl
 			}, nil
 		}
 
-		// 3. Server-Side ConversationState + Canonical Structured Router:
-		//    - First check high-confidence deterministic structured guards
-		//      (ambiguous campuses, guest auth wall, multi-edition comparison,
-		//      explicit QS rankings/range, explicit college list, count) so we
-		//      do not waste LLM tokens/latency on deterministic MongoDB queries.
-		//    - Otherwise run RouteWithLLM with ConversationState so slang, typos,
-		//      Tanglish, 1-word follow-ups ("PG"), college switches ("kumaraguru"),
-		//      and column edits ("just course name and linkn") resolve cleanly.
-		//    - If the LLM router fails or breaker is open, fall back to det.
+		// 3. ReAct Multi-Step Tool-Calling Agent Loop:
+		//    All free-text prompts go straight to Eino's ReAct agent over the
+		//    6 composable domain tools (no regex gatekeeping, no 1-shot switch).
 		convState := LoadConversationStateWithHandoff(ctx, req.UserScope, req.GuestID, req.SessionID)
-		if convState.ActiveCollegeSlug == "" && strings.TrimSpace(req.Slug) != "" {
-			convState.ActiveCollegeSlug = strings.TrimSpace(req.Slug)
+		if strings.TrimSpace(req.Slug) == "" && convState.ActiveCollegeSlug != "" {
+			req.Slug = convState.ActiveCollegeSlug
 		}
-
-		var in Intent
-		var plannedTool string
-		var semanticQuery string
-		var activeCollegeIDFilter string
-		var activeSlugFilter string
-
-		det := ParseIntent(ctx, req.Message, req.Slug, req.Topic)
-		detRoute := DecideRoute(det, req.UserID != "")
-		in = det
-
-		deterministicFirst := det.IsAmbiguous ||
-			(det.IsComparison && !det.NeedsAuth) ||
-			(det.NeedsAuth && req.UserID == "") ||
-			detRoute == RouteDeterministicGreeting ||
-			detRoute == RouteAuthRequired ||
-			detRoute == RouteDeterministicCount ||
-			detRoute == RouteDeterministicQSTop ||
-			detRoute == RouteDeterministicCollegeList
-
-		if !deterministicFirst {
-			t0 := time.Now()
-			emitTool(req, "tc-intent", "route_user_query", "Understanding your request", "start", t0, nil)
-			if plan, err := RouteWithLLM(ctx, req.PlannerModel, convState, req.Message, req.Slug, req.Topic, req.PreviousUserPrompts); err == nil {
-				aiobs.RecordLLMCall(false)
-				emitTool(req, "tc-intent", "route_user_query", "Understanding your request", "end", t0, nil)
-				MergeCanonicalPlan(&convState, plan)
-				SaveConversationState(ctx, convState)
-
-				if plan.Action == "ask_which_college" || (plan.CollegeScope == "clear_active" && (plan.Action == "" || plan.Action == "get_college_section") && strings.TrimSpace(plan.CollegeQuery) == "") {
-					return WorkflowResult{
-						Route:              RouteAgenticWorkflow,
-						Topic:              "general",
-						ClearActiveCollege: true,
-						CanonicalAction:    "ask_which_college",
-						Answer:             "Sure — which college or university would you like to check next?",
-					}, nil
-				}
-
-				if plan.Action == "off_topic" {
-					ClearActiveCollege(&convState)
-					SaveConversationState(ctx, convState)
-					return WorkflowResult{
-						Route:              RouteAgenticWorkflow,
-						Topic:              "general",
-						ClearActiveCollege: true,
-						CanonicalAction:    "off_topic",
-						Answer:             "I'm TRU AI — I can only help with university and college questions like fees, placements, rankings, admissions, scholarships, campus and courses.",
-					}, nil
-				}
-
-				// Map CanonicalRoutePlan to Intent / tool execution.
-				in.Country = plan.Filters.Country
-				in.City = plan.Filters.City
-				in.Region = plan.Filters.Region
-				in.Year = plan.Filters.Year
-				in.RankFrom = plan.Filters.RankFrom
-				in.RankTo = plan.Filters.RankTo
-				in.Limit = plan.Filters.Limit
-				if plan.Topic != "" {
-					in.Topic = plan.Topic
-				}
-				if plan.Filters.Level != "" && (in.Topic == "" || in.Topic == "overview") {
-					in.Topic = "programs"
-				}
-
-				switch plan.Action {
-				case "list_colleges":
-					in.Topic = "college_list"
-					in.CollegeSlug = ""
-					in.CollegeQuery = ""
-				case "query_qs_rankings":
-					in.Topic = "qs_top"
-					in.CollegeSlug = ""
-					in.CollegeQuery = ""
-				case "count_colleges":
-					in.Topic = "count"
-					in.CollegeSlug = ""
-					in.CollegeQuery = ""
-				case "evaluate_eligibility":
-					in.Topic = "recommendation"
-					in.NeedsAuth = true
-					in.CollegeSlug = ""
-				case "semantic_search":
-					plannedTool = "search_colleges_semantic"
-					semanticQuery = plan.StandaloneRAGQuery
-					if semanticQuery == "" {
-						semanticQuery = req.Message
-					}
-					if plan.CollegeScope == "keep_active" {
-						activeCollegeIDFilter = convState.ActiveCollegeID
-						activeSlugFilter = convState.ActiveCollegeSlug
-					}
-				default:
-					// get_college_section / compare / clarify
-					resolvedSlug := ""
-					if plan.CollegeScope == "keep_active" {
-						resolvedSlug = convState.ActiveCollegeSlug
-					}
-					return WorkflowResult{
-						Route:                RouteAgenticWorkflow,
-						Topic:                in.Topic,
-						ClearActiveCollege:   plan.CollegeScope == "clear_active",
-						ResolvedSlug:         resolvedSlug,
-						ResolvedCollegeQuery: plan.CollegeQuery,
-						ResolvedFilters:      convState.Filters,
-						CanonicalAction:      plan.Action,
-						StandaloneRAGQuery:   plan.StandaloneRAGQuery,
-						FallbackLegacy:       true,
-					}, nil
-				}
-			} else {
-				// LLM unavailable / breaker open / invalid output -> emergency deterministic fallback.
-				aiobs.RecordLLMCall(true)
-				emitTool(req, "tc-intent", "route_user_query", "Understanding your request", "error", t0, err)
-				in = det
-			}
+		if len(convState.Turns) > len(req.History) {
+			req.History = append([]HistoryTurn(nil), convState.Turns...)
 		}
-
-		if plannedTool == "search_colleges_semantic" {
-			tSem := time.Now()
-			emitTool(req, "tc-sem", "search_colleges_semantic", "Searching universities", "start", tSem, nil)
-			q := semanticQuery
-			if q == "" {
-				q = req.Message
-			}
-			lim := uint64(in.Limit)
-			if lim == 0 || lim > 20 {
-				lim = 5
-			}
-			hits, err := SearchQdrantApprovedScoped(ctx, q, activeCollegeIDFilter, activeSlugFilter, in.Country, in.Topic, lim)
-			if err != nil {
-				emitTool(req, "tc-sem", "search_colleges_semantic", "Searching universities", "error", tSem, err)
-				if ctx.Err() != nil {
-					return WorkflowResult{FallbackLegacy: true}, ctx.Err()
-				}
-				return WorkflowResult{Route: RouteAgenticWorkflow, Topic: in.Topic, FallbackLegacy: true}, nil
-			}
-			emitTool(req, "tc-sem", "search_colleges_semantic", "Searching universities", "end", tSem, nil)
-			if len(hits) == 0 {
-				return WorkflowResult{Route: RouteAgenticWorkflow, Topic: in.Topic, FallbackLegacy: true}, nil
-			}
-			// Specific-college guard: if the user named an institution acronym
-			// (e.g. "Student stats of KPRIET") that none of the hits actually
-			// correspond to, these are unrelated universities. Fall back to the
-			// legacy pipeline, which honestly reports it couldn't find that
-			// college (with suggestions) instead of dumping random matches.
-			if queryAcronymAbsentFromHits(req.Message, hits) {
-				return WorkflowResult{Route: RouteAgenticWorkflow, Topic: in.Topic, FallbackLegacy: true}, nil
-			}
-			rows := make([]map[string]string, 0, len(hits))
-			for _, h := range hits {
-				rows = append(rows, map[string]string{
-					"name":    h.Name,
-					"country": h.Country,
-					"details": cleanSearchSnippet(h.Text),
-				})
-			}
-			return WorkflowResult{
-				Route:   RouteAgenticWorkflow,
-				Topic:   in.Topic,
-				RAGHits: hits,
-				Answer:  fmt.Sprintf("Here are %d universities that match your question:", len(hits)),
-				Blocks: []WorkflowBlock{
-					{
-						Type:    "table",
-						Section: in.Topic,
-						Title:   "Matching Universities",
-						Columns: []map[string]string{
-							{"header": "University", "key": "name"},
-							{"header": "Country", "key": "country"},
-							{"header": "Highlights", "key": "details"},
-						},
-						Rows: rows,
-					},
-				},
-			}, nil
+		if len(req.LastShownColleges) == 0 && len(convState.LastShownColleges) > 0 {
+			req.LastShownColleges = append([]ShownCollegeRef(nil), convState.LastShownColleges...)
 		}
-
-		route := DecideRoute(in, req.UserID != "")
-
-		// Multi-edition QS comparison ("2026 vs 2027", "last 3 years"): query
-		// each published edition and show ranks side by side. Never collapse a
-		// comparison into a single-year top-N list.
-		if in.IsComparison && !in.NeedsAuth && in.CollegeQuery == "" {
-			years := append([]int(nil), in.Years...)
-			if len(years) < 2 && in.LastNYears > 0 && config.TruDB != nil {
-				if vals, derr := config.TruDB.Collection("qs_rankings").Distinct(ctx, "ranking_year", bson.M{"published": bson.M{"$ne": false}}); derr == nil {
-					ys := make([]int, 0, len(vals))
-					for _, v := range vals {
-						switch n := v.(type) {
-						case int32:
-							ys = append(ys, int(n))
-						case int64:
-							ys = append(ys, int(n))
-						case float64:
-							ys = append(ys, int(n))
-						case int:
-							ys = append(ys, n)
-						}
-					}
-					sort.Sort(sort.Reverse(sort.IntSlice(ys)))
-					if len(ys) > in.LastNYears {
-						ys = ys[:in.LastNYears]
-					}
-					years = ys
-				}
-			}
-			if len(years) >= 2 {
-				cmpRes, cmpErr := buildRankingComparison(ctx, req, years, in)
-				if cmpErr == nil {
-					return cmpRes, nil
-				}
-				if ctx.Err() != nil {
-					return WorkflowResult{FallbackLegacy: true}, ctx.Err()
-				}
-			}
+		res, err := RunReActAgent(ctx, req)
+		if err != nil {
+			return WorkflowResult{SkipCache: true}, err
 		}
-
-		switch route {
-		case RouteAuthRequired:
-			return WorkflowResult{
-				Route: route,
-				Topic: in.Topic,
-				Answer: "Please sign in and I can check your IELTS, GRE or GPA against university requirements and suggest suitable options. " +
-					"Your scores stay private to your account.",
-			}, nil
-
-		case RouteDeterministicGreeting:
-			return WorkflowResult{
-				Route:  route,
-				Topic:  "greeting",
-				Answer: "Hi! I'm TRU AI. Ask me about any university — fees, placements, rankings, admissions, scholarships, courses and more. For example: \"QS top 5 universities 2026\" or \"fees of University of Melbourne\".",
-			}, nil
-
-		case RouteDeterministicCount:
-			tCount := time.Now()
-			emitTool(req, "tc-count", "count_colleges", "Counting universities", "start", tCount, nil)
-			var total int64
-			if config.TruDB != nil {
-				col := config.TruDB.Collection("college_details", options.Collection().SetReadPreference(readpref.SecondaryPreferred()))
-				var err error
-				total, err = col.CountDocuments(ctx, bson.M{})
-				if err != nil {
-					emitTool(req, "tc-count", "count_colleges", "Counting universities", "error", tCount, err)
-					if ctx.Err() != nil {
-						return WorkflowResult{FallbackLegacy: true}, ctx.Err()
-					}
-					return WorkflowResult{
-						Route:  route,
-						Topic:  "count",
-						Answer: "I couldn't reach the college catalogue right now. Please try again in a moment.",
-					}, nil
-				}
+		if !res.SkipCache && strings.TrimSpace(req.SessionID) != "" {
+			if res.ResolvedSlug != "" {
+				convState.ActiveCollegeSlug = res.ResolvedSlug
+				convState.ActiveCollegeName = res.ResolvedCollegeQuery
 			}
-			emitTool(req, "tc-count", "count_colleges", "Counting universities", "end", tCount, nil)
-			totalStr := groupThousands(total)
-			return WorkflowResult{
-				Route:  route,
-				Topic:  "count",
-				Answer: fmt.Sprintf("I currently cover %s colleges and universities. Ask me about any of them — for example, \"student stats of Amrita Vishwa Vidyapeetham\" or \"placements of University of Melbourne\".", totalStr),
-				Blocks: []WorkflowBlock{
-					{
-						Type:    "stat_cards",
-						Section: "overview",
-						Title:   "Colleges covered",
-						Items: []map[string]string{
-							{"label": "Colleges and universities", "value": totalStr},
-						},
-					},
-				},
-			}, nil
-
-		case RouteDeterministicQSTop:
-			// Validate any trailing "in <place>" phrase that wasn't recognised by
-			// ParseIntent: resolve it to a real QS country/city, or answer
-			// honestly that we don't have listings for that place (e.g. Atlantis).
-			if in.Country == "" && in.City == "" && in.Region == "" {
-				if phrase := trailingPlacePhrase(req.Message); phrase != "" {
-					if country, city, ok := resolveQSPlace(ctx, phrase); ok {
-						if country != "" {
-							in.Country = country
-						} else {
-							in.City = city
-						}
-					} else {
-						return WorkflowResult{
-							Route:  route,
-							Topic:  "rankings",
-							Answer: fmt.Sprintf("Sorry, I don't have college or ranking listings for “%s” yet. You can search for another country or city such as India, the United Kingdom or London.", phrase),
-						}, nil
-					}
-				}
+			if res.Topic != "" {
+				convState.ActiveTopic = res.Topic
 			}
-			tQS := time.Now()
-			emitTool(req, "tc-qs", "query_qs_rankings", "Searching QS rankings", "start", tQS, nil)
-			repo := qshistory.NewRepo(nil)
-			res, err := repo.TopN(ctx, qshistory.TopNQuery{
-				Year:           in.Year,
-				Country:        in.Country,
-				City:           in.City,
-				Region:         in.Region,
-				Limit:          in.Limit,
-				GlobalFiltered: in.IsGlobalFiltered,
-				RankFrom:       in.RankFrom,
-				RankTo:         in.RankTo,
-			})
-			if err != nil {
-				emitTool(req, "tc-qs", "query_qs_rankings", "Searching QS rankings", "error", tQS, err)
-				if ctx.Err() != nil {
-					return WorkflowResult{FallbackLegacy: true}, ctx.Err()
-				}
-				return WorkflowResult{Route: route, Topic: "rankings", FallbackLegacy: true}, nil
+			if len(res.ShownColleges) > 0 {
+				convState.LastShownColleges = append([]ShownCollegeRef(nil), res.ShownColleges...)
 			}
-			emitTool(req, "tc-qs", "query_qs_rankings", "Searching QS rankings", "end", tQS, nil)
-
-			if res.MissingYear {
-				return WorkflowResult{
-					Route:  route,
-					Topic:  "rankings",
-					Answer: fmt.Sprintf("I don't have QS World University Rankings for %d yet.", in.Year),
-				}, nil
-			}
-			scope := "Global"
-			if in.Region != "" {
-				scope = in.Region
-			}
-			if in.Country != "" {
-				scope = in.Country
-			}
-			if in.City != "" {
-				scope = in.City
-			}
-			if len(res.Records) == 0 {
-				if in.RankFrom > 0 {
-					return WorkflowResult{
-						Route:  route,
-						Topic:  "rankings",
-						Answer: fmt.Sprintf("I couldn't find any universities ranked %d–%d in %s for the %d QS World University Rankings.", in.RankFrom, in.RankTo, scope, res.EditionYear),
-					}, nil
-				}
-				return WorkflowResult{
-					Route:  route,
-					Topic:  "rankings",
-					Answer: fmt.Sprintf("I couldn't find any universities in %s for the %d QS World University Rankings.", scope, res.EditionYear),
-				}, nil
-			}
-			rows := make([]map[string]string, 0, len(res.Records))
-			for _, rec := range res.Records {
-				rows = append(rows, map[string]string{
-					"rank":    rec.RankDisplay,
-					"name":    rec.InstitutionName,
-					"country": rec.Country,
-					"city":    rec.City,
-					"year":    fmt.Sprintf("%d", rec.EditionYear),
-				})
-			}
-			title := fmt.Sprintf("QS Top %d Universities — %s (%d Edition)", len(res.Records), scope, res.EditionYear)
-			answer := fmt.Sprintf("Here are the top %d universities in %s from the %d QS World University Rankings:", len(res.Records), scope, res.EditionYear)
-			if in.RankFrom > 0 {
-				title = fmt.Sprintf("QS Ranked %d–%d Universities — %s (%d Edition)", in.RankFrom, in.RankTo, scope, res.EditionYear)
-				answer = fmt.Sprintf("Here are the universities ranked %d–%d in %s from the %d QS World University Rankings:", in.RankFrom, in.RankTo, scope, res.EditionYear)
-			}
-			return WorkflowResult{
-				Route:  route,
-				Topic:  "rankings",
-				QSHits: res.Records,
-				Answer: answer,
-				Blocks: []WorkflowBlock{
-					{
-						Type:    "table",
-						Section: "rankings",
-						Title:   title,
-						Columns: []map[string]string{
-							{"header": "Rank", "key": "rank"},
-							{"header": "University", "key": "name"},
-							{"header": "Country", "key": "country"},
-							{"header": "Location", "key": "city"},
-						},
-						Rows: rows,
-					},
-				},
-			}, nil
-
-		case RouteDeterministicCollegeList:
-			tList := time.Now()
-			emitTool(req, "tc-list", "list_colleges", "Listing matching colleges", "start", tList, nil)
-			if config.TruDB == nil {
-				emitTool(req, "tc-list", "list_colleges", "Listing matching colleges", "error", tList, fmt.Errorf("database not initialized"))
-				return WorkflowResult{Route: route, Topic: "college_list", FallbackLegacy: true}, nil
-			}
-			limit := in.Limit
-			if limit <= 0 {
-				limit = 10
-			}
-			if limit > 50 {
-				limit = 50
-			}
-			filter := bson.M{}
-			if strings.TrimSpace(in.Country) != "" {
-				filter["country"] = bson.M{"$regex": "^" + regexp.QuoteMeta(strings.TrimSpace(in.Country)) + "$", "$options": "i"}
-			} else if strings.TrimSpace(in.Region) != "" {
-				if regCountries := qshistory.RegionCountries(in.Region); len(regCountries) > 0 {
-					filter["country"] = bson.M{"$in": regCountries}
-				}
-			}
-			if strings.TrimSpace(in.City) != "" {
-				filter["location"] = bson.M{"$regex": `\b` + regexp.QuoteMeta(strings.TrimSpace(in.City)) + `\b`, "$options": "i"}
-			}
-			col := config.TruDB.Collection("college_details", options.Collection().SetReadPreference(readpref.SecondaryPreferred()))
-			opts := options.Find().
-				SetSort(bson.D{
-					{Key: "qs_rank_order", Value: 1},
-					{Key: "college_name", Value: 1},
-				}).
-				SetLimit(int64(limit)).
-				SetProjection(bson.M{
-					"college_name": 1,
-					"country":      1,
-					"location":     1,
-				})
-			cur, err := col.Find(ctx, filter, opts)
-			if err != nil {
-				emitTool(req, "tc-list", "list_colleges", "Listing matching colleges", "error", tList, err)
-				if ctx.Err() != nil {
-					return WorkflowResult{FallbackLegacy: true}, ctx.Err()
-				}
-				return WorkflowResult{Route: route, Topic: "college_list", FallbackLegacy: true}, nil
-			}
-			defer cur.Close(ctx)
-			var docs []bson.M
-			if err := cur.All(ctx, &docs); err != nil {
-				emitTool(req, "tc-list", "list_colleges", "Listing matching colleges", "error", tList, err)
-				return WorkflowResult{Route: route, Topic: "college_list", FallbackLegacy: true}, nil
-			}
-			emitTool(req, "tc-list", "list_colleges", "Listing matching colleges", "end", tList, nil)
-
-			scope := in.Country
-			if in.City != "" {
-				scope = in.City
-			}
-			if scope == "" {
-				scope = in.Region
-			}
-			if len(docs) == 0 {
-				return WorkflowResult{
-					Route:  route,
-					Topic:  "college_list",
-					Answer: fmt.Sprintf("No colleges or universities were found in %s.", scope),
-				}, nil
-			}
-			rows := make([]map[string]string, 0, len(docs))
-			for _, d := range docs {
-				name, _ := d["college_name"].(string)
-				country, _ := d["country"].(string)
-				loc, _ := d["location"].(string)
-				rows = append(rows, map[string]string{
-					"name":     strings.TrimSpace(name),
-					"country":  strings.TrimSpace(country),
-					"location": strings.TrimSpace(loc),
-				})
-			}
-			answer := fmt.Sprintf("Here are %d colleges and universities:", len(rows))
-			title := fmt.Sprintf("Colleges and Universities (%d)", len(rows))
-			if scope != "" {
-				answer = fmt.Sprintf("Here are %d colleges and universities in %s:", len(rows), scope)
-				title = fmt.Sprintf("Colleges in %s (%d)", scope, len(rows))
-			}
-			return WorkflowResult{
-				Route:  route,
-				Topic:  "college_list",
-				Answer: answer,
-				Blocks: []WorkflowBlock{
-					{
-						Type:    "table",
-						Section: "overview",
-						Title:   title,
-						Columns: []map[string]string{
-							{"header": "Name", "key": "name"},
-							{"header": "Country", "key": "country"},
-							{"header": "Location", "key": "location"},
-						},
-						Rows: rows,
-					},
-				},
-			}, nil
-
-		default:
-			// Authenticated personalized recommendation path: parallel profile + QS candidate fetch
-			if in.NeedsAuth && req.UserID != "" {
-				var prof StudentAcademicProfile
-				var qsRes qshistory.TopNResult
-				var profErr, qsErr error
-
-				tProf := time.Now()
-				tQS := time.Now()
-				emitTool(req, "tc-prof", "get_student_profile", "Retrieving your academic profile", "start", tProf, nil)
-				emitTool(req, "tc-qs", "query_qs_rankings", "Searching QS rankings", "start", tQS, nil)
-
-				_ = RunParallel(ctx,
-					func(gctx context.Context) error {
-						prof, profErr = FetchStudentProfile(gctx, req.UserID)
-						if profErr != nil {
-							emitTool(req, "tc-prof", "get_student_profile", "Retrieving your academic profile", "error", tProf, profErr)
-						} else {
-							emitTool(req, "tc-prof", "get_student_profile", "Retrieving your academic profile", "end", tProf, nil)
-						}
-						return nil
-					},
-					func(gctx context.Context) error {
-						repo := qshistory.NewRepo(nil)
-						qsRes, qsErr = repo.TopN(gctx, qshistory.TopNQuery{
-							Year:    in.Year,
-							Country: in.Country,
-							City:    in.City,
-							Region:  in.Region,
-							Limit:   10,
-						})
-						if qsErr != nil {
-							emitTool(req, "tc-qs", "query_qs_rankings", "Searching QS rankings", "error", tQS, qsErr)
-						} else {
-							emitTool(req, "tc-qs", "query_qs_rankings", "Searching QS rankings", "end", tQS, nil)
-						}
-						return nil
-					},
-				)
-				if err := ctx.Err(); err != nil {
-					return WorkflowResult{FallbackLegacy: true}, err
-				}
-
-				if len(qsRes.Records) == 0 && qsErr != nil {
-					return WorkflowResult{
-						Route:  route,
-						Topic:  "recommendation",
-						Answer: "I couldn't load candidate universities from QS rankings right now. Please try again in a moment.",
-					}, nil
-				}
-
-				tElig := time.Now()
-				emitTool(req, "tc-elig", "evaluate_eligibility", "Comparing admission requirements", "start", tElig, nil)
-				// Batch-fetch published admission cutoffs for all candidates in ONE
-				// SecondaryPreferred query, then compare deterministically.
-				cutoffs, cutoffErr := FetchCutoffsForCandidates(ctx, qsRes.Records)
-				var eligRows []EligibilityRow
-				if cutoffErr != nil {
-					eligRows = EvaluateEligibilityWithCutoffs(prof, qsRes.Records, nil)
-					emitTool(req, "tc-elig", "evaluate_eligibility", "Comparing admission requirements", "error", tElig, cutoffErr)
-				} else {
-					eligRows = EvaluateEligibilityWithCutoffs(prof, qsRes.Records, cutoffs)
-					emitTool(req, "tc-elig", "evaluate_eligibility", "Comparing admission requirements", "end", tElig, nil)
-				}
-
-				rows := make([]map[string]string, 0, len(eligRows))
-				for _, r := range eligRows {
-					rows = append(rows, map[string]string{
-						"university": r.University,
-						"status":     r.Status,
-						"note":       r.Note,
-					})
-				}
-				return WorkflowResult{
-					Route:        route,
-					Topic:        "recommendation",
-					Personalized: true,
-					Answer:       fmt.Sprintf("I compared %d universities with your profile using the admission requirements they list. Final admission decisions rest with each university — please confirm details on their official admissions page.", len(eligRows)),
-					Blocks: []WorkflowBlock{
-						{
-							Type:    "table",
-							Section: "admissions",
-							Title:   "Universities & Eligibility",
-							Columns: []map[string]string{
-								{"header": "University", "key": "university"},
-								{"header": "Eligibility", "key": "status"},
-								{"header": "Notes", "key": "note"},
-							},
-							Rows: rows,
-						},
-					},
-				}, nil
-			}
-
-			// Otherwise delegate to legacy deterministic/Mongo college lookup & blocks
-			return WorkflowResult{
-				Route:          route,
-				Topic:          in.Topic,
-				FallbackLegacy: true,
-			}, nil
+			AppendSessionTurns(&convState, req.Message, res.Answer, MaxSessionContextChars)
+			SaveConversationState(ctx, convState)
 		}
+		return res, nil
 	}))
+
+	// Keep legacy deterministic helper referenced for AI_AGENT_V2=false rollback.
+	_ = isSlugFollowUp
 	_ = g.AddEdge(compose.START, "orchestrate")
 	_ = g.AddEdge("orchestrate", compose.END)
 	return g.Compile(ctx)

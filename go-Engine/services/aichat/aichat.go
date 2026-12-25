@@ -80,6 +80,7 @@ type Response struct {
 	Answer          string       `json:"answer"`
 	SecurityBlocked bool         `json:"securityBlocked,omitempty"`
 	Personalized    bool         `json:"personalized,omitempty"`
+	SkipCache       bool         `json:"-"`
 	College         *CollegeRef  `json:"college,omitempty"`
 	MatchedBy       string       `json:"matchedBy,omitempty"`
 	Topic           string       `json:"topic"`
@@ -935,6 +936,7 @@ func answerWithEventsRaw(ctx context.Context, req Request, userID string, onEven
 			Slug:                req.CollegeSlug,
 			Topic:               req.Topic,
 			OnEvent:             onEvent,
+			History:             toAgentHistory(req.History),
 			PreviousUserPrompts: previousUserPrompts(req.History, 4),
 		})
 		if wfErr == nil && !wfRes.FallbackLegacy {
@@ -944,7 +946,14 @@ func answerWithEventsRaw(ctx context.Context, req Request, userID string, onEven
 				Topic:           wfRes.Topic,
 				SecurityBlocked: wfRes.SecurityBlocked,
 				Personalized:    wfRes.Personalized,
+				SkipCache:       wfRes.SkipCache,
 				Blocks:          convertWorkflowBlocks(wfRes.Blocks),
+			}
+			if wfRes.ResolvedSlug != "" {
+				resp.College = &CollegeRef{
+					Slug: wfRes.ResolvedSlug,
+					Name: wfRes.ResolvedCollegeQuery,
+				}
 			}
 			if aiagent.ShadowEnabled() {
 				launchShadow(req, resp, v2Latency)
@@ -973,6 +982,25 @@ func answerWithEventsRaw(ctx context.Context, req Request, userID string, onEven
 		syncConversationStateFromResponse(ctx, userID, req.GuestID, req.SessionID, resp)
 	}
 	return resp, err
+}
+
+func toAgentHistory(hist []ChatMessage) []aiagent.HistoryTurn {
+	if len(hist) == 0 {
+		return nil
+	}
+	out := make([]aiagent.HistoryTurn, 0, len(hist))
+	for _, h := range hist {
+		c := strings.TrimSpace(h.Content)
+		if c == "" {
+			continue
+		}
+		role := strings.TrimSpace(h.Role)
+		if role == "" {
+			role = "user"
+		}
+		out = append(out, aiagent.HistoryTurn{Role: role, Content: c})
+	}
+	return out
 }
 
 func syncConversationStateFromResponse(ctx context.Context, userID, guestID, sessionID string, resp Response) {

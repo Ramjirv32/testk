@@ -67,6 +67,8 @@ export default async function BlogLayout({
 
     return (
         <>
+            <link rel="stylesheet" href="/css/blog/blog-page.css" precedence="default" />
+            <link rel="stylesheet" href="/css/blog/blog-detail.css" precedence="default" />
             {jsonLd && (
                 <script
                     type="application/ld+json"

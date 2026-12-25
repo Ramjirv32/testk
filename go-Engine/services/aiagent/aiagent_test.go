@@ -184,8 +184,8 @@ func TestPlannerChatModel_ToolCallingAndFallback(t *testing.T) {
 	if err != nil {
 		t.Fatalf("expected graceful fallback without error, got %v", err)
 	}
-	if res.Route != RouteDeterministicCollegeList || res.Topic != "college_list" {
-		t.Fatalf("expected deterministic fallback to RouteDeterministicCollegeList, got route=%s topic=%s", res.Route, res.Topic)
+	if res.Route != RouteAgenticWorkflow || !res.SkipCache {
+		t.Fatalf("expected RouteAgenticWorkflow with SkipCache=true on LLM outage, got route=%s skipCache=%v", res.Route, res.SkipCache)
 	}
 }
 

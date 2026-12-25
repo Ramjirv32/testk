@@ -1,5 +1,3 @@
-'use client'
-
 interface RankingSectionProps {
   title?: string;
 }

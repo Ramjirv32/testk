@@ -407,6 +407,8 @@ export default function BlogDetailsPage() {
 
   return (
     <>
+      <link rel="stylesheet" href="/css/blog/blog-page.css" precedence="default" />
+      <link rel="stylesheet" href="/css/blog/blog-detail.css" precedence="default" />
       <section className="section1">
         <div className="container">
           <div className="row">

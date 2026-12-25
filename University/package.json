@@ -4,26 +4,31 @@
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "scripts": {
-    "dev": "next dev --webpack -p 3000",
+    "dev": "next dev --turbopack -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "eslint",
     "test": "vitest run"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.112",
+    "@ai-sdk/react": "^4.0.216",
     "@copilotkit/react-core": "^1.83.0",
     "@copilotkit/react-ui": "^1.83.0",
     "@copilotkit/runtime": "^1.83.0",
     "@tanstack/react-table": "^8.21.3",
+    "ai": "^7.1.20",
     "aos": "^2.3.4",
     "axios": "^1.13.2",
     "chart.js": "^4.5.1",
     "chartjs-adapter-date-fns": "^3.0.0",
     "chartjs-plugin-datalabels": "^2.2.0",
     "html2canvas": "^1.4.1",
+    "ioredis": "^6.2.0",
     "jspdf": "^3.0.4",
     "lucide-react": "^0.553.0",
     "maplibre-gl": "^6.16.0",
+    "mongodb": "^8.0.0",
     "next": "16.1.1",
     "openai": "^7.47.0",
     "perfect-scrollbar": "^1.5.6",
@@ -32,7 +37,8 @@
     "react-dom": "19.2.0",
     "recharts": "^3.10.1",
     "sanitize-html": "2.13.1",
-    "zingchart": "2.9.16-1"
+    "zingchart": "2.9.16-1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

@@ -23,21 +23,54 @@ function pageFromURL(): number {
   return Math.max(1, Number(new URLSearchParams(window.location.search).get('page')) || 1);
 }
 
-export default function AllUniversityPage() {
-  const [universities, setUniversities] = useState<any[]>([]);
-  const [filters, setFilters] = useState<any>({});
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+export type DraftFilterOptions = {
+  countries: string[];
+  disciplines: string[];
+  locations: string[];
+  attendances: { id: string; name: string }[];
+};
+
+type FetchUniversitiesProps = {
+  initialData?: any | null;
+  initialFilters?: any;
+  initialPage?: number;
+  initialOptions?: DraftFilterOptions;
+};
+
+export default function AllUniversityPage({
+  initialData,
+  initialFilters,
+  initialPage,
+  initialOptions,
+}: FetchUniversitiesProps = {}) {
+  const [universities, setUniversities] = useState<any[]>(initialData?.universities?.data || []);
+  const [filters, setFilters] = useState<any>(initialFilters || {});
+  const [currentPage, setCurrentPage] = useState(initialData?.universities?.current_page || initialPage || 1);
+  const [totalPages, setTotalPages] = useState(initialData?.universities?.last_page || 1);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [filtersInitialized, setFiltersInitialized] = useState(false);
+  const [filtersInitialized, setFiltersInitialized] = useState(Boolean(initialData));
   const initializedRef = useRef(false);
+  const initialFetchSkippedRef = useRef(false);
 
   // Restore state from the URL so deep links / back-forward reproduce the view.
   useEffect(() => {
     if (initializedRef.current) return;
     initializedRef.current = true;
+
+    const onPop = () => {
+      setFilters(filtersFromURL());
+      setCurrentPage(pageFromURL());
+      setFiltersInitialized(true);
+    };
+    window.addEventListener('popstate', onPop);
+
+    // When the server component already rendered page 1 for this URL we only
+    // need the popstate listener; skip the redundant client-side restore/fetch.
+    if (initialData) {
+      return () => window.removeEventListener('popstate', onPop);
+    }
 
     const urlFilters = filtersFromURL();
     const program = new URLSearchParams(window.location.search).get('program');
@@ -50,12 +83,6 @@ export default function AllUniversityPage() {
       setCurrentPage(urlPage);
     }
     setFiltersInitialized(true);
-
-    const onPop = () => {
-      setFilters(filtersFromURL());
-      setCurrentPage(pageFromURL());
-    };
-    window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
@@ -75,6 +102,10 @@ export default function AllUniversityPage() {
 
   useEffect(() => {
     if (!filtersInitialized) return;
+    if (!initialFetchSkippedRef.current && initialData) {
+      initialFetchSkippedRef.current = true;
+      return;
+    }
     fetchUniversities(filters, currentPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [filters, currentPage, filtersInitialized]);
@@ -194,7 +225,7 @@ export default function AllUniversityPage() {
         <div className="container">
           <div className="row" style={{ position: 'relative' }}>
             <div className="col-lg-4 col-md-4 col-sm-12" style={{ position: 'sticky', height: '100%', top: 0 }}>
-              <FilterSection onFilterChange={handleFilterChange} initialFilters={filters} />
+              <FilterSection onFilterChange={handleFilterChange} initialFilters={filters} initialOptions={initialOptions} />
             </div>
             <div className="col-lg-8 col-md-8 col-sm-12">
               {loading ? (

@@ -28,23 +28,11 @@ import {
 } from 'lucide-react';
 import { API_URL } from '@/lib/config';
 import { useAuth } from '@/contexts/AuthContext';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import dynamic from 'next/dynamic';
 
-const CHART_COLORS = ['#9a3197', '#070642', '#e084cd', '#10b981', '#0ea5e9', '#f59e0b'];
+// Recharts is heavy (~130 KB compressed) and only needed when an answer
+// contains a chart block, so load it on demand instead of on /tru-ai boot.
+const TruAiChartBlock = dynamic(() => import('./TruAiChartBlock'), { ssr: false });
 
 function safeHttpUrl(raw?: string): string | null {
   if (!raw || typeof raw !== 'string') return null;
@@ -473,93 +461,8 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
     );
   }
 
-  if (block.type === 'bar_chart' || block.type === 'line_chart') {
-    const series = (block.series || []).filter((s) => s && s.key);
-    if (!block.data?.length || !series.length) return null;
-    const xKey = block.xKey || 'label';
-    const safeData = block.data.map((row) => {
-      const next: Record<string, any> = { [xKey]: row?.[xKey] ?? '' };
-      for (const s of series) {
-        const n = Number(row?.[s.key]);
-        next[s.key] = Number.isFinite(n) ? n : 0;
-      }
-      return next;
-    });
-    return (
-      <div
-        style={{
-          marginTop: 16,
-          background: '#ffffff',
-          border: '1px solid #efe3d5',
-          borderRadius: 14,
-          padding: '14px 16px',
-          boxShadow: '0 2px 10px rgba(7, 6, 66, 0.03)',
-        }}
-      >
-        {heading}
-        <div style={{ width: '100%', maxWidth: 640, height: 240 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            {block.type === 'bar_chart' ? (
-              <BarChart data={safeData} margin={{ top: 10, right: 12, left: 0, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#ece4da" />
-                <XAxis dataKey={xKey} tick={{ fill: '#64748b', fontSize: 11.5 }} axisLine={{ stroke: '#ece4da' }} tickLine={false} />
-                <YAxis tick={{ fill: '#64748b', fontSize: 11.5 }} axisLine={false} tickLine={false} tickFormatter={(v: any) => (block.unit ? `${block.unit} ${v}` : `${v}`)} />
-                <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #ece4da', fontSize: 12.5, boxShadow: '0 6px 20px rgba(7,6,66,0.08)' }} />
-                <Legend wrapperStyle={{ fontSize: 12, paddingTop: 6 }} />
-                {series.map((s, si) => (
-                  <Bar key={`${s.key}-${si}`} dataKey={s.key} name={s.name} fill={CHART_COLORS[si % CHART_COLORS.length]} radius={[6, 6, 0, 0]} maxBarSize={44} isAnimationActive={false} />
-                ))}
-              </BarChart>
-            ) : (
-              <LineChart data={safeData} margin={{ top: 10, right: 12, left: 0, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#ece4da" />
-                <XAxis dataKey={xKey} tick={{ fill: '#64748b', fontSize: 11.5 }} axisLine={{ stroke: '#ece4da' }} tickLine={false} />
-                <YAxis tick={{ fill: '#64748b', fontSize: 11.5 }} axisLine={false} tickLine={false} tickFormatter={(v: any) => (block.unit ? `${block.unit} ${v}` : `${v}`)} />
-                <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #ece4da', fontSize: 12.5, boxShadow: '0 6px 20px rgba(7,6,66,0.08)' }} />
-                <Legend wrapperStyle={{ fontSize: 12, paddingTop: 6 }} />
-                {series.map((s, si) => (
-                  <Line key={`${s.key}-${si}`} type="monotone" dataKey={s.key} name={s.name} stroke={CHART_COLORS[si % CHART_COLORS.length]} strokeWidth={2.5} dot={{ r: 3.5 }} activeDot={{ r: 5 }} isAnimationActive={false} />
-                ))}
-              </LineChart>
-            )}
-          </ResponsiveContainer>
-        </div>
-      </div>
-    );
-  }
-
-  if (block.type === 'pie_chart') {
-    const validPie = (block.pie || [])
-      .filter((d) => d && Number.isFinite(Number(d.value)) && Number(d.value) > 0)
-      .map((d) => ({ name: String(d.name ?? ''), value: Number(d.value) }));
-    if (!validPie.length) return null;
-    return (
-      <div
-        style={{
-          marginTop: 16,
-          background: '#ffffff',
-          border: '1px solid #efe3d5',
-          borderRadius: 14,
-          padding: '14px 16px',
-          boxShadow: '0 2px 10px rgba(7, 6, 66, 0.03)',
-        }}
-      >
-        {heading}
-        <div style={{ width: '100%', maxWidth: 380, height: 220, margin: '0 auto' }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie data={validPie} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="84%" paddingAngle={2.5} isAnimationActive={false}>
-                {validPie.map((entry, i) => (
-                  <Cell key={`${entry.name}-${i}`} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #ece4da', fontSize: 12.5, boxShadow: '0 6px 20px rgba(7,6,66,0.08)' }} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-    );
+  if (block.type === 'bar_chart' || block.type === 'line_chart' || block.type === 'pie_chart') {
+    return <TruAiChartBlock block={block} heading={heading} />;
   }
 
   return null;
@@ -600,16 +503,191 @@ function renderInlineBold(text: string): React.ReactNode {
   });
 }
 
+type MdTableAlign = 'left' | 'center' | 'right';
+
+function parseMdTableRow(line: string): string[] | null {
+  const trimmed = line.trim();
+  if (!trimmed || !trimmed.includes('|')) return null;
+  const inner = trimmed.replace(/^\|/, '').replace(/\|$/, '');
+  const cells = inner.split('|').map((c) => c.trim());
+  if (cells.length === 0) return null;
+  return cells;
+}
+
+function isMdTableSeparator(line: string): boolean {
+  const trimmed = line.trim();
+  if (!trimmed || !trimmed.includes('-')) return false;
+  return /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(trimmed) || /^\|?\s*:?-{3,}:?\s*\|?$/.test(trimmed);
+}
+
+function looksLikeMdTableRow(line: string): boolean {
+  const trimmed = line.trim();
+  if (!trimmed || !trimmed.includes('|')) return false;
+  if (isMdTableSeparator(trimmed)) return true;
+  const cells = parseMdTableRow(trimmed);
+  return Boolean(cells && (cells.length >= 2 || (trimmed.startsWith('|') && trimmed.endsWith('|'))));
+}
+
+function parseMdTableAlignments(line: string): MdTableAlign[] {
+  const cells = parseMdTableRow(line) || [];
+  return cells.map((c) => {
+    const t = c.trim();
+    const left = t.startsWith(':');
+    const right = t.endsWith(':');
+    if (left && right) return 'center';
+    if (right) return 'right';
+    return 'left';
+  });
+}
+
+/** Split markdown text into paragraphs while keeping pipe-table blocks intact. */
+function splitParagraphsPreservingTables(text: string): string[] {
+  const lines = (text || '').split('\n');
+  const out: string[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const trimmed = lines[i].trim();
+    if (!trimmed || /^```/.test(trimmed)) {
+      i++;
+      continue;
+    }
+    const nextTrimmed = i + 1 < lines.length ? lines[i + 1].trim() : '';
+    const startsTable =
+      looksLikeMdTableRow(trimmed) &&
+      (isMdTableSeparator(nextTrimmed) || (looksLikeMdTableRow(nextTrimmed) && trimmed.includes('|')));
+    if (startsTable) {
+      const buf: string[] = [trimmed];
+      i++;
+      while (i < lines.length && looksLikeMdTableRow(lines[i].trim())) {
+        buf.push(lines[i].trim());
+        i++;
+      }
+      out.push(buf.join('\n'));
+      continue;
+    }
+    out.push(trimmed);
+    i++;
+  }
+  return out;
+}
+
+function renderMarkdownTable(key: string, headerCells: string[], alignments: MdTableAlign[], bodyRows: string[][]): React.ReactNode {
+  return (
+    <div
+      key={key}
+      style={{
+        marginTop: 8,
+        marginBottom: 8,
+        overflowX: 'auto',
+        background: '#fff',
+        border: '1px solid #ede6dd',
+        borderRadius: 12,
+      }}
+    >
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
+        <thead>
+          <tr style={{ background: '#faf6f0', borderBottom: '1px solid #e7ddd0' }}>
+            {headerCells.map((cell, ci) => (
+              <th
+                key={ci}
+                style={{
+                  padding: '8px 10px',
+                  textAlign: alignments[ci] || 'left',
+                  fontWeight: 700,
+                  color: '#070642',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {renderInlineBold(cell)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {bodyRows.map((row, ri) => (
+            <tr
+              key={ri}
+              style={{ borderBottom: ri < bodyRows.length - 1 ? '1px solid #f4efe8' : 'none' }}
+            >
+              {headerCells.map((_, ci) => (
+                <td
+                  key={ci}
+                  style={{
+                    padding: '7px 10px',
+                    textAlign: alignments[ci] || 'left',
+                    color: '#1e293b',
+                    verticalAlign: 'top',
+                  }}
+                >
+                  {renderInlineBold(row[ci] ?? '')}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function renderRichText(raw: string): React.ReactNode {
   const lines = (raw || '').split('\n');
-  return lines.map((line, i) => {
+  const nodes: React.ReactNode[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
     const trimmed = line.trim();
+
+    if (/^```/.test(trimmed)) {
+      i++;
+      continue;
+    }
+
+    // Render Markdown pipe tables (e.g. "| Category | Students |\n|---|---:|")
+    if (looksLikeMdTableRow(trimmed)) {
+      const nextTrimmed = i + 1 < lines.length ? lines[i + 1].trim() : '';
+      const hasSep = isMdTableSeparator(nextTrimmed);
+      const hasNextRow = looksLikeMdTableRow(nextTrimmed);
+      if (hasSep || hasNextRow) {
+        const headerCells = parseMdTableRow(trimmed) || [];
+        let j = i + 1;
+        let alignments: MdTableAlign[] = headerCells.map(() => 'left');
+        if (hasSep) {
+          alignments = parseMdTableAlignments(nextTrimmed);
+          j = i + 2;
+        }
+        const bodyRows: string[][] = [];
+        while (j < lines.length) {
+          const rt = lines[j].trim();
+          if (!rt || isMdTableSeparator(rt)) {
+            if (isMdTableSeparator(rt)) {
+              j++;
+              continue;
+            }
+            break;
+          }
+          if (!looksLikeMdTableRow(rt)) break;
+          const cells = parseMdTableRow(rt);
+          if (!cells || cells.length === 0) break;
+          bodyRows.push(cells);
+          j++;
+        }
+        if (headerCells.length > 0 && bodyRows.length > 0) {
+          nodes.push(renderMarkdownTable(`md-table-${i}`, headerCells, alignments, bodyRows));
+          i = j;
+          continue;
+        }
+      }
+    }
+
     if (!trimmed) {
-      return <div key={i} style={{ height: 6 }} />;
+      nodes.push(<div key={i} style={{ height: 6 }} />);
+      i++;
+      continue;
     }
     const headingMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
     if (headingMatch) {
-      return (
+      nodes.push(
         <div
           key={i}
           style={{
@@ -622,12 +700,14 @@ function renderRichText(raw: string): React.ReactNode {
           }}
         >
           {renderInlineBold(headingMatch[1])}
-        </div>
+        </div>,
       );
+      i++;
+      continue;
     }
     const bulletMatch = trimmed.match(/^[-*•]\s+(.+)$/);
     if (bulletMatch) {
-      return (
+      nodes.push(
         <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 9, marginTop: 4, lineHeight: 1.62 }}>
           <span
             style={{
@@ -640,15 +720,19 @@ function renderRichText(raw: string): React.ReactNode {
             }}
           />
           <span style={{ flex: 1, minWidth: 0 }}>{renderInlineBold(bulletMatch[1])}</span>
-        </div>
+        </div>,
       );
+      i++;
+      continue;
     }
-    return (
+    nodes.push(
       <div key={i} style={{ marginTop: i === 0 ? 0 : 4, lineHeight: 1.65 }}>
         {renderInlineBold(line)}
-      </div>
+      </div>,
     );
-  });
+    i++;
+  }
+  return nodes;
 }
 
 function StreamingText({ text, onDone }: { text: string; onDone?: () => void }) {
@@ -777,7 +861,7 @@ function AiMessageView({
   // response has multiple labeled sections.
   const interleavedItems = useMemo(() => {
     if (!textDone || blocks.length === 0) return null;
-    const paras = msg.text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+    const paras = splitParagraphsPreservingTables(msg.text);
     const matchedSecs = new Set<string>();
     for (const p of paras) {
       const s = detectParagraphSection(p);
@@ -829,7 +913,7 @@ function AiMessageView({
         }}
       >
         <img
-          src="/tru-ai-logo.png"
+          src="/tru-ai-logo.webp"
           alt="TRU AI"
           style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 2 }}
         />
@@ -845,7 +929,7 @@ function AiMessageView({
               color: msg.isError ? '#b91c1c' : '#1e293b',
             }}
           >
-            <StreamingText text={msg.text} onDone={() => setTextDone(true)} />
+            {loading ? renderRichText(msg.text) : <StreamingText text={msg.text} onDone={() => setTextDone(true)} />}
           </div>
         ) : interleavedItems ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1497,7 +1581,7 @@ function GuestOnboarding({
           ) : stage === 'searching' ? (
             <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '14px 4px' }}>
               <img
-                src="/tru-ai-thinking.png"
+                src="/tru-ai-thinking.webp"
                 alt="Fetching colleges"
                 className="tru-mascot-float"
                 style={{
@@ -1648,12 +1732,12 @@ function GuestOnboarding({
 }
 
 const THINKING_MASCOTS = {
-  general: { src: '/tru-ai-thinking.png', label: 'Looking into that for you…' },
-  placements: { src: '/tru-ai-thinking-placements.png', label: 'Looking into placement details…' },
-  stats: { src: '/tru-ai-thinking-stats.png', label: 'Analyzing student statistics…' },
-  fees: { src: '/tru-ai-thinking-fees.png', label: 'Checking fees & scholarships…' },
-  rankings: { src: '/tru-ai-thinking-rankings.png', label: 'Reviewing rankings & highlights…' },
-  campus: { src: '/tru-ai-thinking-campus.png', label: 'Exploring campus & program details…' },
+  general: { src: '/tru-ai-thinking.webp', label: 'Looking into that for you…' },
+  placements: { src: '/tru-ai-thinking-placements.webp', label: 'Looking into placement details…' },
+  stats: { src: '/tru-ai-thinking-stats.webp', label: 'Analyzing student statistics…' },
+  fees: { src: '/tru-ai-thinking-fees.webp', label: 'Checking fees & scholarships…' },
+  rankings: { src: '/tru-ai-thinking-rankings.webp', label: 'Reviewing rankings & highlights…' },
+  campus: { src: '/tru-ai-thinking-campus.webp', label: 'Exploring campus & program details…' },
 } as const;
 
 type ThinkingMascot = { src: string; label: string };
@@ -1734,12 +1818,46 @@ export default function TruAiPage() {
   const userScrolledUpRef = useRef(false);
   const [showJumpBottom, setShowJumpBottom] = useState(false);
 
-  // Preload all 6 topic mascots on mount for zero-flicker loading transitions.
+  // Preload the (now ~8 KB WebP) topic mascots once the page is loaded and the
+  // main thread is idle, so they stay out of the critical first-load path.
   useEffect(() => {
-    Object.values(THINKING_MASCOTS).forEach((m) => {
-      const img = new window.Image();
-      img.src = m.src;
-    });
+    let cancelled = false;
+    let idleId: number | ReturnType<typeof setTimeout> | null = null;
+    const preload = () => {
+      if (cancelled) return;
+      Object.values(THINKING_MASCOTS).forEach((m) => {
+        const img = new window.Image();
+        img.src = m.src;
+      });
+    };
+    const schedule = () => {
+      if (cancelled) return;
+      const w = window as typeof window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      };
+      if (typeof w.requestIdleCallback === 'function') {
+        idleId = w.requestIdleCallback(preload, { timeout: 3000 });
+      } else {
+        idleId = setTimeout(preload, 1200);
+      }
+    };
+    if (document.readyState === 'complete') {
+      schedule();
+    } else {
+      window.addEventListener('load', schedule, { once: true });
+    }
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', schedule);
+      if (idleId !== null) {
+        const w = window as typeof window & { cancelIdleCallback?: (id: number) => void };
+        if (typeof w.cancelIdleCallback === 'function' && typeof idleId === 'number') {
+          w.cancelIdleCallback(idleId);
+        } else {
+          clearTimeout(idleId);
+        }
+      }
+    };
   }, []);
 
   // Track manual scroll-up inside the chat and auto-follow new messages unless
@@ -2104,12 +2222,15 @@ export default function TruAiPage() {
       setActiveId(null);
       activeIdRef.current = null;
     }
-    // Send previous USER prompts only (no assistant responses): answers are
-    // deterministic/cached blocks, and echoes waste tokens / risk stale data.
+    // Send recent user + compact assistant turns (without heavy blocks) so
+    // the ReAct agent preserves multi-turn constraints (e.g. "not in india").
     const history = baseMsgs
-      .filter((m) => m.role === 'user')
+      .filter((m) => (m.role === 'user' || m.role === 'ai') && !m.isError && m.text.trim() !== '')
       .slice(-8)
-      .map((m) => ({ role: 'user', content: m.text.slice(0, 500) }));
+      .map((m) => ({
+        role: m.role === 'ai' ? 'assistant' : 'user',
+        content: m.text.slice(0, 400),
+      }));
     const freshNote: Msg[] = freshChat
       ? [{ role: 'ai', text: 'This chat reached 100 prompts, so I started a fresh chat for you. Your previous conversation is saved in History.' } as Msg]
       : [];
@@ -2132,7 +2253,24 @@ export default function TruAiPage() {
     const controller = new AbortController();
     abortRef.current = controller;
 
+    const uiMessages = [
+      ...baseMsgs
+        .filter((m) => (m.role === 'user' || m.role === 'ai') && !m.isError && m.text.trim() !== '')
+        .slice(-10)
+        .map((m, idx) => ({
+          id: `h-${idx}-${sessionId}`,
+          role: m.role === 'ai' ? 'assistant' : 'user',
+          parts: [{ type: 'text', text: m.text.slice(0, 1200) }],
+        })),
+      {
+        id: `u-${Date.now()}`,
+        role: 'user',
+        parts: [{ type: 'text', text }],
+      },
+    ];
+
     const reqBody = JSON.stringify({
+      messages: uiMessages,
       message: text,
       sessionId,
       collegeSlug: opts?.slug || (freshChat ? undefined : lastSlug || undefined),
@@ -2141,7 +2279,7 @@ export default function TruAiPage() {
     });
 
     try {
-      let res = await fetch(`${API_URL}/api/ai-chat/stream`, {
+      let res = await fetch('/api/tru-ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
         credentials: 'include',
@@ -2153,7 +2291,7 @@ export default function TruAiPage() {
       const contentType = res.headers.get('content-type') || '';
 
       if (res.status === 404 || (res.ok && !contentType.includes('text/event-stream'))) {
-        // Fallback to legacy JSON endpoint when AI_STREAM_V2 is off.
+        // Fallback to Go backend JSON endpoint if Next.js chat route is unavailable.
         res = await fetch(`${API_URL}/api/ai-chat`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -2172,13 +2310,76 @@ export default function TruAiPage() {
         let streamedSources: ChatResponse['sources'];
         let streamCancelled = false;
 
+        const toolLabel = (name?: string) => {
+          switch (name) {
+            case 'run_readonly_sql':
+              return 'Querying university database';
+            case 'get_college_ui_blocks':
+              return 'Loading university details';
+            case 'semantic_search_qdrant':
+              return 'Searching knowledge base';
+            case 'get_student_profile':
+              return 'Checking your profile';
+            default:
+              return name || 'Thinking';
+          }
+        };
+
         const handleEvent = (evName: string, rawData: string) => {
+          if (rawData === '[DONE]') return;
           let payload: any = {};
           try {
             payload = JSON.parse(rawData);
           } catch {
             return;
           }
+          // Vercel AI SDK UIMessageChunk format
+          if (payload && typeof payload.type === 'string') {
+            if (payload.type === 'tool-input-start' || payload.type === 'tool-input-available') {
+              const id = payload.toolCallId || `tc-${payload.toolName}`;
+              const label = toolLabel(payload.toolName);
+              setProgressSteps((prev) => {
+                if (prev.some((p) => p.id === id)) return prev;
+                return [...prev, { id, label, status: 'running' }];
+              });
+            } else if (payload.type === 'tool-output-available') {
+              const id = payload.toolCallId;
+              setProgressSteps((prev) =>
+                prev.map((p) => (p.id === id ? { ...p, status: 'done' } : p)),
+              );
+              const out = payload.output;
+              if (out && typeof out === 'object') {
+                if (Array.isArray(out.blocks) && out.blocks.length > 0) streamedBlocks = out.blocks;
+                if (out.college) streamedCollege = out.college;
+                if (out.topic) streamedTopic = out.topic;
+                if (Array.isArray(out.sources) && out.sources.length > 0) streamedSources = out.sources;
+              }
+            } else if (payload.type === 'tool-output-error') {
+              const id = payload.toolCallId;
+              const errText = typeof payload.errorText === 'string' ? payload.errorText : 'Step failed';
+              setProgressSteps((prev) =>
+                prev.map((p) => (p.id === id ? { ...p, status: 'error', error: errText } : p)),
+              );
+            } else if (payload.type === 'text-delta' && typeof payload.delta === 'string') {
+              streamedAnswer += payload.delta;
+              const liveAiMsg: Msg = {
+                role: 'ai',
+                text: streamedAnswer,
+                blocks: streamedBlocks,
+                college: streamedCollege,
+                topic: streamedTopic || 'general',
+                sources: streamedSources,
+              };
+              const liveList = [...nextMessages, liveAiMsg];
+              setMessages(liveList);
+              messagesRef.current = liveList;
+              setStreamingIdx(nextMessages.length);
+            } else if (payload.type === 'error') {
+              data = { answer: '', topic: 'general', error: payload.errorText || 'Request failed' };
+            }
+            return;
+          }
+          // Legacy Go SSE fallback events
           if (evName === 'tool_start' && payload.tool_call_id) {
             setProgressSteps((prev) => {
               if (prev.some((p) => p.id === payload.tool_call_id)) return prev;
@@ -2327,7 +2528,7 @@ export default function TruAiPage() {
       const finalMsgs = [...nextMessages, aiMsg];
       setMessages(finalMsgs);
       messagesRef.current = finalMsgs;
-      setStreamingIdx(nextMessages.length);
+      setStreamingIdx(contentType.includes('text/event-stream') ? null : nextMessages.length);
       persistSession(sessionId, text, finalMsgs, nextSlug, nextTopic);
       setLastSlug(nextSlug);
       setLastTopic(nextTopic);
@@ -2917,7 +3118,7 @@ export default function TruAiPage() {
                     }}
                   >
                     <img
-                      src="/tru-ai-logo.png"
+                      src="/tru-ai-logo.webp"
                       alt="TRU AI"
                       style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 3 }}
                     />
@@ -3031,7 +3232,7 @@ export default function TruAiPage() {
                     ),
                   )}
 
-                  {loading ? (
+                  {loading && !(streamingIdx !== null && Boolean(messages[streamingIdx]?.text)) ? (
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#9a3197', fontSize: 13.5, fontWeight: 600 }}>
                       <div
                         style={{
@@ -3102,6 +3303,31 @@ export default function TruAiPage() {
                           Stop generating
                         </button>
                       </div>
+                    </div>
+                  ) : loading ? (
+                    <div style={{ display: 'flex', justifyContent: 'center', padding: '4px 0 8px' }}>
+                      <button
+                        type="button"
+                        aria-label="Stop generating response"
+                        onClick={() => {
+                          stopRequestedRef.current = true;
+                          abortRef.current?.abort();
+                          sendingRef.current = false;
+                          setLoading(false);
+                        }}
+                        style={{
+                          padding: '5px 12px',
+                          borderRadius: 999,
+                          border: '1px solid #cbd5e1',
+                          background: '#fff',
+                          color: '#334155',
+                          fontSize: 12,
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Stop generating
+                      </button>
                     </div>
                   ) : null}
                   {showJumpBottom && hasConversation ? (
@@ -3314,7 +3540,7 @@ export default function TruAiPage() {
                 }}
               >
                 <img
-                  src="/tru-ai-logo.png"
+                  src="/tru-ai-logo.webp"
                   alt="TRU AI"
                   style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 3 }}
                 />

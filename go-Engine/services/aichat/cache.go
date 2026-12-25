@@ -92,6 +92,11 @@ func normalizedAnswerKeyForUser(ctx context.Context, req Request, userID string)
 		// Never share personal profile/recommendation responses in public cache.
 		return "", false
 	}
+	// Multi-turn ReAct conversations depend on prior turns, so bypass shared
+	// answer caching unless this is an explicit UI section chip click.
+	if aiagent.IsAgentV2Enabled() && nonEmptyHist > 0 && (strings.TrimSpace(req.CollegeSlug) == "" || strings.TrimSpace(req.Topic) == "") {
+		return "", false
+	}
 	// Global intents (count, top, college_list) are independent of prior college/topic context.
 	detected := DetectTopic(req.Message)
 	slugNorm := strings.ToLower(strings.TrimSpace(req.CollegeSlug))
@@ -134,7 +139,7 @@ func normalizedAnswerKeyForUser(ctx context.Context, req Request, userID string)
 	ver := redisVersion(ctx)
 	schemaTag := "response-schema-v5"
 	if aiagent.IsAgentV2Enabled() {
-		schemaTag = "response-schema-v6-agent"
+		schemaTag = "response-schema-v8-sources"
 	}
 	return "tru_ai:ans:v" + ver + ":" + schemaTag + ":" + hex.EncodeToString(sum[:16]), true
 }
@@ -277,7 +282,7 @@ func AnswerCachedForUserWithEvents(ctx context.Context, req Request, userID stri
 // (e.g. LLM-routed eligibility recommendations for logged-in users) from ever
 // being written to Redis or shared across users.
 func shouldCacheResponse(resp Response) bool {
-	return resp.Answer != "" && !resp.SecurityBlocked && !resp.Personalized
+	return resp.Answer != "" && !resp.SecurityBlocked && !resp.Personalized && !resp.SkipCache
 }
 
 // shouldCacheSuccessfulResponse requires a successful (nil error) response so

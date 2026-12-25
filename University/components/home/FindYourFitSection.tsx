@@ -1,5 +1,3 @@
-'use client';
-
 export default function FindYourFitSection() {
   return (
     <section style={{ backgroundColor: '#faf4ec', padding: '60px 0px 30px 0px' }}>

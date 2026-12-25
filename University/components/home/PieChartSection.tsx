@@ -38,7 +38,7 @@ interface PieChartSectionProps {
 }
 
 export default forwardRef(function PieChartSection({
-  countries: initialCountries = [],
+  countries: initialCountries,
   selectedCountry: initialSelectedCountry = '',
   selectedUniversity: initialSelectedUniversity = '',
   onCountryChange,
@@ -53,7 +53,7 @@ export default forwardRef(function PieChartSection({
   const sectionRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  const [countries, setCountries] = useState<any[]>(initialCountries);
+  const [countries, setCountries] = useState<any[]>(initialCountries || []);
   const [universities, setUniversities] = useState<any[]>([]);
   const [universityLoadError, setUniversityLoadError] = useState('');
   const [selectedCountry, setSelectedCountry] = useState(initialSelectedCountry);
@@ -115,7 +115,18 @@ export default forwardRef(function PieChartSection({
     }
   }));
 
+  // Keep in sync when the parent supplies the country list (single shared fetch
+  // on the home page instead of every chart/header fetching /api/countries).
   useEffect(() => {
+    if (initialCountries !== undefined) {
+      setCountries(initialCountries);
+    }
+  }, [initialCountries]);
+
+  useEffect(() => {
+    // The home page fetches countries once and passes them in. Only self-fetch
+    // when this component is mounted standalone without a `countries` prop.
+    if (initialCountries !== undefined) return;
     const fetchCountries = async () => {
       try {
         const response = await fetch(`${API_URL}/api/countries`);
@@ -132,7 +143,7 @@ export default forwardRef(function PieChartSection({
       }
     };
     fetchCountries();
-  }, []);
+  }, [initialCountries]);
 
   useEffect(() => {
     if (initialSelectedCountry !== undefined) {

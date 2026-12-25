@@ -13,7 +13,8 @@ export async function GET(request: NextRequest) {
             headers: {
                 'Content-Type': 'application/json',
             },
-        });
+            next: { revalidate: 300 },
+        } as RequestInit & { next: { revalidate: number } });
 
         if (!response.ok) {
             return forwardUpstreamError(response, 'Failed to fetch universities');

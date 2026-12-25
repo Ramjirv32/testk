@@ -6,6 +6,7 @@ const projectRoot = __dirname;
 const nextConfig: NextConfig = {
   // Docker images run the traced standalone server (see Dockerfile).
   output: 'standalone',
+  serverExternalPackages: ['mongodb', 'ioredis'],
 
   reactCompiler: true,
   poweredByHeader: false,
@@ -15,7 +16,7 @@ const nextConfig: NextConfig = {
     root: projectRoot,
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'chart.js', 'react-chartjs-2'],
+    optimizePackageImports: ['lucide-react', 'chart.js', 'react-chartjs-2', 'recharts', '@tanstack/react-table'],
   },
   images: {
     remotePatterns: [
@@ -54,8 +55,11 @@ const nextConfig: NextConfig = {
     ];
     // HTML must never be cached for a year: after a deploy, a stale document
     // references chunks that no longer exist and client navigation hangs.
+    // "no-cache, must-revalidate" forces an ETag revalidation on every request
+    // (cheap 304 when unchanged) while still allowing the browser back/forward
+    // cache; "no-store" blocked bfcache and made back-navigation feel slow.
     // Hashed assets keep their long cache below.
-    const noStoreHtml = [{ key: 'Cache-Control', value: 'no-store, must-revalidate' }];
+    const noStoreHtml = [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }];
     return [
       { source: '/(.*)', headers: securityHeaders },
       {

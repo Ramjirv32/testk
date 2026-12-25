@@ -144,7 +144,7 @@ export default function ForgotPasswordPage() {
                       }}
                       disabled={submitting}
                     />
-                    <i className="fa fa-envelope position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d' }}></i>
+                    <i className="fa-solid fa-envelope position-absolute" style={{ right: '20px', top: '50%', transform: 'translateY(-50%)', color: '#6c757d' }}></i>
                   </div>
 
                   <button

@@ -54,6 +54,7 @@ func main() {
 	flush := flag.Bool("flush", false, "delete every existing college_details document first")
 	limit := flag.Int("limit", 0, "import at most N colleges (0 = all)")
 	dry := flag.Bool("dry", false, "parse and report without writing")
+	completeOnly := flag.Bool("complete-only", false, "only import folders containing all 12 section JSON files")
 	flag.Parse()
 
 	if *dir == "" {
@@ -65,7 +66,7 @@ func main() {
 	}
 	defer config.DisconnectDatabase()
 
-	folders, err := discover(*dir)
+	folders, err := discover(*dir, *completeOnly)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -152,7 +153,7 @@ func main() {
 	log.Printf("done: written=%d skipped=%d", written, skipped)
 }
 
-func discover(root string) ([]folder, error) {
+func discover(root string, completeOnly bool) ([]folder, error) {
 	var out []folder
 	countries, err := os.ReadDir(root)
 	if err != nil {
@@ -172,7 +173,11 @@ func discover(root string) ([]folder, error) {
 				continue
 			}
 			p := filepath.Join(cpath, col.Name())
-			if _, err := os.Stat(filepath.Join(p, "overview.json")); err != nil {
+			if completeOnly {
+				if !hasAll12Sections(p) {
+					continue
+				}
+			} else if _, err := os.Stat(filepath.Join(p, "overview.json")); err != nil {
 				// Some folders only carry courses; still import if any known file exists.
 				if !hasAnySection(p) {
 					continue
@@ -182,6 +187,21 @@ func discover(root string) ([]folder, error) {
 		}
 	}
 	return out, nil
+}
+
+var required12Sections = []string{
+	"overview.json", "rankings.json", "ug.json", "pg.json", "phd.json",
+	"admissions.json", "departments.json", "fees.json", "placements.json",
+	"scholarships.json", "campus.json", "student_statistics.json",
+}
+
+func hasAll12Sections(p string) bool {
+	for _, f := range required12Sections {
+		if _, err := os.Stat(filepath.Join(p, f)); err != nil {
+			return false
+		}
+	}
+	return true
 }
 
 func hasAnySection(p string) bool {

@@ -22,7 +22,10 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   if (isTruAiPage) {
     return (
       <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        <div style={{ flexShrink: 0 }}>
+        {/* Own stacking context above page sections (many pages use .section1
+            with z-index: 1100), otherwise navbar dropdowns open behind page
+            content on pages like /filter_university and /all-blogs. */}
+        <div style={{ flexShrink: 0, position: 'relative', zIndex: 2000 }}>
           <Header />
         </div>
         <div id="app" style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
@@ -34,7 +37,9 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
 
   return (
     <>
-      <Header />
+      <div style={{ position: 'relative', zIndex: 2000 }}>
+        <Header />
+      </div>
       <div id="app">
         <main>{children}</main>
       </div>

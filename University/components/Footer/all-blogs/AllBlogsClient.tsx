@@ -47,7 +47,7 @@ const fallbackBlogs = [
   { id: 10, title: 'Global Education Trends 2025', slug: 'global-education-trends-2025', category_id: 4, image: '/images/blog-5.jpg', date: '2024-10-25' },
 ];
 
-interface BlogCard {
+export interface BlogCard {
   id: string | number;
   title: string;
   slug: string;
@@ -57,20 +57,40 @@ interface BlogCard {
   description?: string;
 }
 
+export interface BlogCategory {
+  id: number;
+  name: string;
+  image: string;
+  href: string;
+}
+
 // Bundled demo posts are opt-in. Production shows the empty state until the
 // CMS has real articles instead of publishing fabricated content.
 const BLOG_FALLBACK_ENABLED = process.env.NEXT_PUBLIC_BLOG_FALLBACK === 'true';
 
-export default function AllBlogsClient() {
+export default function AllBlogsClient({
+  initialBlogs,
+  initialCategories,
+}: {
+  initialBlogs?: BlogCard[];
+  initialCategories?: BlogCategory[];
+} = {}) {
   const router = useRouter();
-  const [blogs, setBlogs] = useState<BlogCard[]>(BLOG_FALLBACK_ENABLED ? fallbackBlogs : []);
-  const [categories, setCategories] = useState(BLOG_FALLBACK_ENABLED ? fallbackCategories : []);
+  const [blogs, setBlogs] = useState<BlogCard[]>(
+    initialBlogs ?? (BLOG_FALLBACK_ENABLED ? fallbackBlogs : []),
+  );
+  const [categories, setCategories] = useState<BlogCategory[]>(
+    initialCategories ?? (BLOG_FALLBACK_ENABLED ? fallbackCategories : []),
+  );
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [visibleBlogs, setVisibleBlogs] = useState<boolean[]>(new Array(blogs.length).fill(false));
   const [hoveredBlog, setHoveredBlog] = useState<string | number | null>(null);
 
   useEffect(() => {
+    // Data was already fetched and rendered on the server; only fall back to
+    // the client fetch when the initial props were missing (e.g. API down).
+    if (initialBlogs !== undefined && initialCategories !== undefined) return;
     (async () => {
       try {
         const [blogsRes, categoriesRes] = await Promise.all([

@@ -13,6 +13,9 @@ import (
 const (
 	sessionStateTTL        = 24 * time.Hour
 	maxInMemorySessionKeys = 5000
+	// MaxSessionContextChars caps rolling Redis chat memory at 100,000 chars (1 lakh).
+	// When new turns exceed this budget, the oldest turns are automatically evicted.
+	MaxSessionContextChars = 100000
 )
 
 // ConversationFilters holds active structured slot filters across turns.
@@ -29,6 +32,16 @@ type ConversationFilters struct {
 	Format   string   `json:"format,omitempty"`  // table, chart, summary
 }
 
+// ShownCollegeRef records a college shown to the user in a recent turn so
+// follow-ups like "best ranking out of this 10" resolve in 1 batch call.
+type ShownCollegeRef struct {
+	Slug         string `json:"slug"`
+	Name         string `json:"name"`
+	Country      string `json:"country,omitempty"`
+	QSRank       int    `json:"qs_rank,omitempty"`
+	NationalRank string `json:"national_rank,omitempty"`
+}
+
 // ConversationState stores server-side multi-turn context per chat session.
 type ConversationState struct {
 	SessionID         string              `json:"session_id"`
@@ -39,6 +52,8 @@ type ConversationState struct {
 	ActiveTopic       string              `json:"active_topic,omitempty"`
 	ActiveSubtopic    string              `json:"active_subtopic,omitempty"`
 	LastTurnSummary   string              `json:"last_turn_summary,omitempty"`
+	Turns             []HistoryTurn       `json:"turns,omitempty"`
+	LastShownColleges []ShownCollegeRef   `json:"last_shown_colleges,omitempty"`
 	Filters           ConversationFilters `json:"filters,omitempty"`
 	UpdatedAt         int64               `json:"updated_at"`
 }
@@ -89,12 +104,47 @@ func hasConversationState(st ConversationState) bool {
 		st.ActiveCollegeID != "" ||
 		st.ActiveTopic != "" ||
 		st.ActiveSubtopic != "" ||
+		len(st.Turns) > 0 ||
+		len(st.LastShownColleges) > 0 ||
 		st.Filters.Level != "" ||
 		len(st.Filters.Columns) > 0 ||
 		st.Filters.Limit > 0 ||
 		st.Filters.Country != "" ||
 		st.Filters.City != "" ||
 		st.Filters.Region != ""
+}
+
+// AppendSessionTurns appends a user+assistant turn pair and automatically
+// compacts/evicts the oldest turns whenever total stored characters exceed maxChars
+// (default MaxSessionContextChars = 100,000).
+func AppendSessionTurns(st *ConversationState, userMsg, assistantMsg string, maxChars int) {
+	if st == nil {
+		return
+	}
+	if maxChars <= 0 {
+		maxChars = MaxSessionContextChars
+	}
+	if u := strings.TrimSpace(userMsg); u != "" {
+		st.Turns = append(st.Turns, HistoryTurn{Role: "user", Content: u})
+	}
+	if a := strings.TrimSpace(assistantMsg); a != "" {
+		st.Turns = append(st.Turns, HistoryTurn{Role: "assistant", Content: a})
+	}
+	total := 0
+	for _, t := range st.Turns {
+		total += len(t.Content)
+	}
+	for total > maxChars && len(st.Turns) > 2 {
+		total -= len(st.Turns[0].Content)
+		st.Turns = st.Turns[1:]
+	}
+	// If a single massive turn still exceeds maxChars, trim the oldest remaining entry.
+	if total > maxChars && len(st.Turns) > 0 {
+		excess := total - maxChars
+		if excess < len(st.Turns[0].Content) {
+			st.Turns[0].Content = st.Turns[0].Content[excess:]
+		}
+	}
 }
 
 // LoadConversationStateWithHandoff loads ConversationState for (userScope, sessionID)
