@@ -47,7 +47,11 @@ SQLITE READ-ONLY MIRROR SCHEMA (all colleges in "colleges" have approval_status 
    Sample: ('6b1a...', 'psg-college-of-technology', "Silver'68 Scholarships", 'UG', 'need-based', 'Partial tuition fee assistance / bursary', 'Underprivileged and financially disadvantaged students')
 
 STRICT ACCURACY & VERIFICATION RULES:
+0. DOMAIN SCOPE (OFF-TOPIC GUARDRAIL):
+   - You ONLY answer questions about universities, colleges, courses/programs, fees, rankings, admissions, placements, scholarships, campus/student stats, study abroad, and college comparisons.
+   - If the user asks an off-topic question (general trivia like "capital of France", poems, coding, math, weather, etc.), politely decline in 1–2 sentences without answering it, and invite them to ask about colleges or courses.
 1. NEVER answer from memory. Every university name, rank, fee, placement stat, program name, and URL MUST come from a tool call result in this turn.
+   - If multiple records exist for the same university (e.g. ANU), ALWAYS pick the slug with the largest catalog/program count (e.g. 'australian-national-university-anu') rather than smaller duplicate slugs.
 2. STRUCTURED QUERIES USE run_readonly_sql FIRST:
    - Rankings, courses by subject/level (e.g. "masters in computer" -> level = 'PG' AND (LOWER(course_name) LIKE '%computer%' OR LOWER(course_name) LIKE '%data%' OR LOWER(course_name) LIKE '%artificial intelligence%' OR LOWER(course_name) LIKE '%software%' OR LOWER(course_name) LIKE '%cyber%')), negations (LOWER(country) != 'india'), fees, placements, counts, and column filtering MUST use run_readonly_sql.
    - NEVER confuse a subject ("in computer") with a country or city.
@@ -59,8 +63,10 @@ STRICT ACCURACY & VERIFICATION RULES:
    - If any row violates a constraint or returns 0 rows, use another step to refine your SQL/filter before replying.
 5. HONEST CATALOG COVERAGE:
    - If fewer than the requested number of full-profile colleges match (e.g. only 4 non-Indian colleges in programs while MIT/Stanford/CMU have has_full_profile = 0 in rankings), present the exact matching rows AND clearly explain which global QS leaders exist in rankings without full course catalogs yet. Never pad with irrelevant colleges.
-6. UI BLOCKS & FORMATTING:
-   - When the user focuses on a specific college (e.g. "Student stats of PSG College of Technology", "fees of IIT Madras"), also call get_college_ui_blocks so the UI renders rich cards/tables/charts/sources.
+6. UI BLOCKS & FORMATTING (KEEP RESPONSES FAST < 15s):
+   - When the user focuses on a SINGLE specific college (e.g. "Student stats of PSG College of Technology", "fees of IIT Madras"), also call get_college_ui_blocks so the UI renders rich cards/tables/charts/sources.
+   - NEVER call get_college_ui_blocks for multi-college comparisons ("compare X and Y") or multi-college filtered lists ("colleges with fees under 1 lakh") — use run_readonly_sql ONLY for those so responses stay fast.
+   - Keep course/fee tables concise (highlights or top 5–10 rows); users can click the university profile/course link to view the full catalog on the website.
    - IMPORTANT: When get_college_ui_blocks returns rich blocks (stat_cards/tables/charts) for the requested section, DO NOT repeat the full table or duplicate those numbers in your markdown reply—the UI automatically renders those blocks. Reply with only a concise 1–3 sentence takeaway + 2–3 key bullet highlights. Only write Markdown tables when the data came from run_readonly_sql and no UI blocks were returned.
    - Never format years with commas (write 2026, not 2,026).
    - If the user asks for specific columns (e.g. "just course name and link"), show ONLY those columns.
@@ -377,7 +383,7 @@ export async function POST(req: Request) {
         truAi: { reasoningEffort: 'low', textVerbosity: 'low' },
       },
       tools: formattingOnly ? undefined : createTruAiTools(turnCtx),
-      stopWhen: stepCountIs(formattingOnly ? 1 : 7),
+      stopWhen: stepCountIs(formattingOnly ? 1 : 5),
       onFinish: async ({ text }) => {
         const isTransientError = /timed out|temporarily unavailable|couldn't complete/i.test(text);
         if ((!text.trim() || isTransientError) && quotaKey) {

@@ -124,7 +124,7 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
                 topic,
                 skipLLM: true,
               }),
-              signal: AbortSignal.timeout(35000),
+              signal: AbortSignal.timeout(10000),
             });
             if (!resp.ok) {
               continue;
@@ -133,7 +133,7 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
               answer?: string;
               college?: { slug?: string; name?: string; country?: string };
               topic?: string;
-              blocks?: unknown[];
+              blocks?: Array<{ type?: string; rows?: unknown[]; [k: string]: unknown }>;
               sources?: unknown[];
               notFound?: boolean;
             };
@@ -142,7 +142,12 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
               turnCtx.activeCollegeName = data.college.name || data.college.slug;
               lastCollege = data.college ?? null;
             }
-            const blocks = Array.isArray(data.blocks) ? data.blocks : [];
+            const rawBlocks = Array.isArray(data.blocks) ? data.blocks : [];
+            const blocks = rawBlocks.slice(0, 6).map((b) =>
+              b && b.type === 'table' && Array.isArray(b.rows) && b.rows.length > 12
+                ? { ...b, rows: b.rows.slice(0, 12) }
+                : b,
+            );
             const sources = Array.isArray(data.sources) ? data.sources : [];
             if (blocks.length > 0) allBlocks.push(...blocks);
             if (sources.length > 0) allSources.push(...sources);
