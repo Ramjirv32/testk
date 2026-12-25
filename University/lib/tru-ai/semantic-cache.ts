@@ -14,6 +14,10 @@ export interface CachedChatEntry {
   answer: string;
   activeCollegeSlug?: string;
   activeCollegeName?: string;
+  blocks?: unknown[];
+  sources?: unknown[];
+  college?: unknown;
+  topic?: string;
   cachedAt: number;
 }
 

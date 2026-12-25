@@ -194,7 +194,40 @@ export async function refreshMirror(): Promise<DatabaseSync> {
 
       const collegeDocs = await db
         .collection('college_details')
-        .find({ approval_status: 'approved' })
+        .find(
+          { approval_status: 'approved' },
+          {
+            projection: {
+              _id: 1,
+              slug: 1,
+              college_slug: 1,
+              college_name: 1,
+              name: 1,
+              short_name: 1,
+              country: 1,
+              city: 1,
+              location: 1,
+              established: 1,
+              institution_type: 1,
+              campus_area: 1,
+              website: 1,
+              approval_status: 1,
+              about: 1,
+              overview: 1,
+              student_statistics: 1,
+              studentstats: 1,
+              campus: 1,
+              rankings: 1,
+              qs_rank_order: 1,
+              ug_programs: 1,
+              pg_programs: 1,
+              phd_programs: 1,
+              placements: 1,
+              scholarships: 1,
+              scholarships_all: 1,
+            },
+          },
+        )
         .toArray();
 
       sqlDb.exec('BEGIN');
@@ -314,7 +347,8 @@ export async function refreshMirror(): Promise<DatabaseSync> {
           }
 
           // Scholarships
-          for (const rawS of toArray(doc.scholarships)) {
+          const rawScholarships = toArray(doc.scholarships).length > 0 ? doc.scholarships : doc.scholarships_all;
+          for (const rawS of toArray(rawScholarships)) {
             const s = asObj(rawS);
             if (!s) continue;
             const sName = str(s.name || s.title);
@@ -334,7 +368,22 @@ export async function refreshMirror(): Promise<DatabaseSync> {
         // QS rankings table rows (marked with has_full_profile = 1/0)
         const qsDocs = await db
           .collection('qs_rankings')
-          .find({ published: { $ne: false } })
+          .find(
+            { published: { $ne: false } },
+            {
+              projection: {
+                _id: 0,
+                institution_name: 1,
+                country: 1,
+                city: 1,
+                ranking_year: 1,
+                rank_order: 1,
+                rank_display: 1,
+                overall_score: 1,
+                published: 1,
+              },
+            },
+          )
           .toArray();
         for (const q of qsDocs) {
           const inst = str(q.institution_name);
@@ -376,6 +425,11 @@ export async function refreshMirror(): Promise<DatabaseSync> {
 
 export async function getMirrorDb(): Promise<DatabaseSync> {
   if (mirrorDb && Date.now() - lastSyncMs < MIRROR_TTL_MS) {
+    return mirrorDb;
+  }
+  if (mirrorDb) {
+    // Stale-while-revalidate: return the existing mirror immediately and refresh in background.
+    refreshMirror().catch(() => {});
     return mirrorDb;
   }
   return refreshMirror();
@@ -436,4 +490,13 @@ export function executeReadOnlySQLOnDb(db: DatabaseSync, rawSql: string): SqlQue
 export async function runReadOnlySQL(rawSql: string): Promise<SqlQueryResult> {
   const db = await getMirrorDb();
   return executeReadOnlySQLOnDb(db, rawSql);
+}
+
+// Pre-warm the SQLite mirror in the background on server startup so the first
+// user query never blocks waiting on a cold MongoDB sync.
+if (typeof setTimeout === 'function') {
+  const warmTimer = setTimeout(() => {
+    refreshMirror().catch(() => {});
+  }, 1000);
+  (warmTimer as unknown as { unref?: () => void }).unref?.();
 }

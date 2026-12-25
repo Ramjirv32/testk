@@ -2531,6 +2531,12 @@ export default function TruAiPage() {
               setProgressSteps((prev) =>
                 prev.map((p) => (p.id === id ? { ...p, status: 'error', error: errText } : p)),
               );
+            } else if (payload.type === 'data-tru-blocks') {
+              const d = payload.data || {};
+              if (Array.isArray(d.blocks) && d.blocks.length > 0) streamedBlocks = d.blocks;
+              if (d.college) streamedCollege = d.college;
+              if (d.topic) streamedTopic = d.topic;
+              if (Array.isArray(d.sources) && d.sources.length > 0) streamedSources = d.sources;
             } else if (payload.type === 'text-delta' && typeof payload.delta === 'string') {
               streamedAnswer += payload.delta;
               const liveAiMsg: Msg = {

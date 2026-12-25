@@ -57,6 +57,7 @@ STRICT ACCURACY & VERIFICATION RULES:
    - If fewer than the requested number of full-profile colleges match (e.g. only 4 non-Indian colleges in programs while MIT/Stanford/CMU have has_full_profile = 0 in rankings), present the exact matching rows AND clearly explain which global QS leaders exist in rankings without full course catalogs yet. Never pad with irrelevant colleges.
 6. UI BLOCKS & FORMATTING:
    - When the user focuses on a specific college (e.g. "Student stats of PSG College of Technology", "fees of IIT Madras"), also call get_college_ui_blocks so the UI renders rich cards/tables/charts/sources.
+   - IMPORTANT: When get_college_ui_blocks returns rich blocks (stat_cards/tables/charts) for the requested section, DO NOT repeat the full table or duplicate those numbers in your markdown reply—the UI automatically renders those blocks. Reply with only a concise 1–3 sentence takeaway + 2–3 key bullet highlights. Only write Markdown tables when the data came from run_readonly_sql and no UI blocks were returned.
    - Never format years with commas (write 2026, not 2,026).
    - If the user asks for specific columns (e.g. "just course name and link"), show ONLY those columns.
 7. PARALLEL TOOL CALLING & EARLY STOP:
@@ -289,6 +290,18 @@ export async function POST(req: Request) {
       const stream = createUIMessageStream({
         execute: ({ writer }) => {
           writer.write({ type: 'start' });
+          const hitAny = cached.hit as unknown as Record<string, unknown>;
+          if (Array.isArray(hitAny.blocks) && hitAny.blocks.length > 0) {
+            writer.write({
+              type: 'data-tru-blocks',
+              data: {
+                blocks: hitAny.blocks,
+                college: hitAny.college ?? null,
+                topic: hitAny.topic ?? 'general',
+                sources: Array.isArray(hitAny.sources) ? hitAny.sources : [],
+              },
+            } as any);
+          }
           writer.write({ type: 'text-start', id: textId });
           writer.write({ type: 'text-delta', id: textId, delta: finalText });
           writer.write({ type: 'text-end', id: textId });
@@ -353,6 +366,10 @@ export async function POST(req: Request) {
       model: provider.chatModel(truAiConfig.llmModel),
       system: dynamicSystem,
       messages: modelMessages,
+      temperature: 0,
+      providerOptions: {
+        truAi: { reasoningEffort: 'low', textVerbosity: 'low' },
+      },
       tools: formattingOnly ? undefined : createTruAiTools(turnCtx),
       stopWhen: stepCountIs(formattingOnly ? 1 : 4),
       onFinish: async ({ text }) => {
@@ -384,6 +401,10 @@ export async function POST(req: Request) {
             answer: text,
             activeCollegeSlug: turnCtx.activeCollegeSlug || undefined,
             activeCollegeName: turnCtx.activeCollegeName || undefined,
+            blocks: turnCtx.blocks,
+            sources: turnCtx.sources,
+            college: turnCtx.college ?? undefined,
+            topic: turnCtx.topic,
             cachedAt: Date.now(),
           });
         }

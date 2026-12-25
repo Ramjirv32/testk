@@ -52,6 +52,7 @@ type Request struct {
 	CollegeSlug string        `json:"collegeSlug,omitempty"`
 	Topic       string        `json:"topic,omitempty"`
 	History     []ChatMessage `json:"history,omitempty"`
+	SkipLLM     bool          `json:"skipLLM,omitempty"`
 	// GuestID is populated server-side from the HttpOnly guest cookie (never decoded from JSON).
 	GuestID string `json:"-"`
 	// OnDelta is an optional server-side streaming sink invoked as LLM tokens arrive.
@@ -927,7 +928,7 @@ func answerWithEventsRaw(ctx context.Context, req Request, userID string, onEven
 	var resolvedFilters aiagent.ConversationFilters
 	var resolvedCollegeQuery string
 	trustSlugFromRouter := false
-	if aiagent.IsAgentV2Enabled() {
+	if !req.SkipLLM && aiagent.IsAgentV2Enabled() {
 		start := time.Now()
 		wfRes, wfErr := aiagent.RunWorkflow(ctx, aiagent.WorkflowRequest{
 			RequestID:           aiobs.RequestID(ctx),
@@ -1347,7 +1348,7 @@ func answerLegacyWithFilters(ctx context.Context, req Request, overrideCollegeQu
 	// departments, scholarships): any phrasing for the same college+section
 	// reuses the cached response until the global cache version bumps.
 	sectionKey := ""
-	if isHeavySectionTopic(topic) {
+	if !req.SkipLLM && isHeavySectionTopic(topic) {
 		cacheTopic := topic
 		if topic == "programs" && programPref != "" {
 			cacheTopic = "programs_" + strings.ToLower(programPref)
@@ -1400,7 +1401,9 @@ func answerLegacyWithFilters(ctx context.Context, req Request, overrideCollegeQu
 
 	factsText := strings.Join(facts, "\n")
 	var answer string
-	if topic == "programs" && hasProgramTables(blocks) {
+	if req.SkipLLM {
+		answer = fallbackAnswer(college, topic, facts)
+	} else if topic == "programs" && hasProgramTables(blocks) {
 		// Course catalogues are exact structured data: answer deterministically from
 		// real table row counts (no LLM dump/hallucination, no raw scraped notes).
 		answer = programsSummaryAnswer(college, blocks)

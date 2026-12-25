@@ -13,6 +13,10 @@ export interface TurnToolContext {
   activeCollegeSlug: string;
   activeCollegeName: string;
   shownColleges: ShownCollegeRef[];
+  blocks?: unknown[];
+  sources?: unknown[];
+  college?: { id?: string; name?: string; slug?: string; country?: string; location?: string } | null;
+  topic?: string;
 }
 
 export function createTruAiTools(turnCtx: TurnToolContext) {
@@ -73,9 +77,28 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
         limit: z.number().int().min(1).max(40).optional(),
       }),
       execute: async ({ slug, sections, program_level, columns, limit }) => {
-        const topic = sections[0] || 'overview';
-        const parts: string[] = [topic];
-        if (program_level) parts.push(program_level);
+        const rawTopic = (sections[0] || 'overview').trim().toLowerCase().replace(/\s+/g, '_');
+        const topicAliases: Record<string, string> = {
+          student_stats: 'student_statistics',
+          students: 'student_statistics',
+          student: 'student_statistics',
+          stats: 'student_statistics',
+          admission: 'admissions',
+          scholarship: 'scholarships',
+          placement: 'placements',
+          ranking: 'rankings',
+          department: 'departments',
+          fee: 'fees',
+        };
+        const topic = topicAliases[rawTopic] || rawTopic;
+        const parts: string[] = [];
+        if (topic === 'programs') {
+          parts.push(program_level ? `${program_level.toLowerCase()} programs courses` : 'programs courses');
+        } else if (topic === 'student_statistics') {
+          parts.push('student statistics');
+        } else {
+          parts.push(topic || 'overview');
+        }
         if (limit) parts.push(`top ${limit}`);
         if (columns && columns.length > 0) parts.push(`only ${columns.join(' and ')}`);
 
@@ -91,6 +114,7 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
               message: parts.join(' '),
               collegeSlug: slug,
               topic,
+              skipLLM: true,
             }),
             signal: AbortSignal.timeout(35000),
           });
@@ -109,11 +133,17 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
             turnCtx.activeCollegeSlug = data.college.slug;
             turnCtx.activeCollegeName = data.college.name || data.college.slug;
           }
+          const blocks = Array.isArray(data.blocks) ? data.blocks : [];
+          const sources = Array.isArray(data.sources) ? data.sources : [];
+          if (blocks.length > 0) turnCtx.blocks = blocks;
+          if (sources.length > 0) turnCtx.sources = sources;
+          if (data.college) turnCtx.college = data.college;
+          turnCtx.topic = data.topic ?? topic;
           return {
             college: data.college ?? null,
             topic: data.topic ?? topic,
-            blocks: Array.isArray(data.blocks) ? data.blocks : [],
-            sources: Array.isArray(data.sources) ? data.sources : [],
+            blocks,
+            sources,
             summary: data.answer ?? '',
             notFound: Boolean(data.notFound),
           };
