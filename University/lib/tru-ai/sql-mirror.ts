@@ -85,6 +85,7 @@ function createSchema(db: DatabaseSync) {
       established_year INTEGER,
       institution_type TEXT,
       campus_area TEXT,
+      campus_summary TEXT,
       total_students INTEGER,
       ug_students INTEGER,
       pg_students INTEGER,
@@ -177,7 +178,7 @@ export async function refreshMirror(): Promise<DatabaseSync> {
       createSchema(sqlDb);
 
       const insCollege = sqlDb.prepare(`
-        INSERT INTO colleges VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)
+        INSERT INTO colleges VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)
       `);
       const insProgram = sqlDb.prepare(`
         INSERT INTO programs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -299,6 +300,13 @@ export async function refreshMirror(): Promise<DatabaseSync> {
           const about = asObj(doc.about) || asObj(doc.overview);
           const stats = asObj(doc.student_statistics) || asObj(doc.studentstats);
           const campus = asObj(doc.campus);
+          const campusOverview = asObj(campus?.campus_overview);
+          const campusSummaryParts: string[] = [];
+          for (const raw of [campusOverview?.campus_setting, campusOverview?.campus_area]) {
+            const v = str(raw);
+            if (v && !campusSummaryParts.some((p) => p.includes(v) || v.includes(p))) campusSummaryParts.push(v);
+          }
+          const campusSummary = campusSummaryParts.join(' ');
           const rankingsObj = asObj(doc.rankings);
           const qsRankNum = qsBestRank.get(slug) ?? null;
           const nat = extractBestNationalRank(rankingsObj);
@@ -325,6 +333,7 @@ export async function refreshMirror(): Promise<DatabaseSync> {
             num(doc.established ?? about?.established),
             str(about?.institution_type ?? doc.institution_type),
             str(doc.campus_area ?? campus?.campus_area),
+            campusSummary,
             num(totalStudents),
             num(ugStudents),
             num(pgStudents),

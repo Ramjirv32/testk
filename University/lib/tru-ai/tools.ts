@@ -23,7 +23,7 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
   return {
     run_readonly_sql: tool({
       description:
-        'Execute a read-only SQLite SELECT/WITH query against the 5 flat approved university tables: colleges, programs, rankings, placements, scholarships. Always use this first for rankings, course searches, country exclusions (country != \'India\'), fees, counts, and comparisons.',
+        'Execute a read-only SQLite SELECT/WITH query against the 5 flat approved university tables: colleges, programs, rankings, placements, scholarships. Always use this first for rankings, course searches, country exclusions (country != \'India\'), fees, counts, campus/location info, and comparisons.',
       inputSchema: z.object({
         sql: z.string().describe('Read-only SELECT or WITH SQL query (LIMIT <= 25).'),
         purpose: z.string().describe('Brief reason for this query.'),
