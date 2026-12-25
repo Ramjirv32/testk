@@ -22,12 +22,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   if (isTruAiPage) {
     return (
       <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        {/* Own stacking context above page sections (many pages use .section1
-            with z-index: 1100), otherwise navbar dropdowns open behind page
-            content on pages like /filter_university and /all-blogs. */}
-        <div style={{ flexShrink: 0, position: 'relative', zIndex: 2000 }}>
-          <Header />
-        </div>
+        {/* TRU AI is a standalone ChatGPT-style chat app: no public Header/Footer. */}
         <div id="app" style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
           <main style={{ height: '100%', minHeight: 0, overflow: 'hidden' }}>{children}</main>
         </div>

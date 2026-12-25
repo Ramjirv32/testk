@@ -16,14 +16,21 @@ import {
   GraduationCap,
   Loader2,
   MapPin,
+  LogOut,
   Menu,
   Mic,
+  MicOff,
+  MoreHorizontal,
+  PanelLeft,
+  Pencil,
   Plus,
   RotateCw,
   Search,
   Send,
   Sparkles,
+  Trash2,
   Trophy,
+  Volume2,
   Wallet,
   X,
 } from 'lucide-react';
@@ -1954,7 +1961,7 @@ function pickLoadingMascot(query: string, explicitTopic?: string): ThinkingMasco
 }
 
 export default function TruAiPage() {
-  const { user, isLoading: authLoading } = useAuth();
+  const { user, logout, isLoading: authLoading } = useAuth();
   const [sessions, setSessions] = useState<Session[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -1973,6 +1980,7 @@ export default function TruAiPage() {
   const [micError, setMicError] = useState('');
   const recRef = useRef<any>(null);
   const micBaseInputRef = useRef('');
+  const micActiveRef = useRef(false);
   const [search, setSearch] = useState('');
   const [lastSlug, setLastSlug] = useState<string>('');
   const [lastTopic, setLastTopic] = useState<string>('');
@@ -1988,7 +1996,23 @@ export default function TruAiPage() {
   const [searchError, setSearchError] = useState('');
   const [hydrated, setHydrated] = useState(false);
   const [pendingAsk, setPendingAsk] = useState<{ text: string; slug?: string; topic?: string } | null>(null);
-  const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [chatSearch, setChatSearch] = useState('');
+  const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [renameText, setRenameText] = useState('');
+  const [voiceOpen, setVoiceOpen] = useState(false);
+  const [voiceMuted, setVoiceMuted] = useState(false);
+  const [voiceStatus, setVoiceStatus] = useState<'listening' | 'thinking' | 'speaking' | 'idle'>('idle');
+  const [voiceTranscript, setVoiceTranscript] = useState('');
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const lastStreamText = useRef<string>('');
+  const voiceRecRef = useRef<any>(null);
+  const voiceActiveRef = useRef(false);
+  const voiceMutedRef = useRef(false);
+  const voicePrevMsgCountRef = useRef(0);
+  const voiceStatusRef = useRef(voiceStatus);
   const [showAllChats, setShowAllChats] = useState(false);
   const [totalColleges, setTotalColleges] = useState<number>(0);
   const searchSeqRef = useRef(0);
@@ -2267,6 +2291,15 @@ export default function TruAiPage() {
   }, [sessions]);
   const recentSessions = useMemo(() => sortedSessions.slice(0, 10), [sortedSessions]);
   const olderSessions = useMemo(() => sortedSessions.slice(10), [sortedSessions]);
+  const searchResults = useMemo(() => {
+    const q = chatSearch.trim().toLowerCase();
+    if (!q) return null;
+    return sortedSessions.filter(
+      (sn) =>
+        sn.title.toLowerCase().includes(q) ||
+        sn.messages.some((m) => m.text.toLowerCase().includes(q)),
+    );
+  }, [chatSearch, sortedSessions]);
 
   function persistSession(id: string, title: string, msgs: Msg[], slug?: string, topic?: string) {
     const ts = Date.now();
@@ -2308,7 +2341,7 @@ export default function TruAiPage() {
     setLastSlug('');
     setLastTopic('');
     setInput('');
-    setMobileHistoryOpen(false);
+    setSidebarOpen(false);
   }
 
   function openSession(session: Session) {
@@ -2326,7 +2359,7 @@ export default function TruAiPage() {
     const lastAi = [...session.messages].reverse().find((m) => m.role === 'ai');
     setLastSlug(session.lastSlug || lastAi?.college?.slug || '');
     setLastTopic(session.lastTopic || (lastAi?.topic && lastAi.topic !== 'overview' ? lastAi.topic : ''));
-    setMobileHistoryOpen(false);
+    setSidebarOpen(false);
   }
 
   function deleteSession(id: string, e: React.MouseEvent) {
@@ -2341,6 +2374,25 @@ export default function TruAiPage() {
     if (id === activeId) newChat();
   }
 
+  function renameSession(id: string, title: string) {
+    const clean = title.trim().slice(0, 80);
+    if (!clean) return;
+    setSessions((prev) => {
+      const out = prev.map((sn) => (sn.id === id ? { ...sn, title: clean } : sn));
+      sessionsRef.current = out;
+      return out;
+    });
+    const rec = sessionsRef.current.find((sn) => sn.id === id);
+    if (user && rec) {
+      fetch(`${API_URL}/api/ai-chat/sessions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(rec),
+      }).catch(() => {});
+    }
+  }
+
   async function send(rawText: string, opts?: { slug?: string; topic?: string; free?: boolean; retry?: boolean }) {
     const text = rawText.trim();
     if (!text || loading || sendingRef.current) return;
@@ -2350,6 +2402,7 @@ export default function TruAiPage() {
     }
     sendingRef.current = true;
     stopRequestedRef.current = false;
+    lastStreamText.current = '';
     let chargedGuest = false;
     let guestChargeRefunded = false;
     const refundGuestCharge = () => {
@@ -2558,6 +2611,7 @@ export default function TruAiPage() {
               if (Array.isArray(d.sources) && d.sources.length > 0) streamedSources = d.sources;
             } else if (payload.type === 'text-delta' && typeof payload.delta === 'string') {
               streamedAnswer += payload.delta;
+              lastStreamText.current = streamedAnswer;
               const liveAiMsg: Msg = {
                 role: 'ai',
                 text: streamedAnswer,
@@ -2648,6 +2702,7 @@ export default function TruAiPage() {
           }
         }
         if (streamCancelled) {
+          finalizePartial(streamedAnswer);
           refundGuestCharge();
           return;
         }
@@ -2669,10 +2724,8 @@ export default function TruAiPage() {
         }
         if (stopRequestedRef.current && activeIdRef.current === sessionId && abortRef.current === controller) {
           stopRequestedRef.current = false;
-          const stoppedMsg: Msg = { role: 'ai', text: 'Generation stopped.', isError: true, retryMeta };
-          const finalMsgs = [...nextMessages, stoppedMsg];
-          setMessages(finalMsgs);
-          messagesRef.current = finalMsgs;
+          finalizePartial(lastStreamText.current);
+          const finalMsgs = messagesRef.current;
           setStreamingIdx(null);
           persistSession(sessionId, text, finalMsgs, lastSlug, lastTopic);
         }
@@ -2740,11 +2793,9 @@ export default function TruAiPage() {
       if (err?.name === 'AbortError') {
         if (stopRequestedRef.current) {
           stopRequestedRef.current = false;
+          finalizePartial(lastStreamText.current);
           refundGuestCharge();
-          const stoppedMsg: Msg = { role: 'ai', text: 'Generation stopped.', isError: true, retryMeta };
-          const finalMsgs = [...nextMessages, stoppedMsg];
-          setMessages(finalMsgs);
-          messagesRef.current = finalMsgs;
+          const finalMsgs = messagesRef.current;
           setStreamingIdx(null);
           persistSession(sessionId, text, finalMsgs, lastSlug, lastTopic);
         }
@@ -2883,7 +2934,240 @@ export default function TruAiPage() {
     send(`${phrase} of ${college.name}`, { slug: college.slug, topic });
   }
 
+  function finalizePartial(text: string) {
+    const t = (text || '').trim();
+    if (!t) return;
+    const finalText = t + '\n\nIt will stop here.';
+    setMessages((prev) => {
+      const idx = prev.findIndex((m) => m.role === 'ai' && m.text === text);
+      const out =
+        idx >= 0
+          ? prev.map((m, i) => (i === idx ? { ...m, text: finalText, isError: false, retryMeta: undefined } : m))
+          : [...prev, { role: 'ai' as const, text: finalText }];
+      messagesRef.current = out;
+      return out;
+    });
+  }
+
+  function stopCurrent() {
+    stopRequestedRef.current = true;
+    abortRef.current?.abort();
+    sendingRef.current = false;
+    setLoading(false);
+  }
+
+  function getSpeechLang(): string {
+    try {
+      const l = (typeof navigator !== 'undefined' && navigator.language) || '';
+      if (l) return l;
+    } catch {
+      /* ignore */
+    }
+    return 'en-IN';
+  }
+
+  useEffect(() => {
+    voiceStatusRef.current = voiceStatus;
+  }, [voiceStatus]);
+
+  function cleanForSpeech(text: string): string {
+    let t = (text || '').replace(/```[\s\S]*?```/g, ' ');
+    t = t.replace(/`([^`]*)`/g, '$1');
+    t = t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+    t = t.replace(/^#{1,6}\s+/gm, '');
+    t = t.replace(/^[-_*]{3,}$/gm, ' ');
+    t = t.replace(/^\s*[-*+]\s+/gm, '');
+    t = t.replace(/^> ?/gm, '');
+    t = t.replace(/\|/g, ', ');
+    t = t.replace(/[*_~]{1,3}/g, '');
+    t = t.replace(/https?:\/\/\S+/g, ' ');
+    t = t.replace(/\s+/g, ' ').trim();
+    if (t.length > 900) {
+      const cutT = t.slice(0, 900);
+      const lastDot = Math.max(cutT.lastIndexOf('. '), cutT.lastIndexOf('? '), cutT.lastIndexOf('! '));
+      t = (lastDot > 200 ? cutT.slice(0, lastDot + 1) : cutT) + ' For the full details, please check the chat.';
+    }
+    return t;
+  }
+
+  function speakText(text: string, onDone?: () => void) {
+    try {
+      const sp = window.speechSynthesis;
+      if (!sp) {
+        onDone?.();
+        return;
+      }
+      sp.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = getSpeechLang();
+      try {
+        const vs = sp.getVoices();
+        const match = vs.find((v) => v.lang && v.lang.toLowerCase().startsWith(u.lang.toLowerCase().split('-')[0] || u.lang.toLowerCase()));
+        if (match) u.voice = match;
+      } catch {
+        /* ignore */
+      }
+      u.pitch = 1;
+      u.rate = 1;
+      u.onend = () => onDone?.();
+      u.onerror = () => onDone?.();
+      sp.speak(u);
+    } catch {
+      onDone?.();
+    }
+  }
+
+  function stopVoiceRec() {
+    try {
+      voiceRecRef.current?.stop?.();
+    } catch {
+      /* ignore */
+    }
+    voiceRecRef.current = null;
+  }
+
+  function startVoiceListen() {
+    const w = window as any;
+    const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!SR) {
+      setVoiceStatus('idle');
+      setVoiceTranscript("Voice input isn't supported in this browser.");
+      return;
+    }
+    if (voiceMutedRef.current) {
+      setVoiceStatus('idle');
+      return;
+    }
+    stopVoiceRec();
+    try {
+      const rec = new SR();
+      rec.lang = getSpeechLang();
+      rec.interimResults = true;
+      rec.continuous = true;
+      rec.maxAlternatives = 1;
+      let interim = '';
+      const baseCount = messagesRef.current.length;
+      voicePrevMsgCountRef.current = baseCount;
+      rec.onresult = (ev: any) => {
+        let finalText = '';
+        interim = '';
+        for (let i = ev.resultIndex || 0; i < ev.results.length; i += 1) {
+          const alt = ev.results[i]?.[0]?.transcript || '';
+          if (ev.results[i].isFinal) finalText += alt;
+          else interim += alt;
+        }
+        const shown = (finalText || interim).trim();
+        if (shown) setVoiceTranscript(shown);
+        if (finalText.trim()) {
+          const spoken = finalText.trim();
+          stopVoiceRec();
+          setVoiceTranscript(spoken);
+          setVoiceStatus('thinking');
+          setInput(spoken);
+          send(spoken);
+        }
+      };
+      rec.onerror = () => {};
+      rec.onend = () => {
+        if (!voiceActiveRef.current || voiceMutedRef.current) {
+          setVoiceStatus((cur) => (cur === 'listening' ? 'idle' : cur));
+          return;
+        }
+        if (voiceStatusRef.current === 'thinking') return;
+        try {
+          rec.start();
+        } catch {
+          /* ignore */
+        }
+      };
+      voiceRecRef.current = rec;
+      rec.start();
+      setVoiceStatus('listening');
+    } catch {
+      setVoiceStatus('idle');
+    }
+  }
+
+  function openVoiceMode() {
+    setVoiceOpen(true);
+    setVoiceTranscript('');
+    setVoiceStatus('idle');
+    voiceActiveRef.current = true;
+    voiceMutedRef.current = voiceMuted;
+    setTimeout(() => {
+      if (voiceActiveRef.current) startVoiceListen();
+    }, 60);
+  }
+
+  function closeVoiceMode() {
+    voiceActiveRef.current = false;
+    stopVoiceRec();
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {
+      /* ignore */
+    }
+    setVoiceOpen(false);
+    setVoiceStatus('idle');
+    setVoiceTranscript('');
+  }
+
+  function toggleVoiceMute() {
+    const next = !voiceMuted;
+    setVoiceMuted(next);
+    voiceMutedRef.current = next;
+    if (next) {
+      stopVoiceRec();
+      try {
+        window.speechSynthesis?.cancel();
+      } catch {
+        /* ignore */
+      }
+      setVoiceStatus('idle');
+    } else if (voiceActiveRef.current) {
+      setTimeout(() => {
+        if (voiceActiveRef.current) startVoiceListen();
+      }, 60);
+    }
+  }
+
+  useEffect(() => {
+    if (!voiceOpen) return;
+    if (!micSupported) {
+      setVoiceTranscript("Voice input isn't supported in this browser. Please type your question instead.");
+      setVoiceStatus('idle');
+      return;
+    }
+    if (voiceStatus === 'thinking' && !loading) {
+      const msgs = messagesRef.current;
+      if (
+        msgs.length > voicePrevMsgCountRef.current &&
+        msgs[msgs.length - 1]?.role === 'ai' &&
+        msgs[msgs.length - 1]?.text?.trim()
+      ) {
+        const answer = cleanForSpeech(msgs[msgs.length - 1].text);
+        if (answer) {
+          setVoiceStatus('speaking');
+          stopVoiceRec();
+          speakText(answer, () => {
+            if (voiceActiveRef.current && !voiceMutedRef.current) {
+              setTimeout(() => {
+                if (voiceActiveRef.current) startVoiceListen();
+              }, 300);
+            } else {
+              setVoiceStatus('idle');
+            }
+          });
+        } else {
+          setVoiceStatus('idle');
+        }
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, messages, voiceOpen]);
+
   function stopVoiceInput() {
+    micActiveRef.current = false;
     try {
       recRef.current?.stop?.();
     } catch {
@@ -2906,15 +3190,12 @@ export default function TruAiPage() {
       stopVoiceInput();
       return;
     }
+    micActiveRef.current = true;
     try {
       const rec = new SR();
-      rec.lang = (
-        typeof navigator !== 'undefined' &&
-        navigator.language &&
-        navigator.language.toLowerCase().startsWith('en')
-      ) ? navigator.language : 'en-IN';
+      rec.lang = getSpeechLang();
       rec.interimResults = true;
-      rec.continuous = false;
+      rec.continuous = true;
       rec.maxAlternatives = 1;
       micBaseInputRef.current = input.trim();
       rec.onresult = (ev: any) => {
@@ -2927,6 +3208,7 @@ export default function TruAiPage() {
         const base = micBaseInputRef.current;
         setInput(base ? `${base} ${transcript}` : transcript);
       };
+      rec.onstart = () => {};
       rec.onerror = (ev: any) => {
         const code = ev?.error || '';
         let msg = "Voice input isn't available right now. Please type your question.";
@@ -2942,10 +3224,16 @@ export default function TruAiPage() {
           msg = '';
         }
         if (msg) setMicError(msg);
-        setListening(false);
-        recRef.current = null;
       };
       rec.onend = () => {
+        if (micActiveRef.current) {
+          try {
+            rec.start();
+            return;
+          } catch {
+            /* fall through */
+          }
+        }
         setListening(false);
         recRef.current = null;
       };
@@ -2953,6 +3241,7 @@ export default function TruAiPage() {
       rec.start();
       setListening(true);
     } catch {
+      micActiveRef.current = false;
       setListening(false);
       recRef.current = null;
       setMicError("Voice input couldn't start. Please type your question instead.");
@@ -2984,6 +3273,232 @@ export default function TruAiPage() {
     send(ask.text, { slug: ask.slug, topic: ask.topic });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pendingAsk]);
+
+  function renderChatRow(sn: Session) {
+    const active = sn.id === activeId;
+    const renaming = renamingId === sn.id;
+    return (
+      <div
+        key={sn.id}
+        className={`tru-chat-row${active ? ' tru-chat-row-active' : ''}`}
+        onClick={() => {
+          if (renamingId === sn.id) return;
+          setMenuOpenId(null);
+          openSession(sn);
+        }}
+      >
+        {renaming ? (
+          <input
+            autoFocus
+            value={renameText}
+            onChange={(e) => setRenameText(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                renameSession(sn.id, renameText);
+                setRenamingId(null);
+              } else if (e.key === 'Escape') {
+                setRenamingId(null);
+              }
+            }}
+            onBlur={() => {
+              renameSession(sn.id, renameText);
+              setRenamingId(null);
+            }}
+            style={{ flex: 1, border: '1px solid #ead9c8', borderRadius: 7, padding: '4px 8px', fontSize: 13, color: '#070642', outline: 'none', background: '#fff', minWidth: 0 }}
+          />
+        ) : (
+          <span style={{ flex: 1, fontSize: 13.5, color: '#070642', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {sn.title}
+          </span>
+        )}
+        {renaming ? null : (
+          <button
+            type="button"
+            aria-label="Chat options"
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenuOpenId(menuOpenId === sn.id ? null : sn.id);
+            }}
+            style={{ border: 'none', background: 'transparent', color: '#64748b', cursor: 'pointer', padding: 3, display: 'flex', flexShrink: 0 }}
+          >
+            <MoreHorizontal size={16} />
+          </button>
+        )}
+        {menuOpenId === sn.id && !renaming ? (
+          <div className="tru-chat-menu" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => {
+                setRenamingId(sn.id);
+                setRenameText(sn.title);
+                setMenuOpenId(null);
+              }}
+            >
+              <Pencil size={14} /> Rename
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                setMenuOpenId(null);
+                deleteSession(sn.id, e);
+              }}
+              style={{ color: '#b91c1c' }}
+            >
+              <Trash2 size={14} /> Delete
+            </button>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  const sidebarInner = (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, padding: '12px 10px 10px', boxSizing: 'border-box', gap: 6 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '2px 6px 8px' }}>
+        <img src="/tru-ai-logo.webp" alt="TRU AI" style={{ width: 38, height: 38, objectFit: 'contain', borderRadius: 10, background: '#ffffff', border: '1px solid #ece4da', padding: 2, boxSizing: 'border-box' }} />
+        <span style={{ fontSize: 15, fontWeight: 800, color: '#070642' }}>TRU AI</span>
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          newChat();
+          setSidebarOpen(false);
+          setChatSearch('');
+        }}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 9,
+          background: 'linear-gradient(135deg, #070642, #6d1a6d)',
+          color: '#fff',
+          border: 'none',
+          borderRadius: 12,
+          padding: '11px 14px',
+          fontWeight: 700,
+          fontSize: 14,
+          cursor: 'pointer',
+          width: '100%',
+          textAlign: 'left',
+          boxSizing: 'border-box',
+        }}
+      >
+        <Plus size={17} /> New chat
+      </button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#ffffff', border: '1px solid #ead9c8', borderRadius: 10, padding: '7px 10px' }}>
+        <Search size={15} style={{ color: '#94a3b8', flexShrink: 0 }} />
+        <input
+          value={chatSearch}
+          onChange={(e) => setChatSearch(e.target.value)}
+          placeholder="Search chats"
+          style={{ border: 'none', outline: 'none', background: 'transparent', fontSize: 13.5, minWidth: 0, flex: 1, color: '#070642', fontFamily: 'inherit' }}
+        />
+        {chatSearch ? (
+          <button type="button" aria-label="Clear search" onClick={() => setChatSearch('')} style={{ border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer', display: 'flex', padding: 0 }}>
+            <X size={14} />
+          </button>
+        ) : null}
+      </div>
+      <div className="tru-hide-scrollbar" style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2 }}>
+        {searchResults ? (
+          searchResults.length === 0 ? (
+            <p style={{ fontSize: 13, color: '#94a3b8', margin: '8px 4px' }}>No chats found.</p>
+          ) : (
+            <>
+              <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.8, color: '#94a3b8', padding: '0 10px', margin: '2px 0 4px' }}>RESULTS</div>
+              {searchResults.map((sn) => renderChatRow(sn))}
+            </>
+          )
+        ) : recentSessions.length === 0 ? (
+          <p style={{ fontSize: 13, color: '#94a3b8', margin: '6px 4px' }}>No saved chats yet.</p>
+        ) : (
+          <>
+            <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.8, color: '#94a3b8', padding: '0 10px', margin: '2px 0 4px' }}>RECENT</div>
+            {recentSessions.map((sn) => renderChatRow(sn))}
+            {olderSessions.length > 0 ? (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setShowAllChats((v) => !v)}
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '7px 10px',
+                    borderRadius: 10,
+                    border: 'none',
+                    background: 'transparent',
+                    color: '#475569',
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span>All ({olderSessions.length})</span>
+                  <ChevronRight
+                    size={14}
+                    style={{ transform: showAllChats ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.15s ease' }}
+                  />
+                </button>
+                {showAllChats ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2 }}>
+                    {olderSessions.map((sn) => renderChatRow(sn))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </>
+        )}
+      </div>
+      <div style={{ borderTop: '1px solid #ece4da', paddingTop: 8, marginTop: 2 }}>
+        {user ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '6px 8px' }}>
+            <div style={{ width: 30, height: 30, borderRadius: 999, background: 'linear-gradient(135deg, #070642, #9a3197)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, flexShrink: 0 }}>
+              {userInitial}
+            </div>
+            <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: '#070642', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {user.name}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                void logout();
+              }}
+              title="Sign out"
+              aria-label="Sign out"
+              style={{ border: 'none', background: 'transparent', color: '#64748b', cursor: 'pointer', display: 'flex', padding: 4 }}
+            >
+              <LogOut size={16} />
+            </button>
+          </div>
+        ) : (
+          <Link
+            href="/login"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 8,
+              width: '100%',
+              border: '1px solid #ead9c8',
+              background: '#ffffff',
+              color: '#070642',
+              borderRadius: 10,
+              padding: '9px 10px',
+              fontSize: 13.5,
+              fontWeight: 700,
+              textDecoration: 'none',
+              boxSizing: 'border-box',
+              fontFamily: 'inherit',
+            }}
+          >
+            Sign in
+          </Link>
+        )}
+      </div>
+    </div>
+  );
 
   if (!hydrated || authLoading) {
     return (
@@ -3031,6 +3546,10 @@ export default function TruAiPage() {
         />
       ) : null}
       <div style={{ display: 'flex', alignItems: 'stretch', height: '100%', minHeight: 0 }}>
+        {/* ---- Sidebar (persistent on desktop) ---- */}
+        <aside className={`tru-sidebar${sidebarCollapsed ? ' tru-sidebar-collapsed' : ''}`}>
+          {sidebarInner}
+        </aside>
         {/* ---- Main column ---- */}
         <section
           ref={chatScrollRef}
@@ -3038,138 +3557,47 @@ export default function TruAiPage() {
           aria-label="Chat area"
           style={{ flex: 1, minWidth: 0, minHeight: 0, overflowY: 'auto', overscrollBehaviorY: 'contain', display: 'flex', flexDirection: 'column' }}
         >
-          {user && !authLoading ? (
-            <div
-              style={{
-                position: 'sticky',
-                top: 0,
-                zIndex: 30,
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: 8,
-                padding: '12px 16px 10px',
-                background: '#faf4ec',
+          <div
+            style={{
+              position: 'sticky',
+              top: 0,
+              zIndex: 30,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              padding: '10px 14px',
+              background: 'rgba(250,244,236,0.95)',
+              backdropFilter: 'blur(6px)',
+              WebkitBackdropFilter: 'blur(6px)',
+              borderBottom: '1px solid rgba(234,217,200,0.6)',
+            }}
+          >
+            <button
+              type="button"
+              aria-label="Toggle sidebar"
+              onClick={() => {
+                if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+                  setSidebarCollapsed((v) => !v);
+                } else {
+                  setSidebarOpen(true);
+                }
               }}
+              style={{ border: 'none', background: 'transparent', color: '#070642', cursor: 'pointer', padding: 5, display: 'flex', borderRadius: 8 }}
             >
-              <button
-                type="button"
-                onClick={() => setMobileHistoryOpen(true)}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  background: '#fff',
-                  color: '#070642',
-                  border: '1px solid #ead9c8',
-                  borderRadius: 999,
-                  padding: '8px 14px',
-                  fontWeight: 700,
-                  fontSize: 13,
-                  cursor: 'pointer',
-                }}
-              >
-                <Menu size={15} /> History
-              </button>
-              <button
-                type="button"
-                onClick={newChat}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  background: 'linear-gradient(135deg, #070642, #6d1a6d)',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: 999,
-                  padding: '8px 15px',
-                  fontWeight: 700,
-                  fontSize: 13,
-                  cursor: 'pointer',
-                }}
-              >
-                <Plus size={15} /> New Chat
-              </button>
-            </div>
-          ) : null}
+              <PanelLeft size={18} />
+            </button>
+            <span style={{ fontSize: 14.5, fontWeight: 700, color: '#070642', letterSpacing: 0.2 }}>TRU AI</span>
+          </div>
           <div
             className="mx-auto px-4 sm:px-6"
             style={{ width: '100%', maxWidth: 1280, flex: '1 0 auto', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', paddingTop: 12, paddingBottom: 10 }}
           >
-            {!authLoading ? (
-              isGuest ? (
-                <div
-                  style={{
-                    alignSelf: 'center',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    background: '#fff7ed',
-                    border: '1px solid #fed7aa',
-                    color: '#9a3412',
-                    borderRadius: 999,
-                    padding: '8px 16px',
-                    fontSize: 13,
-                    flexWrap: 'wrap',
-                    justifyContent: 'center',
-                    textAlign: 'center',
-                  }}
-                >
-                  <AlertTriangle size={15} />
-                  <span>Guest mode — Sign in to save your chat history &amp; compare colleges.</span>
-                  <Link href="/login" style={{ color: '#9a3197', fontWeight: 800, textDecoration: 'none' }}>
-                    Sign In →
-                  </Link>
-                </div>
-              ) : (
-                <div
-                  style={{
-                    alignSelf: 'center',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 7,
-                    background: '#fff',
-                    border: '1px solid #ead9c8',
-                    color: '#64748b',
-                    borderRadius: 999,
-                    padding: '7px 15px',
-                    fontSize: 12.5,
-                    fontWeight: 600,
-                  }}
-                >
-                  <BadgeCheck size={15} style={{ color: '#9a3197' }} /> Explore {totalColleges > 0 ? totalColleges.toLocaleString() : '1,428'} universities
-                </div>
-              )
-            ) : (
-              <div style={{ height: 36 }} />
-            )}
 
-            {isGuest && !limitReached ? (
-              <div
-                style={{
-                  alignSelf: 'center',
-                  marginTop: 10,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  background: '#fff',
-                  border: '1px solid #ead9c8',
-                  color: '#64748b',
-                  borderRadius: 999,
-                  padding: '6px 14px',
-                  fontSize: 12.5,
-                  fontWeight: 600,
-                }}
-              >
-                <Sparkles size={13} style={{ color: '#9a3197' }} />
-                {remaining} free chat{remaining === 1 ? '' : 's'} left today
-              </div>
-            ) : null}
 
-            {user && !authLoading && mobileHistoryOpen ? (
+            {sidebarOpen ? (
               <div
                 className="tru-popup-backdrop"
-                onClick={() => setMobileHistoryOpen(false)}
+                onClick={() => setSidebarOpen(false)}
                 style={{
                   position: 'fixed',
                   inset: 0,
@@ -3186,156 +3614,12 @@ export default function TruAiPage() {
                     width: 'min(300px, 84vw)',
                     height: '100%',
                     background: '#fffdf9',
-                    padding: '18px 14px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: 14,
                     boxShadow: '0 20px 60px rgba(7,6,66,0.28)',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: 15, fontWeight: 800, color: '#070642' }}>Chat History</span>
-                    <button
-                      type="button"
-                      aria-label="Close history"
-                      onClick={() => setMobileHistoryOpen(false)}
-                      style={{ border: 'none', background: 'transparent', color: '#64748b', cursor: 'pointer', padding: 4 }}
-                    >
-                      <X size={18} />
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={newChat}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: 8,
-                      background: 'linear-gradient(135deg, #070642, #6d1a6d)',
-                      color: '#fff',
-                      border: 'none',
-                      borderRadius: 12,
-                      padding: '11px 16px',
-                      fontWeight: 700,
-                      fontSize: 14,
-                      cursor: 'pointer',
-                      width: '100%',
-                    }}
-                  >
-                    <Plus size={17} /> New Chat
-                  </button>
-                  <div className="tru-hide-scrollbar" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    {recentSessions.length === 0 ? (
-                      <p style={{ fontSize: 13, color: '#94a3b8', margin: '6px 2px' }}>
-                        No saved chats yet.
-                      </p>
-                    ) : (
-                      <>
-                        <div>
-                          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.8, color: '#94a3b8', padding: '0 6px', marginBottom: 6 }}>
-                            RECENT
-                          </div>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            {recentSessions.map((s) => (
-                              <div
-                                key={s.id}
-                                onClick={() => openSession(s)}
-                                style={{
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: 6,
-                                  padding: '9px 10px',
-                                  borderRadius: 10,
-                                  cursor: 'pointer',
-                                  background: s.id === activeId ? '#fef1fb' : 'transparent',
-                                  border: s.id === activeId ? '1px solid rgba(154,49,151,0.25)' : '1px solid transparent',
-                                }}
-                              >
-                                <span style={{ flex: 1, fontSize: 13.5, color: '#1e293b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                  {s.title}
-                                </span>
-                                <button
-                                  type="button"
-                                  aria-label="Delete chat"
-                                  onClick={(e) => deleteSession(s.id, e)}
-                                  style={{ border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer', padding: 2, display: 'flex' }}
-                                >
-                                  <X size={14} />
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {olderSessions.length > 0 ? (
-                          <div>
-                            <button
-                              type="button"
-                              onClick={() => setShowAllChats((v) => !v)}
-                              style={{
-                                width: '100%',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                padding: '8px 8px',
-                                borderRadius: 10,
-                                border: 'none',
-                                background: 'transparent',
-                                color: '#475569',
-                                fontSize: 13,
-                                fontWeight: 700,
-                                cursor: 'pointer',
-                              }}
-                            >
-                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                                All ({olderSessions.length})
-                                <ChevronRight
-                                  size={15}
-                                  style={{
-                                    transform: showAllChats ? 'rotate(90deg)' : 'rotate(0deg)',
-                                    transition: 'transform 0.15s ease',
-                                  }}
-                                />
-                              </span>
-                            </button>
-                            {showAllChats ? (
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 4 }}>
-                                {olderSessions.map((s) => (
-                                  <div
-                                    key={s.id}
-                                    onClick={() => openSession(s)}
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      gap: 6,
-                                      padding: '9px 10px',
-                                      borderRadius: 10,
-                                      cursor: 'pointer',
-                                      background: s.id === activeId ? '#fef1fb' : 'transparent',
-                                      border: s.id === activeId ? '1px solid rgba(154,49,151,0.25)' : '1px solid transparent',
-                                    }}
-                                  >
-                                    <span style={{ flex: 1, fontSize: 13.5, color: '#1e293b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                      {s.title}
-                                    </span>
-                                    <button
-                                      type="button"
-                                      aria-label="Delete chat"
-                                      onClick={(e) => deleteSession(s.id, e)}
-                                      style={{ border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer', padding: 2, display: 'flex' }}
-                                    >
-                                      <X size={14} />
-                                    </button>
-                                  </div>
-                                ))}
-                              </div>
-                            ) : null}
-                          </div>
-                        ) : null}
-                      </>
-                    )}
-                  </div>
+                  {sidebarInner}
                 </aside>
               </div>
             ) : null}
@@ -3344,91 +3628,85 @@ export default function TruAiPage() {
               style={{ flex: '1 0 auto', display: 'flex', flexDirection: 'column' }}
             >
               {!hasConversation ? (
-                <div style={{ textAlign: 'center', paddingTop: 18, paddingBottom: 8 }}>
-                  <div
+                <div style={{ textAlign: 'center', paddingTop: 56, paddingBottom: 8 }}>
+                  <h1
                     style={{
-                      width: 52,
-                      height: 52,
-                      margin: '0 auto',
-                      borderRadius: 14,
-                      background: '#ffffff',
-                      border: '1px solid #ece4da',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      overflow: 'hidden',
-                      boxShadow: '0 4px 14px rgba(7,6,66,0.08)',
+                      fontSize: 'clamp(24px, 4vw, 34px)',
+                      fontWeight: 700,
+                      color: '#070642',
+                      margin: '0 0 26px',
+                      letterSpacing: -0.3,
                     }}
                   >
-                    <img
-                      src="/tru-ai-logo.webp"
-                      alt="TRU AI"
-                      style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 3 }}
-                    />
-                  </div>
-                  <h1 style={{ fontSize: 22, fontWeight: 800, color: '#070642', margin: '10px 0 4px' }}>TRU AI</h1>
-                  <p style={{ fontSize: 13.5, color: '#64748b', maxWidth: 480, margin: '0 auto', lineHeight: 1.45 }}>
-                    Ask about scholarships, fees, placements, rankings or admissions from verified university data.
-                  </p>
+                    {user
+                      ? `Hi ${(user.name || '').trim().split(' ')[0] || 'there'}, what's on your mind this ${
+                          new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'
+                        }?`
+                      : `What's on your mind this ${
+                          new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'
+                        }?`}
+                  </h1>
 
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                      gap: 10,
-                      marginTop: 18,
-                      textAlign: 'left',
-                    }}
-                  >
-                    {TOPIC_CARDS.map((card) => (
-                      <button
-                        key={card.title}
-                        type="button"
-                        disabled={loading}
-                        onClick={() => (limitReached ? setShowLoginModal(true) : send(card.query))}
+                  {user ? (
+                    <>
+                      <div
                         style={{
-                          background: '#fff',
-                          border: '1px solid #e2e8f0',
-                          borderRadius: 13,
-                          padding: '12px 14px',
+                          display: 'grid',
+                          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                          gap: 10,
                           textAlign: 'left',
-                          cursor: loading ? 'default' : 'pointer',
-                          boxShadow: '0 1px 6px rgba(7,6,66,0.03)',
                         }}
                       >
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 800, color: '#070642' }}>
-                          <card.icon size={16} style={{ color: '#9a3197' }} /> {card.title}
-                        </span>
-                        <span style={{ display: 'block', marginTop: 4, fontSize: 12, color: '#64748b', lineHeight: 1.4 }}>
-                          {card.desc}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 14 }}>
-                    {SUGGESTIONS.map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => (limitReached ? setShowLoginModal(true) : send(s))}
-                        disabled={loading}
-                        style={{
-                          border: '1px solid rgba(154,49,151,0.32)',
-                          background: '#fff',
-                          color: '#9a3197',
-                          borderRadius: 999,
-                          padding: '5px 11px',
-                          fontSize: 12,
-                          fontWeight: 600,
-                          cursor: loading ? 'default' : 'pointer',
-                          opacity: loading ? 0.6 : 1,
-                        }}
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
+                        {TOPIC_CARDS.map((card) => (
+                          <button
+                            key={card.title}
+                            type="button"
+                            disabled={loading}
+                            onClick={() => (limitReached ? setShowLoginModal(true) : send(card.query))}
+                            style={{
+                              background: '#fff',
+                              border: '1px solid #ead9c8',
+                              borderRadius: 13,
+                              padding: '12px 14px',
+                              textAlign: 'left',
+                              cursor: loading ? 'default' : 'pointer',
+                              boxShadow: '0 1px 6px rgba(7,6,66,0.03)',
+                            }}
+                          >
+                            <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 800, color: '#070642' }}>
+                              <card.icon size={16} style={{ color: '#9a3197' }} /> {card.title}
+                            </span>
+                            <span style={{ display: 'block', marginTop: 4, fontSize: 12, color: '#64748b', lineHeight: 1.4 }}>
+                              {card.desc}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 14 }}>
+                        {SUGGESTIONS.map((s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => (limitReached ? setShowLoginModal(true) : send(s))}
+                            disabled={loading}
+                            style={{
+                              border: '1px solid rgba(154,49,151,0.32)',
+                              background: '#fff',
+                              color: '#9a3197',
+                              borderRadius: 999,
+                              padding: '5px 11px',
+                              fontSize: 12,
+                              fontWeight: 600,
+                              cursor: loading ? 'default' : 'pointer',
+                              opacity: loading ? 0.6 : 1,
+                            }}
+                          >
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  ) : null}
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20, paddingTop: 22 }}>
@@ -3522,57 +3800,10 @@ export default function TruAiPage() {
                             ))}
                           </div>
                         ) : null}
-                        <button
-                          type="button"
-                          aria-label="Stop generating response"
-                          onClick={() => {
-                            stopRequestedRef.current = true;
-                            abortRef.current?.abort();
-                            sendingRef.current = false;
-                            setLoading(false);
-                          }}
-                          style={{
-                            marginTop: 4,
-                            padding: '5px 12px',
-                            borderRadius: 999,
-                            border: '1px solid #cbd5e1',
-                            background: '#fff',
-                            color: '#334155',
-                            fontSize: 12,
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                          }}
-                        >
-                          Stop generating
-                        </button>
                       </div>
                     </div>
-                  ) : loading ? (
-                    <div style={{ display: 'flex', justifyContent: 'center', padding: '4px 0 8px' }}>
-                      <button
-                        type="button"
-                        aria-label="Stop generating response"
-                        onClick={() => {
-                          stopRequestedRef.current = true;
-                          abortRef.current?.abort();
-                          sendingRef.current = false;
-                          setLoading(false);
-                        }}
-                        style={{
-                          padding: '5px 12px',
-                          borderRadius: 999,
-                          border: '1px solid #cbd5e1',
-                          background: '#fff',
-                          color: '#334155',
-                          fontSize: 12,
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        Stop generating
-                      </button>
-                    </div>
                   ) : null}
+
                   {showJumpBottom && hasConversation ? (
                     <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
                       <button
@@ -3640,20 +3871,26 @@ export default function TruAiPage() {
                     setShowLoginModal(true);
                     return;
                   }
+                  if (loading) {
+                    stopCurrent();
+                    return;
+                  }
                   send(input);
                 }}
                 style={{
                   display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
+                  alignItems: 'flex-end',
+                  gap: 6,
                   background: '#fff',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: 999,
-                  padding: '6px 6px 6px 20px',
+                  border: '1px solid #ead9c8',
+                  borderRadius: 26,
+                  padding: '8px 8px 8px 18px',
                   boxShadow: '0 8px 28px rgba(7,6,66,0.10)',
                 }}
               >
-                <input
+                <textarea
+                  ref={textareaRef}
+                  rows={1}
                   value={input}
                   readOnly={limitReached}
                   onClick={() => {
@@ -3668,6 +3905,26 @@ export default function TruAiPage() {
                       return;
                     }
                     setInput(e.target.value);
+                    const el = textareaRef.current;
+                    if (el) {
+                      el.style.height = 'auto';
+                      el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (
+                      e.key === 'Enter' &&
+                      !e.shiftKey &&
+                      !(e.nativeEvent as any)?.isComposing
+                    ) {
+                      e.preventDefault();
+                      if (loading) return;
+                      if (limitReached) {
+                        setShowLoginModal(true);
+                        return;
+                      }
+                      send(input);
+                    }
                   }}
                   placeholder={
                     limitReached ? 'Login to continue chatting…' : 'Ask about any university… e.g., fees of University of Melbourne'
@@ -3676,56 +3933,91 @@ export default function TruAiPage() {
                     flex: 1,
                     border: 'none',
                     outline: 'none',
-                    fontSize: 14.5,
+                    fontSize: 15,
                     background: 'transparent',
                     minWidth: 0,
+                    resize: 'none',
+                    maxHeight: 160,
+                    lineHeight: 1.5,
+                    padding: '7px 0',
                     color: '#1e293b',
+                    overflowY: 'auto',
+                    fontFamily: 'inherit',
                   }}
                 />
-                {micSupported ? (
-                  <button
-                    type="button"
-                    onClick={toggleMic}
-                    aria-label={listening ? 'Stop voice input' : 'Start voice input'}
-                    aria-pressed={listening}
-                    title={listening ? 'Listening… tap to stop' : 'Voice input'}
-                    style={{
-                      border: 'none',
-                      background: listening ? '#fee2e2' : 'transparent',
-                      color: listening ? '#dc2626' : '#64748b',
-                      borderRadius: 999,
-                      width: 38,
-                      height: 38,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Mic size={18} />
-                  </button>
-                ) : null}
                 <button
-                  type="submit"
-                  disabled={loading || !input.trim() || limitReached}
+                  type="button"
+                  onClick={openVoiceMode}
+                  aria-label="Start live voice chat"
+                  title="Live voice chat"
                   style={{
-                    borderRadius: 999,
                     border: 'none',
-                    background: 'linear-gradient(135deg, #9a3197, #6d1a6d)',
-                    color: '#fff',
-                    padding: '11px 22px',
-                    fontWeight: 800,
-                    fontSize: 14,
-                    display: 'inline-flex',
+                    background: 'transparent',
+                    color: '#64748b',
+                    borderRadius: 999,
+                    width: 38,
+                    height: 38,
+                    display: 'flex',
                     alignItems: 'center',
-                    gap: 7,
-                    cursor: loading || !input.trim() || limitReached ? 'default' : 'pointer',
-                    opacity: loading || !input.trim() || limitReached ? 0.65 : 1,
+                    justifyContent: 'center',
+                    cursor: 'pointer',
                     flexShrink: 0,
                   }}
                 >
-                  <Send size={16} /> Ask
+                  <Volume2 size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleMic}
+                  aria-label={listening ? 'Stop voice input' : 'Start voice input'}
+                  aria-pressed={listening}
+                  title={listening ? 'Listening… tap to stop' : 'Voice input'}
+                  style={{
+                    border: 'none',
+                    background: listening ? '#fee2e2' : 'transparent',
+                    color: listening ? '#dc2626' : '#64748b',
+                    borderRadius: 999,
+                    width: 38,
+                    height: 38,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    flexShrink: 0,
+                  }}
+                >
+                  <Mic size={18} />
+                </button>
+                <button
+                  type={loading ? 'button' : 'submit'}
+                  onClick={loading ? stopCurrent : undefined}
+                  disabled={loading ? false : !input.trim() || limitReached}
+                  aria-label={loading ? 'Stop generating' : 'Send message'}
+                  title={loading ? 'Stop generating' : 'Send'}
+                  style={{
+                    borderRadius: 999,
+                    border: 'none',
+                    background: loading ? '#070642' : 'linear-gradient(135deg, #9a3197, #6d1a6d)',
+                    color: '#fff',
+                    width: 40,
+                    height: 40,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: loading ? 'pointer' : !input.trim() || limitReached ? 'default' : 'pointer',
+                    opacity: loading ? 1 : !input.trim() || limitReached ? 0.55 : 1,
+                    flexShrink: 0,
+                    transition: 'opacity 0.15s ease, background 0.15s ease',
+                  }}
+                >
+                  {loading ? (
+                    <span
+                      aria-hidden="true"
+                      style={{ width: 11, height: 11, borderRadius: 3, background: '#fff', display: 'block' }}
+                    />
+                  ) : (
+                    <Send size={17} style={{ transform: 'translateY(-1px)' }} />
+                  )}
                 </button>
               </form>
               <p style={{ margin: '10px 6px 0', fontSize: 12, color: '#94a3b8', lineHeight: 1.6, textAlign: 'center' }}>
@@ -3735,6 +4027,113 @@ export default function TruAiPage() {
           </div>
         </section>
       </div>
+      {voiceOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Live voice chat"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 80,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px 18px',
+            background: 'rgba(250,244,236,0.96)',
+            backdropFilter: 'blur(6px)',
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Close voice chat"
+            onClick={closeVoiceMode}
+            style={{
+              position: 'absolute',
+              top: 16,
+              right: 16,
+              width: 40,
+              height: 40,
+              borderRadius: 999,
+              border: '1px solid #ead9c8',
+              background: '#fff',
+              color: '#070642',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+            }}
+          >
+            <X size={18} />
+          </button>
+          <div
+            className={
+              voiceStatus === 'listening' || voiceStatus === 'speaking'
+                ? 'tru-voice-orb tru-voice-orb-active'
+                : 'tru-voice-orb'
+            }
+            style={{
+              width: 128,
+              height: 128,
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #070642, #9a3197)',
+              color: '#fff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 18px 50px rgba(154,49,151,0.35)',
+              marginBottom: 22,
+            }}
+          >
+            {voiceStatus === 'thinking' ? (
+              <Loader2 size={40} className="animate-spin" />
+            ) : voiceMuted ? (
+              <MicOff size={40} />
+            ) : (
+              <Mic size={40} />
+            )}
+          </div>
+          <div style={{ fontSize: 18, fontWeight: 800, color: '#070642', marginBottom: 8, textAlign: 'center' }}>
+            {voiceMuted
+              ? 'Voice chat paused'
+              : voiceStatus === 'listening'
+              ? 'Listening…'
+              : voiceStatus === 'thinking'
+              ? 'TRU AI is thinking…'
+              : voiceStatus === 'speaking'
+              ? 'TRU AI is speaking…'
+              : 'Live voice chat'}
+          </div>
+          <p style={{ fontSize: 13.5, color: '#64748b', maxWidth: 420, textAlign: 'center', lineHeight: 1.5, margin: '0 0 16px' }}>
+            Speak in any language — TRU AI will answer by voice automatically.
+          </p>
+          <div style={{ minHeight: 24, maxWidth: 460, textAlign: 'center', fontSize: 15, fontWeight: 600, color: '#1e293b', marginBottom: 20 }}>
+            {voiceTranscript ? `“${voiceTranscript}”` : ''}
+          </div>
+          <button
+            type="button"
+            onClick={toggleVoiceMute}
+            aria-pressed={voiceMuted}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '12px 22px',
+              borderRadius: 999,
+              border: 'none',
+              background: voiceMuted ? '#9a3197' : '#070642',
+              color: '#fff',
+              fontSize: 14.5,
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            {voiceMuted ? <Mic size={17} /> : <MicOff size={17} />}
+            {voiceMuted ? 'Unmute mic' : 'Mute mic'}
+          </button>
+        </div>
+      ) : null}
       {showLoginModal && !user ? (
         <div
           role="dialog"
