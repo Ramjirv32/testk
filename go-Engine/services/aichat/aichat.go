@@ -509,6 +509,9 @@ func semanticSuggestions(ctx context.Context, message string) []CollegeRef {
 			ids = append(ids, h.CollegeID)
 		}
 	}
+	if config.CollegeCollection == nil {
+		return nil
+	}
 	cur, err := config.CollegeCollection.Find(ctx, bson.M{"_id": bson.M{"$in": ids}},
 		options.Find().SetProjection(candidateProjection))
 	if err != nil {
@@ -777,16 +780,16 @@ func fallbackAnswer(college CollegeRef, topic string, facts []string) string {
 	if college.Country != "" {
 		head += fmt.Sprintf(" (%s)", college.Country)
 	}
-	head += ":"
 	if len(facts) == 0 {
-		return head
+		return fmt.Sprintf("Details for %s of %s are currently limited. Check the available cards or tables below.", label, college.Name)
 	}
+	head += ":"
 	max := len(facts)
 	limit := 12
 	if topic == "overview" {
 		limit = 28
 	} else if topic == "fees" {
-		limit = max
+		limit = 16
 	}
 	if max > limit {
 		max = limit
@@ -836,7 +839,7 @@ func topAnswer(ctx context.Context, message string) Response {
 
 	wantQS := strings.Contains(strings.ToLower(message), "qs")
 	var docs []map[string]interface{}
-	if wantQS {
+	if wantQS && config.CollegeCollection != nil {
 		cur, err := config.CollegeCollection.Find(ctx,
 			bson.M{"qs_rank_order": bson.M{"$gt": 0}},
 			options.Find().SetProjection(bson.M{"college_name": 1, "country": 1, "slug": 1, "qs_rank_order": 1}).
@@ -1141,6 +1144,18 @@ func answerLegacyWithFilters(ctx context.Context, req Request, overrideCollegeQu
 				matched = &m
 				matchedBy = "context"
 			}
+		} else {
+			slugRanked := matchColleges(ctx, strings.ReplaceAll(req.CollegeSlug, "-", " "))
+			sugs := suggestionRefs(slugRanked, 12, 5)
+			if len(sugs) == 0 && len(ranked) > 0 {
+				sugs = suggestionRefs(ranked, 12, 5)
+			}
+			return Response{
+				Answer:      fmt.Sprintf("I couldn't find a college profile for “%s” in our catalog.", strings.TrimSpace(req.CollegeSlug)),
+				Topic:       topic,
+				NotFound:    true,
+				Suggestions: sugs,
+			}, nil
 		}
 	}
 
@@ -1401,12 +1416,13 @@ func answerLegacyWithFilters(ctx context.Context, req Request, overrideCollegeQu
 
 	factsText := strings.Join(facts, "\n")
 	var answer string
-	if req.SkipLLM {
-		answer = fallbackAnswer(college, topic, facts)
-	} else if topic == "programs" && hasProgramTables(blocks) {
+	skipCache := req.SkipLLM
+	if topic == "programs" && hasProgramTables(blocks) {
 		// Course catalogues are exact structured data: answer deterministically from
 		// real table row counts (no LLM dump/hallucination, no raw scraped notes).
 		answer = programsSummaryAnswer(college, blocks)
+	} else if req.SkipLLM {
+		answer = fallbackAnswer(college, topic, facts)
 	} else {
 		var llmErr error
 		answer, llmErr = llmAnswer(ctx, req.History, message, topic, college.Name, factsText, req.OnDelta)
@@ -1414,6 +1430,7 @@ func answerLegacyWithFilters(ctx context.Context, req Request, overrideCollegeQu
 		if llmErr != nil {
 			log.Printf(" ai-chat llm fallback: %v", llmErr)
 			answer = fallbackAnswer(college, topic, facts)
+			skipCache = true
 		}
 	}
 	resp := Response{
@@ -1423,8 +1440,9 @@ func answerLegacyWithFilters(ctx context.Context, req Request, overrideCollegeQu
 		Topic:     topic,
 		Blocks:    blocks,
 		Sources:   sources,
+		SkipCache: skipCache,
 	}
-	if sectionKey != "" {
+	if sectionKey != "" && !skipCache {
 		SanitizeResponse(&resp)
 		redisSetJSON(ctx, sectionKey, resp, aiSectionCacheTTL)
 	}

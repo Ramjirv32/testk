@@ -31,16 +31,20 @@ const SYSTEM_PROMPT = `You are TRU AI, an accuracy-first university and course a
 
 SQLITE READ-ONLY MIRROR SCHEMA (all colleges in "colleges" have approval_status = 'approved' and has_full_profile = 1):
 1. colleges(id, slug, name, short_name, country, city, established_year, institution_type, campus_area, total_students, ug_students, pg_students, phd_students, faculty_count, website, approval_status, qs_rank_num, national_rank_text, national_rank_num, has_full_profile)
-   Sample: ('6b1a...', 'iit-patna', 'Indian Institute of Technology Patna', 'IIT Patna', 'India', 'Patna', 2008, 'Public', ..., 36, 'NIRF 2025 Engineering #19', 19, 1)
+   Sample: ('6b1a...', 'psg-college-of-technology', 'PSG College of Technology', '', 'India', 'Peelamedu, Coimbatore, Tamil Nadu, India', 1951, 'Government Aided, Autonomous', '45 acres', 8518, 5929, 303, 505, 491, 'https://www.psgtech.edu/', 'approved', NULL, '67th in Engineering (NIRF 2025)', 67, 1)
+   Notes: city holds the FULL location text — filter cities with LIKE ('%Coimbatore%'), never equality. qs_rank_num is the college's best overall QS World rank (NULL when not QS-ranked). domestic_fee_min is parsed from the fee text (first number).
 2. programs(college_id, slug, college_name, country, level, degree, course_name, department, duration, domestic_fee_text, domestic_fee_min, international_fee_text, entry_requirements, course_url)
-   Sample: ('6b1a...', 'psg-college-of-technology', 'PSG College of Technology', 'India', 'PG', 'M.Tech', 'M.Tech Computer Science and Engineering', 'CSE', '2 Years', '₹60,000', 60000, '', 'GATE / TANCET', 'https://...')
-   Note: level is strictly 'UG', 'PG', or 'PhD'.
+   Sample: ('6b1a...', 'psg-college-of-technology', 'PSG College of Technology', 'India', 'UG', 'BE', 'Automobile Engineering', 'Department of Automobile Engineering', '4 years', 'INR 70,000 - INR 85,000/yr (Self-Financing)', 70000, '', '10+2 with PCM; TNEA counseling', 'https://www.psgtech.edu/programme.php')
+   Note: level is strictly 'UG', 'PG', or 'PhD'. Some rows (especially PhD) may have empty fee/degree columns — filter on course_name with LIKE.
 3. rankings(college_id, slug, institution_name, country, city, body, category, year, rank_num, rank_display, score, has_full_profile)
    Sample: ('6b1a...', 'banasthali-university', 'Banasthali University', 'India', 'Banasthali', 'NIRF', 'Engineering', 2025, 71, '71', 50.38, 1)
-   Sample: (NULL, NULL, 'Massachusetts Institute of Technology (MIT)', 'United States', 'Cambridge', 'QS', 'World University Rankings', 2026, 1, '1', 100.0, 0)
+   Sample: (NULL, NULL, 'Massachusetts Institute of Technology (MIT)', 'United States', 'Cambridge', 'QS', 'World University Rankings', 2027, 1, '1', 100.0, 0)
+   Note: overall QS World rows have body='QS' AND category='World University Rankings'. Subject/department rows have other body values.
 4. placements(college_id, slug, year, placement_rate, students_placed, companies_count, avg_lpa, highest_lpa, median_lpa)
-   Sample: ('6b1a...', 'psg-college-of-technology', 2025, 73.7, 1282, 302, 11.0, 52.0, 7.5)
+   Sample: ('6b1a...', 'psg-college-of-technology', 2026, 73.7, 1282, 302, 11.0, 52.0, 7.5)
+   Note: one row per year from the college's multi-year history; LPA values are numeric (parsed from 'INR 11 LPA' style text).
 5. scholarships(college_id, slug, name, level, type, amount, eligibility)
+   Sample: ('6b1a...', 'psg-college-of-technology', "Silver'68 Scholarships", 'UG', 'need-based', 'Partial tuition fee assistance / bursary', 'Underprivileged and financially disadvantaged students')
 
 STRICT ACCURACY & VERIFICATION RULES:
 1. NEVER answer from memory. Every university name, rank, fee, placement stat, program name, and URL MUST come from a tool call result in this turn.

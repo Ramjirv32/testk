@@ -38,10 +38,12 @@ type TruAiChartBlockProps = {
  */
 export default function TruAiChartBlock({ block, heading }: TruAiChartBlockProps) {
   if (block.type === 'bar_chart' || block.type === 'line_chart') {
-    const series = (block.series || []).filter((s) => s && s.key);
-    if (!block.data?.length || !series.length) return null;
+    const rawSeries = Array.isArray(block.series) ? block.series : [];
+    const rawData = Array.isArray(block.data) ? block.data : [];
+    const series = rawSeries.filter((s) => s && s.key);
+    if (!rawData.length || !series.length) return null;
     const xKey = block.xKey || 'label';
-    const safeData = block.data.map((row) => {
+    const safeData = rawData.map((row) => {
       const next: Record<string, any> = { [xKey]: row?.[xKey] ?? '' };
       for (const s of series) {
         const raw = row?.[s.key];
@@ -101,7 +103,7 @@ export default function TruAiChartBlock({ block, heading }: TruAiChartBlockProps
   }
 
   if (block.type === 'pie_chart') {
-    const validPie = (block.pie || [])
+    const validPie = (Array.isArray(block.pie) ? block.pie : [])
       .filter((d) => d && Number.isFinite(Number(d.value)) && Number(d.value) > 0)
       .map((d) => ({ name: String(d.name ?? ''), value: Number(d.value) }));
     if (!validPie.length) return null;

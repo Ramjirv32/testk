@@ -75,6 +75,9 @@ func normalizedAnswerKey(ctx context.Context, req Request) (string, bool) {
 }
 
 func normalizedAnswerKeyForUser(ctx context.Context, req Request, userID string) (string, bool) {
+	if req.SkipLLM {
+		return "", false
+	}
 	nonEmptyHist := 0
 	for _, h := range req.History {
 		if strings.TrimSpace(h.Content) != "" {

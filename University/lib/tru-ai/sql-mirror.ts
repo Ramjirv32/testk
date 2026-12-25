@@ -25,10 +25,12 @@ function str(v: unknown): string {
 function num(v: unknown): number | null {
   if (typeof v === 'number' && Number.isFinite(v)) return v;
   if (typeof v === 'string') {
+    // Extract the first numeric value so strings like "INR 11 LPA", "Rs. 9.2 LPA",
+    // "₹55,000–₹60,000", "801+", "11.0–22.0", "=526", "73.7%" all parse correctly.
     const cleaned = v.replace(/[,%₹$]/g, '').trim();
     if (!cleaned) return null;
-    const n = Number(cleaned);
-    return Number.isFinite(n) ? n : null;
+    const m = cleaned.match(/\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : null;
   }
   return null;
 }
@@ -222,13 +224,67 @@ export async function refreshMirror(): Promise<DatabaseSync> {
               ug_programs: 1,
               pg_programs: 1,
               phd_programs: 1,
+              ug_courses_detail: 1,
+              pg_courses_detail: 1,
+              phd_courses_detail: 1,
               placements: 1,
               scholarships: 1,
               scholarships_all: 1,
+              scholarships_detail: 1,
+              faculty_staff_detail: 1,
             },
           },
         )
         .toArray();
+
+      // Pre-build name|country -> {id, slug} map (QS rank matching happens
+      // before the college insert loop below).
+      for (const doc of collegeDocs) {
+        const id = String(doc._id);
+        const slug = str(doc.slug || doc.college_slug || id);
+        const name = str(doc.college_name || doc.name || slug);
+        const country = str(doc.country);
+        slugByNameCountry.set(`${name.toLowerCase()}|${country.toLowerCase()}`, { id, slug });
+      }
+
+      // Fetch QS rankings up-front so we can resolve each college's best
+      // overall QS World rank (college_details has no qs_rank_order field).
+      const qsDocs = await db
+        .collection('qs_rankings')
+        .find(
+          { published: { $ne: false } },
+          {
+            projection: {
+              _id: 0,
+              institution_name: 1,
+              name: 1,
+              country: 1,
+              city: 1,
+              location: 1,
+              ranking_year: 1,
+              rank_order: 1,
+              rank_display: 1,
+              rank: 1,
+              overall_score: 1,
+              score: 1,
+              score_number: 1,
+              published: 1,
+            },
+          },
+        )
+        .toArray();
+      const qsBestRank = new Map<string, number>();
+      for (const q of qsDocs) {
+        const inst = str(q.institution_name || q.name);
+        const ctry = str(q.country);
+        if (!inst) continue;
+        const match = slugByNameCountry.get(`${inst.toLowerCase()}|${ctry.toLowerCase()}`);
+        if (!match) continue;
+        const ro = num(q.rank_order);
+        if (ro !== null && ro > 0 && (!qsBestRank.has(match.slug) || ro < (qsBestRank.get(match.slug) as number))) {
+          qsBestRank.set(match.slug, ro);
+        }
+      }
 
       sqlDb.exec('BEGIN');
       try {
@@ -244,8 +300,20 @@ export async function refreshMirror(): Promise<DatabaseSync> {
           const stats = asObj(doc.student_statistics) || asObj(doc.studentstats);
           const campus = asObj(doc.campus);
           const rankingsObj = asObj(doc.rankings);
-          const qsRankNum = num(doc.qs_rank_order);
+          const qsRankNum = qsBestRank.get(slug) ?? null;
           const nat = extractBestNationalRank(rankingsObj);
+          // Student demographics live at student_statistics.data.student_demographics
+          // (with per-level totals under gender_breakdown_by_level as fallback).
+          const demo = asObj(asObj(stats?.data)?.student_demographics);
+          const gb = asObj(demo?.gender_breakdown_by_level);
+          const ugStudents = num(demo?.undergraduate_students ?? asObj(gb?.undergraduate)?.total);
+          const pgStudents = num(demo?.postgraduate_students ?? asObj(gb?.postgraduate)?.total);
+          const phdStudents = num(demo?.phd_researchers ?? asObj(gb?.phd_researchers)?.total);
+          const totalStudents = num(doc.total_students ?? demo?.total_students ?? stats?.total_students);
+          const facultyDetail = asObj(doc.faculty_staff_detail);
+          const facultyCount = num(
+            facultyDetail?.total_faculty ?? stats?.faculty_count ?? stats?.total_faculty,
+          );
 
           insCollege.run(
             id,
@@ -257,11 +325,11 @@ export async function refreshMirror(): Promise<DatabaseSync> {
             num(doc.established ?? about?.established),
             str(about?.institution_type ?? doc.institution_type),
             str(doc.campus_area ?? campus?.campus_area),
-            num(doc.total_students ?? stats?.total_students),
-            num(stats?.ug_students),
-            num(stats?.pg_students),
-            num(stats?.phd_students),
-            num(stats?.faculty_count ?? stats?.total_faculty),
+            num(totalStudents),
+            num(ugStudents),
+            num(pgStudents),
+            num(phdStudents),
+            num(facultyCount),
             str(doc.website ?? about?.website),
             'approved',
             qsRankNum,
@@ -269,17 +337,63 @@ export async function refreshMirror(): Promise<DatabaseSync> {
             nat.rankNum,
           );
 
-          // Programs (UG / PG / PhD)
+          // Programs (UG / PG / PhD) — prefer the rich *_courses_detail arrays
+          // [name, degree, duration, department, fee, intlFee, eligibility, link],
+          // falling back to *_programs (string or object form).
           const levelGroups: Array<[string, unknown]> = [
-            ['UG', doc.ug_programs],
-            ['PG', doc.pg_programs],
-            ['PhD', doc.phd_programs],
+            ['UG', doc.ug_courses_detail ?? doc.ug_programs],
+            ['PG', doc.pg_courses_detail ?? doc.pg_programs],
+            ['PhD', doc.phd_courses_detail ?? doc.phd_programs],
           ];
           for (const [lvl, rawList] of levelGroups) {
             for (const item of toArray(rawList)) {
               if (typeof item === 'string') {
                 if (item.trim()) {
                   insProgram.run(id, slug, name, country, lvl, '', item.trim(), '', '', '', null, '', '', '');
+                }
+                continue;
+              }
+              if (Array.isArray(item)) {
+                const courseName = str(item[0]);
+                if (!courseName) continue;
+                if (lvl === 'PhD') {
+                  // PhD rows: [name, degree, discipline, duration, department, fee/funding, eligibility, link]
+                  const feeNotes = str(item[5]);
+                  insProgram.run(
+                    id,
+                    slug,
+                    name,
+                    country,
+                    lvl,
+                    str(item[1]),
+                    courseName,
+                    str(item[4] || item[2]),
+                    str(item[3]),
+                    feeNotes,
+                    num(feeNotes),
+                    '',
+                    str(item[6]),
+                    str(item[7]),
+                  );
+                } else {
+                  // UG/PG rows: [name, degree, duration, department, fee, intlFee, eligibility, link]
+                  const domFee = str(item[4]);
+                  insProgram.run(
+                    id,
+                    slug,
+                    name,
+                    country,
+                    lvl,
+                    str(item[1]),
+                    courseName,
+                    str(item[3]),
+                    str(item[2]),
+                    domFee,
+                    num(domFee),
+                    str(item[5]),
+                    str(item[6]),
+                    str(item[7]),
+                  );
                 }
                 continue;
               }
@@ -330,25 +444,60 @@ export async function refreshMirror(): Promise<DatabaseSync> {
             }
           }
 
-          // Placements
+          // Placements — prefer per-year multi_year_history / placement_statistics_3year
+          // rows; fall back to the top-level placements object.
           const pl = asObj(doc.placements);
           if (pl) {
-            insPlacement.run(
-              id,
-              slug,
-              num(pl.year ?? pl.latest_year),
-              num(pl.placement_rate ?? pl.rate ?? pl.percentage),
-              num(pl.students_placed ?? pl.placed_count),
-              num(pl.companies_count ?? pl.companies_visited),
-              num(pl.avg_lpa ?? pl.average_package),
-              num(pl.highest_lpa ?? pl.highest_package),
-              num(pl.median_lpa ?? pl.median_package),
-            );
+            const hist = toArray(pl.multi_year_history).length > 0
+              ? toArray(pl.multi_year_history)
+              : toArray(pl.placement_statistics_3year);
+            if (hist.length > 0) {
+              for (const rawH of hist) {
+                const h = asObj(rawH);
+                if (!h) continue;
+                insPlacement.run(
+                  id,
+                  slug,
+                  num(h.year ?? pl.latest_year),
+                  num(h.placement_rate ?? h.placement_rate_percent ?? pl.placement_rate_percent),
+                  num(h.students_placed ?? h.total_students_placed ?? pl.total_students_placed),
+                  num(h.companies_count ?? h.companies_visited ?? pl.total_companies_visited),
+                  num(h.avg_lpa ?? h.average_package),
+                  num(h.highest_lpa ?? h.highest_package),
+                  num(h.median_lpa ?? h.median_package),
+                );
+              }
+            } else {
+              insPlacement.run(
+                id,
+                slug,
+                num(pl.year ?? pl.latest_year),
+                num(pl.placement_rate ?? pl.placement_rate_percent ?? pl.rate ?? pl.percentage),
+                num(pl.students_placed ?? pl.total_students_placed ?? pl.placed_count),
+                num(pl.companies_count ?? pl.companies_visited ?? pl.total_companies_visited),
+                num(pl.avg_lpa ?? pl.average_package),
+                num(pl.highest_lpa ?? pl.highest_package),
+                num(pl.median_lpa ?? pl.median_package),
+              );
+            }
           }
 
-          // Scholarships
-          const rawScholarships = toArray(doc.scholarships).length > 0 ? doc.scholarships : doc.scholarships_all;
-          for (const rawS of toArray(rawScholarships)) {
+          // Scholarships — handle array-form scholarships_all rows
+          // [name, level, type, amount, eligibility, ?, provider, url] and
+          // object-form scholarships / scholarships_detail entries.
+          const rawScholarships =
+            toArray(doc.scholarships).length > 0
+              ? toArray(doc.scholarships)
+              : toArray(doc.scholarships_all).length > 0
+                ? toArray(doc.scholarships_all)
+                : toArray(doc.scholarships_detail);
+          for (const rawS of rawScholarships) {
+            if (Array.isArray(rawS)) {
+              const sName = str(rawS[0]);
+              if (!sName) continue;
+              insScholarship.run(id, slug, sName, str(rawS[1]), str(rawS[2]), str(rawS[3]), str(rawS[4]));
+              continue;
+            }
             const s = asObj(rawS);
             if (!s) continue;
             const sName = str(s.name || s.title);
@@ -366,30 +515,7 @@ export async function refreshMirror(): Promise<DatabaseSync> {
         }
 
         // QS rankings table rows (marked with has_full_profile = 1/0)
-        const qsDocs = await db
-          .collection('qs_rankings')
-          .find(
-            { published: { $ne: false } },
-            {
-              projection: {
-                _id: 0,
-                institution_name: 1,
-                name: 1,
-                country: 1,
-                city: 1,
-                location: 1,
-                ranking_year: 1,
-                rank_order: 1,
-                rank_display: 1,
-                rank: 1,
-                overall_score: 1,
-                score: 1,
-                score_number: 1,
-                published: 1,
-              },
-            },
-          )
-          .toArray();
+        // (qsDocs was fetched before BEGIN so college qs_rank_num could be resolved)
         for (const q of qsDocs) {
           const inst = str(q.institution_name || q.name);
           const ctry = str(q.country);

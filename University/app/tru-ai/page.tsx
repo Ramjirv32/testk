@@ -208,6 +208,7 @@ const TOPIC_ANCHOR: Record<string, string> = {
 const FOLLOWUP_ORDER = ['placements', 'fees', 'rankings', 'student_statistics', 'admissions', 'scholarships'];
 
 const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onPick?: (college: CollegeRef) => void }) {
+  if (!block || typeof block !== 'object') return null;
   const heading = block.title ? (
     <h4 style={{ margin: '0 0 10px', fontSize: 15, fontWeight: 800, color: 'var(--secondary, #070642)' }}>
       {block.title}
@@ -215,7 +216,9 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
   ) : null;
 
   if (block.type === 'college_list') {
-    const recs = block.recommendations || [];
+    const recs = Array.isArray(block.recommendations)
+      ? block.recommendations.filter((r) => r && typeof r === 'object')
+      : [];
     if (!recs.length) return null;
     return (
       <div style={{ marginTop: 14 }}>
@@ -485,14 +488,16 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
   }
 
   if (block.type === 'table') {
-    if (!block.rows?.length || !block.columns?.length) return null;
+    const safeRows = Array.isArray(block.rows) ? block.rows.filter((r) => r && typeof r === 'object') : [];
+    const safeCols = Array.isArray(block.columns) ? block.columns.filter((c) => c && typeof c === 'object' && c.key) : [];
+    if (!safeRows.length || !safeCols.length) return null;
     const isEmptyCell = (v: unknown) => {
       if (v === null || v === undefined) return true;
       const s = String(v).trim();
       return s === '' || /^(-|—|–|n\/a|na|null|none)$/i.test(s);
     };
-    const visibleColumns = block.columns.filter((c) =>
-      block.rows!.some((row) => !isEmptyCell(row[c.key])),
+    const visibleColumns = safeCols.filter((c) =>
+      safeRows.some((row) => !isEmptyCell(row[c.key])),
     );
     if (visibleColumns.length === 0) return null;
     return (
@@ -533,7 +538,7 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
               </tr>
             </thead>
             <tbody>
-              {block.rows.map((row, ri) => (
+              {safeRows.map((row, ri) => (
                 <tr key={ri} style={{ background: ri % 2 === 1 ? '#fcfaf7' : '#ffffff' }}>
                   {visibleColumns.map((c, ci) => {
                     const rawCell = row[c.key];
@@ -545,7 +550,7 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
                         key={c.key}
                         style={{
                           padding: '10px 13px',
-                          borderBottom: ri < block.rows!.length - 1 ? '1px solid #efe7dc' : 'none',
+                          borderBottom: ri < safeRows.length - 1 ? '1px solid #efe7dc' : 'none',
                           borderRight: ci < visibleColumns.length - 1 ? '1px solid #efe7dc' : 'none',
                           color: ci === 0 ? '#070642' : '#334155',
                           fontWeight: ci === 0 ? 700 : 400,
@@ -1025,7 +1030,7 @@ function AiMessageView({
     setTextDone(false);
     setVisibleBlocks(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [streaming, msg.text]);
+  }, [streaming, msg.text, blocks.length]);
 
   useEffect(() => {
     if (!streaming || !textDone) return;
@@ -1135,17 +1140,19 @@ function AiMessageView({
           </div>
         ) : (
           <>
-            <div
-              style={{
-                fontSize: 15,
-                lineHeight: 1.7,
-                whiteSpace: 'pre-wrap',
-                wordBreak: 'break-word',
-                color: msg.isError ? '#b91c1c' : '#1e293b',
-              }}
-            >
-              {renderRichText(msg.text)}
-            </div>
+            {msg.text.trim() ? (
+              <div
+                style={{
+                  fontSize: 15,
+                  lineHeight: 1.7,
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  color: msg.isError ? '#b91c1c' : '#1e293b',
+                }}
+              >
+                {renderRichText(msg.text)}
+              </div>
+            ) : null}
             {blocks.slice(0, visibleBlocks).map((block, bi) => (
               <BlockView key={bi} block={block} onPick={handlePick} />
             ))}
@@ -2414,8 +2421,9 @@ export default function TruAiPage() {
     setProgressSteps([]);
     setLoading(true);
 
-    const sessionId = freshChat ? `s-${Date.now()}` : activeId || `s-${Date.now()}`;
-    if (!activeId || freshChat) {
+    const currentActiveId = activeIdRef.current;
+    const sessionId = freshChat ? `s-${Date.now()}` : currentActiveId || `s-${Date.now()}`;
+    if (!currentActiveId || freshChat) {
       setActiveId(sessionId);
       activeIdRef.current = sessionId;
     }
@@ -2526,11 +2534,22 @@ export default function TruAiPage() {
                 if (Array.isArray(out.sources) && out.sources.length > 0) streamedSources = out.sources;
               }
             } else if (payload.type === 'tool-output-error') {
-              const id = payload.toolCallId;
+              const id = payload.toolCallId || (payload.toolName ? `tc-${payload.toolName}` : '');
               const errText = typeof payload.errorText === 'string' ? payload.errorText : 'Step failed';
-              setProgressSteps((prev) =>
-                prev.map((p) => (p.id === id ? { ...p, status: 'error', error: errText } : p)),
-              );
+              setProgressSteps((prev) => {
+                if (id && prev.some((p) => p.id === id)) {
+                  return prev.map((p) => (p.id === id ? { ...p, status: 'error', error: errText } : p));
+                }
+                return [
+                  ...prev,
+                  {
+                    id: id || `err-${Date.now()}`,
+                    label: payload.toolName ? `${payload.toolName} failed` : 'Step failed',
+                    status: 'error',
+                    error: errText,
+                  },
+                ];
+              });
             } else if (payload.type === 'data-tru-blocks') {
               const d = payload.data || {};
               if (Array.isArray(d.blocks) && d.blocks.length > 0) streamedBlocks = d.blocks;
@@ -2639,15 +2658,17 @@ export default function TruAiPage() {
             college: streamedCollege,
             topic: streamedTopic || 'overview',
             sources: streamedSources,
-            error: streamedAnswer || (streamedBlocks?.length ?? 0) > 0 ? undefined : 'Connection interrupted before response completed. Please try again.',
+            error: streamedAnswer.trim() || (streamedBlocks?.length ?? 0) > 0 ? undefined : 'Connection interrupted before response completed. Please try again.',
           };
         }
       }
 
       if (controller.signal.aborted || activeIdRef.current !== sessionId || abortRef.current !== controller) {
+        if (controller.signal.aborted) {
+          refundGuestCharge();
+        }
         if (stopRequestedRef.current && activeIdRef.current === sessionId && abortRef.current === controller) {
           stopRequestedRef.current = false;
-          refundGuestCharge();
           const stoppedMsg: Msg = { role: 'ai', text: 'Generation stopped.', isError: true, retryMeta };
           const finalMsgs = [...nextMessages, stoppedMsg];
           setMessages(finalMsgs);
@@ -2681,7 +2702,7 @@ export default function TruAiPage() {
         const finalMsgs = [...nextMessages, errMsg];
         setMessages(finalMsgs);
         messagesRef.current = finalMsgs;
-        setStreamingIdx(nextMessages.length);
+        setStreamingIdx(null);
         persistSession(sessionId, text, finalMsgs, lastSlug, lastTopic);
         return;
       }
@@ -2695,7 +2716,7 @@ export default function TruAiPage() {
           : '';
       const aiMsg: Msg = {
         role: 'ai',
-        text: resolved.answer || "I couldn't find details for that yet.",
+        text: resolved.answer?.trim() ? resolved.answer : (resolved.blocks?.length ? '' : "I couldn't find details for that yet."),
         blocks: resolved.blocks,
         college: resolved.college,
         suggestions: resolved.suggestions,
@@ -2710,7 +2731,12 @@ export default function TruAiPage() {
       setLastSlug(nextSlug);
       setLastTopic(nextTopic);
     } catch (err: any) {
-      if (activeIdRef.current !== sessionId || abortRef.current !== controller) return;
+      if (activeIdRef.current !== sessionId || abortRef.current !== controller) {
+        if (controller.signal.aborted || err?.name === 'AbortError') {
+          refundGuestCharge();
+        }
+        return;
+      }
       if (err?.name === 'AbortError') {
         if (stopRequestedRef.current) {
           stopRequestedRef.current = false;
@@ -2734,7 +2760,7 @@ export default function TruAiPage() {
       const finalMsgs = [...nextMessages, errMsg];
       setMessages(finalMsgs);
       messagesRef.current = finalMsgs;
-      setStreamingIdx(nextMessages.length);
+      setStreamingIdx(null);
       persistSession(sessionId, text, finalMsgs, lastSlug, lastTopic);
     } finally {
       if (abortRef.current === controller) {
@@ -3428,7 +3454,7 @@ export default function TruAiPage() {
                       </div>
                     ) : (
                       <AiMessageView
-                        key={idx}
+                        key={`${activeId ?? 'new'}-${idx}`}
                         msg={msg}
                         streaming={streamingIdx === idx}
                         loading={loading}

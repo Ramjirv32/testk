@@ -185,6 +185,11 @@ func StreamV2(w http.ResponseWriter, r *http.Request) {
 	if resp.Answer != "" && !deltaSent.Load() {
 		for _, chunk := range chunkAnswerDeltas(resp.Answer, 64) {
 			if r.Context().Err() != nil {
+				logStatus = "cancelled"
+				emit("cancelled", map[string]any{
+					"version":    "v2",
+					"request_id": reqID,
+				})
 				return
 			}
 			emit("answer_delta", map[string]any{

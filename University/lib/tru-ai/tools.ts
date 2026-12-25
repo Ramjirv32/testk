@@ -77,7 +77,6 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
         limit: z.number().int().min(1).max(40).optional(),
       }),
       execute: async ({ slug, sections, program_level, columns, limit }) => {
-        const rawTopic = (sections[0] || 'overview').trim().toLowerCase().replace(/\s+/g, '_');
         const topicAliases: Record<string, string> = {
           student_stats: 'student_statistics',
           students: 'student_statistics',
@@ -90,70 +89,82 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
           department: 'departments',
           fee: 'fees',
         };
-        const topic = topicAliases[rawTopic] || rawTopic;
-        const parts: string[] = [];
-        if (topic === 'programs') {
-          parts.push(program_level ? `${program_level.toLowerCase()} programs courses` : 'programs courses');
-        } else if (topic === 'student_statistics') {
-          parts.push('student statistics');
-        } else {
-          parts.push(topic || 'overview');
-        }
-        if (limit) parts.push(`top ${limit}`);
-        if (columns && columns.length > 0) parts.push(`only ${columns.join(' and ')}`);
-
-        const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-        if (turnCtx.cookieHeader) headers.Cookie = turnCtx.cookieHeader;
-        if (turnCtx.authHeader) headers.Authorization = turnCtx.authHeader;
-
-        try {
-          const resp = await fetch(`${truAiConfig.goEngineUrl}/api/ai-chat`, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({
-              message: parts.join(' '),
-              collegeSlug: slug,
-              topic,
-              skipLLM: true,
-            }),
-            signal: AbortSignal.timeout(35000),
-          });
-          if (!resp.ok) {
-            return { error: `UI blocks endpoint returned ${resp.status}`, blocks: [], sources: [] };
+        // Fetch every requested section (capped at 3) and merge blocks/sources.
+        const requested = (sections || []).map((s) => s.trim().toLowerCase().replace(/\s+/g, '_')).filter(Boolean).slice(0, 3);
+        const allBlocks: unknown[] = [];
+        const allSources: unknown[] = [];
+        let lastCollege: { id?: string; name?: string; slug?: string; country?: string; location?: string } | null = null;
+        let lastTopic = '';
+        let notFound = false;
+        let firstSummary = '';
+        for (const rawTopic of requested.length > 0 ? requested : ['overview']) {
+          const topic = topicAliases[rawTopic] || rawTopic;
+          const parts: string[] = [];
+          if (topic === 'programs') {
+            parts.push(program_level ? `${program_level.toLowerCase()} programs courses` : 'programs courses');
+          } else if (topic === 'student_statistics') {
+            parts.push('student statistics');
+          } else {
+            parts.push(topic || 'overview');
           }
-          const data = (await resp.json()) as {
-            answer?: string;
-            college?: { slug?: string; name?: string; country?: string };
-            topic?: string;
-            blocks?: unknown[];
-            sources?: unknown[];
-            notFound?: boolean;
-          };
-          if (data.college?.slug) {
-            turnCtx.activeCollegeSlug = data.college.slug;
-            turnCtx.activeCollegeName = data.college.name || data.college.slug;
+          if (limit) parts.push(`top ${limit}`);
+          if (columns && columns.length > 0) parts.push(`only ${columns.join(' and ')}`);
+
+          const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+          if (turnCtx.cookieHeader) headers.Cookie = turnCtx.cookieHeader;
+          if (turnCtx.authHeader) headers.Authorization = turnCtx.authHeader;
+
+          try {
+            const resp = await fetch(`${truAiConfig.goEngineUrl}/api/ai-chat`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                message: parts.join(' '),
+                collegeSlug: slug,
+                topic,
+                skipLLM: true,
+              }),
+              signal: AbortSignal.timeout(35000),
+            });
+            if (!resp.ok) {
+              continue;
+            }
+            const data = (await resp.json()) as {
+              answer?: string;
+              college?: { slug?: string; name?: string; country?: string };
+              topic?: string;
+              blocks?: unknown[];
+              sources?: unknown[];
+              notFound?: boolean;
+            };
+            if (data.college?.slug) {
+              turnCtx.activeCollegeSlug = data.college.slug;
+              turnCtx.activeCollegeName = data.college.name || data.college.slug;
+              lastCollege = data.college ?? null;
+            }
+            const blocks = Array.isArray(data.blocks) ? data.blocks : [];
+            const sources = Array.isArray(data.sources) ? data.sources : [];
+            if (blocks.length > 0) allBlocks.push(...blocks);
+            if (sources.length > 0) allSources.push(...sources);
+            if (!firstSummary && data.answer) firstSummary = data.answer;
+            if (data.notFound) notFound = true;
+            lastTopic = data.topic ?? topic;
+          } catch {
+            // skip this section on error; continue with the rest
           }
-          const blocks = Array.isArray(data.blocks) ? data.blocks : [];
-          const sources = Array.isArray(data.sources) ? data.sources : [];
-          if (blocks.length > 0) turnCtx.blocks = blocks;
-          if (sources.length > 0) turnCtx.sources = sources;
-          if (data.college) turnCtx.college = data.college;
-          turnCtx.topic = data.topic ?? topic;
-          return {
-            college: data.college ?? null,
-            topic: data.topic ?? topic,
-            blocks,
-            sources,
-            summary: data.answer ?? '',
-            notFound: Boolean(data.notFound),
-          };
-        } catch (err: unknown) {
-          return {
-            error: err instanceof Error ? err.message : String(err),
-            blocks: [],
-            sources: [],
-          };
         }
+        if (allBlocks.length > 0) turnCtx.blocks = allBlocks;
+        if (allSources.length > 0) turnCtx.sources = allSources;
+        if (lastCollege) turnCtx.college = lastCollege;
+        turnCtx.topic = lastTopic || 'overview';
+        return {
+          college: lastCollege,
+          topic: lastTopic || 'overview',
+          blocks: allBlocks,
+          sources: allSources,
+          summary: firstSummary,
+          notFound,
+        };
       },
     }),
 
