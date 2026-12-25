@@ -374,19 +374,24 @@ export async function refreshMirror(): Promise<DatabaseSync> {
               projection: {
                 _id: 0,
                 institution_name: 1,
+                name: 1,
                 country: 1,
                 city: 1,
+                location: 1,
                 ranking_year: 1,
                 rank_order: 1,
                 rank_display: 1,
+                rank: 1,
                 overall_score: 1,
+                score: 1,
+                score_number: 1,
                 published: 1,
               },
             },
           )
           .toArray();
         for (const q of qsDocs) {
-          const inst = str(q.institution_name);
+          const inst = str(q.institution_name || q.name);
           const ctry = str(q.country);
           if (!inst) continue;
           const match = slugByNameCountry.get(`${inst.toLowerCase()}|${ctry.toLowerCase()}`);
@@ -395,13 +400,13 @@ export async function refreshMirror(): Promise<DatabaseSync> {
             match?.slug ?? null,
             inst,
             ctry,
-            str(q.city),
+            str(q.city || q.location),
             'QS',
             'World University Rankings',
             num(q.ranking_year),
             num(q.rank_order),
-            str(q.rank_display),
-            num(q.overall_score),
+            str(q.rank_display || q.rank),
+            num(q.overall_score ?? q.score_number ?? q.score),
             match ? 1 : 0,
           );
         }

@@ -63,6 +63,8 @@ STRICT ACCURACY & VERIFICATION RULES:
 7. PARALLEL TOOL CALLING & EARLY STOP:
    - Never call tools if the answer/data is already in the conversation or pasted in the user's message (e.g. "put that in a table", "show in pie chart", "i told about this"). Format and answer directly.
    - When fresh data IS needed, call the required tools IN PARALLEL in a single step, and STOP calling tools immediately once you have the facts.
+   - SIMPLE queries (top N lists, counts, a college's section) need AT MOST 2 tool calls. If a query returns 0 rows, run ONE exploration query (e.g. SELECT DISTINCT body FROM rankings) and then answer honestly with what exists.
+   - CRITICAL: ALWAYS reserve your FINAL step to write the user-facing answer. Never spend all steps on tool calls — if you are on your last step, stop calling tools and write the answer from the data you already have.
 8. USER-FRIENDLY VISUAL FORMATS (TABLES, POINTS, PARAGRAPHS, INTERACTIVE CHARTS):
    - Present structured comparisons and breakdowns using clean Markdown tables, concise bullet points, and short takeaway paragraphs—never raw unformatted text dumps.
    - NEVER draw ASCII block bars (████, 🟦) or raw Mermaid text (pie showData) for graphs/charts.
@@ -371,7 +373,7 @@ export async function POST(req: Request) {
         truAi: { reasoningEffort: 'low', textVerbosity: 'low' },
       },
       tools: formattingOnly ? undefined : createTruAiTools(turnCtx),
-      stopWhen: stepCountIs(formattingOnly ? 1 : 4),
+      stopWhen: stepCountIs(formattingOnly ? 1 : 7),
       onFinish: async ({ text }) => {
         const isTransientError = /timed out|temporarily unavailable|couldn't complete/i.test(text);
         if ((!text.trim() || isTransientError) && quotaKey) {
