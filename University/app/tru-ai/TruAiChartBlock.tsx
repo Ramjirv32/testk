@@ -44,11 +44,19 @@ export default function TruAiChartBlock({ block, heading }: TruAiChartBlockProps
     const safeData = block.data.map((row) => {
       const next: Record<string, any> = { [xKey]: row?.[xKey] ?? '' };
       for (const s of series) {
-        const n = Number(row?.[s.key]);
-        next[s.key] = Number.isFinite(n) ? n : 0;
+        const raw = row?.[s.key];
+        if (raw === null || raw === undefined || String(raw).trim() === '') {
+          next[s.key] = null;
+        } else {
+          const cleaned = typeof raw === 'string' ? raw.replace(/,/g, '').trim() : raw;
+          const n = Number(cleaned);
+          next[s.key] = Number.isFinite(n) ? n : null;
+        }
       }
       return next;
     });
+    const hasAnyNumeric = safeData.some((row) => series.some((s) => typeof row[s.key] === 'number'));
+    if (!hasAnyNumeric) return null;
     return (
       <div
         style={{
@@ -112,7 +120,7 @@ export default function TruAiChartBlock({ block, heading }: TruAiChartBlockProps
         <div style={{ width: '100%', maxWidth: 380, height: 220, margin: '0 auto' }}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie data={validPie} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="84%" paddingAngle={2.5} isAnimationActive={false}>
+              <Pie data={validPie} dataKey="value" nameKey="name" innerRadius="58%" outerRadius="84%" paddingAngle={validPie.length > 1 ? 2.5 : 0} isAnimationActive={false}>
                 {validPie.map((entry, i) => (
                   <Cell key={`${entry.name}-${i}`} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                 ))}

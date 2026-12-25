@@ -1,6 +1,6 @@
 import { tool } from 'ai';
 import { z } from 'zod';
-import { MongoClient } from 'mongodb';
+import { MongoClient, ObjectId } from 'mongodb';
 import { truAiConfig } from './env';
 import { runReadOnlySQL } from './sql-mirror';
 import type { ShownCollegeRef } from './session-store';
@@ -92,7 +92,7 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
               collegeSlug: slug,
               topic,
             }),
-            signal: AbortSignal.timeout(10000),
+            signal: AbortSignal.timeout(35000),
           });
           if (!resp.ok) {
             return { error: `UI blocks endpoint returned ${resp.status}`, blocks: [], sources: [] };
@@ -144,7 +144,7 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ model: truAiConfig.embedModel, prompt: query.slice(0, 900) }),
-            signal: AbortSignal.timeout(10000),
+            signal: AbortSignal.timeout(35000),
           });
           if (!embResp.ok) {
             return { hits: [], error: `Embedder error ${embResp.status}` };
@@ -160,8 +160,11 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
           if (college_slug?.trim()) {
             must.push({ key: 'slug', match: { value: college_slug.trim() } });
           }
-          if (countries && countries.length > 0 && countries[0]?.trim()) {
-            must.push({ key: 'country', match: { value: countries[0].trim() } });
+          const cleanCountries = (countries || []).map((c) => c.trim()).filter(Boolean);
+          if (cleanCountries.length === 1) {
+            must.push({ key: 'country', match: { value: cleanCountries[0] } });
+          } else if (cleanCountries.length > 1) {
+            must.push({ key: 'country', match: { any: cleanCountries } });
           }
           if (section?.trim()) {
             must.push({ key: 'section', match: { value: section.trim() } });
@@ -184,7 +187,7 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
                 with_payload: true,
                 filter: must_not.length > 0 ? { must, must_not } : { must },
               }),
-              signal: AbortSignal.timeout(10000),
+              signal: AbortSignal.timeout(35000),
             },
           );
           if (!qResp.ok) {
@@ -228,12 +231,15 @@ export function createTruAiTools(turnCtx: TurnToolContext) {
           readPreference: 'primaryPreferred',
           serverSelectionTimeoutMS: 4000,
         });
-        await client.connect();
         try {
+          await client.connect();
+          const userFilter = ObjectId.isValid(turnCtx.userId)
+            ? { $or: [{ user_id: turnCtx.userId }, { user_id: new ObjectId(turnCtx.userId) }] }
+            : { user_id: turnCtx.userId };
           const doc = await client
             .db(truAiConfig.mongoDbName)
             .collection('student_profiles')
-            .findOne({ user_id: turnCtx.userId });
+            .findOne(userFilter);
           if (!doc) {
             return {
               logged_in: true,

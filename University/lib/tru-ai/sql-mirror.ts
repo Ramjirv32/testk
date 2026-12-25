@@ -168,8 +168,8 @@ export async function refreshMirror(): Promise<DatabaseSync> {
       readPreference: 'primaryPreferred',
       serverSelectionTimeoutMS: 5000,
     });
-    await client.connect();
     try {
+      await client.connect();
       const db = client.db(truAiConfig.mongoDbName);
       const sqlDb = new DatabaseSync(':memory:');
       createSchema(sqlDb);
@@ -405,12 +405,12 @@ export function validateAndNormalizeReadOnlySQL(rawSql: string): { sql?: string;
     return { error: 'DDL/DML keywords are strictly forbidden in read-only SQL.' };
   }
 
-  // Enforce LIMIT <= 25
-  const limitMatch = cleaned.match(/\bLIMIT\s+(\d+)\s*$/i);
+  // Enforce LIMIT <= 25 (supporting LIMIT N OFFSET M)
+  const limitMatch = cleaned.match(/\bLIMIT\s+(\d+)(\s+OFFSET\s+\d+)?\s*$/i);
   if (limitMatch) {
     const n = Number(limitMatch[1]);
     if (n > 25) {
-      return { sql: cleaned.replace(/\bLIMIT\s+\d+\s*$/i, 'LIMIT 25') };
+      return { sql: cleaned.replace(/\bLIMIT\s+\d+(\s+OFFSET\s+\d+)?\s*$/i, 'LIMIT 25$1') };
     }
     return { sql: cleaned };
   }

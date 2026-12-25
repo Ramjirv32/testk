@@ -9,6 +9,7 @@ import {
   Briefcase,
   Check,
   ChevronDown,
+  ChevronRight,
   Copy,
   ExternalLink,
   Globe,
@@ -284,6 +285,103 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
 
   if (block.type === 'list') {
     if (!block.list?.length) return null;
+    const structuredRows = (() => {
+      const colonItems = block.list!.filter((s) => /\s—\s|^[^:]{2,45}:\s/.test(s));
+      if (colonItems.length < 3 || colonItems.length < block.list!.length * 0.6) {
+        return null;
+      }
+      const parsed: Array<{ group: string; item: string; value: string }> = [];
+      for (const raw of block.list!) {
+        const line = raw.trim();
+        if (!line) continue;
+        // Skip redundant "— Category: <same label>" lines from flattened fee breakdowns
+        if (/—\s*Category:\s*/i.test(line)) continue;
+        const parts = line.split(/\s+—\s+/).map((p) => p.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          const last = parts[parts.length - 1];
+          const colonIdx = last.indexOf(':');
+          let value = last;
+          let detailParts = parts.slice(1, -1);
+          if (colonIdx > 0 && last[colonIdx + 1] === ' ') {
+            const label = last.slice(0, colonIdx).trim();
+            value = last.slice(colonIdx + 1).trim();
+            if (label && !/^amount$/i.test(label)) {
+              detailParts = [...detailParts, label];
+            }
+          }
+          const group = parts[0];
+          const item = detailParts.filter((d) => !/^breakdown$/i.test(d)).join(' · ') || group;
+          if (value) parsed.push({ group, item, value });
+        } else {
+          const colonIdx = line.indexOf(': ');
+          if (colonIdx > 0) {
+            parsed.push({
+              group: line.slice(0, colonIdx).trim(),
+              item: line.slice(0, colonIdx).trim(),
+              value: line.slice(colonIdx + 2).trim(),
+            });
+          }
+        }
+      }
+      return parsed.length >= 3 ? parsed : null;
+    })();
+
+    if (structuredRows) {
+      const showItemCol = structuredRows.some((r) => r.item !== r.group);
+      return (
+        <div style={{ marginTop: 14 }}>
+          {heading}
+          <div
+            className="tru-hide-scrollbar"
+            style={{
+              overflowX: 'auto',
+              maxHeight: 420,
+              overflowY: 'auto',
+              borderRadius: 12,
+              border: '1px solid #e5dcd0',
+              background: '#ffffff',
+              boxShadow: '0 2px 8px rgba(7, 6, 66, 0.03)',
+            }}
+          >
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+              <thead style={{ position: 'sticky', top: 0, zIndex: 1 }}>
+                <tr style={{ background: '#f8f4ee' }}>
+                  <th style={{ textAlign: 'left', padding: '10px 13px', fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', color: '#64748b', borderBottom: '1px solid #e5dcd0', borderRight: '1px solid #efe7dc', whiteSpace: 'nowrap' }}>
+                    Category
+                  </th>
+                  {showItemCol ? (
+                    <th style={{ textAlign: 'left', padding: '10px 13px', fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', color: '#64748b', borderBottom: '1px solid #e5dcd0', borderRight: '1px solid #efe7dc' }}>
+                      Details
+                    </th>
+                  ) : null}
+                  <th style={{ textAlign: 'left', padding: '10px 13px', fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase', color: '#64748b', borderBottom: '1px solid #e5dcd0' }}>
+                    Value
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {structuredRows.map((row, ri) => (
+                  <tr key={ri} style={{ background: ri % 2 === 1 ? '#fcfaf7' : '#ffffff' }}>
+                    <td style={{ padding: '9px 13px', borderBottom: ri < structuredRows.length - 1 ? '1px solid #efe7dc' : 'none', borderRight: '1px solid #efe7dc', color: '#070642', fontWeight: 700, whiteSpace: 'nowrap', verticalAlign: 'top' }}>
+                      {row.group}
+                    </td>
+                    {showItemCol ? (
+                      <td style={{ padding: '9px 13px', borderBottom: ri < structuredRows.length - 1 ? '1px solid #efe7dc' : 'none', borderRight: '1px solid #efe7dc', color: '#334155', verticalAlign: 'top', lineHeight: 1.45 }}>
+                        {row.item}
+                      </td>
+                    ) : null}
+                    <td style={{ padding: '9px 13px', borderBottom: ri < structuredRows.length - 1 ? '1px solid #efe7dc' : 'none', color: '#1e293b', fontWeight: 600, verticalAlign: 'top', lineHeight: 1.45 }}>
+                      {row.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div style={{ marginTop: 14 }}>
         {heading}
@@ -319,7 +417,8 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
         >
           {block.items.map((item, i) => {
             const val = formatStatValue(item.label, item.value);
-            const isUrl = /^https?:\/\//i.test(val);
+            const safeStatUrl = safeHttpUrl(val);
+            const isUrl = Boolean(safeStatUrl);
             const isShortKpi = !isUrl && val.length <= 14 && /\d/.test(val);
             return (
               <div
@@ -344,9 +443,9 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
                 >
                   {item.label}
                 </div>
-                {isUrl ? (
+                {safeStatUrl ? (
                   <a
-                    href={val}
+                    href={safeStatUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -387,6 +486,15 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
 
   if (block.type === 'table') {
     if (!block.rows?.length || !block.columns?.length) return null;
+    const isEmptyCell = (v: unknown) => {
+      if (v === null || v === undefined) return true;
+      const s = String(v).trim();
+      return s === '' || /^(-|—|–|n\/a|na|null|none)$/i.test(s);
+    };
+    const visibleColumns = block.columns.filter((c) =>
+      block.rows!.some((row) => !isEmptyCell(row[c.key])),
+    );
+    if (visibleColumns.length === 0) return null;
     return (
       <div style={{ marginTop: 16 }}>
         {heading}
@@ -403,7 +511,7 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <thead>
               <tr style={{ background: '#f8f4ee' }}>
-                {block.columns.map((c, ci) => (
+                {visibleColumns.map((c, ci) => (
                   <th
                     key={c.key}
                     style={{
@@ -415,7 +523,7 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
                       textTransform: 'uppercase',
                       color: '#64748b',
                       borderBottom: '1px solid #e5dcd0',
-                      borderRight: ci < block.columns!.length - 1 ? '1px solid #efe7dc' : 'none',
+                      borderRight: ci < visibleColumns.length - 1 ? '1px solid #efe7dc' : 'none',
                       whiteSpace: 'nowrap',
                     }}
                   >
@@ -427,7 +535,7 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
             <tbody>
               {block.rows.map((row, ri) => (
                 <tr key={ri} style={{ background: ri % 2 === 1 ? '#fcfaf7' : '#ffffff' }}>
-                  {block.columns!.map((c, ci) => {
+                  {visibleColumns.map((c, ci) => {
                     const rawCell = row[c.key];
                     const rawCellStr = rawCell === null || rawCell === undefined ? '' : String(rawCell).trim();
                     const cellVal = rawCellStr === '' || /^null$/i.test(rawCellStr) ? '—' : rawCellStr;
@@ -438,7 +546,7 @@ const BlockView = memo(function BlockView({ block, onPick }: { block: Block; onP
                         style={{
                           padding: '10px 13px',
                           borderBottom: ri < block.rows!.length - 1 ? '1px solid #efe7dc' : 'none',
-                          borderRight: ci < block.columns!.length - 1 ? '1px solid #efe7dc' : 'none',
+                          borderRight: ci < visibleColumns.length - 1 ? '1px solid #efe7dc' : 'none',
                           color: ci === 0 ? '#070642' : '#334155',
                           fontWeight: ci === 0 ? 700 : 400,
                           lineHeight: 1.45,
@@ -572,6 +680,15 @@ function splitParagraphsPreservingTables(text: string): string[] {
 }
 
 function renderMarkdownTable(key: string, headerCells: string[], alignments: MdTableAlign[], bodyRows: string[][]): React.ReactNode {
+  const isEmptyMdCell = (v: string | undefined) => {
+    const s = (v ?? '').trim();
+    return s === '' || /^(-|—|–|n\/a|na|null|none)$/i.test(s);
+  };
+  const visibleIndices = headerCells
+    .map((_, ci) => ci)
+    .filter((ci) => bodyRows.some((row) => !isEmptyMdCell(row[ci])));
+  if (visibleIndices.length === 0) return null;
+
   return (
     <div
       key={key}
@@ -587,7 +704,7 @@ function renderMarkdownTable(key: string, headerCells: string[], alignments: MdT
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5 }}>
         <thead>
           <tr style={{ background: '#faf6f0', borderBottom: '1px solid #e7ddd0' }}>
-            {headerCells.map((cell, ci) => (
+            {visibleIndices.map((ci) => (
               <th
                 key={ci}
                 style={{
@@ -598,7 +715,7 @@ function renderMarkdownTable(key: string, headerCells: string[], alignments: MdT
                   whiteSpace: 'nowrap',
                 }}
               >
-                {renderInlineBold(cell)}
+                {renderInlineBold(headerCells[ci])}
               </th>
             ))}
           </tr>
@@ -609,7 +726,7 @@ function renderMarkdownTable(key: string, headerCells: string[], alignments: MdT
               key={ri}
               style={{ borderBottom: ri < bodyRows.length - 1 ? '1px solid #f4efe8' : 'none' }}
             >
-              {headerCells.map((_, ci) => (
+              {visibleIndices.map((ci) => (
                 <td
                   key={ci}
                   style={{
@@ -637,6 +754,68 @@ function renderRichText(raw: string): React.ReactNode {
   while (i < lines.length) {
     const line = lines[i];
     const trimmed = line.trim();
+
+    if (/^```(?:tru-chart|chart)\s*$/i.test(trimmed)) {
+      const jsonLines: string[] = [];
+      let j = i + 1;
+      let closed = false;
+      while (j < lines.length) {
+        if (/^```\s*$/.test(lines[j].trim())) {
+          closed = true;
+          j++;
+          break;
+        }
+        jsonLines.push(lines[j]);
+        j++;
+      }
+      if (!closed) {
+        nodes.push(
+          <div key={`chart-loading-${i}`} style={{ marginTop: 10, padding: '10px 14px', borderRadius: 12, background: '#faf6f0', border: '1px solid #e7ddd0', fontSize: 13, color: '#64748b' }}>
+            Preparing interactive chart...
+          </div>,
+        );
+        i = j;
+        continue;
+      }
+      try {
+        const parsed = JSON.parse(jsonLines.join('\n')) as {
+          type?: string;
+          title?: string;
+          data?: Array<Record<string, unknown>>;
+          xKey?: string;
+          series?: Array<{ key: string; name: string }>;
+          unit?: string;
+          pie?: Array<{ name: string; value: number }>;
+        };
+        if (parsed && (parsed.type === 'bar_chart' || parsed.type === 'line_chart' || parsed.type === 'pie_chart')) {
+          const chartHeading = parsed.title ? (
+            <div style={{ fontSize: 13.5, fontWeight: 800, color: '#070642', marginBottom: 10 }}>
+              {parsed.title}
+            </div>
+          ) : undefined;
+          nodes.push(
+            <TruAiChartBlock
+              key={`tru-chart-${i}`}
+              block={{
+                type: parsed.type,
+                data: parsed.data,
+                xKey: parsed.xKey,
+                series: parsed.series,
+                unit: parsed.unit,
+                pie: parsed.pie,
+              }}
+              heading={chartHeading}
+            />,
+          );
+          i = j;
+          continue;
+        }
+      } catch {
+        // Fallback if malformed JSON
+      }
+      i = j;
+      continue;
+    }
 
     if (/^```/.test(trimmed)) {
       i++;
@@ -1803,6 +1982,7 @@ export default function TruAiPage() {
   const [hydrated, setHydrated] = useState(false);
   const [pendingAsk, setPendingAsk] = useState<{ text: string; slug?: string; topic?: string } | null>(null);
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
+  const [showAllChats, setShowAllChats] = useState(false);
   const [totalColleges, setTotalColleges] = useState<number>(0);
   const searchSeqRef = useRef(0);
   const activeIdRef = useRef<string | null>(null);
@@ -2075,20 +2255,11 @@ export default function TruAiPage() {
   const limitReached = isGuest && remaining <= 0;
   const showOnboarding = hydrated && !authLoading && isGuest && onboarding !== null && !limitReached;
 
-  const groupedSessions = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const filtered = sessions
-      .filter((s) => !q || s.title.toLowerCase().includes(q))
-      .sort((a, b) => b.ts - a.ts);
-    const groups: Array<{ label: string; items: Session[] }> = [];
-    for (const s of filtered) {
-      const label = groupLabel(s.ts);
-      const g = groups.find((x) => x.label === label);
-      if (g) g.items.push(s);
-      else groups.push({ label, items: [s] });
-    }
-    return groups;
-  }, [sessions, search]);
+  const sortedSessions = useMemo(() => {
+    return [...sessions].sort((a, b) => b.ts - a.ts);
+  }, [sessions]);
+  const recentSessions = useMemo(() => sortedSessions.slice(0, 10), [sortedSessions]);
+  const olderSessions = useMemo(() => sortedSessions.slice(10), [sortedSessions]);
 
   function persistSession(id: string, title: string, msgs: Msg[], slug?: string, topic?: string) {
     const ts = Date.now();
@@ -2166,7 +2337,7 @@ export default function TruAiPage() {
   async function send(rawText: string, opts?: { slug?: string; topic?: string; free?: boolean; retry?: boolean }) {
     const text = rawText.trim();
     if (!text || loading || sendingRef.current) return;
-    if (limitReached && !opts?.free) {
+    if (limitReached && (!opts?.free || opts?.retry)) {
       setShowLoginModal(true);
       return;
     }
@@ -2891,7 +3062,7 @@ export default function TruAiPage() {
           ) : null}
           <div
             className="mx-auto px-4 sm:px-6"
-            style={{ width: '100%', maxWidth: 1020, flex: '1 0 auto', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', paddingTop: 12, paddingBottom: 10 }}
+            style={{ width: '100%', maxWidth: 1280, flex: '1 0 auto', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', paddingTop: 12, paddingBottom: 10 }}
           >
             {!authLoading ? (
               isGuest ? (
@@ -2970,7 +3141,7 @@ export default function TruAiPage() {
                 style={{
                   position: 'fixed',
                   inset: 0,
-                  zIndex: 70,
+                  zIndex: 9999,
                   background: 'rgba(7,6,66,0.42)',
                   backdropFilter: 'blur(4px)',
                   display: 'flex',
@@ -3022,36 +3193,19 @@ export default function TruAiPage() {
                   >
                     <Plus size={17} /> New Chat
                   </button>
-                  <div style={{ position: 'relative' }}>
-                    <Search size={15} style={{ position: 'absolute', left: 11, top: 11, color: '#94a3b8' }} />
-                    <input
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      placeholder="Search chats..."
-                      style={{
-                        width: '100%',
-                        borderRadius: 10,
-                        border: '1px solid #e2e8f0',
-                        background: '#fff',
-                        padding: '9px 12px 9px 32px',
-                        fontSize: 13.5,
-                        outline: 'none',
-                      }}
-                    />
-                  </div>
-                  <div className="tru-hide-scrollbar" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
-                    {groupedSessions.length === 0 ? (
+                  <div className="tru-hide-scrollbar" style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {recentSessions.length === 0 ? (
                       <p style={{ fontSize: 13, color: '#94a3b8', margin: '6px 2px' }}>
-                        {search ? 'No chats match your search.' : 'No saved chats yet.'}
+                        No saved chats yet.
                       </p>
                     ) : (
-                      groupedSessions.map((group) => (
-                        <div key={group.label}>
+                      <>
+                        <div>
                           <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.8, color: '#94a3b8', padding: '0 6px', marginBottom: 6 }}>
-                            {group.label}
+                            RECENT
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                            {group.items.map((s) => (
+                            {recentSessions.map((s) => (
                               <div
                                 key={s.id}
                                 onClick={() => openSession(s)}
@@ -3081,17 +3235,74 @@ export default function TruAiPage() {
                             ))}
                           </div>
                         </div>
-                      ))
+
+                        {olderSessions.length > 0 ? (
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => setShowAllChats((v) => !v)}
+                              style={{
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                padding: '8px 8px',
+                                borderRadius: 10,
+                                border: 'none',
+                                background: 'transparent',
+                                color: '#475569',
+                                fontSize: 13,
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                                All ({olderSessions.length})
+                                <ChevronRight
+                                  size={15}
+                                  style={{
+                                    transform: showAllChats ? 'rotate(90deg)' : 'rotate(0deg)',
+                                    transition: 'transform 0.15s ease',
+                                  }}
+                                />
+                              </span>
+                            </button>
+                            {showAllChats ? (
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 4 }}>
+                                {olderSessions.map((s) => (
+                                  <div
+                                    key={s.id}
+                                    onClick={() => openSession(s)}
+                                    style={{
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      gap: 6,
+                                      padding: '9px 10px',
+                                      borderRadius: 10,
+                                      cursor: 'pointer',
+                                      background: s.id === activeId ? '#fef1fb' : 'transparent',
+                                      border: s.id === activeId ? '1px solid rgba(154,49,151,0.25)' : '1px solid transparent',
+                                    }}
+                                  >
+                                    <span style={{ flex: 1, fontSize: 13.5, color: '#1e293b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                      {s.title}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      aria-label="Delete chat"
+                                      onClick={(e) => deleteSession(s.id, e)}
+                                      style={{ border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer', padding: 2, display: 'flex' }}
+                                    >
+                                      <X size={14} />
+                                    </button>
+                                  </div>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </>
                     )}
-                  </div>
-                  <div style={{ borderTop: '1px solid #ead9c8', paddingTop: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg, #9a3197, #070642)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 14, flexShrink: 0 }}>
-                      {userInitial}
-                    </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: '#1e293b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.name}</div>
-                      <div style={{ fontSize: 11.5, color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.email}</div>
-                    </div>
                   </div>
                 </aside>
               </div>
@@ -3375,7 +3586,7 @@ export default function TruAiPage() {
                 <div
                   role="alert"
                   style={{
-                    maxWidth: 760,
+                    maxWidth: 1080,
                     margin: '0 auto 8px',
                     padding: '8px 14px',
                     borderRadius: 12,

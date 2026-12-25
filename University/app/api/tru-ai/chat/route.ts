@@ -1,9 +1,17 @@
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
-import { convertToModelMessages, stepCountIs, streamText, type UIMessage } from 'ai';
+import { convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, stepCountIs, streamText, type UIMessage } from 'ai';
 import { truAiConfig } from '@/lib/tru-ai/env';
 import { createTruAiTools, type TurnToolContext } from '@/lib/tru-ai/tools';
+import {
+  canonicalizePrompt,
+  isCacheEligibleQuery,
+  lookupSemanticCache,
+  normalizeCollegeScope,
+  storeSemanticCache,
+  wasAskedInSameSession,
+} from '@/lib/tru-ai/semantic-cache';
 import {
   appendSessionTurns,
   getRedisClient,
@@ -50,7 +58,62 @@ STRICT ACCURACY & VERIFICATION RULES:
 6. UI BLOCKS & FORMATTING:
    - When the user focuses on a specific college (e.g. "Student stats of PSG College of Technology", "fees of IIT Madras"), also call get_college_ui_blocks so the UI renders rich cards/tables/charts/sources.
    - Never format years with commas (write 2026, not 2,026).
-   - If the user asks for specific columns (e.g. "just course name and link"), show ONLY those columns.`;
+   - If the user asks for specific columns (e.g. "just course name and link"), show ONLY those columns.
+7. PARALLEL TOOL CALLING & EARLY STOP:
+   - Never call tools if the answer/data is already in the conversation or pasted in the user's message (e.g. "put that in a table", "show in pie chart", "i told about this"). Format and answer directly.
+   - When fresh data IS needed, call the required tools IN PARALLEL in a single step, and STOP calling tools immediately once you have the facts.
+8. USER-FRIENDLY VISUAL FORMATS (TABLES, POINTS, PARAGRAPHS, INTERACTIVE CHARTS):
+   - Present structured comparisons and breakdowns using clean Markdown tables, concise bullet points, and short takeaway paragraphs—never raw unformatted text dumps.
+   - NEVER draw ASCII block bars (████, 🟦) or raw Mermaid text (pie showData) for graphs/charts.
+   - Whenever the user asks for a graph, chart, bar chart, line chart, or pie chart (or when visualizing numeric distributions/trends), ALWAYS emit a fenced \`\`\`tru-chart JSON block using one of these exact schemas:
+     - Bar or Line chart:
+       \`\`\`tru-chart
+       {"type":"bar_chart","title":"Chart Title","xKey":"label","series":[{"key":"value","name":"Courses"}],"data":[{"label":"UG","value":80},{"label":"PG","value":153}]}
+       \`\`\`
+       (Use "type":"line_chart" for trend/line charts.)
+     - Pie chart:
+       \`\`\`tru-chart
+       {"type":"pie_chart","title":"Chart Title","pie":[{"name":"Computing","value":5},{"name":"Data Analytics","value":2}]}
+       \`\`\``;
+
+function isFormattingOnlyFollowup(raw: string, hasPriorContext: boolean): boolean {
+  const q = (raw || '').trim().toLowerCase();
+  if (!q) return false;
+  // Only treat as pasted raw data if multiple structured lines are pasted directly
+  const structuredLines = raw.split('\n').filter((l) => l.includes('—') || l.includes('INR')).length;
+  if (raw.length > 450 && structuredLines >= 3) {
+    return true;
+  }
+  if (!hasPriorContext) return false;
+  // If the user explicitly names a university/country/new lookup ("of IIT", "for Amity"), keep tools
+  if (/\b(?:of|for|in|about)\s+[a-z]{3,}/i.test(q) && !/\b(?:this|that|those|above)\b/i.test(q)) {
+    return false;
+  }
+  const formatHints = [
+    'in a table',
+    'as a table',
+    'table now',
+    'make a table',
+    'convert to table',
+    'format this',
+    'format that',
+    'summarize that',
+    'summarize this',
+    'i told about this',
+    'from above',
+    'that all fees',
+    'those details',
+    'bar chart',
+    'bar charts',
+    'pie chart',
+    'piechart',
+    'line chart',
+    'in graph',
+    'some charts',
+    'show some in graph',
+  ];
+  return formatHints.some((h) => q.includes(h));
+}
 
 async function resolveAuthenticatedUserId(cookieHeader: string, authHeader: string): Promise<string> {
   if (!cookieHeader && !authHeader) return '';
@@ -76,6 +139,17 @@ local n = redis.call('INCR', KEYS[1])
 if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
 return n
 `;
+
+async function consumeUserMinuteQuota(userId: string): Promise<boolean> {
+  const minuteBucket = Math.floor(Date.now() / 60000);
+  const key = `tru_ai:user_rpm:${userId}:${minuteBucket}`;
+  try {
+    const count = Number(await getRedisClient().eval(ATOMIC_INCR_LUA, 1, key, 60));
+    return count <= 30;
+  } catch {
+    return true;
+  }
+}
 
 async function consumeGuestQuota(guestId: string): Promise<{ allowed: boolean; key: string }> {
   const day = new Date().toISOString().slice(0, 10);
@@ -125,7 +199,18 @@ export async function POST(req: Request) {
   }
 
   let quotaKey = '';
-  if (!userId) {
+  if (userId) {
+    const allowed = await consumeUserMinuteQuota(userId);
+    if (!allowed) {
+      return new Response(
+        JSON.stringify({
+          error: 'Too many requests. Please wait a minute before sending another message.',
+          code: 'RATE_LIMITED',
+        }),
+        { status: 429, headers: { 'Content-Type': 'application/json' } },
+      );
+    }
+  } else {
     const q = await consumeGuestQuota(guestId);
     quotaKey = q.key;
     if (!q.allowed) {
@@ -171,6 +256,58 @@ export async function POST(req: Request) {
   const lastUserMsg = [...incomingMessages].reverse().find((m) => m.role === 'user');
   const lastUserText = lastUserMsg ? extractTextFromUIMessage(lastUserMsg) : '';
 
+  const hasPriorContext = incomingMessages.length > 1 || sessionState.turns.length > 0;
+  const formattingOnly = isFormattingOnlyFollowup(lastUserText, hasPriorContext);
+
+  const activeSlugForCache = String(body.collegeSlug || sessionState.active_college_slug || '').trim();
+  const cacheEligible =
+    !formattingOnly &&
+    isCacheEligibleQuery(lastUserText, activeSlugForCache);
+
+  if (cacheEligible) {
+    const cached = await lookupSemanticCache(lastUserText, activeSlugForCache);
+    if (cached) {
+      const canonical = canonicalizePrompt(lastUserText);
+      const sameChat = wasAskedInSameSession(canonical, sessionState.turns);
+      const finalText = sameChat
+        ? `As we discussed earlier in this chat:\n\n${cached.hit.answer}`
+        : cached.hit.answer;
+
+      const nextState = appendSessionTurns(
+        {
+          ...sessionState,
+          active_college_slug: cached.hit.activeCollegeSlug || sessionState.active_college_slug,
+          active_college_name: cached.hit.activeCollegeName || sessionState.active_college_name,
+        },
+        lastUserText,
+        finalText,
+        MAX_SESSION_CONTEXT_CHARS,
+      );
+      await saveSessionState(nextState);
+
+      const textId = `cached-${Date.now()}`;
+      const stream = createUIMessageStream({
+        execute: ({ writer }) => {
+          writer.write({ type: 'start' });
+          writer.write({ type: 'text-start', id: textId });
+          writer.write({ type: 'text-delta', id: textId, delta: finalText });
+          writer.write({ type: 'text-end', id: textId });
+          writer.write({ type: 'finish', finishReason: 'stop' });
+        },
+      });
+      const cachedResp = createUIMessageStreamResponse({ stream });
+      cachedResp.headers.set('X-TRU-Cache', cached.tier);
+      if (quotaKey) await refundGuestQuota(quotaKey);
+      if (setGuestCookie) {
+        cachedResp.headers.append(
+          'Set-Cookie',
+          `${GUEST_COOKIE_NAME}=${guestId}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000`,
+        );
+      }
+      return cachedResp;
+    }
+  }
+
   const turnCtx: TurnToolContext = {
     userId,
     cookieHeader,
@@ -200,6 +337,10 @@ export async function POST(req: Request) {
     dynamicSystem += `\n\nRECENT SESSION HISTORY (from 100k rolling memory):\n${recentRedis}`;
   }
 
+  if (formattingOnly) {
+    dynamicSystem += `\n\nDIRECT FORMATTING MODE: The data the user wants is ALREADY in this conversation or pasted in their prompt. Answer/format directly into a clean Markdown table or summary with ZERO tool calls.`;
+  }
+
   const provider = createOpenAICompatible({
     name: 'tru-ai',
     baseURL: truAiConfig.llmBaseUrl,
@@ -212,11 +353,14 @@ export async function POST(req: Request) {
       model: provider.chatModel(truAiConfig.llmModel),
       system: dynamicSystem,
       messages: modelMessages,
-      tools: createTruAiTools(turnCtx),
-      stopWhen: stepCountIs(7),
+      tools: formattingOnly ? undefined : createTruAiTools(turnCtx),
+      stopWhen: stepCountIs(formattingOnly ? 1 : 4),
       onFinish: async ({ text }) => {
-        if (!text.trim() && quotaKey) {
+        const isTransientError = /timed out|temporarily unavailable|couldn't complete/i.test(text);
+        if ((!text.trim() || isTransientError) && quotaKey) {
           await refundGuestQuota(quotaKey);
+        }
+        if (!text.trim()) {
           return;
         }
         const nextState = appendSessionTurns(
@@ -232,6 +376,20 @@ export async function POST(req: Request) {
           MAX_SESSION_CONTEXT_CHARS,
         );
         await saveSessionState(nextState);
+        if (cacheEligible && !turnCtx.personalized && !isTransientError && text.trim()) {
+          await storeSemanticCache({
+            collegeScope: normalizeCollegeScope(turnCtx.activeCollegeSlug),
+            canonicalQuery: canonicalizePrompt(lastUserText),
+            originalQuery: lastUserText,
+            answer: text,
+            activeCollegeSlug: turnCtx.activeCollegeSlug || undefined,
+            activeCollegeName: turnCtx.activeCollegeName || undefined,
+            cachedAt: Date.now(),
+          });
+        }
+      },
+      onError: async () => {
+        if (quotaKey) await refundGuestQuota(quotaKey);
       },
       onAbort: async () => {
         if (quotaKey) await refundGuestQuota(quotaKey);

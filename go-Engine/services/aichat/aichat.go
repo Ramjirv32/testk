@@ -397,7 +397,7 @@ func docIDVal(v interface{}) string {
 
 func collegeBySlug(ctx context.Context, slug string) (CollegeRef, bool) {
 	slug = strings.TrimSpace(slug)
-	if slug == "" {
+	if slug == "" || config.CollegeCollection == nil {
 		return CollegeRef{}, false
 	}
 	var doc map[string]interface{}
@@ -411,6 +411,9 @@ func collegeBySlug(ctx context.Context, slug string) (CollegeRef, bool) {
 }
 
 func loadCollegeDoc(ctx context.Context, id string) (map[string]interface{}, error) {
+	if config.CollegeCollection == nil {
+		return nil, fmt.Errorf("college collection unavailable")
+	}
 	var doc map[string]interface{}
 	if oid, err := primitive.ObjectIDFromHex(id); err == nil {
 		if err := config.CollegeCollection.FindOne(ctx, bson.M{"_id": oid}).Decode(&doc); err == nil {
